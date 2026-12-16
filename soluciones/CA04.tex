@@ -1,0 +1,153 @@
+\section*{Soluciones: CA04 --- Derivadas y teoremas del valor medio}
+
+\begin{solucion}{CA04.01}
+
+El cociente incremental es $((a+h)^3-a^3)/h=3a^2+3ah+h^2$. Su límite cuando $h\to0$ es $\boxed{f'(a)=3a^2}$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.02}
+
+$\frac{1/(a+h)-1/a}{h}=-1/(a(a+h))$. Para $h\to0$ y $a\ne0$ el denominador converge a $a^2\ne0$. Así $\boxed{f'(a)=-1/a^2}$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.03}
+
+Producto y cadena dan $\boxed{(x^2e^{3x})'=e^{3x}(2x+3x^2)}$ y $\boxed{(\log(1+x^2))'=2x/(1+x^2)}$. El logaritmo está definido para todo real porque $1+x^2>0$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.04}
+
+Derivar da $2x+y+xy'+2yy'=0$, luego $y'=-(2x+y)/(x+2y)$. En $(1,1)$ el denominador es $3\ne0$ y $\boxed{y'=-1}$. La tangente es $y-1=-(x-1)$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.05}
+
+En $(-\pi/2,\pi/2)$, $\tan y$ es estrictamente creciente y su derivada es $1+\tan^2y>0$. Para $y=\arctan x$, derivar $\tan y=x$ da $(1+x^2)y'=1$, así $\boxed{y'=1/(1+x^2)}$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.06}
+
+Con $u=2x$ en el primero y $u=3x$ en el segundo, son respectivamente $2$ veces la derivada de $e^u$ en cero y $3$ veces la derivada de $\log(1+u)$ en cero. Los límites son $\boxed2$ y $\boxed3$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.07}
+
+Para $x<2$ su derivada es $-1$, y para $x>2$ es $1$. En $2$ las derivadas laterales son distintas, así que no es derivable. En cualquier otro punto coincide localmente con una función afín y sí es derivable.
+
+\end{solucion}
+
+\begin{solucion}{CA04.08}
+
+Si existe $f'(a)$, para $h\ne0$ escribe $f(a+h)-f(a)=h\,[(f(a+h)-f(a))/h]$. El primer factor tiende a cero y el segundo tiene límite finito, por lo que la diferencia tiende a cero. El recíproco falla con $|x|$ en cero, continua pero con derivadas laterales distintas.
+
+\end{solucion}
+
+\begin{solucion}{CA04.09}
+
+Añadir y restar $f(a+h)g(a)$ da
+\[
+\frac{f(a+h)g(a+h)-f(a)g(a)}h
+=f(a+h)\frac{g(a+h)-g(a)}h+g(a)\frac{f(a+h)-f(a)}h.
+\]
+La continuidad de $f$ y las derivadas de ambas funciones permiten pasar al límite, obteniendo $f(a)g'(a)+g(a)f'(a)$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.10}
+
+Escribe $g(a+h)=g(a)+g'(a)h+o(h)$ y $f(g(a)+k)=f(g(a))+f'(g(a))k+o(k)$. Aquí $k=g(a+h)-g(a)=O(h)$, de modo que el último residuo es $o(h)$, también cuando $k=0$. Sustituir da el término lineal $f'(g(a))g'(a)h$ y residuo $o(h)$, que prueba la fórmula.
+
+Para precisar el residuo compuesto, escribe $r_f(k)=\eta(k)k$ para $k\ne0$, con $\eta(k)\to0$, y define $\eta(0)=0$. Asimismo $k=g(a+h)-g(a)=g'(a)h+r_g(h)$, de modo que $|k|\le C|h|$ para $h$ suficientemente pequeño. Entonces $|r_f(k)|/|h|\le C|\eta(k)|\to0$; si $k=0$, el numerador es exactamente cero. Así la composición conserva el residuo pequeño aun cuando $g(a+h)=g(a)$ para infinitos valores de $h$.
+\end{solucion}
+
+\begin{solucion}{CA04.11}
+
+El cociente $f(h)/h=h\sin(1/h)$ tiende a cero, luego $f'(0)=0$. Fuera de cero, $f'(x)=2x\sin(1/x)-\cos(1/x)$. En $x_n=1/(2\pi n)$ vale $-1$, así que no converge a $f'(0)$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.12}
+
+Sea $a$ un máximo local interior y supón que existe $f'(a)$. Por ser interior y máximo local, hay $\delta>0$ tal que $f(a+h)\le f(a)$ para $|h|<\delta$. Para $0<h<\delta$, el cociente incremental es no positivo. Para $-\delta<h<0$, dividir por $h<0$ invierte el signo y el cociente es no negativo. Al tomar los límites laterales, ambos existen y son $f'(a)$ por derivabilidad: resulta $f'(a)\le0$ y $f'(a)\ge0$. Por tanto $\boxed{f'(a)=0}$. Para un mínimo aplica el argumento a $-f$. La condición interior permite aproximarse desde ambos lados.
+\end{solucion}
+
+\begin{solucion}{CA04.13}
+
+Sean $a<b$ y $f$ continua en $[a,b]$, derivable en $(a,b)$, con $f(a)=f(b)$. El teorema de los valores extremos garantiza máximo $M$ y mínimo $m$ en el intervalo. Si $M=m$, entonces $f$ es constante y $f'(c)=0$ en cualquier $c\in(a,b)$. Si $M>m$, no pueden coincidir ambos valores con $f(a)=f(b)$: o $M>f(a)$ o $m<f(a)$. En el primer caso un punto donde se alcanza $M$ no puede ser un extremo del intervalo; en el segundo ocurre lo mismo para $m$. Tenemos así un extremo local interior $c$, donde existe la derivada. Por la condición de Fermat, $f'(c)=0$. Se cumplen todas las hipótesis y la conclusión de Rolle.
+\end{solucion}
+
+\begin{solucion}{CA04.14}
+
+Sean $f$ continua en $[a,b]$, derivable en $(a,b)$ y $a<b$. Define la pendiente secante $m=(f(b)-f(a))/(b-a)$ y resta a $f$ la recta que une sus extremos:
+$g(x)=f(x)-f(a)-m(x-a)$.
+Esta función es continua en $[a,b]$, derivable en $(a,b)$ y satisface $g(a)=0$ y $g(b)=f(b)-f(a)-m(b-a)=0$. Rolle garantiza un $c\in(a,b)$ con $g'(c)=0$. Como $g'(x)=f'(x)-m$, se concluye
+$\boxed{f'(c)=(f(b)-f(a))/(b-a)}$.
+La continuidad en los extremos y la derivabilidad interior se heredan al restar una función afín.
+\end{solucion}
+
+\begin{solucion}{CA04.15}
+
+Toma cualesquiera $x<y$ del intervalo abierto $I$. Al ser un intervalo, $[x,y]\subset I$. La derivabilidad de $f$ en $I$ implica continuidad en $[x,y]$ y derivabilidad en $(x,y)$, por lo que el valor medio da $c\in(x,y)$ con $f(y)-f(x)=f'(c)(y-x)=0$. Así cualesquiera dos puntos tienen la misma imagen y $f$ es constante.
+Si el dominio es $\R\setminus\{0\}$, define $f(x)=0$ para $x<0$ y $f(x)=1$ para $x>0$. Cada punto tiene una vecindad donde $f$ es constante, así $f'(x)=0$ en todo su dominio. Sin embargo $f(-1)\ne f(1)$. El segmento entre esos puntos no queda contenido en el dominio; allí no se puede aplicar el valor medio.
+\end{solucion}
+
+\begin{solucion}{CA04.16}
+
+El valor medio aplicado al seno da la primera cota porque $|\cos c|\le1$. Aplicado al logaritmo entre $1$ y $1+x$, da $\log(1+x)=x/c$ con $1<c<1+x$. Invertir esas desigualdades y multiplicar por $x>0$ produce las dos cotas estrictas.
+
+\end{solucion}
+
+\begin{solucion}{CA04.17}
+
+El polinomio es continuo, tiende a signos opuestos en los dos infinitos y por tanto tiene al menos una raíz. Su derivada es $5x^4+2>0$ en todo punto. Si hubiera dos raíces, Rolle daría un cero de la derivada entre ellas, imposible.
+
+\end{solucion}
+
+\begin{solucion}{CA04.18}
+
+El cociente es $0/0$. Una aplicación da $(\cos x-1)/(3x^2)$, aún $0/0$; otra da $-\sin x/(6x)$, todavía $0/0$. La tercera da $-\cos x/6\to\boxed{-1/6}$. En cada etapa las funciones son derivables cerca de cero y la derivada del denominador es no nula para $x\ne0$ suficientemente próximo.
+
+\end{solucion}
+
+\begin{solucion}{CA04.19}
+
+Define $H(x)=(f(b)-f(a))(g(x)-g(a))-(g(b)-g(a))(f(x)-f(a))$. Es continua, derivable en el interior y vale cero en los extremos. Rolle da $H'(c)=0$, que es la igualdad pedida. No se requiere dividir por ninguna derivada.
+
+\end{solucion}
+
+\begin{solucion}{CA04.20}
+
+Para $n=1$ es la regla del producto. Al derivar la suma correspondiente a $n$, cada término aporta dos. Reindexar el que deriva $f$ y sumar términos con el mismo orden produce coeficientes $\binom n{k-1}+\binom nk=\binom{n+1}k$, con coeficientes extremos uno. Resulta exactamente la fórmula para $n+1$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.21}
+
+Sea $g(x)=f(x)-cx$. Se tiene $g'(a)<0$ y $g'(b)>0$, por lo que puntos interiores próximos a cada extremo tienen valor menor que el de ese extremo, respectivamente. Por continuidad $g$ alcanza un mínimo en $[a,b]$ y éste no puede estar en los extremos. En un minimizador interior $g'(x)=0$, así $f'(x)=c$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.22}
+
+El valor medio da $|f(x)-f(y)|\le M|x-y|$. Para dos puntos fijos $u,v$, $|u-v|=|f(u)-f(v)|\le q|u-v|$. Como $1-q>0$, esto exige $u=v$. La existencia la proporciona el valor intermedio aplicado a $f(x)-x$.
+
+\end{solucion}
+
+\begin{solucion}{CA04.23}
+
+Sea $g(x)=e^x-1-x$. Su derivada $g'=e^x-1$ es negativa para $x<0$ y positiva para $x>0$. Por el valor medio, $g$ decrece hasta cero y crece después. Su mínimo único es $g(0)=0$, probando la desigualdad y su caso de igualdad.
+
+\end{solucion}
+
+\begin{solucion}{CA04.24}
+
+Entre cada par de ceros consecutivos Rolle proporciona un cero de $f'$. Repetir el argumento $n$ veces produce un cero de $f^{(n)}$. Para un polinomio de grado $n$ con coeficiente principal no nulo, su derivada $n$-ésima es una constante no nula. Por tanto no puede tener $n+1$ raíces distintas y tiene a lo más $n$.
+
+Ordena los ceros como $x_0<\cdots<x_n$. Rolle da un cero $y_i\in(x_{i-1},x_i)$ de $f'$ para cada $1\le i\le n$. Son distintos porque los intervalos abiertos son disjuntos. Entre cada par consecutivo de $y_i$ se obtiene un cero distinto de $f''$. Tras $j$ pasos hay al menos $n+1-j$ ceros distintos de $f^{(j)}$. La derivabilidad supuesta garantiza en cada paso la continuidad y derivabilidad que Rolle requiere entre esos puntos interiores. Para $j=n$ queda al menos un cero.
+\end{solucion}

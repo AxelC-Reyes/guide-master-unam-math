@@ -1,0 +1,202 @@
+\section*{Soluciones: AL08 --- Producto interior, ortogonalidad y adjunto}
+
+\begin{solucion}{AL08.01}
+
+La forma es bilineal y simétrica; $\ip{x}{x}=2x_1^2+x_2^2>0$ si $x\ne0$. Las normas son $\sqrt6$ y $\sqrt2$, y el producto es $2$. Por tanto $\boxed{\theta=\arccos(1/\sqrt3)}$.
+
+Para completar la comprobación axiomática, $\ip{\alpha x+\beta z}{y}=\alpha\ip{x}{y}+\beta\ip{z}{y}$ por distributividad en ambas coordenadas. También $\ip{x}{y}=\ip{y}{x}$ porque las entradas son reales. La suma $2x_1^2+x_2^2$ es no negativa y sólo puede valer cero si $x_1=x_2=0$. Por tanto satisface positividad definida, no sólo no negatividad. La fórmula del ángulo usa este producto y las normas inducidas por él, no las normas euclidianas usuales.
+\end{solucion}
+
+\begin{solucion}{AL08.02}
+
+$\ip{(1,i)}{(i,1)}=-i+i=\boxed0$. La segunda expresión falla: para $x=(i,0)$ daría $\ip{x}{x}=-1$, contradiciendo positividad.
+
+\end{solucion}
+
+\begin{solucion}{AL08.03}
+
+Si $p\ne0$, existe un punto del intervalo donde $p^2>0$, y por continuidad un subintervalo con integral positiva. Integrando las potencias pares y usando que las impares tienen integral cero resulta
+$\boxed{G=\begin{pmatrix}2&0&2/3\\0&2/3&0\\2/3&0&2/5\end{pmatrix}}$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.04}
+
+La traza es $\sum_{i,j}a_{ij}\overline{b_{ij}}$, el producto estándar en las $mn$ entradas: satisface todos los axiomas. La norma pedida es $\boxed{\sqrt6}$.
+
+En efecto, la entrada $j,j$ de $B^*A$ es $\sum_i\overline{b_{ij}}a_{ij}$, y sumar en $j$ prueba la fórmula de la traza. Es lineal en $A$, conjugado lineal en $B$ y cumple simetría conjugada. Al poner $B=A$, se obtiene $\sum_{i,j}|a_{ij}|^2$, que sólo es cero si todas las entradas son cero. Así están verificados todos los axiomas, también para matrices rectangulares.
+\end{solucion}
+
+\begin{solucion}{AL08.05}
+
+\emph{Idea:} elimina de $x$ su componente en la dirección de $y$ y usa que la norma al cuadrado del residuo es no negativa.
+Si $y=0$, ambos lados de la desigualdad son cero y los vectores son dependientes. Si $y\ne0$, define $a=\ip{x}{y}/\norm y^2$ y $z=x-ay$. Por linealidad en la primera entrada,
+$\ip{z}{y}=\ip{x}{y}-a\norm y^2=0$.
+De $x=ay+z$ y la ortogonalidad se obtiene
+\[
+\norm x^2=|a|^2\norm y^2+\norm z^2
+=\frac{|\ip{x}{y}|^2}{\norm y^2}+\norm z^2.
+\]
+Como $\norm z^2\ge0$, multiplicar por $\norm y^2>0$ y tomar raíces no negativas da $|\ip{x}{y}|\le\norm x\norm y$. Hay igualdad si y sólo si $\norm z^2=0$, es decir $z=0$ o $x=ay$. Incluyendo $y=0$, esto equivale exactamente a que $x,y$ sean linealmente dependientes.
+\end{solucion}
+
+\begin{solucion}{AL08.06}
+
+$\norm{x+y}^2=\norm{x}^2+2\operatorname{Re}\ip{x}{y}+\norm{y}^2\le(\norm{x}+\norm{y})^2$. La igualdad exige igualdad en Cauchy--Schwarz y que $\ip{x}{y}$ sea real positivo. Con $x=ay$ esto equivale a $a>0$ real. Es también suficiente.
+
+\end{solucion}
+
+\begin{solucion}{AL08.07}
+
+Expandiendo ambos cuadrados se cancelan los términos cruzados:
+$\norm{x+y}^2+\norm{x-y}^2=2\norm{x}^2+2\norm{y}^2$.
+Para $x=(1,0)$, $y=(0,1)$, la norma propuesta da $8$ en el lado izquierdo y $4$ en el derecho. Por tanto no puede ser inducida.
+
+\end{solucion}
+
+\begin{solucion}{AL08.08}
+
+Al expandir, la primera diferencia vale $4\operatorname{Re}\ip{x}{y}$. Como $\ip{x}{iy}=-i\ip{x}{y}$, la segunda diferencia vale $4\operatorname{Im}\ip{x}{y}$. La combinación indicada da el resultado. Sobre $\R$ basta la primera diferencia dividida entre $4$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.09}
+
+El primer vector normalizado es $u_1=(1,1,0)/\sqrt2$. Restando la proyección del segundo queda $(1,-1,2)/2$, así que $u_2=(1,-1,2)/\sqrt6$. Al tercero se le restan ambas proyecciones y queda $(-2,2,2)/3$, de modo que $\boxed{u_3=(-1,1,1)/\sqrt3}$. Los productos cruzados son cero y las tres normas son uno.
+
+\end{solucion}
+
+\begin{solucion}{AL08.10}
+
+La paridad hace que $1$ y $t$ sean ortogonales. Al tercero se le resta $1/3$. Como $\int_{-1}^1(t^2-1/3)^2\dd t=8/45$, una base ortonormal es
+$\boxed{1/\sqrt2,\ \sqrt{3/2}\,t,\ \sqrt{45/8}(t^2-1/3)}$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.11}
+
+Sean $u_1,\ldots,u_m$ ortonormales y supón $\sum_{j=1}^mc_ju_j=0$. Para cada $k$, toma producto interior con $u_k$ en la segunda entrada:
+\[
+0=\Big\langle\sum_jc_ju_j,u_k\Big\rangle=\sum_jc_j\delta_{jk}=c_k.
+\]
+Todos los coeficientes son cero, así el conjunto es linealmente independiente. Si además es base, todo $x$ admite una expresión $x=\sum_jc_ju_j$; el mismo cálculo determina $c_k=\ip{x}{u_k}$ y prueba la fórmula de Fourier $x=\sum_j\ip{x}{u_j}u_j$. Finalmente, usando conjugación en la segunda entrada,
+\[
+\norm{x}^2=\sum_{j,k}c_j\overline{c_k}\ip{u_j}{u_k}
+=\sum_j|c_j|^2=\boxed{\sum_j|\ip{x}{u_j}|^2}.
+\]
+Esta es Parseval. La hipótesis de base se usa para representar cualquier $x$, mientras que la independencia sólo necesita ortonormalidad.
+\end{solucion}
+
+\begin{solucion}{AL08.12}
+
+Elige una base ortonormal $(u_j)$ de $W$. Para $w=\sum_j\ip{x}{u_j}u_j$, el vector $x-w$ tiene producto cero con cada $u_j$ y por tanto pertenece a $W^\perp$. Si $z\in W\cap W^\perp$, $\norm z^2=0$ y $z=0$. La suma es directa y la fórmula dimensional sigue de una base formada por bases de ambos sumandos.
+
+Si $W=\{0\}$, la suma que define $w$ es vacía, vale cero y la descomposición es $x=0+x$. En general, para cada $u_i$ de la base ortonormal, $\ip{x-w}{u_i}=\ip{x}{u_i}-\sum_j\ip{x}{u_j}\ip{u_j}{u_i}=0$. Ser ortogonal a los generadores implica serlo a todas sus combinaciones, así $x-w\in W^\perp$. Para unicidad, si $x=w+z=w'+z'$, entonces $w-w'=z'-z\in W\cap W^\perp=\{0\}$, de donde $w=w'$ y $z=z'$.
+\end{solucion}
+
+\begin{solucion}{AL08.13}
+
+Las ecuaciones son $a+b=0$, $b+c=0$, luego $W^\perp=\gen\{(1,-1,1)\}$. La proyección sobre ese vector es $(1,-1,1)/3$. Así,
+$\boxed{(1,0,0)=(2,1,-1)/3+(1,-1,1)/3}$, y el primer sumando cumple $x-y+z=0$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.14}
+
+Ser ortogonal a todas las sumas equivale a ser ortogonal a cada sumando, probando la primera identidad. Además $S\subset(S^\perp)^\perp$ y ambos tienen la misma dimensión por AL08.12, así que son iguales. Aplica la primera identidad a $U^\perp,W^\perp$ y toma complementos nuevamente para obtener la segunda.
+
+Para justificar el doble complemento sin asumir la conclusión, $S\subseteq(S^\perp)^\perp$ se sigue de simetría conjugada: si $s\in S$ y $u\perp S$, entonces $\ip{s}{u}=\overline{\ip{u}{s}}=0$. Por AL08.12, $\dim(S^\perp)^\perp=\dim V-(\dim V-\dim S)=\dim S$, por lo que la inclusión entre espacios de igual dimensión finita es igualdad. Aplicando la primera identidad a $U^\perp,W^\perp$ se obtiene $(U^\perp+W^\perp)^\perp=U\cap W$; tomar complementos y usar esa igualdad doble produce el resultado buscado.
+\end{solucion}
+
+\begin{solucion}{AL08.15}
+
+Para $w\in W$, los vectores $x-P_Wx$ y $P_Wx-w$ son ortogonales. Por Pitágoras,
+$\norm{x-w}^2=\norm{x-P_Wx}^2+\norm{P_Wx-w}^2$.
+El mínimo se alcanza únicamente con $w=P_Wx$. Aplicar Pitágoras a $x=P_Wx+(x-P_Wx)$ da la cota.
+
+\end{solucion}
+
+\begin{solucion}{AL08.16}
+
+Con filas $(1,t)$, las ecuaciones normales son $3a+3b=5$, $3a+5b=6$. Su solución es $\boxed{a=7/6,\ b=1/2}$. Las columnas de $A$ son independientes y $x\transp A\transp Ax=\norm{Ax}^2>0$ para $x\ne0$, de modo que hay un único mínimo. Los residuos son $(-1,2,-1)/6$, ortogonales a ambas columnas.
+
+\end{solucion}
+
+\begin{solucion}{AL08.17}
+
+Las ecuaciones de ortogonalidad del residuo a $1,t$ dan $2/3-2a=0$ y $-2b/3=0$. Por tanto $\boxed{a=1/3,\ b=0}$ y el error al cuadrado es $\boxed{8/45}$. La identidad de Pitágoras de AL08.15 justifica minimalidad y unicidad.
+
+\end{solucion}
+
+\begin{solucion}{AL08.18}
+
+En una base ortonormal $(u_j)$ define $z=\sum_j\overline{\ell(u_j)}u_j$. Si $x=\sum_jx_ju_j$, entonces $\ip{x}{z}=\sum_jx_j\ell(u_j)=\ell(x)$. Si $z,z'$ representan al mismo funcional, $\ip{x}{z-z'}=0$ para todo $x$; tomar $x=z-z'$ prueba unicidad.
+
+\end{solucion}
+
+\begin{solucion}{AL08.19}
+
+Para $y\in W$, aplica Riesz al funcional $x\mapsto\ip{Tx}{y}$ y llama $T^*y$ al representante. La conjugación en la segunda entrada y la unicidad muestran que $T^*$ es lineal. La identidad $\ip{STx}{z}=\ip{Tx}{S^*z}=\ip{x}{T^*S^*z}$ prueba la regla del producto por unicidad. Conjugar $\ip{Tx}{y}=\ip{x}{T^*y}$ da la identidad requerida para el doble adjunto.
+
+La linealidad del adjunto requiere cuidar las conjugaciones. Para $a,b\in F$ y $y,z\in W$,
+$\ip{Tx}{ay+bz}=\overline a\ip{Tx}{y}+\overline b\ip{Tx}{z}=\ip{x}{aT^*y+bT^*z}$.
+La unicidad del representante de Riesz implica $T^*(ay+bz)=aT^*y+bT^*z$. Para el doble adjunto, conjugando la igualdad definitoria se obtiene $\ip{T^*y}{x}=\ip{y}{Tx}$ para todo $x,y$; éste es precisamente el requisito de que $T$ sea el adjunto de $T^*$. La unicidad concluye $(T^*)^*=T$.
+\end{solucion}
+
+\begin{solucion}{AL08.20}
+
+La identidad del adjunto exige $A\transp G=GB$, luego $\boxed{B=G^{-1}A\transp G=\begin{pmatrix}1&0\\2&2\end{pmatrix}}$. La base estándar no es ortonormal para este producto. La fórmula $B=A\transp$ es válida en una base ortonormal, condición ausente aquí.
+
+\end{solucion}
+
+\begin{solucion}{AL08.21}
+
+$T^*y=0$ equivale a $\ip{x}{T^*y}=0$ para todo $x$, y por el adjunto a $\ip{Tx}{y}=0$ para todo $x$. Esto prueba la primera identidad. Aplicada a $T^*$ da $\Nuc T=\Img(T^*)^\perp$; toma complementos para la segunda. En consecuencia $\dim\Img(T^*)=\dim V-\dim\Nuc T=\rango T$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.22}
+
+Proyecta $b$ sobre $\Img A$: existe $x_0$ con $Ax_0=P_{\Img A}b$. El residuo es ortogonal a $\Img A$, equivalente a las ecuaciones normales por AL08.21. Pitágoras demuestra que los minimizadores son exactamente los $x$ con $Ax=P_{\Img A}b$, es decir $\boxed{x_0+\Nuc A}$. La unicidad ocurre exactamente cuando $\Nuc A=\{0\}$.
+
+La equivalencia con las ecuaciones normales se comprueba así: $A^*(b-Ax)=0$ equivale a que $b-Ax$ sea ortogonal a toda la imagen de $A$, por la identidad del adjunto. Como $Ax\in\Img A$, la unicidad de la descomposición ortogonal obliga a $Ax=P_{\Img A}b$. Para cualquier cambio $h$,
+$\norm{b-A(x+h)}^2=\norm{b-Ax}^2+\norm{Ah}^2$, porque el término cruzado es cero. Esto da el mínimo global; hay igualdad exactamente cuando $Ah=0$, justificando la familia $x+\Nuc A$ y el criterio de unicidad.
+\end{solucion}
+
+\begin{solucion}{AL08.23}
+
+Si $g\in W^\perp$, la función $f(t)=tg(t)$ está en $W$, y $0=\ip{g}{f}=\int_0^1tg(t)^2\dd t$. El integrando es continuo no negativo: debe ser cero en todo punto; entonces $g(t)=0$ para $t>0$, y también en $0$ por continuidad. Sin embargo $1\notin W$. El espacio tiene dimensión infinita; AL08.12 exigía dimensión finita.
+
+\end{solucion}
+
+\begin{solucion}{AL08.24}
+
+Con $w=\sum_j\ip{x}{u_j}u_j$, Pitágoras da
+$\norm{x}^2=\sum_j|\ip{x}{u_j}|^2+\norm{x-w}^2$.
+Esto prueba Bessel y muestra que la igualdad equivale a $x\in\gen\{u_j\}$. Para una matriz de columnas ortonormales, $Ax=\sum_jx_ju_j$ y la expansión del producto da $\norm{Ax}^2=\sum_jx_j^2=\norm x^2$.
+
+\end{solucion}
+
+\begin{solucion}{AL08.25}
+Escribe $v=w+z$ con $w\in W,z\in W^\perp$, y análogamente $v'=w'+z'$. Entonces $\ip{P_Wv}{v'}=\ip{w}{w'}=\ip{v}{P_Wv'}$, de modo que $P_W^*=P_W$. Además $\ip{P_Wv}{v}=\norm w^2=\norm{P_Wv}^2\ge0$, probando (a).
+(b) Si $W=V$, $P_W=I$ y la forma vale $\norm v^2>0$. Si $W\ne V$, existe $z\ne0$ en $W^\perp$ y la forma vale cero en $z$, por lo que no es definida positiva.
+(c) Con $u=(1,2)/\sqrt5$, $P_Wx=\ip{x}{u}u$. Su matriz es $\boxed{\frac15\begin{pmatrix}1&2\\2&4\end{pmatrix}}$ y su núcleo es $\boxed{\gen(-2,1)}$, obtenido de $x+2y=0$.
+\end{solucion}
+
+\begin{solucion}{AL08.26}
+Sea $A=T+(b/2)I$. Es autoadjunto y $T^2+bT+cI=A^2+(c-b^2/4)I$ también lo es. Para $v$,
+$\ip{(T^2+bT+cI)v}{v}=\norm{Av}^2+(c-b^2/4)\norm v^2$.
+(a) El segundo término es estrictamente positivo cuando $v\ne0$, mientras el primero es no negativo.
+(b) Si el coeficiente es cero, la expresión es positiva para todo $v\ne0$ exactamente cuando $\Nuc A=\{0\}$, es decir, cuando $-b/2$ no es eigenvalor de $T$.
+(c) $T^2-2T+2I=\diag(2,2)=2I$. La forma asociada es $2\norm v^2$, verificando directamente la positividad estricta.
+\end{solucion}
+
+\begin{solucion}{AL08.27}
+(a) La proyección sobre constantes es $\ip{p}{1}/\ip{1}{1}=(2/3)/2=1/3$. El residuo es $t+t^2-1/3$; el término cruzado entre $t$ y $t^2-1/3$ tiene integral cero por paridad. Así el error al cuadrado es $2/3+8/45=\boxed{38/45}$.
+(b) $1$ y $t$ son ortogonales. El coeficiente de $t$ es $\ip{p}{t}/\ip{t}{t}=(2/3)/(2/3)=1$, y el de $1$ sigue siendo $1/3$. La proyección es $t+1/3$ y el error cuadrático es $\boxed{8/45}$.
+(c) $8/45<38/45$. En general, si $U\subset W$, todo candidato de $U$ también es candidato de $W$; minimizar sobre $W$ no puede dar un valor mayor. Por ortogonalidad, la mejora también es $\norm{P_Wp-P_Up}^2=\norm t^2=2/3$.
+\end{solucion}
+
+\begin{solucion}{AL08.28}
+La matriz de diseño tiene filas $(1,0),(1,1),(1,2),(1,3)$ y el vector de datos es $y=(0,1,3,4)^\mathsf T$. Sus ecuaciones normales son $4a+6b=8$, $6a+14b=19$. Resolver da $\boxed{a=-1/10,\ b=7/5}$. Los valores ajustados son $(-1,13,27,41)/10$ y el residuo datos menos ajuste es $(1,-3,3,-1)/10$. Su suma es cero y su producto con $(0,1,2,3)$ también: $(-3+6-3)/10=0$. El error cuadrático es $(1+9+9+1)/100=\boxed{1/5}$. Las columnas del diseño son independientes, pues una función afín que se anula en $0$ y $1$ tiene ambos coeficientes cero. La descomposición ortogonal del dato en imagen más residuo da minimalidad por Pitágoras; la independencia da unicidad de los coeficientes.
+\end{solucion}

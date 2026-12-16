@@ -1,0 +1,217 @@
+% Mis respuestas: ED08 --- Transformada de Laplace
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED08_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED08_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED08 --- Transformada de Laplace}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Definición, existencia y tabla básica}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.01}{1}
+Deduce la tabla básica directamente de la definición $\Lap\{f\}(s) = \lim_{b \to \infty}\int_0^b e^{-st}f(t)\dd t$.
+\begin{enumerate}
+  \item Demuestra que $\Lap\{1\}(s) = 1/s$ para $s > 0$.
+  \item Sea $a \in \R$. Demuestra que $\Lap\{e^{at}\}(s) = \frac{1}{s-a}$ para $s > a$ y que la integral diverge para todo $s \le a$.
+  \item Integrando por partes, demuestra que $\Lap\{t^n\}(s) = \frac{n}{s}\Lap\{t^{n-1}\}(s)$ para $n \ge 1$ entero y $s > 0$, y concluye por inducción que $\Lap\{t^n\}(s) = \frac{n!}{s^{n+1}}$.
+  \item Sea $a \in \R$. Usa (b) y la linealidad para obtener $\Lap\{\cosh at\}$ y $\Lap\{\sinh at\}$, indicando para qué $s$ valen.
+  \item Sea $b > 0$. Calcula $\int_0^\infty e^{-st}e^{ibt}\dd t$ para $s > 0$ tratando $i$ como constante (la regla $\int e^{kt}\dd t = e^{kt}/k$ vale con $k \in \C$, $k \ne 0$, y $\abs{e^{(-s+ib)t}} = e^{-st}$). Separa parte real e imaginaria para obtener $\Lap\{\cos bt\}$ y $\Lap\{\sin bt\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.02}{1}
+\begin{enumerate}
+  \item Sea $f$ tal que $F(s) = \Lap\{f\}(s)$ existe para $s > c$, y sea $a \in \R$. Demuestra que $\Lap\{e^{at}f(t)\}(s) = F(s-a)$ para $s > c + a$.
+  \item Calcula las transformadas de: \ (i) $t^2e^{3t}$; \ (ii) $e^{-2t}\sin 3t$; \ (iii) $e^{t}\cosh 2t$; \ (iv) $(1 + e^{-t})^2$; \ (v) $\sin^2 t$. En (iii) y (v) da el resultado como una sola fracción.
+  \item Completando el cuadrado, calcula $\Lap^{-1}\left\{\dfrac{1}{s^2 + 4s + 13}\right\}$ y $\Lap^{-1}\left\{\dfrac{s}{s^2 + 2s + 5}\right\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.03}{2}
+Falso o verdadero. Justifica cada respuesta con una demostración o un contraejemplo explícito.
+\begin{enumerate}
+  \item La función $f(t) = e^{t^2}$ tiene transformada de Laplace para $s$ suficientemente grande.
+  \item Si $f$ es continua por tramos en $[0,\infty)$ y existen $M, c > 0$ con $\abs{f(t)} \le Me^{ct}$ para todo $t \ge 0$, entonces $\Lap\left\{\int_0^t f(\tau)\dd\tau\right\}(s) = \dfrac{F(s)}{s}$ para todo $s > c$.
+  \item Si $f$ y $g$ son continuas por tramos y de orden exponencial en $[0,\infty)$, y $\Lap\{f\}(s) = \Lap\{g\}(s)$ para todo $s > 0$, entonces $f(t) = g(t)$ para todo $t \ge 0$.
+  \item Si $\Lap\{f\}$ y $\Lap\{g\}$ existen para $s > 0$, entonces $\Lap\{f(t)g(t)\}(s) = \Lap\{f\}(s)\,\Lap\{g\}(s)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.04}{2}
+Sea $f$ continua por tramos en $[0,\infty)$ y de orden exponencial $c$: existen $M > 0$, $c \in \R$ y $T_0 \ge 0$ tales que $\abs{f(t)} \le Me^{ct}$ para todo $t \ge T_0$.
+\begin{enumerate}
+  \item Demuestra que la integral $\int_0^\infty e^{-st}f(t)\dd t$ converge (de hecho, absolutamente) para todo $s > c$. \emph{Sugerencia:} separa $[0,T_0]$ y $[T_0,\infty)$ y usa el criterio de comparación para integrales impropias.
+  \item Demuestra que $F(s) = \Lap\{f\}(s) \to 0$ cuando $s \to \infty$. Comprueba que todas las transformadas de la tabla básica cumplen esto.
+  \item Concluye que ni $G_1(s) = 1$ ni $G_2(s) = \dfrac{s}{s+1}$ son la transformada de una función continua por tramos y de orden exponencial. ¿Qué “objeto” tiene transformada $1$ en este capítulo?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Transformada inversa y problemas de valor inicial}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.05}{1}
+Usa fracciones parciales para calcular la transformada inversa de cada función.
+\begin{enumerate}
+  \item $\dfrac{s + 7}{s^2 + 2s - 3}$.
+  \item $\dfrac{4}{s(s+2)^2}$.
+  \item $\dfrac{5}{(s-1)(s^2+4)}$.
+  \item $\dfrac{1}{s^4 - 1}$ (expresa el resultado con $\sinh$ y $\sin$).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.06}{1}
+Resuelve con la transformada de Laplace los siguientes problemas de valor inicial en $t \ge 0$.
+\begin{enumerate}
+  \item $y' + 2y = e^{-t}$, \quad $y(0) = 3$.
+  \item $y'' + 4y = 8t$, \quad $y(0) = 1$, $y'(0) = 0$.
+  \item $y'' + 2y' + y = 4e^{-t}$, \quad $y(0) = 0$, $y'(0) = 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.07}{2}
+\begin{enumerate}
+  \item Sea $f$ continua en $[0,\infty)$ con $\abs{f(t)} \le Me^{ct}$ para $t \ge 0$, y $f'$ continua por tramos en $[0,\infty)$. Demuestra que $\Lap\{f'\}(s) = sF(s) - f(0)$ para $s > c$. \emph{Sugerencia:} integra por partes en cada subintervalo de $[0,b]$ donde $f'$ es continua y observa que los términos intermedios se cancelan porque $f$ es continua.
+  \item Suponiendo además que $f'$ es continua, de orden exponencial $c$, y que $f''$ es continua por tramos, deduce $\Lap\{f''\}(s) = s^2F(s) - sf(0) - f'(0)$.
+  \item Sea $b > 0$. Usa (b) y el hecho de que $f(t) = \sin bt$ y $g(t) = \cos bt$ satisfacen $f'' = -b^2f$ y $g'' = -b^2g$ para obtener $\Lap\{\sin bt\}$ y $\Lap\{\cos bt\}$ sin calcular ninguna integral.
+  \item La continuidad de $f$ es necesaria. Sea $f(t) = u(t-1)$. Muestra que $f'$ existe y vale $0$ para todo $t \ne 1$ (así que $f'$ es continua por tramos y $\Lap\{f'\} = 0$), pero que $sF(s) - f(0) \neq 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Escalón de Heaviside y delta de Dirac}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.08}{2}
+\begin{enumerate}
+  \item Sea $a > 0$ y $f$ con transformada $F(s)$ para $s > c$. Demuestra que $\Lap\{u(t-a)f(t-a)\}(s) = e^{-as}F(s)$ para $s > c$.
+  \item Sea $g(t) = t$ para $0 \le t < 2$ y $g(t) = 2$ para $t \ge 2$. Escribe $g$ con escalones y calcula $\Lap\{g\}$.
+  \item (Capital con depósitos que se suspenden.) Una cuenta paga interés compuesto continuo a tasa $r > 0$ y recibe depósitos continuos a razón constante de $D > 0$ pesos por año, pero solo durante los primeros $T > 0$ años. El saldo satisface
+  \[
+  A'(t) = rA(t) + D\,\big(1 - u(t-T)\big), \qquad A(0) = A_0 \ge 0.
+  \]
+  Resuelve con Laplace, escribe $A(t)$ por tramos y demuestra que para $t \ge T$ se cumple $A(t) = A(T)e^{r(t-T)}$. Interpreta.
+  \item (Oscilador con fuerza que se apaga.) Una masa en un resorte, sin amortiguamiento, parte del reposo en equilibrio y recibe una fuerza constante que se apaga en $t = \pi$:
+  \[
+  y'' + 4y = 8\big(1 - u(t-\pi)\big), \qquad y(0) = 0,\ y'(0) = 0.
+  \]
+  Resuelve y demuestra que la masa queda en reposo total para $t \ge \pi$. Explica por qué eso ocurre: calcula $y(\pi)$ y $y'(\pi)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.09}{3}
+\begin{enumerate}
+  \item Resuelve $y'' + 2y' + 2y = \delta(t-\pi)$, \ $y(0) = 1$, $y'(0) = 0$, y escribe la solución por tramos.
+  \item Verifica que la solución de (a) satisface la ecuación homogénea en $[0,\pi)$ y en $(\pi,\infty)$, que es continua en $t = \pi$ y que $y'(\pi^+) - y'(\pi^-) = 1$. Interpreta en términos de un golpe instantáneo a un oscilador.
+  \item Justifica el modelo del impulso como límite. Para $\eps > 0$ sea $f_\eps(t) = \frac{1}{\eps}\big(u(t-1) - u(t-1-\eps)\big)$ (un pulso de área $1$) y sea $y_\eps$ la solución de $y'' + y = f_\eps(t)$, $y(0) = y'(0) = 0$. Calcula $y_\eps$ con Laplace, demuestra que para cada $t \ge 0$ fijo $y_\eps(t) \to u(t-1)\sin(t-1)$ cuando $\eps \to 0^+$, y que $\Lap\{f_\eps\}(s) \to e^{-s}$. Comprueba que $u(t-1)\sin(t-1)$ es exactamente la solución que da Laplace para $y'' + y = \delta(t-1)$, $y(0) = y'(0) = 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Convolución y ecuaciones integrales}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.10}{2}
+Resuelve con la transformada de Laplace cada ecuación, buscando $y$ continua y de orden exponencial en $[0,\infty)$, y verifica tu resultado sustituyendo en la ecuación original.
+\begin{enumerate}
+  \item $y(t) = t + \displaystyle\int_0^t (t-\tau)\,y(\tau)\dd\tau$. Demuestra además, derivando dos veces, que toda solución continua de esta ecuación resuelve el PVI $y'' = y$, $y(0) = 0$, $y'(0) = 1$.
+  \item $y(t) = 1 + \displaystyle\int_0^t e^{-(t-\tau)}\,y(\tau)\dd\tau$.
+  \item (Ecuación integro-diferencial.) $y'(t) = 1 - \displaystyle\int_0^t y(\tau)\dd\tau$, \quad $y(0) = 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.11}{3}
+Sean $f, g$ continuas por tramos en $[0,\infty)$ con $\abs{f(t)}, \abs{g(t)} \le Me^{ct}$ para $t \ge 0$, y $(f*g)(t) = \int_0^t f(\tau)g(t-\tau)\dd\tau$.
+\begin{enumerate}
+  \item Demuestra que $f*g = g*f$ y el teorema de convolución $\Lap\{f*g\}(s) = F(s)G(s)$ para $s > c$ (puedes intercambiar el orden de integración: las integrales convergen absolutamente). Ilustra con $f(t) = t$, $g(t) = e^{-t}$: calcula $f*g$ por integración directa y compara con $\Lap^{-1}\{1/(s^2(s+1))\}$.
+  \item Calcula $\sin t * \sin t$ por integración directa y usa el teorema para obtener $\Lap^{-1}\left\{\dfrac{1}{(s^2+1)^2}\right\}$. Comprueba el resultado usando la fórmula $\Lap\{t\,h(t)\}(s) = -H'(s)$ (dedúcela derivando bajo el signo integral en la definición; no es necesario justificar el intercambio).
+  \item Sea $g$ continua por tramos y de orden exponencial. Demuestra que la solución de $y'' + y = g(t)$, $y(0) = y'(0) = 0$, es
+  \[
+  y(t) = \int_0^t \sin(t-\tau)\,g(\tau)\dd\tau
+  \]
+  (fórmula de Duhamel). Aplícala a $g(t) = \cos t$ (resonancia) y a $g(t) = u(t-1)$, dando $y$ en forma cerrada.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Sistemas lineales con la transformada de Laplace}
+
+\reservarespuesta
+\begin{ejercicio}{ED08.12}{2}
+Escribe $X = \Lap\{x\}$, $Y = \Lap\{y\}$.
+\begin{enumerate}
+  \item Resuelve el sistema $x' = x + 4y$, \ $y' = x + y$, \ con $x(0) = 2$, $y(0) = 0$.
+  \item Resuelve el sistema no homogéneo $x' = y + 1$, \ $y' = -x$, \ con $x(0) = 1$, $y(0) = 0$.
+  \item Para un sistema $\vect{Y}' = A\vect{Y}$ con $A \in \Mat[\R]{2}{2}$ y $\vect{Y}(0) = \vect{Y}_0$, demuestra que $\vect{Y}(s) = (sI - A)^{-1}\vect{Y}_0$ y que cada entrada de $\vect{Y}(s)$ es un cociente de un polinomio de grado a lo más $1$ entre $\det(sI - A)$. Comprueba que en (a) y en (b) los denominadores que aparecen (salvo el factor $s$ que viene del término constante en (b)) son $\det(sI - A)$, y relaciona sus raíces con los valores propios de $A$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED08.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

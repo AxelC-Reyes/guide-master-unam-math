@@ -1,0 +1,144 @@
+\simulacro{SED1}{Simulacro 1: primer orden y orden superior}
+
+\begin{ejercicio}{SED1.1}{2}
+(20 puntos) Considera la ecuación autónoma
+\[
+y' = y^{2} - 2y - 3.
+\]
+\begin{enumerate}
+  \item Encuentra los puntos críticos, dibuja la línea fase y clasifica cada uno (atractor, repulsor o semiestable).
+  \item Usa el teorema de existencia y unicidad para justificar que una solución no constante nunca toma los valores $-1$ ni $3$. Deduce, sin resolver, que la solución con $y(0) = 1$ es decreciente y queda en la franja $-1 < y < 3$.
+  \item Resuelve el PVI con $y(0) = 1$ por separación de variables. Demuestra que la solución está definida en todo $\R$ y calcula $\lim_{x\to\infty}y(x)$ y $\lim_{x\to-\infty}y(x)$.
+  \item Resuelve el PVI con $y(0) = 4$, encuentra su intervalo maximal de existencia y describe qué pasa en cada extremo. ¿Contradice la explosión al teorema de existencia y unicidad?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED1.2}{2}
+(20 puntos) Un termómetro que marca $20\,^{\circ}$C se mete en el instante $t = 0$ a un horno que también está a $20\,^{\circ}$C y que a partir de ese momento se calienta a razón constante de $12\,^{\circ}$C por minuto: la temperatura del horno es $A(t) = 20 + 12t$ ($t$ en minutos). La lectura $T(t)$ del termómetro sigue la ley de enfriamiento (o calentamiento) de Newton con constante $k = \frac12$ por minuto.
+\begin{enumerate}
+  \item Plantea el PVI para $T(t)$ y explica por qué tiene solución única definida para todo $t \ge 0$.
+  \item Resuélvelo con un factor integrante.
+  \item El \emph{retraso} del termómetro es $D(t) = A(t) - T(t)$. Calcula $D(t)$ y $\lim_{t\to\infty}D(t)$. ¿En qué instante el retraso llega a $12\,^{\circ}$C?
+  \item Ahora el horno se calienta como $A(t) = A_0 + mt$ con $m > 0$, la constante es cualquier $k > 0$ y el termómetro empieza a una temperatura $T(0) \le A_0$. Demuestra, sin resolver la ecuación para $T$, que $D = A - T$ satisface una ecuación lineal de primer orden con coeficientes constantes, que $D(t) > 0$ para todo $t > 0$ y que $\lim_{t\to\infty}D(t) = m/k$, independientemente de $T(0)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED1.3}{2}
+(20 puntos) \textbf{Teorema de separación de Sturm.} Sean $p, q$ continuas en un intervalo abierto $I$ y $\{y_1, y_2\}$ un conjunto fundamental de soluciones de $y'' + p(x)y' + q(x)y = 0$ en $I$. Puedes usar la fórmula de Abel.
+\begin{enumerate}
+  \item Demuestra que $W = \Wr(y_1,y_2)$ no se anula en $I$ y tiene signo constante. Concluye que $y_1$ y $y_2$ no tienen ceros en común.
+  \item Sean $a < b$ dos ceros consecutivos de $y_1$ en $I$ (es decir, $y_1(a) = y_1(b) = 0$ y $y_1 \neq 0$ en $(a,b)$). Demuestra que $y_2$ tiene al menos un cero en $(a,b)$. \emph{Sugerencia:} si no, estudia $y_1/y_2$ en $[a,b]$.
+  \item Demuestra que ese cero es único: entre dos ceros consecutivos de $y_1$ hay exactamente un cero de $y_2$.
+  \item Verifica que $y_1 = \cos(2\ln x)$ y $y_2 = \sin(2\ln x)$ forman un conjunto fundamental de $x^{2}y'' + xy' + 4y = 0$ en $(0,\infty)$, calcula $\Wr(y_1,y_2)$ y compáralo con la fórmula de Abel. Encuentra todos los ceros de $y_1$ y de $y_2$ y comprueba que se entrelazan como predice (c).
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED1.4}{2}
+(20 puntos) Considera, en el intervalo $(0,\infty)$,
+\[
+x^{2}y'' - xy' - 3y = 8x^{3}.
+\]
+\begin{enumerate}
+  \item Resuelve la ecuación homogénea asociada y verifica con el Wronskiano que obtuviste un conjunto fundamental en $(0,\infty)$.
+  \item Encuentra una solución particular por variación de parámetros. Cuida la forma estándar de la ecuación.
+  \item Con el cambio $x = e^{t}$, escribe la ecuación como una de coeficientes constantes en la variable $t$ y vuelve a obtener una solución particular por coeficientes indeterminados. Explica por qué la propuesta $Ae^{3t}$ falla y qué se propone en su lugar. Compara con (b).
+  \item Resuelve el PVI con $y(1) = 2$, $y'(1) = 4$, y explica por qué su solución existe y es única en todo $(0,\infty)$ pero el teorema no garantiza nada en un intervalo que contenga a $0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED1.5}{2}
+(20 puntos) Un circuito RLC en serie tiene inductancia $L = 1$ H, resistencia $R = 2\ \Omega$ y capacitancia $C = \frac15$ F. La carga $q(t)$ del capacitor (en coulombs) satisface $Lq'' + Rq' + \frac1C q = E(t)$.
+\begin{enumerate}
+  \item Con $E \equiv 0$ decide si el circuito es sobreamortiguado, críticamente amortiguado o subamortiguado, y escribe la solución general.
+  \item Con $E(t) = 10\cos t$ V y el circuito inicialmente descargado y sin corriente ($q(0) = 0$, $q'(0) = 0$), encuentra $q(t)$. Separa la parte transitoria de la estacionaria y explica por qué, para cualesquiera condiciones iniciales, la carga se acerca a la misma solución estacionaria.
+  \item Escribe la carga estacionaria como $\mathcal{A}\cos(t - \phi)$: da la amplitud $\mathcal{A}$ y $\tan\phi$. Calcula también la corriente estacionaria $i = q'$.
+  \item Ahora $E(t) = 10\cos(\omega t)$ con $\omega > 0$. Demuestra que la amplitud de la carga estacionaria es
+  \[
+  \mathcal{A}(\omega) = \frac{10}{\sqrt{(5 - \omega^{2})^{2} + 4\omega^{2}}},
+  \]
+  y encuentra la frecuencia $\omega$ que la maximiza y el valor máximo.
+\end{enumerate}
+\end{ejercicio}
+
+\simulacro{SED2}{Simulacro 2: series, Laplace, sistemas y EDP}
+
+\begin{ejercicio}{SED2.1}{2}
+(20 puntos) Considera la ecuación
+\[
+2x^{2}y'' - xy' + (1 + x)\,y = 0, \qquad x > 0.
+\]
+\begin{enumerate}
+  \item Demuestra que $x = 0$ es un punto singular regular y que es el único punto singular. Obtén la ecuación indicial, sus raíces e indica qué caso del método de Frobenius se presenta.
+  \item Sustituye $y = \sum_{n\ge0}c_nx^{n+r}$ y demuestra que, para $n \ge 1$,
+  \[
+  \big(2(n+r) - 1\big)\big(n + r - 1\big)\,c_n = -c_{n-1}.
+  \]
+  \item Para cada raíz indicial, con $c_0 = 1$, encuentra una fórmula cerrada para $c_n$ (demuéstrala por inducción) y justifica que la serie converge para todo $x > 0$.
+  \item Usando las series de $\sin$ y $\cos$, suma ambas series en forma cerrada. Comprueba por sustitución que una de las dos funciones obtenidas es solución, y escribe la solución general en $(0,\infty)$. ¿Qué les pasa a las soluciones cuando $x \to 0^{+}$?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED2.2}{2}
+(20 puntos) Un sistema masa-resorte sobreamortiguado, en reposo en su equilibrio, recibe durante un segundo un empuje constante que luego se apaga:
+\[
+y'' + 3y' + 2y = g(t), \qquad g(t) = \begin{cases} 2, & 0 \le t < 1,\\ 0, & t \ge 1,\end{cases} \qquad y(0) = 0,\quad y'(0) = 0.
+\]
+\begin{enumerate}
+  \item Escribe $g$ con la función escalón de Heaviside $u(t - a)$ y calcula $\Lap\{g\}(s)$.
+  \item Resuelve el PVI con la transformada de Laplace y escribe $y(t)$ por tramos.
+  \item Comprueba que $y$ y $y'$ son continuas en $t = 1$ y calcula el salto $y''(1^{+}) - y''(1^{-})$; explica por qué ese salto era de esperarse. Calcula $\lim_{t\to\infty}y(t)$.
+  \item Demuestra con el teorema de convolución que, para cualquier $g$ continua por tramos y de orden exponencial, la solución con datos iniciales nulos es
+  \[
+  y(t) = \int_0^{t}\big(e^{-(t-\tau)} - e^{-2(t-\tau)}\big)\,g(\tau)\dd\tau,
+  \]
+  y úsala para recuperar tu resultado de (b) en ambos tramos.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED2.3}{2}
+(20 puntos) Sea
+\[
+A = \begin{pmatrix} -3 & 1\\ -1 & -1 \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Encuentra los valores propios de $A$ y la dimensión del espacio propio. Escribe $A = -2\id + N$, demuestra que $N^{2} = 0$ y calcula $e^{At}$, justificando cada propiedad de la exponencial que uses.
+  \item Verifica que $\det e^{At} = e^{t\,\tr A}$ y explica por qué esto no es casualidad (fórmula de Abel--Liouville).
+  \item Resuelve el PVI $\vect{Y}' = A\vect{Y} + \vect{G}(t)$, $\vect{Y}(0) = (1, 0)\transp$, con $\vect{G}(t) = (0, e^{-2t})\transp$, usando $\vect{Y}(t) = e^{At}\vect{Y}(0) + e^{At}\int_0^{t}e^{-As}\vect{G}(s)\dd s$.
+  \item Clasifica el origen del sistema homogéneo $\vect{Y}' = A\vect{Y}$ con la traza y el determinante y di si es estable, asintóticamente estable o inestable. Demuestra que toda solución no nula tiende al origen cuando $t \to \infty$ y que, si no está sobre la recta $y = x$, su dirección $\vect{Y}(t)/\norm{\vect{Y}(t)}$ tiende a $\pm\frac{1}{\sqrt2}(1,1)$. Bosqueja el plano fase.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED2.4}{2}
+(20 puntos) Una presa $x(t)$ con crecimiento logístico y un depredador $y(t)$ (ambos en cientos de individuos) cumplen
+\[
+x' = x(3 - x - y), \qquad y' = y(x - 1), \qquad x, y \ge 0.
+\]
+\begin{enumerate}
+  \item Traza las nulclinas en el primer cuadrante, encuentra los tres equilibrios e interprétalos.
+  \item Linealiza en cada equilibrio y clasifícalo. En $(3,0)$ da los vectores propios. ¿Se aplica el teorema de Hartman--Grobman en los tres?
+  \item En el cuadrante abierto $Q = \{x > 0,\ y > 0\}$ sea
+  \[
+  V(x,y) = (x - 1 - \ln x) + (y - 2 - 2\ln\tfrac{y}{2}).
+  \]
+  Demuestra que $V \ge 0$ en $Q$ con igualdad solo en $(1,2)$, y que $\dot V = -(x - 1)^{2}$ a lo largo de las soluciones.
+  \item Con el criterio de Bendixson--Dulac y $B(x,y) = \dfrac{1}{xy}$, demuestra que no hay órbitas periódicas contenidas en $Q$.
+  \item Demuestra que toda solución con $x(0) > 0$, $y(0) > 0$ está definida y es acotada para $t \ge 0$, y que converge a $(1,2)$. Puedes usar sin demostrar: si una solución permanece en un compacto $K \subset Q$ para $t \ge 0$, su conjunto $\omega$-límite es no vacío, compacto, invariante y contenido en $K$, y la solución se acerca a él.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{SED2.5}{2}
+(20 puntos) Una barra de longitud $\pi$, con difusividad $1$ y extremos a temperatura $0$, tiene una fuente interna de calor de intensidad $6x$ y empieza a temperatura $0$:
+\[
+u_t = u_{xx} + 6x, \quad 0 < x < \pi,\ t > 0; \qquad u(0,t) = u(\pi,t) = 0; \qquad u(x,0) = 0.
+\]
+\begin{enumerate}
+  \item Encuentra la temperatura estacionaria $v(x)$: la solución de $v'' + 6x = 0$ con $v(0) = v(\pi) = 0$.
+  \item Plantea el problema para $w = u - v$ y resuélvelo por separación de variables. Tendrás que calcular los coeficientes de la serie de senos de $v$; demuestra que son $b_n = \dfrac{12(-1)^{n+1}}{n^{3}}$.
+  \item Demuestra que $\abs{u(x,t) - v(x)} \le 18e^{-t}$ para todo $x \in [0,\pi]$ y $t \ge 0$, y concluye el límite de $u$ cuando $t \to \infty$. \emph{Sugerencia:} compara $\sum 1/n^{3}$ con una integral.
+  \item Usa la condición inicial en $x = \frac{\pi}{2}$ para demostrar que
+  \[
+  \sum_{k=0}^{\infty}\frac{(-1)^{k}}{(2k+1)^{3}} = \frac{\pi^{3}}{32},
+  \]
+  justificando la convergencia de la serie de senos de $v$ a $v$ en ese punto.
+\end{enumerate}
+\end{ejercicio}

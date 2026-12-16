@@ -1,0 +1,419 @@
+\section*{Soluciones: ED01 --- Conceptos básicos y análisis cualitativo en una dimensión}
+
+\begin{solucion}{ED01.01}
+Criterio: una ecuación es lineal en la variable dependiente $y$ si, pasando todo a un lado, cada término es de la forma (función de la variable independiente)$\times y^{(j)}$ o solo función de la variable independiente. Cualquier producto $y\,y'$, potencia $(y')^2$ o función no lineal como $\sin y$ la hace no lineal.
+\begin{enumerate}
+  \item EDO (solo derivadas respecto a $x$), \textbf{orden 3}, dependiente $y$, independiente $x$. \textbf{Lineal}: es $a_3y''' + a_2y'' + a_1y' + a_0y = g$ con $a_3 = x^{3}$, $a_2 = 0$, $a_1 = -2x$, $a_0 = \sin x$, $g = e^{x}$; los coeficientes pueden ser no constantes, lo que importa es que no dependen de $y$.
+  \item EDO de \textbf{orden 2}, dependiente $y$, independiente $x$. \textbf{No lineal}: el término $y\,y'$ es un producto de la incógnita por su derivada (el "coeficiente" de $y'$ sería $y$, que no es función solo de $x$).
+  \item \textbf{EDP}: la incógnita $u(x,t)$ depende de dos variables y aparecen derivadas parciales. \textbf{Orden 2} (por $\partial^2u/\partial x^2$), dependiente $u$, independientes $x, t$. \textbf{Lineal}: $u_t - 4u_{xx} = 0$ es combinación lineal de $u$ y sus derivadas con coeficientes constantes (es la ecuación del calor).
+  \item EDO de \textbf{orden 1} (la derivada más alta es $y'$, aunque esté al cuadrado: el orden no es la potencia), dependiente $y$, independiente $x$. \textbf{No lineal} por $(y')^{2}$. Despejando $(y')^{2} = 1 - xy$ se obtienen \emph{dos} formas normales
+  \[
+  y' = \sqrt{1 - xy} \qquad\text{y}\qquad y' = -\sqrt{1 - xy},
+  \]
+  que tienen sentido (con valores reales) en la región $\{(x,y) : xy \le 1\}$; en el abierto $xy < 1$ ambas funciones $f_{\pm}(x,y) = \pm\sqrt{1-xy}$ son continuas con $\partial f_{\pm}/\partial y = \mp x/(2\sqrt{1-xy})$ continua. Por un punto con $xy > 1$ no pasa ninguna solución, pues $(y')^2 \ge 0$.
+  \item EDO de \textbf{orden 1}; aquí la dependiente es $x$ y la independiente es $t$. \textbf{Lineal} en $x$: $\dv{x}{t} - t^{2}x = -\cos t$, con coeficientes $a_1 = 1$, $a_0 = -t^{2}$ y $g(t) = -\cos t$, que dependen solo de $t$.
+  \item EDO de \textbf{orden 2}, dependiente $\theta$, independiente $t$ (péndulo). \textbf{No lineal} por $\sin\theta$.
+  \item Tomando $y = y(x)$ y dividiendo entre $\dd x$: $y + (x - y^{3})\,y' = 0$. \textbf{No lineal en $y$}: el coeficiente de $y'$ contiene $y^{3}$. Tomando $x = x(y)$ y dividiendo entre $\dd y$: $y\,\dv{x}{y} + x - y^{3} = 0$, es decir,
+  \[
+  y\,\dv{x}{y} + x = y^{3},
+  \]
+  que es \textbf{lineal en $x$}, con $a_1(y) = y$, $a_0(y) = 1$ y $g(y) = y^{3}$. La misma forma diferencial es lineal o no según la variable que se elija como dependiente.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.02}
+\begin{enumerate}
+  \item En $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ la función $\tan x$ es derivable con $(\tan x)' = \sec^{2}x$. Entonces
+  \[
+  y' = \sec^{2}x - 1 = \tan^{2}x, \qquad (x + y)^{2} = (x + \tan x - x)^{2} = \tan^{2}x,
+  \]
+  y la ecuación se cumple para todo $x$ del intervalo. En $(0, \pi)$ no es solución porque una solución debe ser derivable (en particular continua) en \emph{todo} el intervalo, y $\tan x - x$ ni siquiera está definida en $x = \pi/2 \in (0,\pi)$. El intervalo de solución tiene que ser un intervalo contenido en el dominio $\R \setminus \{\frac{\pi}{2} + n\pi\}$; el más grande que contiene a $0$ es
+  \[
+  \boxed{\left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right).}
+  \]
+  \item Si $y = \varphi(x)$ es una función derivable que cumple $x^{2} - x\varphi + \varphi^{2} = 3$ en un intervalo, derivamos implícitamente (regla del producto en $x\varphi$ y de la cadena en $\varphi^{2}$):
+  \[
+  2x - \varphi - x\varphi' + 2\varphi\varphi' = 0 \quad\Longrightarrow\quad (2\varphi - x)\,\varphi' = \varphi - 2x \quad\Longrightarrow\quad \varphi' = \frac{\varphi - 2x}{2\varphi - x}
+  \]
+  siempre que $2\varphi - x \neq 0$. Así, toda función derivable definida por la relación, en un intervalo donde $2y - x \neq 0$, resuelve la ecuación: la relación es una solución implícita.
+
+  Despeje: como ecuación cuadrática en $y$, $y^{2} - xy + (x^{2} - 3) = 0$, de donde
+  \[
+  y = \frac{x \pm \sqrt{x^{2} - 4(x^{2} - 3)}}{2} = \frac{x \pm \sqrt{12 - 3x^{2}}}{2}.
+  \]
+  En $x = 1$: $\frac{1 \pm 3}{2} \in \{2, -1\}$; el punto $(1,2)$ corresponde al signo $+$. Para $y = \frac{x + \sqrt{12 - 3x^{2}}}{2}$ se tiene $2y - x = \sqrt{12 - 3x^{2}}$, que es positivo exactamente cuando $x^{2} < 4$; en $x = \pm 2$ la raíz se anula, la derivada no existe (tangente vertical) y la fórmula no está definida para $\abs{x} > 2$. Por lo tanto
+  \[
+  \boxed{y = \frac{x + \sqrt{12 - 3x^{2}}}{2}, \qquad -2 < x < 2.}
+  \]
+  (La otra rama, con signo $-$, es la solución que pasa por $(1,-1)$, en el mismo intervalo.)
+  \item Con $y = c_1e^{x} + c_2e^{-3x} + 2$: $y' = c_1e^{x} - 3c_2e^{-3x}$ y $y'' = c_1e^{x} + 9c_2e^{-3x}$. Agrupando por exponenciales,
+  \[
+  y'' + 2y' - 3y = c_1e^{x}(1 + 2 - 3) + c_2e^{-3x}(9 - 6 - 3) - 3\cdot 2 = -6
+  \]
+  para todo $x \in \R$, cualesquiera que sean $c_1, c_2$. Condiciones iniciales: $y(0) = c_1 + c_2 + 2 = 3$ y $y'(0) = c_1 - 3c_2 = -3$. Restando, $4c_2 = 4$, así que $c_2 = 1$ y $c_1 = 0$:
+  \[
+  \boxed{y(x) = 2 + e^{-3x}, \quad x \in \R.}
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.03}
+Escribe $p = y'$. La ecuación es $p^{2} - xp + y = 0$: en cada punto $(x,y)$ es una cuadrática para la pendiente.
+\begin{enumerate}
+  \item Con $y = cx - c^{2}$ es $y' = c$ y $xy' - (y')^{2} = cx - c^{2} = y$ para todo $x \in \R$.
+  \item Con $y = x^{2}/4$ es $y' = x/2$ y $xy' - (y')^{2} = \frac{x^{2}}{2} - \frac{x^{2}}{4} = \frac{x^{2}}{4} = y$ en $\R$. No pertenece a la familia porque las funciones de la familia son polinomios de grado a lo más $1$ y $x^{2}/4$ tiene grado $2$ (si $x^2/4 = cx - c^2$ para todo $x$, comparando el coeficiente de $x^2$ se obtendría $\frac14 = 0$). Es una \textbf{solución singular}.
+
+  Tangencia: $\frac{x^{2}}{4} - (cx - c^{2}) = \left(\frac{x}{2} - c\right)^{2} \ge 0$, con igualdad solo en $x = 2c$. La recta y la parábola se tocan únicamente en $(2c, c^{2})$, y ahí las pendientes coinciden: la de la recta es $c$ y la de la parábola es $\frac{2c}{2} = c$. La parábola es la \emph{envolvente} de la familia de rectas.
+  \item Si $y$ es solución en un intervalo que contiene a $x_0$ con $y(x_0) = y_0$, el número real $p = y'(x_0)$ cumple $p^{2} - x_0p + y_0 = 0$, cuyo discriminante es $x_0^{2} - 4y_0 < 0$ cuando $y_0 > x_0^{2}/4$: no hay tal $p$ real, contradicción. Por encima de la parábola no pasa ninguna solución.
+
+  Para $y(1) = 0$ buscamos rectas de la familia: $0 = c - c^{2}$ da $c = 0$ o $c = 1$. Dos soluciones:
+  \[
+  \boxed{y = 0 \qquad\text{y}\qquad y = x - 1.}
+  \]
+  \item \textbf{Falso.} El punto $(2,1)$ está sobre la parábola ($2^{2}/4 = 1$). Las rectas por él cumplen $1 = 2c - c^{2}$, es decir $(c-1)^{2} = 0$, $c = 1$. Cuatro soluciones distintas definidas en $\R$ con $y(2) = 1$:
+  \[
+  y_1 = x - 1,\qquad y_2 = \frac{x^{2}}{4},\qquad
+  y_3 = \begin{cases} x^{2}/4, & x \le 2,\\ x - 1, & x > 2,\end{cases}\qquad
+  y_4 = \begin{cases} x - 1, & x \le 2,\\ x^{2}/4, & x > 2.\end{cases}
+  \]
+  Para $y_3$ (y análogamente $y_4$): cada pieza es solución en su tramo abierto. En $x = 2$ ambas piezas valen $1$ y sus derivadas laterales valen $\frac{2}{2} = 1$ y $1$, así que $y_3$ es derivable en $2$ con $y_3'(2) = 1$, y la ecuación se cumple ahí: $2\cdot 1 - 1^{2} = 1 = y_3(2)$. De hecho hay infinitas: se puede seguir la parábola y salir por la tangente en cualquier punto.
+
+  No contradice el TEU porque la ecuación no está en forma normal $y' = f(x,y)$ con $f$ y $\partial f/\partial y$ continuas cerca de $(2,1)$. Al despejar,
+  \[
+  y' = f_{\pm}(x,y) = \frac{x \pm \sqrt{x^{2} - 4y}}{2},
+  \]
+  que solo está definida para $y \le x^{2}/4$; el punto $(2,1)$ está en la frontera de ese conjunto, no hay rectángulo abierto alrededor de él donde $f_{\pm}$ esté definida, y $\partial f_{\pm}/\partial y = \mp 1/\sqrt{x^{2} - 4y}$ no es acotada al acercarse a la parábola. En cambio, en un punto con $y_0 < x_0^{2}/4$ cada rama $f_{+}$, $f_{-}$ sí cumple las hipótesis y da exactamente una solución local (una recta de la familia para cada rama): allí la falta de unicidad del inciso (c) proviene solo de haber dos formas normales.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.04}
+Método: derivar tantas veces como constantes haya y eliminar las constantes entre la familia y sus derivadas.
+\begin{enumerate}
+  \item De $y = cx^{3}$ se obtiene $y' = 3cx^{2}$. Para $x \neq 0$, $c = y/x^{3}$, así que $y' = 3\frac{y}{x^{3}}x^{2} = \frac{3y}{x}$:
+  \[
+  \boxed{xy' = 3y.}
+  \]
+  \item $y' = 2c_1e^{2x} - c_2e^{-x}$ y $y'' = 4c_1e^{2x} + c_2e^{-x}$. Sumando, $y' + y = 3c_1e^{2x}$ y $y'' + y' = 6c_1e^{2x}$, así que $y'' + y' = 2(y' + y)$:
+  \[
+  \boxed{y'' - y' - 2y = 0.}
+  \]
+  Comprobación: $e^{2x}$ y $e^{-x}$ la cumplen, pues $4 - 2 - 2 = 0$ y $1 + 1 - 2 = 0$.
+  \item Derivando $(x - c)^{2} + y^{2} = 1$ respecto a $x$: $2(x - c) + 2yy' = 0$, o sea $x - c = -yy'$. Sustituyendo en la familia, $y^{2}(y')^{2} + y^{2} = 1$:
+  \[
+  \boxed{y^{2}\left(1 + (y')^{2}\right) = 1.}
+  \]
+  (Cada semicircunferencia $y = \pm\sqrt{1 - (x-c)^{2}}$ la cumple en $(c-1, c+1)$, donde $y \neq 0$.) Si $y = \pm 1$ entonces $y' = 0$ y $1\cdot(1 + 0) = 1$: también la cumplen, pero no son circunferencias. Geométricamente son las rectas tangentes horizontales comunes a todas las circunferencias (cada una toca $y = 1$ en su punto más alto $(c,1)$ con pendiente $0$): son la envolvente de la familia, soluciones singulares como la parábola de ED01.03.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.05}
+\begin{enumerate}
+  \item La isoclina de pendiente $m$ es $y - 2x = m$, es decir, la recta $y = 2x + m$: todas las isoclinas son rectas paralelas de pendiente $2$. Sobre la isoclina $m$ se dibujan segmentos de pendiente $m$. En la figura, el campo (segmentos grises), las isoclinas $m = -2, 0, 2, 4$ (discontinuas) y, en trazo grueso, la solución $y = 2x + 2 - e^{x}$ del inciso (d) junto con el polígono de Euler (puntos).
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \clip (-2.3,-2.3) rectangle (2.6,4.4);
+  \foreach \x in {-2,-1.5,...,2} {\foreach \y in {-2,-1.5,...,4} {
+    \pgfmathsetmacro{\ang}{atan(\y-2*\x)}
+    \draw[gray!85] (\x,\y) ++(\ang:0.19) -- ++(\ang+180:0.38);}}
+  \draw[-{Stealth}] (-2.2,0) -- (2.4,0) node[below left] {$x$};
+  \draw[-{Stealth}] (0,-2.2) -- (0,4.3) node[below left] {$y$};
+  \foreach \m in {-2,0,2,4} {\draw[NavyBlue,dashed] ({(-2-\m)/2},-2) -- ({(4-\m)/2},4);}
+  \node[NavyBlue,font=\scriptsize] at (1.95,3.4) {$m{=}0$};
+  \node[NavyBlue,font=\scriptsize] at (-1.55,3.6) {$m{=}4$};
+  \draw[thick,ForestGreen!70!black,domain=-2:2,samples=40] plot (\x,{2*\x+2-exp(\x)});
+  \draw[thick,Goldenrod!80!black] (0,1) -- (0.5,1.5) -- (1,1.75);
+  \foreach \p in {(0,1),(0.5,1.5),(1,1.75)} {\fill[Goldenrod!80!black] \p circle (2pt);}
+  \end{tikzpicture}
+  \end{center}
+  \item Una recta $y = 2x + b$ es solución si y solo si su pendiente $2$ es igual a $y - 2x = b$ en cada punto, o sea $b = 2$. Entre las isoclinas $y = 2x + m$, la única que es curva solución es la de $m = 2$:
+  \[
+  \boxed{y = 2x + 2.}
+  \]
+  Comprobación: $y' = 2$ y $y - 2x = 2$.
+  \item Si $y$ es solución, $y'' = \dv{}{x}(y - 2x) = y' - 2 = y - 2x - 2$. Por lo tanto las curvas solución son \textbf{cóncavas hacia arriba} en la región $y > 2x + 2$ y \textbf{cóncavas hacia abajo} en $y < 2x + 2$. Ninguna curva pasa de una región a otra: la frontera $y = 2x + 2$ es ella misma una solución y, como $f(x,y) = y - 2x$ y $\partial f/\partial y = 1$ son continuas en todo el plano, por el TEU dos curvas solución no pueden tocarse. Así, cada solución es convexa en todo su intervalo o cóncava en todo su intervalo (o es la recta).
+  \item Euler con $h = \frac12$, $f(x,y) = y - 2x$, partiendo de $(x_0, y_0) = (0, 1)$:
+  \[
+  y_1 = 1 + \tfrac12\,(1 - 0) = \tfrac32 \ \ (x_1 = \tfrac12), \qquad y_2 = \tfrac32 + \tfrac12\left(\tfrac32 - 1\right) = \tfrac74 \ \ (x_2 = 1).
+  \]
+  Solución exacta: $y = 2x + 2 - e^{x}$ cumple $y' = 2 - e^{x}$ y $y - 2x = 2 - e^{x}$, y $y(0) = 2 - 1 = 1$. Entonces
+  \[
+  \boxed{y(1) = 4 - e \approx 1.28 \quad < \quad y_2 = \tfrac74.}
+  \]
+  Explicación: como $y(0) = 1 < 2$, la solución está por debajo de la recta $y = 2x + 2$ y, por (c), es cóncava hacia abajo; la gráfica de una función cóncava queda por debajo de sus rectas tangentes, y el primer paso de Euler avanza justamente por la tangente, así que $y_1 > y(\frac12)$. El segundo paso sale del punto $(\frac12, \frac32)$, que también está debajo de la recta $y = 2x + 2$ (pues $\frac32 < 3$): la solución $z$ que pasa por ese punto es cóncava, de modo que $y_2 \ge z(1)$, y como $z$ empieza por encima de $y$ y las curvas solución no se cruzan, $z(1) > y(1)$. En conclusión, $y_2 > y(1)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.06}
+Método: resolver $f(y) = 0$, estudiar el signo de $f$ entre raíces consecutivas (flecha a la derecha si $f > 0$, a la izquierda si $f < 0$) y leer el tipo de cada punto crítico. En las líneas fase la $y$ crece hacia la derecha.
+\begin{enumerate}
+  \item $f(y) = 6 + y - y^{2} = -(y - 3)(y + 2)$; puntos críticos $y = -2$ y $y = 3$. Signos: $f(-3) = -6 < 0$, $f(0) = 6 > 0$, $f(4) = -6 < 0$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-4,0) -- (4.5,0) node[right] {$y$};
+  \foreach \p/\n in {-2/-2,3/3} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+  \draw[-{Stealth},thick] (-2.3,0.25) -- (-3.6,0.25);
+  \draw[-{Stealth},thick] (-1.7,0.25) -- (2.7,0.25);
+  \draw[-{Stealth},thick] (4.3,0.25) -- (3.3,0.25);
+  \end{tikzpicture}
+  \end{center}
+  $y = -2$ es \textbf{repulsor} ($f$ pasa de $-$ a $+$) y $y = 3$ es \textbf{atractor} ($+$ a $-$). Linealización: $f'(y) = 1 - 2y$, $f'(-2) = 5 > 0$ (repulsor) y $f'(3) = -5 < 0$ (atractor), de acuerdo.
+
+  La solución con $y(0) = 0 \in (-2,3)$ es creciente y queda atrapada entre los equilibrios (no puede tocarlos por unicidad; $f$ es polinomial). Al ser monótona y acotada existe para todo $x$ y tiene límites en $\pm\infty$ que deben ser puntos críticos (si el límite $L$ cumpliera $f(L) \neq 0$, la derivada tendería a $f(L) \neq 0$ y la solución no sería acotada; ver ED01.09). Los únicos candidatos en $[-2,3]$ son $-2$ y $3$, y por monotonía:
+  \[
+  \boxed{\lim_{x\to\infty} y(x) = 3, \qquad \lim_{x\to-\infty} y(x) = -2.}
+  \]
+  \item $f(y) = y^{3} - 2y^{2} + y = y(y - 1)^{2}$; puntos críticos $0$ y $1$. Signos: $f(-1) = -4 < 0$, $f(\frac12) = \frac18 > 0$, $f(2) = 2 > 0$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-2.5,0) -- (4,0) node[right] {$y$};
+  \foreach \p/\n in {0/0,2/1} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+  \draw[-{Stealth},thick] (-0.3,0.25) -- (-2.2,0.25);
+  \draw[-{Stealth},thick] (0.3,0.25) -- (1.7,0.25);
+  \draw[-{Stealth},thick] (2.3,0.25) -- (3.7,0.25);
+  \end{tikzpicture}
+  \end{center}
+  $y = 0$ es \textbf{repulsor} ($-$ a $+$); $y = 1$ es \textbf{semiestable} ($f > 0$ a ambos lados: las soluciones de abajo se acercan a $1$ y las de arriba se alejan). Linealización: $f'(y) = (y - 1)^{2} + 2y(y - 1) = (y - 1)(3y - 1)$, así que $f'(0) = 1 > 0$ confirma el repulsor, y $f'(1) = 0$ no decide (hace falta el análisis de signos).
+  \item $f(y) = \sin y$ se anula en $y = n\pi$, $n \in \Z$. Entre $n\pi$ y $(n+1)\pi$ el signo de $\sin y$ es $(-1)^{n}$. Linealización: $f'(n\pi) = \cos n\pi = (-1)^{n}$. Por lo tanto $y = n\pi$ con $n$ \textbf{par} es \textbf{repulsor} y con $n$ \textbf{impar} es \textbf{atractor}: $\dots, -\pi, \pi, 3\pi, \dots$ atraen y $\dots, -2\pi, 0, 2\pi, \dots$ repelen, alternándose.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-4.2,0) -- (4.6,0) node[right] {$y$};
+  \foreach \p/\n in {-3/-\pi,0/0,3/\pi} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+  \draw[-{Stealth},thick] (-0.3,0.25) -- (-2.7,0.25);
+  \draw[-{Stealth},thick] (0.3,0.25) -- (2.7,0.25);
+  \draw[-{Stealth},thick] (-4.1,0.25) -- (-3.3,0.25);
+  \draw[-{Stealth},thick] (4.4,0.25) -- (3.3,0.25);
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.07}
+\begin{enumerate}
+  \item $f(y) = y^{2}(4 - y^{2}) = y^{2}(2 - y)(2 + y)$; puntos críticos $-2, 0, 2$. Signos: para $y < -2$ o $y > 2$, $4 - y^{2} < 0$ y $f < 0$; para $0 < \abs{y} < 2$, $f > 0$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-4,0) -- (4.5,0) node[right] {$y$};
+  \foreach \p/\n in {-2/-2,0/0,2/2} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+  \draw[-{Stealth},thick] (-2.3,0.25) -- (-3.7,0.25);
+  \draw[-{Stealth},thick] (-1.7,0.25) -- (-0.3,0.25);
+  \draw[-{Stealth},thick] (0.3,0.25) -- (1.7,0.25);
+  \draw[-{Stealth},thick] (4.2,0.25) -- (2.3,0.25);
+  \end{tikzpicture}
+  \end{center}
+  $y = -2$ \textbf{repulsor}, $y = 0$ \textbf{semiestable} ($f > 0$ a ambos lados), $y = 2$ \textbf{atractor}. Con $f'(y) = 8y - 4y^{3} = 4y(2 - y^{2})$: $f'(-2) = 16 > 0$ y $f'(2) = -16 < 0$ deciden; $f'(0) = 0$ no decide.
+  \item Por la regla de la cadena, $y'' = \dv{}{x}f(y(x)) = f'(y)\,y' = f'(y)f(y)$, con $f'(y) = 4y(2 - y^{2})$, que cambia de signo en $0$ y en $\pm\sqrt2$:
+
+  \begin{center}
+  \begin{tabular}{lccc}
+  \toprule
+  franja & signo de $f$ & signo de $f'$ & soluciones \\
+  \midrule
+  $y > 2$ & $-$ & $-$ & cóncavas hacia arriba \\
+  $\sqrt2 < y < 2$ & $+$ & $-$ & cóncavas hacia abajo \\
+  $0 < y < \sqrt2$ & $+$ & $+$ & cóncavas hacia arriba \\
+  $-\sqrt2 < y < 0$ & $+$ & $-$ & cóncavas hacia abajo \\
+  $-2 < y < -\sqrt2$ & $+$ & $+$ & cóncavas hacia arriba \\
+  $y < -2$ & $-$ & $+$ & cóncavas hacia abajo \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Las soluciones no constantes que cruzan las alturas $y = \sqrt2$ y $y = -\sqrt2$ tienen ahí un \textbf{punto de inflexión} (en $y = 0$ no hay cruce: es un equilibrio).
+  \item La solución con $y(0) = 1$ está en $(0,2)$, donde $f > 0$: es creciente, no toca los equilibrios $0$ y $2$ (unicidad, pues $f$ es polinomial) y, por ser monótona y acotada, sus límites son puntos críticos: $y \to 2$ cuando $x \to \infty$ y $y \to 0$ cuando $x \to -\infty$; es convexa mientras $y < \sqrt2$ y cóncava después. La solución con $y(0) = -1$ está en $(-2,0)$: creciente, $y \to 0$ cuando $x \to \infty$ y $y \to -2$ cuando $x \to -\infty$, con inflexión a la altura $-\sqrt2$ (para algún $x < 0$, porque $-1 > -\sqrt2$). Figura (curvas calculadas numéricamente; se añaden otras soluciones para mostrar el patrón):
+  \begin{center}
+  \begin{tikzpicture}[xscale=0.95,yscale=0.95]
+  \draw[-{Stealth}] (-3.1,0) -- (3.3,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-3.1) -- (0,3.3) node[left] {$y$};
+  \foreach \k in {-2,2} {\draw[NavyBlue,thick] (-3,\k) -- (3,\k) node[right,font=\scriptsize] {$\k$};}
+  \draw[NavyBlue,thick] (-3,0) -- (3,0);
+  \foreach \k in {-1.414,1.414} {\draw[gray,dotted] (-3,\k) -- (3,\k);}
+  \node[gray,font=\scriptsize,right] at (3,1.414) {$\sqrt2$};
+  \node[gray,font=\scriptsize,right] at (3,-1.414) {$-\sqrt2$};
+  \draw[ForestGreen!70!black,thick] (-3.00,0.08) -- (-2.80,0.08) -- (-2.60,0.09) -- (-2.40,0.10) -- (-2.20,0.10) -- (-1.99,0.11) -- (-1.79,0.13) -- (-1.59,0.14) -- (-1.39,0.16) -- (-1.19,0.18) -- (-0.99,0.21) -- (-0.79,0.25) -- (-0.59,0.32) -- (-0.39,0.42) -- (-0.25,0.54) -- (-0.16,0.66) -- (-0.09,0.78) -- (-0.04,0.90) -- (0.01,1.02) -- (0.04,1.14) -- (0.08,1.27) -- (0.11,1.39) -- (0.14,1.51) -- (0.17,1.63) -- (0.21,1.75) -- (0.26,1.87) -- (0.46,1.99) -- (0.66,2.00) -- (3.00,2.00);
+  \draw[ForestGreen!70!black,thick] (-3.00,-2.00) -- (-0.59,-2.00) -- (-0.39,-1.98) -- (-0.25,-1.86) -- (-0.20,-1.74) -- (-0.17,-1.62) -- (-0.14,-1.49) -- (-0.10,-1.37) -- (-0.07,-1.25) -- (-0.04,-1.13) -- (0.00,-1.01) -- (0.04,-0.89) -- (0.10,-0.77) -- (0.17,-0.64) -- (0.26,-0.52) -- (0.41,-0.40) -- (0.61,-0.31) -- (0.81,-0.25) -- (1.01,-0.21) -- (1.22,-0.18) -- (1.42,-0.16) -- (1.62,-0.14) -- (1.82,-0.12) -- (2.02,-0.11) -- (2.22,-0.10) -- (2.42,-0.10) -- (2.62,-0.09) -- (2.82,-0.08) -- (3.00,-0.08);
+  \draw[gray] (-3.00,0.07) -- (-2.40,0.08) -- (-1.99,0.09) -- (-1.59,0.10) -- (-1.19,0.12) -- (-0.79,0.15) -- (-0.39,0.21) -- (0.01,0.30) -- (0.21,0.40) -- (0.37,0.52) -- (0.46,0.64) -- (0.54,0.76) -- (0.59,0.88) -- (0.63,1.00) -- (0.67,1.12) -- (0.71,1.25) -- (0.74,1.37) -- (0.77,1.49) -- (0.80,1.61) -- (0.84,1.73) -- (0.88,1.85) -- (1.00,1.97) -- (1.20,2.00) -- (3.00,2.00);
+  \draw[gray] (-3.00,-2.00) -- (-1.19,-2.00) -- (-0.99,-1.97) -- (-0.88,-1.85) -- (-0.83,-1.73) -- (-0.80,-1.61) -- (-0.77,-1.48) -- (-0.73,-1.36) -- (-0.70,-1.24) -- (-0.67,-1.12) -- (-0.63,-0.99) -- (-0.59,-0.87) -- (-0.53,-0.75) -- (-0.46,-0.63) -- (-0.36,-0.51) -- (-0.20,-0.39) -- (0.00,-0.30) -- (0.20,-0.24) -- (0.40,-0.20) -- (0.80,-0.15) -- (1.20,-0.12) -- (1.61,-0.10) -- (2.01,-0.09) -- (2.41,-0.08) -- (3.00,-0.07);
+  \draw[gray] (-0.01,2.96) -- (-0.01,2.82) -- (0.00,2.68) -- (0.00,2.55) -- (0.01,2.43) -- (0.03,2.30) -- (0.05,2.18) -- (0.11,2.06) -- (0.31,2.00) -- (3.00,2.00);
+  \draw[gray] (-3.00,-2.00) -- (-0.19,-2.00) -- (0.01,-2.12) -- (0.05,-2.24) -- (0.06,-2.37) -- (0.08,-2.49) -- (0.08,-2.62) -- (0.09,-2.76) -- (0.10,-2.97);
+  \fill (0,1) circle (1.6pt) (0,-1) circle (1.6pt);
+  \end{tikzpicture}
+  \end{center}
+  Resumen:
+  \[
+  \boxed{\begin{aligned}
+  y(0) = 1:&\quad \lim_{x\to\infty} y = 2,\quad \lim_{x\to-\infty} y = 0;\\
+  y(0) = -1:&\quad \lim_{x\to\infty} y = 0,\quad \lim_{x\to-\infty} y = -2.
+  \end{aligned}}
+  \]
+  Nota la asimetría del semiestable: desde abajo las soluciones llegan a $0$ (lentamente, pues $f(y) \approx 4y^{2}$), desde arriba salen de él.
+  \item Como $f(-3) = -45 < 0$, la solución es decreciente, así que para $x \ge 0$ (en su intervalo) $y(x) \le -3$, es decir $y^{2} \ge 9$. Entonces $4 \le \frac49 y^{2}$ y
+  \[
+  4 - y^{2} \le -\tfrac59 y^{2} \quad\Longrightarrow\quad y' = y^{2}(4 - y^{2}) \le -\tfrac59 y^{4}.
+  \]
+  Sea $u = -y \ge 3$. Entonces $u' = -y' \ge \frac59 u^{4}$ y
+  \[
+  \dv{}{x}\left(u^{-3}\right) = -3u^{-4}u' \le -3u^{-4}\cdot\tfrac59 u^{4} = -\tfrac53.
+  \]
+  Integrando de $0$ a $x$ (con $u(0) = 3$): $u(x)^{-3} \le \frac{1}{27} - \frac53 x$. Como el lado izquierdo es positivo, necesariamente $\frac{1}{27} - \frac53 x > 0$, es decir $x < \frac{1}{45}$, para todo $x \in [0, \beta)$. Luego $\boxed{\beta \le \frac{1}{45}}$. Siendo $\beta$ finito, por el hecho admitido $y$ no es acotada en $[0,\beta)$; como es decreciente, $y(x) \to -\infty$ cuando $x \to \beta^{-}$: la solución \emph{explota} en tiempo finito.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.08}
+\begin{enumerate}
+  \item \textbf{Falso.} Contraejemplo: $f(y) = -y^{3}$, de clase $C^1$, con $f(0) = 0$ y $f'(0) = 0$. Para $y > 0$, $f(y) < 0$ y para $y < 0$, $f(y) > 0$: $f$ pasa de $+$ a $-$ en $0$, así que $0$ es \textbf{atractor}, no semiestable. (Con $f(y) = y^{3}$ sale un repulsor y con $f(y) = y^{2}$ un semiestable: $f'(k) = 0$ no decide nada.)
+  \item \textbf{Verdadero.} Si $y$ es solución en un intervalo abierto $I$ y tiene un máximo local en $x_1 \in I$, entonces $y'(x_1) = 0$, es decir $f(y(x_1)) = 0$: $k = y(x_1)$ es punto crítico. La constante $k$ y la solución $y$ coinciden en $x_1$, y como $f$ es de clase $C^1$ el TEU da unicidad, así que $y \equiv k$: $y$ es constante, contra la hipótesis. (Es el inciso (b) de ED01.09.)
+  \item \textbf{Verdadero} (sin unicidad). Sea $f(y) = -2\sqrt{\abs{y}}$, continua en $\R$ pero no derivable en $0$, y
+  \[
+  y(x) = \begin{cases} (1 - x)^{2}, & x \le 1,\\ 0, & x > 1.\end{cases}
+  \]
+  Para $x < 1$: $y' = -2(1 - x)$ y $f(y) = -2\sqrt{(1-x)^{2}} = -2\abs{1 - x} = -2(1 - x)$. Para $x > 1$: $y' = 0 = f(0)$. En $x = 1$ las derivadas laterales son $-2(1-1) = 0$ y $0$, así que $y'(1) = 0 = f(y(1))$. Es una solución no constante en $\R$ que llega al punto crítico $0$ en $x = 1$ y se queda ahí. Por el inciso (b), esto es imposible si $f$ es de clase $C^1$.
+  \item \textbf{Verdadero.} Sean $a < b$ los dos puntos críticos y supón que ambos son atractores. Que $a$ sea atractor significa que $f < 0$ justo a la derecha de $a$: existe $y_1 \in (a,b)$ con $f(y_1) < 0$. Que $b$ sea atractor significa que $f > 0$ justo a la izquierda de $b$: existe $y_2 \in (y_1, b)$ con $f(y_2) > 0$. Por el teorema del valor intermedio ($f$ continua) hay $c \in (y_1, y_2) \subset (a,b)$ con $f(c) = 0$: un tercer punto crítico, contradicción. (Entre dos atractores consecutivos siempre hay un repulsor o un semiestable.)
+  \item \textbf{Falso} (la traslación solo funciona para ecuaciones autónomas). Contraejemplo: $y' = x$, con solución $y = \frac{x^{2}}{2}$ en $\R$. Para $z(x) = y(x + 1) = \frac{(x+1)^{2}}{2}$ se tiene $z'(x) = x + 1 \neq x$, así que $z$ no es solución.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.09}
+Observación previa: toda solución es de clase $C^1$, pues $y' = f(y)$ es composición de funciones continuas.
+\begin{enumerate}
+  \item Para $x \in (a + c, b + c)$ se tiene $x - c \in (a,b)$ y, por la regla de la cadena,
+  \[
+  z'(x) = y'(x - c)\cdot 1 = f\big(y(x - c)\big) = f\big(z(x)\big).
+  \]
+  Se usó que $f$ no depende de $x$: si fuera $f(x,y)$ quedaría $f(x - c, z(x))$ (ver ED01.08(e)).
+  \item \emph{Idea:} un valor crítico alcanzado forzaría a la solución a ser la constante.
+
+  Supón que existe $x_1 \in I$ con $f(y(x_1)) = 0$ y sea $k = y(x_1)$. La función constante $w \equiv k$ es solución en $I$ ($w' = 0 = f(k)$) y coincide con $y$ en $x_1$; por (U), $y \equiv k$ en $I$, de modo que $f(y(x_0)) = f(k) = 0$, contra la hipótesis. Así, $g(x) = y'(x) = f(y(x))$ es continua y no se anula en el intervalo $I$; por el teorema del valor intermedio no cambia de signo, luego $y' > 0$ en todo $I$ o $y' < 0$ en todo $I$, y $y$ es estrictamente monótona.
+
+  Soluciones periódicas: si $y$ es solución en $\R$ con $y(x + T) = y(x)$ para todo $x$ y algún $T > 0$, y no es constante, entonces $y'(x_0) \neq 0$ para algún $x_0$ (una función con derivada idénticamente nula en $\R$ es constante), es decir $f(y(x_0)) \neq 0$. Por lo anterior $y$ es estrictamente monótona en $\R$, lo que contradice $y(x_0 + T) = y(x_0)$.
+  \item Si $f(y(x_0)) = 0$, por (U) la solución coincide con la constante $y(x_0)$, que está definida en todo $\R$; por maximalidad $\beta = \infty$ y $L = y(x_0)$ cumple $f(L) = 0$. Supón entonces $f(y(x_0)) \neq 0$. Por (P), $\beta = \infty$. Por (b), $y$ es estrictamente monótona; digamos creciente (el caso decreciente es simétrico). Creciente y acotada superiormente en $[x_0, \infty)$, tiene límite $L = \sup_{x \ge x_0} y(x)$.
+
+  Por continuidad de $f$, $y'(x) = f(y(x)) \to f(L)$, y como $y' > 0$, $f(L) \ge 0$. Si fuera $f(L) > 0$, existiría $X \ge x_0$ con $y'(x) \ge \frac{f(L)}{2}$ para $x \ge X$, y por el teorema del valor medio $y(x) \ge y(X) + \frac{f(L)}{2}(x - X) \to \infty$, contra la acotación. Por lo tanto $\boxed{f(L) = 0}$: el límite de una solución acotada es un punto crítico.
+  \item Como $f(k) = 0$,
+  \[
+  \lim_{y\to k} \frac{f(y)}{y - k} = f'(k) < 0,
+  \]
+  así que existe $\delta > 0$ tal que $\frac{f(y)}{y - k} < 0$ si $0 < \abs{y - k} < \delta$. Es decir, $f > 0$ en $(k - \delta, k)$ y $f < 0$ en $(k, k + \delta)$; en particular $k$ es el único punto crítico en $(k - \delta, k + \delta)$.
+
+  Sea $y$ una solución (maximal) con $y_0 = y(x_0)$ y $\abs{y_0 - k} < \delta$. Si $y_0 = k$, $y \equiv k$ y no hay nada que probar. Si $y_0 \in (k, k + \delta)$, entonces $f(y_0) < 0$ y por (b) $y$ es estrictamente decreciente y nunca vale $k$; por continuidad, $k < y(x) \le y_0$ para $x \ge x_0$. Al estar acotada en $[x_0, \beta)$, por (c) $\beta = \infty$ y $y(x) \to L$ con $f(L) = 0$ y $L \in [k, y_0] \subset [k, k + \delta)$; el único cero de $f$ ahí es $k$, así que $L = k$. El caso $y_0 \in (k - \delta, k)$ es simétrico ($y$ crece y queda en $[y_0, k)$). Por lo tanto $k$ es atractor.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.10}
+\begin{enumerate}
+  \item Modelo: $\boxed{\dv{T}{t} = -k(T - 20)}$, $T(0) = 90$, con $k > 0$ en min$^{-1}$ ($T$ en $^\circ$C). El signo menos hace que un cuerpo más caliente que el ambiente se enfríe. Único punto crítico $T = 20$; $f(T) = -k(T - 20)$ es positiva para $T < 20$ y negativa para $T > 20$, así que $T = 20$ es \textbf{atractor} ($f'(20) = -k < 0$).
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-2.5,0) -- (3,0) node[right] {$T$};
+  \fill (0,0) circle (2pt) node[below=3pt] {$20$};
+  \draw[-{Stealth},thick] (-2.3,0.25) -- (-0.3,0.25);
+  \draw[-{Stealth},thick] (2.8,0.25) -- (0.3,0.25);
+  \end{tikzpicture}
+  \end{center}
+  Con $T(0) = 90 > 20$, la solución no puede cruzar el equilibrio (unicidad), así que $T > 20$ y $T' = -k(T - 20) < 0$: $T$ decrece. Además $T'' = -kT' = k^{2}(T - 20) > 0$: es convexa (se enfría rápido al principio y cada vez más despacio), y $T \to 20$ (monótona, acotada, límite crítico). El refresco a $5\,^\circ$C cumple la misma ecuación con $T(0) = 5 < 20$: ahora $T' > 0$ y $T'' = k^{2}(T - 20) < 0$, así que se calienta, es cóncava, y también tiende a $20\,^\circ$C.
+  \item Modelo: $\boxed{\dv{P}{t} = kP - m}$ con $k > 0$ (año$^{-1}$) y $m > 0$ (individuos/año). Equilibrio $P^{*} = m/k$; $f(P) = kP - m$ tiene $f'(P^{*}) = k > 0$: \textbf{repulsor}. Por encima de $m/k$ la población crece sin cota; por debajo, decrece.
+
+  Si $0 < P_0 = P(0) < m/k$, entonces $f(P_0) = kP_0 - m < 0$, la solución es decreciente mientras exista y, en particular, $P(t) \le P_0$ para $t \ge 0$. Entonces
+  \[
+  P'(t) = kP(t) - m \le kP_0 - m < 0 \quad\Longrightarrow\quad P(t) \le P_0 - (m - kP_0)\,t.
+  \]
+  (La ecuación es lineal con coeficientes constantes, así que la solución existe para todo $t$.) El lado derecho se anula en $t = \frac{P_0}{m - kP_0}$, así que $P$ llega a $0$ en un tiempo $\boxed{t_{\text{ext}} \le \dfrac{P_0}{m - kP_0}}$; a partir de ahí el modelo pierde sentido y se interpreta como extinción.
+  \item Con $N - x$ personas que no conocen el rumor: $\boxed{\dv{x}{t} = \beta x(N - x)}$, $\beta > 0$ (por persona y por día, digamos). La rapidez $g(x) = \beta x(N - x) = \beta(Nx - x^{2})$ es una parábola que abre hacia abajo con $g'(x) = \beta(N - 2x) = 0$ en $x = N/2$, donde alcanza su máximo $\beta N^{2}/4$.
+
+  Puntos críticos: $0$ (repulsor, $g'(0) = \beta N > 0$) y $N$ (atractor, $g'(N) = -\beta N < 0$). Si $0 < x(0) < N/2$: $x$ es creciente y $x \to N$. Además $x'' = g'(x)\,x' = \beta(N - 2x)\,\beta x(N - x)$, positiva mientras $x < N/2$ y negativa cuando $x > N/2$: la curva es \textbf{convexa} hasta que la mitad de la comunidad conoce el rumor, momento en que tiene su \textbf{punto de inflexión} (máxima rapidez de difusión), y después es \textbf{cóncava} y se aplana hacia la asíntota $x = N$: la curva en forma de S típica del modelo logístico.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.11}
+Sea $f_h(P) = P(6 - P) - h = -P^{2} + 6P - h$.
+\begin{enumerate}
+  \item $h = 0$: $f_0(P) = P(6 - P)$, puntos críticos $0$ y $6$; $f_0'(P) = 6 - 2P$ da $f_0'(0) = 6 > 0$ (\textbf{repulsor}) y $f_0'(6) = -6 < 0$ (\textbf{atractor}). $P = 6$ (seis mil peces) es la \textbf{capacidad de soporte}: toda población inicial positiva tiende a ella.
+  \item $h = 5$: $-P^{2} + 6P - 5 = -(P - 1)(P - 5)$; equilibrios $P = 1$ y $P = 5$. $f_5 < 0$ en $(-\infty, 1)$, $f_5 > 0$ en $(1,5)$, $f_5 < 0$ en $(5,\infty)$: $P = 1$ \textbf{repulsor}, $P = 5$ \textbf{atractor}.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[-{Stealth}] (-1,0) -- (7,0) node[right] {$P$};
+  \foreach \p in {1,5} {\fill (\p,0) circle (2pt) node[below=3pt] {$\p$};}
+  \draw (0,0.1) -- (0,-0.1) node[below=2pt] {$0$};
+  \draw[-{Stealth},thick] (0.8,0.25) -- (-0.8,0.25);
+  \draw[-{Stealth},thick] (1.2,0.25) -- (4.8,0.25);
+  \draw[-{Stealth},thick] (6.8,0.25) -- (5.2,0.25);
+  \end{tikzpicture}
+  \end{center}
+  Destino: si $P(0) \in (1,5)$ la población crece hacia $5$; si $P(0) > 5$ decrece hacia $5$; si $P(0) \in (0,1)$ decrece y se extingue. $P = 1$ es un \emph{umbral}: por debajo, la pesca acaba con la población.
+
+  Extinción en tiempo finito: sea $0 < P_0 < 1$. Como $f_5(P_0) < 0$, $P$ es decreciente, así que $0 \le P(t) \le P_0$ mientras $P(t) \ge 0$ (en ese tramo la solución es acotada y, por lo tanto, sigue existiendo). Como $f_5'(P) = 6 - 2P > 0$ para $P < 3$, $f_5$ es creciente en $[0, P_0]$ y $f_5(P) \le f_5(P_0) = -(1 - P_0)(5 - P_0) < 0$. Entonces
+  \[
+  P(t) \le P_0 - (1 - P_0)(5 - P_0)\,t,
+  \]
+  y $P$ llega a $0$ antes de $t = \dfrac{P_0}{(1 - P_0)(5 - P_0)}$ años.
+  \item Equilibrios: $P^{2} - 6P + h = 0$, es decir $\boxed{P_{\pm}(h) = 3 \pm \sqrt{9 - h}}$, reales si y solo si $h \le 9$. Como $f_h'(P) = 6 - 2P$, $f_h'(P_{\pm}) = \mp 2\sqrt{9 - h}$: para $0 \le h < 9$ la rama superior $P_{+}$ es \textbf{atractora} y la inferior $P_{-}$ es \textbf{repulsora}. En $h = 9$ se funden en $P = 3$, semiestable ($f_9(P) = -(P - 3)^{2} \le 0$), y para $h > 9$ no hay equilibrios. El valor de bifurcación es $\boxed{h^{*} = 9}$ (bifurcación silla-nodo). El diagrama es la parábola $h = P(6 - P)$ en el plano $(h,P)$:
+  \begin{center}
+  \begin{tikzpicture}[xscale=0.55,yscale=0.5]
+  \draw[-{Stealth}] (0,0) -- (11,0) node[right] {$h$};
+  \draw[-{Stealth}] (0,0) -- (0,7.3) node[left] {$P$};
+  \draw[thick,NavyBlue,domain=3:6,samples=40] plot ({\x*(6-\x)},\x);
+  \draw[thick,NavyBlue,dashed,domain=0:3,samples=40] plot ({\x*(6-\x)},\x);
+  \fill (9,3) circle (3pt);
+  \draw[dotted] (9,0) node[below] {$9$} -- (9,3);
+  \draw[dotted] (0,3) node[left] {$3$} -- (9,3);
+  \node[left] at (0,6) {$6$};
+  \node[font=\scriptsize,NavyBlue] at (5.3,5.6) {atractor};
+  \node[font=\scriptsize,NavyBlue] at (5.3,0.6) {repulsor};
+  \end{tikzpicture}
+  \end{center}
+  \item Si $h > 9$, completando el cuadrado, $f_h(P) = 9 - h - (P - 3)^{2} \le 9 - h < 0$ para todo $P$. Mientras $P \ge 0$, la solución es decreciente y acotada en $[0, P_0]$ (así que existe), y $P' \le -(h - 9)$ da
+  \[
+  P(t) \le P_0 - (h - 9)\,t,
+  \]
+  así que la población se extingue antes de $t = \dfrac{P_0}{h - h^{*}}$, sin importar cuán grande sea $P_0$. Pescar exactamente $h = 9$ (el máximo rendimiento sostenible, pues $\max_P P(6-P) = 9$ en $P = 3$) es arriesgado porque $P = 3$ es semiestable: si la población está por encima regresa a $3$, pero cualquier perturbación que la baje de $3$ (un mal año, un error de estimación de $h$) la lleva a la extinción, ya que $f_9 < 0$ también debajo de $3$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED01.12}
+Sea $f(y,\mu) = y\left(\mu - (y-1)^{2}\right)$. Derivando, $\partial_y f = \mu - (y - 1)^{2} - 2y(y - 1)$.
+\begin{enumerate}
+  \item Puntos críticos: $y = 0$ para todo $\mu$, y $(y - 1)^{2} = \mu$, es decir $y = 1 \pm \sqrt{\mu}$, cuando $\mu \ge 0$. Linealización: en $y = 0$, $\partial_y f(0,\mu) = \mu - 1$; en $y = 1 \pm \sqrt\mu$ (donde $\mu - (y-1)^2 = 0$),
+  \[
+  \partial_y f = -2y(y - 1) = \mp 2\sqrt{\mu}\,\left(1 \pm \sqrt{\mu}\right).
+  \]
+  Para $y_{+} = 1 + \sqrt\mu$ es $-2\sqrt\mu(1 + \sqrt\mu) < 0$ si $\mu > 0$: siempre atractor. Para $y_{-} = 1 - \sqrt\mu$ es $2\sqrt\mu(1 - \sqrt\mu)$: positivo si $0 < \mu < 1$ y negativo si $\mu > 1$. Resumen:
+  \begin{center}
+  \begin{tabular}{lll}
+  \toprule
+  rango & puntos críticos & tipo \\
+  \midrule
+  $\mu < 0$ & $0$ & atractor \\
+  $\mu = 0$ & $0,\ 1$ & $0$ atractor, $1$ semiestable \\
+  $0 < \mu < 1$ & $0 < 1 - \sqrt\mu < 1 + \sqrt\mu$ & atractor, repulsor, atractor \\
+  $\mu = 1$ & $0,\ 2$ & $0$ semiestable, $2$ atractor \\
+  $\mu > 1$ & $1 - \sqrt\mu < 0 < 1 + \sqrt\mu$ & atractor, repulsor, atractor \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Los casos no hiperbólicos se deciden con signos: con $\mu = 0$, $f = -y(y-1)^{2} < 0$ para $y > 0$, $y \neq 1$, así que $1$ es semiestable (se llega a él desde arriba y se aleja por abajo), y $0$ es atractor ($f'(0) = -1$). Con $\mu = 1$, $f = y\,(1 - (y-1)^{2}) = y^{2}(2 - y) > 0$ para $y < 2$, $y \neq 0$: $0$ es semiestable y $2$ atractor ($f' = 4y - 3y^2$, $f'(2) = -4$).
+  \item Diagrama: la recta $y = 0$ y la parábola $\mu = (y - 1)^{2}$. Trazo continuo = atractor; discontinuo = repulsor.
+  \begin{center}
+  \begin{tikzpicture}[xscale=0.8,yscale=0.8]
+  \draw[-{Stealth}] (-1.6,0) -- (4.6,0) node[right] {$\mu$};
+  \draw[-{Stealth}] (0,-1.4) -- (0,3.4) node[left] {$y$};
+  \draw[very thick,ForestGreen!70!black] (-1.5,0) -- (1,0);
+  \draw[very thick,ForestGreen!70!black,dashed] (1,0) -- (4.4,0);
+  \draw[very thick,ForestGreen!70!black,domain=1:3.05,samples=40] plot ({(\x-1)^2},\x);
+  \draw[very thick,ForestGreen!70!black,dashed,domain=0:1,samples=30] plot ({(\x-1)^2},\x);
+  \draw[very thick,ForestGreen!70!black,domain=-1.05:0,samples=30] plot ({(\x-1)^2},\x);
+  \fill (0,1) circle (2.5pt) (1,0) circle (2.5pt);
+  \node[font=\scriptsize,above left] at (0,1) {$(0,1)$};
+  \node[font=\scriptsize,below right] at (1,0) {$(1,0)$};
+  \end{tikzpicture}
+  \end{center}
+  Valores de bifurcación:
+  \begin{itemize}
+    \item $\boxed{\mu = 0}$ (silla-nodo): para $\mu < 0$ solo existe el equilibrio $0$; en $\mu = 0$ aparece el semiestable $y = 1$, que para $\mu > 0$ se parte en un repulsor $1 - \sqrt\mu$ y un atractor $1 + \sqrt\mu$. Las soluciones positivas, que antes iban todas a $0$, ahora pueden ir a $1 + \sqrt\mu$.
+    \item $\boxed{\mu = 1}$ (transcrítica): la rama $1 - \sqrt\mu$ cruza a $y = 0$ y \emph{intercambian estabilidad}: para $\mu < 1$, $0$ es atractor y $1 - \sqrt\mu > 0$ repulsor; en $\mu = 1$ coinciden en un semiestable; para $\mu > 1$, $0$ es repulsor y $1 - \sqrt\mu < 0$ atractor.
+  \end{itemize}
+  \item $\mu = \frac14$: puntos críticos $0$, $\frac12$, $\frac32$, con $f = y\left(\frac14 - (y-1)^{2}\right) = -y\left(y - \frac12\right)\left(y - \frac32\right)$. Signos: $f(-5) = \frac{715}{4} > 0$, $f(\frac14) = -\frac{5}{64} < 0$, $f(1) = \frac14 > 0$, $f(3) = -\frac{45}{4} < 0$. Cada solución es monótona, queda entre equilibrios consecutivos y tiende al que indica la flecha (ED01.09):
+  \[
+  \boxed{y(0) = -5 \to 0,\qquad y(0) = \tfrac14 \to 0,\qquad y(0) = 1 \to \tfrac32,\qquad y(0) = 3 \to \tfrac32.}
+  \]
+  \item Si $\mu < 0$, entonces $\mu - (y - 1)^{2} \le \mu < 0$ para todo $y$, así que $f(y) < 0$ si $y > 0$, $f(y) > 0$ si $y < 0$, y el único punto crítico es $0$. Sea $y$ la solución maximal con $y(0) = y_0$. Si $y_0 = 0$, $y \equiv 0$. Si $y_0 > 0$: $f(y_0) < 0$, y por ED01.09(b) la solución es estrictamente decreciente y nunca vale $0$, así que $0 < y(x) \le y_0$ para $x \ge 0$. Es acotada, luego por (P) está definida en $[0,\infty)$ y por ED01.09(c) tiene límite $L \in [0, y_0]$ con $f(L) = 0$, es decir $L = 0$. Si $y_0 < 0$ el argumento es simétrico ($y$ crece, $y_0 \le y(x) < 0$). En todos los casos $\boxed{y(x) \to 0}$.
+  \item Para $\mu$ ligeramente mayor que $1$: $1 - \sqrt\mu$ es negativo y cercano a $0$ (atractor), $0$ es repulsor y $1 + \sqrt\mu \approx 2$ atractor. Una solución con $y(0) > 0$ pequeño crece hacia $1 + \sqrt\mu$; con $y(0) < 0$ pequeño (pero mayor que $1 - \sqrt\mu$) decrece hacia $1 - \sqrt\mu$, un valor cercano a $0$. Para $\mu$ ligeramente menor que $1$: $0$ es atractor y $1 - \sqrt\mu$ es un repulsor positivo pequeño; si $0 < y(0) < 1 - \sqrt\mu$ la solución tiende a $0$, si $y(0) > 1 - \sqrt\mu$ tiende a $1 + \sqrt\mu$, y con $y(0) < 0$ tiende a $0$. Así, al cruzar $\mu = 1$ el origen deja de atraer: los datos positivos pequeños pasan de volver a $0$ a irse lejos (a $\approx 2$), mientras que los negativos pequeños se quedan cerca, en el nuevo atractor $1 - \sqrt\mu$.
+\end{enumerate}
+\end{solucion}

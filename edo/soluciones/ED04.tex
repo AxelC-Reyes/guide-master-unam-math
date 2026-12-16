@@ -1,0 +1,390 @@
+\section*{Soluciones: ED04 --- Existencia y unicidad}
+
+\begin{solucion}{ED04.01}
+Herramienta principal: si $U$ es convexo en $y$ (para cada $x$, el conjunto de $y$ con $(x,y) \in U$ es un intervalo) y $\abs{\pd{f}{y}} \le L$ en $U$, el teorema del valor medio en la variable $y$ da, para $(x,y_1),(x,y_2) \in U$, un $\eta$ entre $y_1$ y $y_2$ con
+\[
+\abs{f(x,y_1) - f(x,y_2)} = \abs{\pd{f}{y}(x,\eta)}\,\abs{y_1 - y_2} \le L\abs{y_1 - y_2}.
+\]
+\begin{enumerate}
+  \item $U = [0,2]\times\R$ es una banda, convexa en $y$. $\pd{f}{y} = x^{2}\cos y$ y $\abs{x^{2}\cos y} \le 2^{2}\cdot 1 = 4$. Por el criterio, $f$ es lipschitziana con $\boxed{L = 4}$. (El término $e^{x}$ no depende de $y$ y se cancela en la diferencia.) La constante es óptima: con $x = 2$, $y_1 = h$, $y_2 = 0$, el cociente $\abs{4\sin h}/\abs{h} \to 4$.
+  \item Por la desigualdad del triángulo, $\big\lvert\abs{y_1} - \abs{y_2}\big\rvert \le \abs{y_1 - y_2}$, así que
+  \[
+  \abs{f(x,y_1) - f(x,y_2)} = \big\lvert\abs{y_1} - \abs{y_2}\big\rvert \le \abs{y_1 - y_2}:
+  \]
+  es lipschitziana en $\R^{2}$ con $\boxed{L = 1}$. El criterio de la derivada \emph{no} se puede usar tal cual: $\pd{f}{y}$ no existe en los puntos $(x,0)$. Esto muestra que el criterio es suficiente pero no necesario.
+  \item En $U_1$: $\pd{f}{y} = 2xy$ y $\abs{2xy} \le 2\cdot 1\cdot 3 = 6$; $U_1$ es un rectángulo (convexo), así que $f$ es lipschitziana con $\boxed{L = 6}$. También se ve directo: $\abs{xy_1^{2} - xy_2^{2}} = x\abs{y_1 + y_2}\abs{y_1 - y_2} \le 1\cdot 6\,\abs{y_1 - y_2}$.
+
+  En $U_2$ \textbf{no} es lipschitziana. Si existiera $L$, tomando $x = 1$, $y_1 = n$, $y_2 = 0$ (puntos de $U_2$) tendríamos $n^{2} = \abs{f(1,n) - f(1,0)} \le L\,n$, es decir $n \le L$ para todo $n \in \N$, lo cual es absurdo.
+  \item \textbf{No} es lipschitziana. Supón que $\abs{\sqrt{\abs{y_1}} - \sqrt{\abs{y_2}}} \le L\abs{y_1 - y_2}$ en $U$. Con $y_1 = 1/n^{2} \in [-1,1]$ y $y_2 = 0$: $\frac1n \le \frac{L}{n^{2}}$, o sea $n \le L$ para todo $n$: contradicción. Geométricamente, la pendiente de la secante entre $(0,0)$ y $(s,\sqrt{s})$ es $1/\sqrt{s} \to \infty$ cuando $s \to 0^{+}$. Observa que $f$ sí es continua (incluso uniformemente continua) en $U$: continuidad no implica Lipschitz.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.02}
+\begin{enumerate}
+  \item ($\Rightarrow$) Si $y$ es derivable en $\delta$ con $y'(x) = f(x,y(x))$, la función $g(t) = f(t,y(t))$ es continua en $\delta$, por ser composición de funciones continuas: $f$ es continua en $D$ y $t \mapsto (t,y(t))$ es continua con valores en $D$. Entonces $y'$ es continua y el teorema fundamental del cálculo (regla de Barrow) da, para $x \in \delta$,
+  \[
+  y(x) - y(x_0) = \int_{x_0}^{x} y'(t)\dd t = \int_{x_0}^{x} f(t,y(t))\dd t,
+  \]
+  y con $y(x_0) = y_0$ se obtiene la ecuación integral.
+
+  ($\Leftarrow$) Si $y$ es continua y satisface la ecuación integral, el integrando $g(t) = f(t,y(t))$ es continuo (mismo argumento), así que por el teorema fundamental del cálculo $x \mapsto \int_{x_0}^{x} g(t)\dd t$ es derivable con derivada $g(x)$. Por tanto $y$ es derivable y $y'(x) = f(x,y(x))$ en $\delta$. Además $y(x_0) = y_0 + \int_{x_0}^{x_0} g = y_0$.
+
+  La continuidad de $f$ y de $y$ se usa para garantizar que $t \mapsto f(t,y(t))$ es continua: sin ella, la integral podría no existir (en la ida) o su derivada podría no ser el integrando (en la vuelta).
+  \item Por el inciso (a) con $f(x,y) = xy$ (continua en $\R^{2}$), $y$ satisface la ecuación integral si y solo si $y' = xy$, $y(0) = 2$. Es lineal y separable: $\mu = e^{-x^{2}/2}$ da $(e^{-x^{2}/2}y)' = 0$, luego $y = c\,e^{x^{2}/2}$ y $y(0) = 2$ fija $c = 2$:
+  \[
+  \boxed{y(x) = 2e^{x^{2}/2}, \quad x \in \R.}
+  \]
+  Es la única porque el PVI lineal $y' - xy = 0$, $y(0) = 2$ con coeficiente $p(x) = -x$ continuo en $\R$ tiene solución única en $\R$ (teorema de existencia y unicidad para lineales; también se sigue de Picard--Lindelöf global en cada banda $[-c,c]\times\R$, donde $\abs{\pd{f}{y}} = \abs{x} \le c$). Comprobación: $2 + \int_0^{x} 2t\,e^{t^{2}/2}\dd t = 2 + 2\big(e^{x^{2}/2} - 1\big) = 2e^{x^{2}/2}$.
+  \item Ahora $f(x,y) = y + x$ y $y(0) = 0$ (la integral de $0$ a $0$ es cero). El PVI es $y' - y = x$, $y(0) = 0$. Factor integrante $\mu = e^{-x}$ porque $p(x) = -1$: $(e^{-x}y)' = xe^{-x}$, y como $\int xe^{-x}\dd x = -(x+1)e^{-x}$,
+  \[
+  e^{-x}y = -(x+1)e^{-x} + c, \qquad y = -x - 1 + c\,e^{x}.
+  \]
+  Con $y(0) = 0$: $c = 1$. Así $\boxed{y(x) = e^{x} - x - 1}$, en $\R$. Comprobación: $\int_0^{x}(e^{t} - t - 1 + t)\dd t = e^{x} - 1 - x$.
+  \item Supón que existe tal $y$ continua en $[0,1]$. Por el inciso (a) (con $f = y^{2}$, continua) $y$ es derivable en $[0,1]$ con $y' = y^{2}$ y $y(0) = 1$. Como $y' = y^{2} \ge 0$, $y$ es no decreciente, así que $y(x) \ge y(0) = 1 > 0$ en $[0,1]$. Entonces $1/y$ es derivable y
+  \[
+  \left(\frac{1}{y}\right)' = -\frac{y'}{y^{2}} = -1 \quad \text{en } [0,1] \quad\Longrightarrow\quad \frac{1}{y(x)} = 1 - x .
+  \]
+  En $x = 1$ esto da $1/y(1) = 0$, imposible. Por tanto \textbf{no existe} tal función. (La solución del PVI es $1/(1-x)$, que explota justo en $x = 1$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.03}
+\begin{enumerate}
+  \item $f(x,y) = x - y$ es continua en $\R^{2}$ y la ecuación integral equivalente es $y(x) = 1 + \int_0^{x}\big(t - y(t)\big)\dd t$. Iterantes, con $y_0 = 1$:
+  \begin{align*}
+  y_1(x) &= 1 + \int_0^{x}(t - 1)\dd t = 1 - x + \frac{x^{2}}{2},\\
+  y_2(x) &= 1 + \int_0^{x}\Big(t - 1 + t - \frac{t^{2}}{2}\Big)\dd t = 1 - x + x^{2} - \frac{x^{3}}{6},\\
+  y_3(x) &= 1 + \int_0^{x}\Big(t - 1 + t - t^{2} + \frac{t^{3}}{6}\Big)\dd t = \boxed{1 - x + x^{2} - \frac{x^{3}}{3} + \frac{x^{4}}{24}}.
+  \end{align*}
+  \item En forma estándar $y' + y = x$ con $p = 1$, $g = x$ continuas en $\R$; $\mu = e^{\int 1\dd x} = e^{x}$ y $(e^{x}y)' = xe^{x}$. Como $\int xe^{x}\dd x = (x-1)e^{x}$, $e^{x}y = (x-1)e^{x} + c$ y $y = x - 1 + ce^{-x}$. Con $y(0) = 1$: $-1 + c = 1$, $c = 2$:
+  \[
+  \boxed{y(x) = x - 1 + 2e^{-x}, \quad x \in \R.}
+  \]
+  Comprobación: $y' + y = 1 - 2e^{-x} + x - 1 + 2e^{-x} = x$.
+  \item Con $e^{-x} = 1 - x + \frac{x^{2}}{2} - \frac{x^{3}}{6} + \frac{x^{4}}{24} - \cdots$,
+  \[
+  y(x) = x - 1 + 2 - 2x + x^{2} - \frac{x^{3}}{3} + \frac{x^{4}}{12} - \cdots = 1 - x + x^{2} - \frac{x^{3}}{3} + \frac{x^{4}}{12} - \cdots
+  \]
+  Comparando con $y_3$: coinciden los coeficientes de grado $0$ a $3$ y difieren en el de $x^{4}$ ($\frac1{24}$ contra $\frac1{12}$). Es lo típico: $y_n$ acierta el polinomio de Taylor hasta grado $n$.
+  \item Sea $S_n(u) = \sum_{k=0}^{n} u^{k}/k!$ y $Y_n(x) = x - 1 + 2S_n(-x) + (-1)^{n+1}\frac{x^{n+1}}{(n+1)!}$. Probamos $y_n = Y_n$ por inducción.
+
+  \emph{Base} $n = 0$: $Y_0 = x - 1 + 2 - x = 1 = y_0$.
+
+  \emph{Paso}: supón $y_n = Y_n$. Entonces $t - y_n(t) = 1 - 2S_n(-t) - (-1)^{n+1}\frac{t^{n+1}}{(n+1)!}$. Como
+  \[
+  \int_0^{x} S_n(-t)\dd t = \sum_{k=0}^{n}\frac{(-1)^{k}x^{k+1}}{(k+1)!} = -\sum_{j=1}^{n+1}\frac{(-x)^{j}}{j!} = 1 - S_{n+1}(-x),
+  \]
+  se obtiene
+  \begin{align*}
+  y_{n+1}(x) &= 1 + x - 2\big(1 - S_{n+1}(-x)\big) - (-1)^{n+1}\frac{x^{n+2}}{(n+2)!}\\
+  &= x - 1 + 2S_{n+1}(-x) + (-1)^{n+2}\frac{x^{n+2}}{(n+2)!} = Y_{n+1}(x).
+  \end{align*}
+  Para $x$ fijo, $S_n(-x) \to e^{-x}$ (serie de la exponencial) y $\abs{x}^{n+1}/(n+1)! \to 0$ (término general de la serie convergente de $e^{\abs{x}}$). Por tanto
+  \[
+  \lim_{n\to\infty} y_n(x) = x - 1 + 2e^{-x} = y(x) \quad \text{para todo } x \in \R,
+  \]
+  como debía ser: $f$ es lipschitziana con $L = 1$ en toda banda $[-c,c]\times\R$, así que por Picard--Lindelöf global las iterantes convergen (uniformemente en $[-c,c]$) a la única solución.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.04}
+\begin{enumerate}
+  \item Para $(x,y_1),(x,y_2) \in R_{a,b}$: $\abs{f(x,y_1) - f(x,y_2)} = \abs{y_1 + y_2}\,\abs{y_1 - y_2} \le 2b\,\abs{y_1 - y_2}$, pues $\abs{y_i} \le b$. Así $L = 2b$ (también sale de $\abs{\pd{f}{y}} = 2\abs{y} \le 2b$ en el rectángulo convexo).
+
+  En la banda $[-a,a]\times\R$, si hubiera $L$, con $y_1 = n$, $y_2 = 0$ se tendría $n^{2} \le Ln$ para todo $n$, absurdo. Por tanto la versión global \textbf{no} se aplica: $f$ no es lipschitziana en ninguna banda. Hay que usar la versión local.
+  \item $M = \max_{R_{a,b}}(1 + y^{2}) = 1 + b^{2}$, así que $h = \min\{a, \frac{b}{1 + b^{2}}\}$. Para $\varphi(b) = \frac{b}{1+b^{2}}$, $b > 0$:
+  \[
+  \varphi'(b) = \frac{1 - b^{2}}{(1 + b^{2})^{2}},
+  \]
+  positiva en $(0,1)$ y negativa en $(1,\infty)$, así que el máximo es $\varphi(1) = \frac12$. (Sin cálculo: $1 + b^{2} \ge 2b$ por $(b-1)^{2} \ge 0$.) Como $h \le \varphi(b) \le \frac12$ y con $b = 1$, $a \ge \frac12$ se alcanza $h = \frac12$, el mejor intervalo que da el teorema local es $\boxed{\left[-\tfrac12, \tfrac12\right]}$.
+  \item Ecuación integral: $y(x) = \int_0^{x}\big(1 + y(t)^{2}\big)\dd t$. Con $y_0 = 0$:
+  \begin{align*}
+  y_1(x) &= \int_0^{x} 1\dd t = x,\\
+  y_2(x) &= \int_0^{x}(1 + t^{2})\dd t = x + \frac{x^{3}}{3},\\
+  y_3(x) &= \int_0^{x}\Big(1 + t^{2} + \frac{2t^{4}}{3} + \frac{t^{6}}{9}\Big)\dd t = \boxed{x + \frac{x^{3}}{3} + \frac{2x^{5}}{15} + \frac{x^{7}}{63}}.
+  \end{align*}
+  \item La ecuación es separable y $1 + y^{2} > 0$, así que no se pierden soluciones al dividir: $\frac{y'}{1 + y^{2}} = 1$, $\arctan y = x + c$, y $y(0) = 0$ da $c = 0$. Como $\arctan$ toma valores en $(-\frac{\pi}{2},\frac{\pi}{2})$, necesariamente $x \in (-\frac{\pi}{2},\frac{\pi}{2})$ y
+  \[
+  \boxed{y(x) = \tan x, \qquad -\tfrac{\pi}{2} < x < \tfrac{\pi}{2}.}
+  \]
+  Es maximal: $\tan x \to +\infty$ cuando $x \to \frac{\pi}{2}^{-}$ y $\to -\infty$ cuando $x \to -\frac{\pi}{2}^{+}$, así que no se puede extender como función continua. Hay \textbf{explosión en tiempo finito} en ambos sentidos.
+
+  Taylor: $\tan x = x + \frac{x^{3}}{3} + \frac{2x^{5}}{15} + \frac{17x^{7}}{315} + \cdots$. Comparado con $y_3$, coinciden hasta $x^{5}$ (y también en grado $6$, pues ambos son impares), y en $x^{7}$ difieren: $\frac{1}{63} = \frac{5}{315} \ne \frac{17}{315}$.
+
+  El teorema local es conservador porque exige que la gráfica no salga de un rectángulo donde $\abs{f} \le M$: el tiempo $b/M$ es lo que tarda en recorrer la altura $b$ una solución que sube con la pendiente máxima posible. Para salir lejos hay que tomar $b$ grande, pero entonces $M = 1 + b^{2}$ crece más rápido y $b/M$ se achica. La solución real vive en $(-\frac{\pi}{2},\frac{\pi}{2})$, con $\frac{\pi}{2} \approx 1.57 > \frac12$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.05}
+\begin{enumerate}
+  \item \emph{Idea:} la cota integral dice que $V(x) = \alpha + \beta\int_{x_0}^{x}u$ satisface $V' \le \beta V$, y el factor integrante $e^{-\beta(x - x_0)}$ la convierte en una función no creciente.
+
+  Sea $V(x) = \alpha + \beta\int_{x_0}^{x} u(t)\dd t$. Como $u$ es continua, $V$ es derivable (teorema fundamental del cálculo) con $V'(x) = \beta u(x)$. La hipótesis es $u \le V$, y como $\beta \ge 0$,
+  \[
+  V'(x) = \beta u(x) \le \beta V(x) \quad \text{en } [x_0,x_1].
+  \]
+  Sea $G(x) = e^{-\beta(x - x_0)}V(x)$. Entonces
+  \[
+  G'(x) = e^{-\beta(x - x_0)}\big(V'(x) - \beta V(x)\big) \le 0,
+  \]
+  así que $G$ es no creciente en $[x_0,x_1]$ y $G(x) \le G(x_0) = V(x_0) = \alpha$. Multiplicando por $e^{\beta(x - x_0)} > 0$: $V(x) \le \alpha e^{\beta(x - x_0)}$. Finalmente, usando otra vez la hipótesis,
+  \[
+  \boxed{u(x) \le V(x) \le \alpha\, e^{\beta(x - x_0)}, \qquad x \in [x_0,x_1].}
+  \]
+  (La hipótesis $u \ge 0$ no se usó para la cota superior; se usa en el inciso (b), y en las aplicaciones siempre se cumple porque $u = \abs{y - z}$.)
+  \item Con $\alpha = 0$: $0 \le u(x) \le 0\cdot e^{\beta(x - x_0)} = 0$, así que $u \equiv 0$.
+  \item \emph{Lado derecho.} En $[x_0,x_0+h]$ las gráficas de $y$ y de $z$ están en $R$, donde $f$ es continua; por el ejercicio ED04.02(a),
+  \[
+  y(x) = y_0 + \int_{x_0}^{x} f(t,y(t))\dd t, \qquad z(x) = y_0 + \int_{x_0}^{x} f(t,z(t))\dd t.
+  \]
+  Sea $u = \abs{y - z}$, continua y $\ge 0$. Restando y usando la condición de Lipschitz (válida porque $(t,y(t))$ y $(t,z(t))$ están en $R$ y tienen la misma abscisa):
+  \[
+  u(x) \le \int_{x_0}^{x}\abs{f(t,y(t)) - f(t,z(t))}\dd t \le L\int_{x_0}^{x}u(t)\dd t, \qquad x \in [x_0,x_0+h].
+  \]
+  Es la hipótesis de Gronwall con $\alpha = 0$, $\beta = L$; por (b), $u \equiv 0$ en $[x_0,x_0+h]$.
+
+  \emph{Lado izquierdo.} Para $x \in [x_0 - h, x_0]$ la integral va ``al revés'': $u(x) \le L\int_{x}^{x_0}u(t)\dd t$, que no tiene la forma del lema. Se refleja: $v(s) = u(x_0 - s)$ para $s \in [0,h]$. Con el cambio $t = x_0 - \sigma$,
+  \[
+  v(s) = u(x_0 - s) \le L\int_{x_0 - s}^{x_0}u(t)\dd t = L\int_{0}^{s}v(\sigma)\dd\sigma ,
+  \]
+  y Gronwall en $[0,h]$ (con punto inicial $0$, $\alpha = 0$) da $v \equiv 0$, es decir $u \equiv 0$ en $[x_0 - h, x_0]$. Por tanto $y = z$ en todo $[x_0 - h, x_0 + h]$.
+  \item En la prueba se usó $\abs{f(t,y(t)) - f(t,z(t))} \le L\abs{y(t) - z(t)}$. Con $y \equiv 0$, $z = t^{3}$:
+  \[
+  \abs{f(t,0) - f(t,t^{3})} = 3\big(\sqrt[3]{t^{3}}\big)^{2} = 3t^{2}, \qquad L\abs{0 - t^{3}} = L\abs{t}^{3}.
+  \]
+  La desigualdad $3t^{2} \le L\abs{t}^{3}$ equivale (para $t \ne 0$) a $\abs{t} \ge 3/L$, y es \textbf{falsa para $0 < \abs{t} < 3/L$}, cualquiera que sea $L$. Así que el primer paso (la cota $u \le L\int u$) no se puede dar cerca de $t = 0$: $3y^{2/3}$ no es lipschitziana cerca de $y = 0$, y en efecto $u = \abs{t}^{3} \not\equiv 0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.06}
+\begin{enumerate}
+  \item Ambas son soluciones con gráfica en $S$ y $f, g$ son continuas en $S$, así que (ecuación integral)
+  \[
+  y(t) - z(t) = y(t_0) - z(t_0) + \int_{t_0}^{t}\big(f(s,y(s)) - g(s,z(s))\big)\dd s .
+  \]
+  Sumamos y restamos $f(s,z(s))$ dentro de la integral:
+  \[
+  \abs{f(s,y) - g(s,z)} \le \abs{f(s,y) - f(s,z)} + \abs{f(s,z) - g(s,z)} \le L\abs{y(s) - z(s)} + \eps .
+  \]
+  Con $u = \abs{y - z}$ (continua, $\ge 0$) y $\delta_0 = \abs{y(t_0) - z(t_0)}$:
+  \[
+  u(t) \le \delta_0 + \eps(t - t_0) + L\int_{t_0}^{t}u(s)\dd s, \qquad t \in [t_0,t_0+T].
+  \]
+  El término $\eps(t - t_0)$ no es constante, así que fijamos $t_1 \in [t_0,t_0+T]$: para $t \in [t_0,t_1]$ se cumple $\eps(t - t_0) \le \eps(t_1 - t_0)$ y
+  \[
+  u(t) \le \underbrace{\delta_0 + \eps(t_1 - t_0)}_{\alpha} + L\int_{t_0}^{t}u(s)\dd s .
+  \]
+  Gronwall en $[t_0,t_1]$ da $u(t) \le \alpha e^{L(t - t_0)}$; en particular, en $t = t_1$,
+  \[
+  \boxed{\abs{y(t_1) - z(t_1)} \le \big(\abs{y(t_0) - z(t_0)} + \eps(t_1 - t_0)\big)e^{L(t_1 - t_0)}.}
+  \]
+  Como $t_1$ era arbitrario, es la desigualdad pedida. Con $\eps = 0$ es la dependencia continua respecto del dato inicial: si los datos están cerca, las soluciones están cerca en todo $[t_0,t_0+T]$.
+  \item Con $f(t,y) = Ly$ (lipschitziana con constante $L$ en cualquier banda), las soluciones con $y(t_0) = y_0$ y $z(t_0) = z_0$ son $y = y_0e^{L(t - t_0)}$ y $z = z_0e^{L(t - t_0)}$, así que
+  \[
+  \abs{y(t) - z(t)} = \abs{y_0 - z_0}\,e^{L(t - t_0)}:
+  \]
+  la cota se alcanza con igualdad, luego no se puede mejorar en general.
+  \item \emph{Verificación.} Con $\frac{\dd}{\dd t}\tanh(kt) = k\big(1 - \tanh^{2}(kt)\big)$ y $\tau = \tanh\frac{t}{2}$:
+  \[
+  P' = \tfrac14(1 - \tau^{2}), \qquad P(1 - P) = \big(\tfrac12 + \tfrac{\tau}{2}\big)\big(\tfrac12 - \tfrac{\tau}{2}\big) = \tfrac14(1 - \tau^{2}).
+  \]
+  Con $\sigma = \tanh\frac{t}{4}$:
+  \[
+  Q' = \tfrac{1}{16}(1 - \sigma^{2}), \qquad Q(1 - Q) - \tfrac{3}{16} = \big(\tfrac12 + \tfrac{\sigma}{4}\big)\big(\tfrac12 - \tfrac{\sigma}{4}\big) - \tfrac{3}{16} = \tfrac{1}{16}(1 - \sigma^{2}).
+  \]
+  Además $P(0) = Q(0) = \frac12$. Para $t \ge 0$, $0 \le \tanh < 1$, así que $P(t) \in [\frac12, 1)$ y $Q(t) \in [\frac12,\frac34)$: ambas gráficas están en $S = [0,T]\times[0,1]$ para todo $T > 0$.
+
+  \emph{Constantes.} $f(t,y) = y(1 - y)$ tiene $\pd{f}{y} = 1 - 2y$, con $\abs{1 - 2y} \le 1$ si $0 \le y \le 1$; como $[0,1]$ es un intervalo, $L = 1$. Con $g(t,y) = y(1 - y) - \frac{3}{16}$ se tiene $\abs{f - g} = \frac{3}{16} = \eps$. Los datos iniciales coinciden ($\delta_0 = 0$). El inciso (a) da
+  \[
+  \boxed{\abs{P(t) - Q(t)} \le \frac{3}{16}\,t\,e^{t}, \qquad t \ge 0.}
+  \]
+  \emph{Valor real.} $\tanh s \to 1$ cuando $s \to \infty$, así que $P \to 1$, $Q \to \frac34$ y
+  \[
+  \boxed{\lim_{t\to\infty}\big(P(t) - Q(t)\big) = \tfrac14.}
+  \]
+  \emph{Comparación.} Para $t$ pequeño, $\tanh s \approx s$ da $P - Q \approx \frac{t}{4} - \frac{t}{16} = \frac{3t}{16}$, y la cota es $\frac{3}{16}t\,e^{t} \approx \frac{3t}{16}$: es casi exacta al principio. Para $t$ grande la cota crece como $te^{t}$ mientras que la diferencia real se estabiliza en $\frac14$: la cota de Gronwall es el peor caso (errores que se amplifican a tasa $L$) y no ve que aquí las poblaciones se acercan a equilibrios atractores ($1$ y $\frac34$), que amortiguan las diferencias. Ya en $t = 1$ la cota vale $\frac{3e}{16} \approx 0.51$, mientras que $P(1) - Q(1) \approx 0.17$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.07}
+\emph{Idea:} las iterantes son sumas parciales de la serie telescópica $y_0 + \sum_{k}(y_{k+1} - y_k)$; la condición de Lipschitz hace que cada término gane un factor $L\abs{x - x_0}/(n+1)$, como en la serie de la exponencial.
+\begin{enumerate}
+  \item Inducción sobre $n$. Para $n = 0$, $y_0$ es constante (continua) y $\abs{y_0 - y_0} = 0$. Supón que $y_n$ es continua en $\delta$ y que $\abs{y_n(x) - y_0} \le b$. Entonces $(t,y_n(t)) \in R$ para $t \in \delta$ (pues además $\abs{t - x_0} \le h \le a$), así que $t \mapsto f(t,y_n(t))$ está definida, es continua y acotada por $M$. Por tanto $y_{n+1}$ está bien definida, es continua (una integral indefinida de una función continua es derivable) y
+  \[
+  \abs{y_{n+1}(x) - y_0} = \left\lvert\int_{x_0}^{x} f(t,y_n(t))\dd t\right\rvert \le M\abs{x - x_0} \le Mh \le M\cdot\frac{b}{M} = b .
+  \]
+  Aquí se usa $h \le b/M$: es exactamente lo que impide que las iterantes salgan de $R$.
+  \item Inducción. Para $n = 0$ es la cota del inciso (a): $\abs{y_1(x) - y_0} \le M\abs{x - x_0}$. Supón la cota para $n$. Como las gráficas de $y_{n+1}$ y $y_n$ están en $R$, la condición de Lipschitz da, para $x \ge x_0$,
+  \begin{align*}
+  \abs{y_{n+2}(x) - y_{n+1}(x)} &\le \int_{x_0}^{x}\abs{f(t,y_{n+1}(t)) - f(t,y_n(t))}\dd t \le L\int_{x_0}^{x}\abs{y_{n+1}(t) - y_n(t)}\dd t\\
+  &\le L\int_{x_0}^{x}\frac{ML^{n}(t - x_0)^{n+1}}{(n+1)!}\dd t = \frac{ML^{n+1}(x - x_0)^{n+2}}{(n+2)!}.
+  \end{align*}
+  Para $x < x_0$ es igual, integrando de $x$ a $x_0$ y con $\abs{t - x_0}$ en lugar de $t - x_0$.
+  \item Por (b), para $x \in \delta$: $\abs{y_{k+1}(x) - y_k(x)} \le \dfrac{M}{L}\dfrac{(Lh)^{k+1}}{(k+1)!} =: m_k$, y $\sum_k m_k = \frac{M}{L}(e^{Lh} - 1) < \infty$. Por la prueba M de Weierstrass, la serie $y_0 + \sum_{k\ge 0}(y_{k+1} - y_k)$ converge uniformemente en $\delta$. Su $n$-ésima suma parcial es $y_n$ (suma telescópica), así que $y_n \to y$ uniformemente en $\delta$. El límite uniforme de funciones continuas es continuo, y pasando al límite en $\abs{y_n(x) - y_0} \le b$ se obtiene $\abs{y(x) - y_0} \le b$, es decir, la gráfica de $y$ está en $R$.
+  \item Para $t \in \delta$, por Lipschitz, $\abs{f(t,y_n(t)) - f(t,y(t))} \le L\abs{y_n(t) - y(t)} \le L\norm{y_n - y}_\infty$. Entonces, para $x \in \delta$,
+  \[
+  \left\lvert\int_{x_0}^{x} f(t,y_n(t))\dd t - \int_{x_0}^{x} f(t,y(t))\dd t\right\rvert \le Lh\,\norm{y_n - y}_\infty \xrightarrow[n\to\infty]{} 0 .
+  \]
+  Tomando el límite en $y_{n+1}(x) = y_0 + \int_{x_0}^{x}f(t,y_n(t))\dd t$ (el lado izquierdo tiende a $y(x)$):
+  \[
+  y(x) = y_0 + \int_{x_0}^{x} f(t,y(t))\dd t, \qquad x \in \delta .
+  \]
+  Como $y$ es continua con gráfica en $R$ y $f$ es continua, el ejercicio ED04.02(a) dice que $y$ resuelve el PVI en $\delta$. (La unicidad es el ejercicio ED04.05(c).)
+  \item Para $m > n$, $\abs{y_m(x) - y_n(x)} \le \sum_{k=n}^{m-1}\abs{y_{k+1}(x) - y_k(x)} \le \sum_{k=n}^{m-1}\frac{M}{L}\frac{(Lh)^{k+1}}{(k+1)!}$. Haciendo $m \to \infty$:
+  \[
+  \boxed{\abs{y(x) - y_n(x)} \le \frac{M}{L}\sum_{k = n+1}^{\infty}\frac{(Lh)^{k}}{k!}, \qquad x \in \delta.}
+  \]
+  Para $y' = 1 + y^{2}$, $y(0) = 0$ con $a = \frac12$, $b = 1$: $M = 1 + 1^{2} = 2$, $h = \min\{\frac12, \frac12\} = \frac12$, $L = 2b = 2$ (ejercicio ED04.04), $Lh = 1$ y $M/L = 1$. Con $n = 3$:
+  \[
+  \abs{\tan x - y_3(x)} \le \sum_{k=4}^{\infty}\frac{1}{k!} = e - \Big(1 + 1 + \frac12 + \frac16\Big) = \boxed{e - \frac{8}{3} \approx 0.052}, \qquad \abs{x} \le \tfrac12 .
+  \]
+  (El error real máximo, en $x = \pm\frac12$, es $\tan\frac12 - y_3(\frac12) \approx 3.4\times 10^{-4}$: la cota es válida pero holgada.)
+  \item \emph{$T(X) \subset X$}: si $\varphi \in X$, $(t,\varphi(t)) \in R$ para $t \in \delta$, así que $T[\varphi]$ está bien definida y es continua, y como en (a), $\abs{T[\varphi](x) - y_0} \le M\abs{x - x_0} \le Mh \le b$.
+
+  \emph{Contracción}: para $\varphi, \psi \in X$ y $x \in \delta$,
+  \[
+  \abs{T[\varphi](x) - T[\psi](x)} \le \left\lvert\int_{x_0}^{x}L\abs{\varphi(t) - \psi(t)}\dd t\right\rvert \le L\abs{x - x_0}\,\norm{\varphi - \psi}_\infty \le Lh\,\norm{\varphi - \psi}_\infty ,
+  \]
+  y tomando supremo en $x$ se obtiene $\norm{T[\varphi] - T[\psi]}_\infty \le Lh\norm{\varphi - \psi}_\infty$.
+
+  \emph{Unicidad}: si $y$ y $z$ resuelven el PVI en $\delta$ con gráficas en $R$, están en $X$ y, por la ecuación integral, $T[y] = y$ y $T[z] = z$. Entonces $\norm{y - z}_\infty \le Lh\,\norm{y - z}_\infty$, es decir $(1 - Lh)\norm{y - z}_\infty \le 0$; con $Lh < 1$ esto obliga a $\norm{y - z}_\infty = 0$: $y = z$. (Con el teorema de punto fijo de Banach en el espacio completo $X$, la contracción también da la existencia, y las iterantes son justamente $y_{n+1} = T[y_n]$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.08}
+En los tres casos $f$ y $\pd{f}{y}$ son continuas en $\R^{2}$, así que cada PVI tiene solución única en su intervalo maximal; basta encontrar una solución explícita y ver que no se puede extender.
+\begin{enumerate}
+  \item Si $y_0 = 0$, $y \equiv 0$ es solución en $\R$ y, por unicidad, es la solución: intervalo maximal $\R$.
+
+  Si $y_0 \ne 0$: la solución no se anula nunca (si $y(x_1) = 0$, por unicidad sería $y \equiv 0$, contra $y(0) \ne 0$), así que se puede separar: $(-1/y)' = y'/y^{2} = 1$, $-\frac{1}{y} = x - \frac{1}{y_0}$ y
+  \[
+  y(x) = \frac{y_0}{1 - y_0x}.
+  \]
+  \begin{itemize}
+    \item $y_0 > 0$: el denominador es positivo para $x < 1/y_0$. Intervalo maximal $\boxed{(-\infty, 1/y_0)}$; $y \to +\infty$ cuando $x \to (1/y_0)^{-}$ (explosión) y $y \to 0^{+}$ cuando $x \to -\infty$.
+    \item $y_0 < 0$: $1 - y_0x > 0$ si y solo si $x > 1/y_0$ (se divide entre $y_0 < 0$). Intervalo maximal $\boxed{(1/y_0, \infty)}$; $y \to -\infty$ cuando $x \to (1/y_0)^{+}$ y $y \to 0^{-}$ cuando $x \to \infty$.
+  \end{itemize}
+  \item La solución no se anula (por unicidad, pues $y \equiv 0$ es solución y $y(0) = \frac14$). Separando, $(-1/y)' = 2x$, $-\frac1y = x^{2} + c$, y $y(0) = \frac14$ da $c = -4$:
+  \[
+  \boxed{y(x) = \frac{1}{4 - x^{2}}, \qquad -2 < x < 2,}
+  \]
+  con $y \to +\infty$ en ambos extremos. Comprobación: $y' = \frac{2x}{(4 - x^{2})^{2}} = 2xy^{2}$.
+  \item Otra vez $y \ne 0$ y $y' = y^{3} > 0$ si $y>0$. Separando, $\left(-\frac{1}{2y^{2}}\right)' = 1$, $-\frac{1}{2y^{2}} = x - \frac12$, o sea $y^{2} = \frac{1}{1 - 2x}$. Como $y(0) = 1 > 0$ y $y$ no cambia de signo, tomamos la raíz positiva:
+  \[
+  \boxed{y(x) = \frac{1}{\sqrt{1 - 2x}}, \qquad -\infty < x < \tfrac12,}
+  \]
+  con $y \to +\infty$ cuando $x \to \frac12^{-}$ y $y \to 0^{+}$ cuando $x \to -\infty$. Comprobación: $y' = (1 - 2x)^{-3/2} = y^{3}$.
+  \item La suavidad de $f$ da condiciones de Lipschitz en cada rectángulo acotado, es decir, existencia y unicidad \emph{local}; no da una constante de Lipschitz en toda una banda $[a,b]\times\R$ (aquí $\pd{f}{y}$ no es acotada en $y$), que es lo que exige la versión global. Por eso la solución puede crecer sin cota y escapar de todo rectángulo en un tiempo finito. En (a) el instante de explosión es $1/y_0$: cuanto más grande el dato inicial, \emph{antes} explota. El intervalo maximal depende del dato inicial, no solo de la ecuación.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.09}
+\begin{enumerate}
+  \item En cada uno de los tres tramos abiertos la función es derivable y cumple la ecuación: para $x > c_2$, $y' = 3(x - c_2)^{2}$ y $3y^{2/3} = 3\big(\sqrt[3]{(x - c_2)^{3}}\big)^{2} = 3(x - c_2)^{2}$; igual para $x < c_1$ (el cubo de un negativo tiene raíz cúbica negativa, y al cuadrado da $(x - c_1)^{2}$); y en $(c_1,c_2)$, $y' = 0 = 3\cdot 0$. En los puntos de pegado, por ejemplo en $c_2$:
+  \[
+  \lim_{x\to c_2^{+}}\frac{(x - c_2)^{3} - 0}{x - c_2} = 0 = \lim_{x\to c_2^{-}}\frac{0 - 0}{x - c_2},
+  \]
+  así que $y'(c_2) = 0 = 3y(c_2)^{2/3}$; igual en $c_1$. (Si $c_1 = c_2 = 0$, el mismo cálculo en $0$ muestra que $y = x^{3}$ es solución.) Como $c_1 \le 0 \le c_2$, $y(0) = 0$. Pares $(c_1,c_2)$ distintos dan funciones distintas, así que hay \textbf{infinitas} soluciones (un ``pincel de Peano''); además $y \equiv 0$ también es solución.
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[width=6.5cm,height=4.5cm,axis lines=middle,xmin=-2.3,xmax=2.3,ymin=-2.2,ymax=2.2,
+    xtick={-1,1},ytick=\empty,xlabel={$x$},ylabel={$y$},samples=60,no markers,thick]
+  \addplot[NavyBlue,domain=0:1.3] {x^3};
+  \addplot[NavyBlue,domain=0.8:2.1] {(x-0.8)^3};
+  \addplot[NavyBlue,domain=-1.3:0] {x^3};
+  \addplot[NavyBlue,domain=-2.1:-0.8] {(x+0.8)^3};
+  \addplot[ForestGreen!70!black,domain=-2.2:2.2] {0};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \item Sea $(x_0,0)$ interior a un rectángulo $[x_0 - a, x_0 + a]\times[-\beta_1,\beta_2]$ con $\beta_1, \beta_2 > 0$. Si hubiera $L$, con $y_1 = s \in (0,\beta_2]$ y $y_2 = 0$:
+  \[
+  3s^{2/3} \le L\,s \iff 3 \le L\,s^{1/3},
+  \]
+  falso para $0 < s < 27/L^{3}$. En cambio, si $0 < y_1 < y_2$, en $[x_0 - a,x_0 + a]\times[y_1,y_2]$ (convexo en $y$) se tiene $\pd{f}{y} = 2y^{-1/3}$ y $0 < 2y^{-1/3} \le 2y_1^{-1/3}$, así que $f$ es lipschitziana con $L = 2y_1^{-1/3}$. En particular, en todo punto $(x_0,y_0)$ con $y_0 \ne 0$ (el caso negativo es simétrico) hay existencia y unicidad local.
+  \item \emph{Existencia}: $z(x) = (x + 1)^{3}$ cumple $z' = 3(x+1)^{2} = 3z^{2/3}$ y $z(0) = 1$.
+
+  \emph{Unicidad en $(-1,\infty)$}: sea $y$ otra solución en $(-1,\infty)$ con $y(0) = 1$, y sea $E = \{x \in (-1,\infty) : y(x) = z(x)\}$. $E$ es no vacío ($0 \in E$) y cerrado en $(-1,\infty)$ (por continuidad de $y - z$). $E$ es abierto: si $x_1 \in E$, $z(x_1) = (x_1 + 1)^{3} > 0$; por continuidad existe $h > 0$ tal que las gráficas de $y$ y $z$ en $[x_1 - h, x_1 + h]$ quedan en un rectángulo $[x_1 - h,x_1 + h]\times[y_1,y_2]$ con $0 < y_1 < y_2$, donde $f$ es lipschitziana por (b); el ejercicio ED04.05(c) da $y = z$ en $[x_1 - h, x_1 + h]$. Como $(-1,\infty)$ es conexo, $E = (-1,\infty)$.
+
+  \emph{Infinitas en $\R$}: para cada $c \le -1$,
+  \[
+  y_c(x) = \begin{cases}(x - c)^{3}, & x < c,\\ 0, & c \le x \le -1,\\ (x + 1)^{3}, & x > -1,\end{cases}
+  \]
+  es solución en $\R$ (mismo pegado que en (a)) con $y_c(0) = 1$, y $c \ne c'$ da soluciones distintas. La unicidad se pierde exactamente cuando la solución toca $y = 0$, donde $f$ deja de ser lipschitziana.
+  \item Sea $y$ solución en $\R$ con $y(0) = 0$. Como $y' = \sqrt{\abs{y}} \ge 0$, $y$ es no decreciente. El conjunto $Z = \{x : y(x) = 0\}$ contiene a $0$, es cerrado y es un intervalo (si $y(p) = y(q) = 0$ con $p < q$, la monotonía da $y = 0$ en $[p,q]$). Sean $a = \inf Z \in [-\infty,0]$ y $b = \sup Z \in [0,\infty]$; entonces $y = 0$ en $[a,b]$ (en $\R \cap [a,b]$), $y > 0$ para $x > b$ y $y < 0$ para $x < a$.
+
+  Si $b < \infty$: en $(b,\infty)$, $y > 0$ y $\left(2\sqrt{y}\right)' = \frac{y'}{\sqrt{y}} = 1$, así que $2\sqrt{y(x)} = x + k$. Haciendo $x \to b^{+}$ y usando $y(b) = 0$ y la continuidad, $k = -b$. Entonces $y(x) = \frac{(x - b)^{2}}{4}$ para $x > b$.
+
+  Si $a > -\infty$: en $(-\infty,a)$, $y < 0$ y $\left(-2\sqrt{-y}\right)' = \frac{y'}{\sqrt{-y}} = 1$, así que $-2\sqrt{-y(x)} = x + k$; con $x \to a^{-}$, $k = -a$, y $y(x) = -\frac{(x - a)^{2}}{4}$ para $x < a$.
+
+  Recíprocamente, estas funciones son derivables (en $a$ y $b$ las derivadas laterales valen $0$, como en (a)) y cumplen la ecuación: para $x > b$, $y' = \frac{x - b}{2} = \sqrt{\frac{(x-b)^{2}}{4}}$ porque $x - b > 0$; análogamente para $x < a$. Conclusión: las soluciones en $\R$ son exactamente
+  \[
+  \boxed{y(x) = \begin{cases} -\dfrac{(x - a)^{2}}{4}, & x < a,\\[4pt] 0, & a \le x \le b,\\[2pt] \dfrac{(x - b)^{2}}{4}, & x > b,\end{cases} \qquad -\infty \le a \le 0 \le b \le \infty,}
+  \]
+  donde $a = -\infty$ (o $b = \infty$) significa que el tramo correspondiente no aparece. $\sqrt{\abs{y}}$ es continua pero no lipschitziana en $y = 0$ (ejercicio ED04.01(d)).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.10}
+\begin{enumerate}
+  \item \textbf{Falso.} $f(x,y) = \frac32\sqrt[3]{y}$ es continua en $\R^{2}$. Con $y(0) = 0$, $y_1 \equiv 0$ es solución y también
+  \[
+  y_2(x) = \begin{cases} x^{3/2}, & x \ge 0,\\ 0, & x < 0.\end{cases}
+  \]
+  Para $x > 0$: $y_2' = \frac32x^{1/2} = \frac32\sqrt[3]{x^{3/2}}$. En $x = 0$: $\lim_{x\to 0^{+}}x^{3/2}/x = 0$ y la derivada por la izquierda es $0$, así que $y_2'(0) = 0 = f(0,0)$. Son dos soluciones distintas en $\R$ (y en todo intervalo que contiene a $0$ y a algún $x > 0$). Continuidad garantiza existencia (Peano), no unicidad.
+  \item \textbf{Falso.} $f(x,y) = \abs{y}$ es lipschitziana en $[a,b]\times\R$ con $L = 1$ (desigualdad del triángulo, ejercicio ED04.01(b)), pero $\pd{f}{y}(x,0)$ no existe: los cocientes $\abs{h}/h$ valen $1$ y $-1$ según el signo de $h$.
+  \item \textbf{Falso.} $f(x,y) = e^{y}$ y $\pd{f}{y} = e^{y}$ son continuas en $\R^{2}$. El PVI $y' = e^{y}$, $y(0) = 0$ se separa: $(-e^{-y})' = e^{-y}y' = 1$, $-e^{-y} = x - 1$, así que
+  \[
+  y(x) = -\ln(1 - x), \qquad x < 1,
+  \]
+  y $y \to +\infty$ cuando $x \to 1^{-}$: el intervalo maximal es $(-\infty,1) \ne \R$. Comprobación: $y' = \frac{1}{1-x} = e^{-\ln(1-x)} = e^{y}$.
+  \item \textbf{Verdadero.} Primero: si $y_1(p) = y_2(p)$ para algún $p \in I$, entonces $y_1 = y_2$ en $I$. En efecto, $E = \{x \in I : y_1(x) = y_2(x)\}$ es no vacío y cerrado en $I$; es abierto en $I$ porque alrededor de cada punto de $E$ hay un rectángulo donde $f$ es lipschitziana ($\pd{f}{y}$ continua, luego acotada en el rectángulo compacto), y la unicidad local (ejercicio ED04.05(c)) da la coincidencia en un entorno. Como $I$ es conexo, $E = I$.
+
+  Ahora, si $y_1(x_1) < y_2(x_1)$ y existiera $x_2 \in I$ con $y_1(x_2) \ge y_2(x_2)$, la función continua $y_2 - y_1$ sería $> 0$ en $x_1$ y $\le 0$ en $x_2$, y por el teorema del valor intermedio se anularía en algún $p$ entre ellos. Por lo anterior $y_1 = y_2$ en $I$, contra $y_1(x_1) < y_2(x_1)$. Luego $y_1 < y_2$ en todo $I$.
+  \item \textbf{Verdadero.} Sea $\abs{f} \le K$ en $\R^{2}$ y $y$ la solución maximal en $(\alpha,\omega)$ con $y(x_0) = y_0$. Si $\omega < \infty$, para $x_0 \le x < \omega$,
+  \[
+  \abs{y(x) - y_0} = \left\lvert\int_{x_0}^{x}f(t,y(t))\dd t\right\rvert \le K(x - x_0) \le K(\omega - x_0),
+  \]
+  así que $y$ es acotada en $[x_0,\omega)$, lo que contradice el criterio de explosión ($\abs{y} \to \infty$ cuando $x \to \omega^{-}$). Luego $\omega = \infty$; igual $\alpha = -\infty$. (Es el caso $B = 0$ del ejercicio ED04.11(a).)
+  \item \textbf{Falso.} $f(y) = (y - 1)^{2}$ y $\pd{f}{y} = 2(y - 1)$ son continuas, y $y \equiv 1$ es solución. Si la solución $y$ con $y(0) = 0$ valiera $1$ en algún $x_2 > 0$, coincidiría con la solución constante en un punto y, por el inciso (d), sería idénticamente $1$, contra $y(0) = 0$. Explícitamente, $y(x) = \frac{x}{1 + x} = 1 - \frac{1}{1 + x}$ en $(-1,\infty)$: $y' = \frac{1}{(1+x)^{2}} = (y - 1)^{2}$, $y(0) = 0$, y $y(x) < 1$ para todo $x > -1$; solo se acerca a $1$ cuando $x \to \infty$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED04.11}
+\begin{enumerate}
+  \item \emph{Idea:} la cota lineal convierte la ecuación integral en una desigualdad de Gronwall; una solución que no puede crecer más que una exponencial no puede explotar en tiempo finito.
+
+  Para $x_0 \le x < \omega$, por la ecuación integral y la hipótesis,
+  \[
+  \abs{y(x)} \le \abs{y_0} + \int_{x_0}^{x}\abs{f(t,y(t))}\dd t \le \abs{y_0} + A(x - x_0) + B\int_{x_0}^{x}\abs{y(t)}\dd t .
+  \]
+  Fija $x_1 \in [x_0,\omega)$. Para $x \in [x_0,x_1]$, $A(x - x_0) \le A(x_1 - x_0)$, así que $u = \abs{y}$ (continua, $\ge 0$) cumple $u(x) \le \alpha + B\int_{x_0}^{x}u$ con $\alpha = \abs{y_0} + A(x_1 - x_0)$. Gronwall en $[x_0,x_1]$, evaluado en $x_1$:
+  \[
+  \abs{y(x_1)} \le \big(\abs{y_0} + A(x_1 - x_0)\big)e^{B(x_1 - x_0)} .
+  \]
+  Como $x_1$ es arbitrario, es la cota pedida. Si fuera $\omega < \infty$, para $x \in [x_0,\omega)$ se tendría $\abs{y(x)} \le \big(\abs{y_0} + A(\omega - x_0)\big)e^{B(\omega - x_0)}$, una constante, lo que contradice $\abs{y(x)} \to \infty$ cuando $x \to \omega^{-}$. Por tanto $\boxed{\omega = \infty}$.
+
+  Para $\alpha$: $w(s) = y(-s)$ resuelve $w'(s) = -f(-s,w(s)) =: \tilde f(s,w)$, con $\tilde f$ y $\pd{\tilde f}{w}$ continuas y $\abs{\tilde f(s,w)} \le A + B\abs{w}$. Su intervalo maximal es $(-\omega,-\alpha)$, y lo anterior da $-\alpha = \infty$, es decir $\alpha = -\infty$. Así, la solución está definida en todo $\R$.
+  \item $f(x,y) = y\cos(xy) + \sin x$ y $\pd{f}{y} = \cos(xy) - xy\sin(xy)$ son continuas en $\R^{2}$, y
+  \[
+  \abs{f(x,y)} \le \abs{y}\,\abs{\cos(xy)} + \abs{\sin x} \le 1 + \abs{y},
+  \]
+  que es la hipótesis de (a) con $A = B = 1$. Toda solución maximal está definida en $\R$. (Nota que $f$ \emph{no} es lipschitziana en ninguna banda $[a,b]\times\R$ con $b > a$, porque $\pd{f}{y}$ no es acotada en $y$ si $x \ne 0$; la versión global de Picard--Lindelöf no se aplica, pero no hay explosión.)
+  \item \emph{Cota superior $\omega \le 1$.} Para $0 \le x < \omega$, $y' = x^{2} + y^{2} \ge 0$, así que $y$ es no decreciente y $y(x) \ge y(0) = 1 > 0$. Entonces
+  \[
+  \left(\frac{1}{y}\right)' = -\frac{y'}{y^{2}} = -\frac{x^{2} + y^{2}}{y^{2}} \le -1 ,
+  \]
+  e integrando de $0$ a $x$: $\frac{1}{y(x)} \le 1 - x$. Si fuera $\omega > 1$, en $x = 1$ tendríamos $0 < \frac{1}{y(1)} \le 0$, absurdo. Luego $\boxed{\omega \le 1}$. (Es comparar con $z' = z^{2}$, $z(0) = 1$, cuya solución $\frac{1}{1-x}$ explota en $1$: $y \ge z$ mientras ambas existan.)
+
+  \emph{Cota inferior $\omega \ge \frac{\pi}{4}$.} Para $0 \le x < \omega$ (ya sabemos $\omega \le 1$, así que $x^{2} \le 1$):
+  \[
+  (\arctan y)' = \frac{x^{2} + y^{2}}{1 + y^{2}} \le \frac{1 + y^{2}}{1 + y^{2}} = 1 ,
+  \]
+  así que $\arctan y(x) \le \arctan 1 + x = \frac{\pi}{4} + x$. Supón $\omega < \frac{\pi}{4}$. Entonces para $x \in [0,\omega)$, $\arctan y(x) \le \frac{\pi}{4} + \omega < \frac{\pi}{2}$, luego $1 \le y(x) \le \tan\big(\frac{\pi}{4} + \omega\big)$: $y$ es acotada en $[0,\omega)$, contra el criterio de explosión. Por tanto
+  \[
+  \boxed{\frac{\pi}{4} \le \omega \le 1.}
+  \]
+  (Es comparar con $z' = 1 + z^{2}$, $z(0) = 1$, cuya solución $\tan(x + \frac{\pi}{4})$ explota en $\frac{\pi}{4}$. Numéricamente $\omega \approx 0.97$.)
+  \item Si existieran $A, B$ con $x^{2} + y^{2} \le A + B\abs{y}$ en $\R^{2}$, con $x = 0$ y $y = n$ se tendría $n^{2} \le A + Bn$ para todo $n \in \N$, imposible porque $n^{2} - Bn - A \to \infty$. El crecimiento cuadrático en $y$ es justamente lo que permite la explosión, y el inciso (c) muestra que en efecto ocurre.
+\end{enumerate}
+\end{solucion}

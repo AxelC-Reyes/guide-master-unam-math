@@ -1,0 +1,428 @@
+% Mis respuestas: AL09 --- Operadores normales, autoadjuntos y unitarios; teorema espectral y formas cuadráticas
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/AL09_rev20260915.tex
+% 3. Para revisión:   revisa respuestas/AL09_rev20260915.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: AL09 --- Operadores normales, autoadjuntos y unitarios; teorema espectral y formas cuadráticas}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Operadores normales y autoadjuntos}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.01}{1}
+Considera $\C^2$ con el producto interior estándar y las matrices
+\[
+A=\begin{pmatrix}1&i\\ i&1\end{pmatrix},\quad
+B=\begin{pmatrix}1&1\\ 0&1\end{pmatrix},\quad
+C=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix},\quad
+D=\frac15\begin{pmatrix}3&4i\\ 4i&3\end{pmatrix}.
+\]
+Para cada una, determina si es normal, si es autoadjunta y si es unitaria. Para las que sean normales, calcula sus eigenvalores.
+\end{ejercicio}
+\begin{respuesta}{AL09.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.02}{1}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$ ($\F=\R$ o $\C$) y $T\in\Lin(V)$ un operador normal. Demuestra:
+\begin{enumerate}
+  \item $\norm{T(x)}=\norm{T^*(x)}$ para toda $x\in V$.
+  \item $T-c\,\id$ es normal para todo $c\in\F$.
+  \item Si $T(x)=\lambda x$, entonces $T^*(x)=\overline{\lambda}\,x$. En particular, $T$ y $T^*$ tienen los mismos eigenvectores.
+  \item $\Nuc(T)=\Nuc(T^*)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.03}{2}
+Sea $V$ un espacio con producto interior de dimensión finita sobre $\F$.
+\begin{enumerate}
+  \item Sea $T$ normal y sean $x_1,x_2$ eigenvectores de $T$ con eigenvalores $\lambda_1\neq\lambda_2$. Demuestra que $\ip{x_1}{x_2}=0$.
+  \item Demuestra que todo eigenvalor de un operador autoadjunto es real.
+  \item Sea $A\in\Mat[\R]{n}{n}$ simétrica. Demuestra que el polinomio característico de $A$ se descompone en factores lineales sobre $\R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.04}{2}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\C$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Demuestra que si $\ip{T(x)}{x}=0$ para toda $x\in V$, entonces $T=T_0$.
+  \item Demuestra que $T$ es autoadjunto si y solo si $\ip{T(x)}{x}\in\R$ para toda $x\in V$.
+  \item Demuestra que $T$ es normal si y solo si $\norm{T(x)}=\norm{T^*(x)}$ para toda $x\in V$.
+  \item Muestra que el inciso (a) es falso sobre $\R$: da $T\neq T_0$ en $\R^2$ (producto punto) con $\ip{T(x)}{x}=0$ para toda $x$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.05}{3}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$, $T\in\Lin(V)$ normal y $W$ un subespacio $T$-invariante. Demuestra que $W^\perp$ también es $T$-invariante, que $W$ es $T^*$-invariante y que $T_W$ es normal.
+
+\emph{Sugerencia:} toma una base ortonormal de $W$, extiéndela a una de $V$, escribe $[T]$ en bloques y compara las trazas de los bloques superiores izquierdos de $AA^*$ y $A^*A$.
+\end{ejercicio}
+\begin{respuesta}{AL09.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Lema de Schur y teorema espectral}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.06}{1}
+Falso o verdadero. Justifica con una demostración o un contraejemplo explícito.
+\begin{enumerate}
+  \item Si $V$ es un espacio real con producto interior de dimensión finita y $T\in\Lin(V)$ es normal, entonces $V$ tiene una base ortonormal de eigenvectores de $T$.
+  \item Si $A\in\Mat[\R]{n}{n}$ y $\R^n$ (con el producto punto) tiene una base ortonormal formada por eigenvectores de $A$, entonces $A$ es simétrica.
+  \item Toda $A\in\Mat[\R]{n}{n}$ diagonalizable sobre $\R$ es simétrica.
+  \item Si $V$ es un espacio complejo con producto interior de dimensión finita, $T\in\Lin(V)$ es normal y $T^k=T_0$ para algún $k\ge1$, entonces $T=T_0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.07}{2}
+\textbf{Lema de Schur.} Sean $V$ un espacio con producto interior de dimensión finita $n$ sobre $\F$ y $T\in\Lin(V)$ tal que su polinomio característico se descompone sobre $\F$.
+\begin{enumerate}
+  \item Demuestra que existe una base ortonormal $\beta$ de $V$ tal que $[T]_\beta$ es triangular superior. \emph{Sugerencia:} inducción sobre $n$; toma un eigenvector unitario $z$ de $T^*$ y $W=\{z\}^\perp$.
+  \item Deduce que para toda $A\in\Mat[\C]{n}{n}$ existe una matriz unitaria $Q$ tal que $Q^*AQ$ es triangular superior.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.08}{2}
+\textbf{Teorema espectral, caso complejo.}
+\begin{enumerate}
+  \item Demuestra que si $A\in\Mat[\C]{n}{n}$ es triangular superior y $AA^*=A^*A$, entonces $A$ es diagonal.
+  \item Sean $V$ un espacio con producto interior de dimensión finita sobre $\C$ y $T\in\Lin(V)$. Demuestra que $T$ es normal si y solo si existe una base ortonormal de $V$ formada por eigenvectores de $T$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.09}{2}
+\textbf{Teorema espectral, caso real.} Sean $V$ un espacio con producto interior de dimensión finita sobre $\R$ y $T\in\Lin(V)$. Demuestra que $T$ es autoadjunto si y solo si existe una base ortonormal de $V$ formada por eigenvectores de $T$. Puedes usar los ejercicios AL09.03 y AL09.07.
+\end{ejercicio}
+\begin{respuesta}{AL09.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Diagonalización ortogonal y unitaria}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.10}{1}
+\begin{enumerate}
+  \item Para $A=\begin{pmatrix}2&2\\ 2&-1\end{pmatrix}$ encuentra una matriz ortogonal $Q$ y una diagonal $D$ tales que $Q\transp AQ=D$.
+  \item Para $B=\begin{pmatrix}2&1+i\\ 1-i&3\end{pmatrix}$ encuentra una matriz unitaria $Q$ y una diagonal $D$ tales que $Q^*BQ=D$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.11}{2}
+Sea $A=\begin{pmatrix}3&-2&4\\ -2&6&2\\ 4&2&3\end{pmatrix}$.
+\begin{enumerate}
+  \item Encuentra una matriz ortogonal $Q$ y una diagonal $D$ tales que $Q\transp AQ=D$.
+  \item Escribe la descomposición espectral $A=\lambda_1P_1+\lambda_2P_2$, donde $P_i$ es la matriz de la proyección ortogonal sobre el eigenespacio $E_{\lambda_i}$, con $P_1,P_2$ explícitas.
+  \item Da una fórmula para $A^m$ ($m\ge1$) y calcula $A^{-1}$ usando la descomposición del inciso anterior.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.12}{2}
+Sean $C=\begin{pmatrix}0&0&1\\ 1&0&0\\ 0&1&0\end{pmatrix}$ y $\omega=e^{2\pi i/3}$.
+\begin{enumerate}
+  \item Demuestra que $C$ es ortogonal, luego normal, y que no existe $Q\in\Mat[\R]{3}{3}$ ortogonal con $Q\transp CQ$ diagonal.
+  \item Encuentra una matriz unitaria $Q\in\Mat[\C]{3}{3}$ tal que $Q^*CQ$ sea diagonal.
+  \item Sean $a,b,c\in\R$ y $M=a\id+bC+cC^2$. Escribe $M$ explícitamente, demuestra que $M$ es normal y calcula sus eigenvalores.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Operadores unitarios y ortogonales}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.13}{1}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$ y $T\in\Lin(V)$ con $TT^*=T^*T=\id$.
+\begin{enumerate}
+  \item Demuestra que todo eigenvalor $\lambda$ de $T$ cumple $\abs{\lambda}=1$.
+  \item Demuestra que $\abs{\det T}=1$.
+  \item Demuestra que si $A\in\Mat[\C]{n}{n}$ es unitaria y triangular superior, entonces $A$ es diagonal y $\abs{A_{ii}}=1$ para toda $i$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.13}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.14}{2}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$ y $T\in\Lin(V)$. Demuestra que son equivalentes:
+\begin{enumerate}
+  \item[(i)] $TT^*=T^*T=\id$.
+  \item[(ii)] $\ip{T(x)}{T(y)}=\ip{x}{y}$ para todas $x,y\in V$.
+  \item[(iii)] Si $\beta$ es una base ortonormal de $V$, entonces $T(\beta)$ es una base ortonormal de $V$.
+  \item[(iv)] Existe una base ortonormal $\beta$ de $V$ tal que $T(\beta)$ es una base ortonormal de $V$.
+  \item[(v)] $\norm{T(x)}=\norm{x}$ para toda $x\in V$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.14}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.15}{2}
+\begin{enumerate}
+  \item Sea $A\in\Mat[\R]{3}{3}$ ortogonal con $\det A=1$. Demuestra que $1$ es eigenvalor de $A$.
+  \item Con $A$ como en (a), sea $u$ un eigenvector unitario de eigenvalor $1$. Demuestra que existen $\theta\in[0,2\pi)$ y una base ortonormal $\beta$ de $\R^3$ que empieza con $u$ tales que
+  $[L_A]_\beta=\begin{pmatrix}1&0&0\\ 0&\cos\theta&-\sin\theta\\ 0&\sin\theta&\cos\theta\end{pmatrix}$. Deduce que $\tr A=1+2\cos\theta$.
+  \item Sea $A=\dfrac13\begin{pmatrix}2&-1&2\\ 2&2&-1\\ -1&2&2\end{pmatrix}$. Verifica que $A$ es ortogonal con $\det A=1$, encuentra su eje de rotación y el ángulo de rotación $\theta\in[0,\pi]$ (el coseno de $\theta$ basta para identificarlo).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.15}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.16}{3}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\R$ y $f\colon V\to V$ una \emph{función} (no se supone lineal) tal que $f(0)=0$ y $\norm{f(x)-f(y)}=\norm{x-y}$ para todas $x,y\in V$. Demuestra que $f$ es lineal y que es un operador ortogonal.
+\end{ejercicio}
+\begin{respuesta}{AL09.16}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Proyecciones ortogonales y descomposición espectral}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.17}{1}
+En $\R^3$ con el producto punto sea $W=\gen\{(1,1,0),(1,0,1)\}$.
+\begin{enumerate}
+  \item Encuentra la matriz $P$, respecto a la base canónica, de la proyección ortogonal $T$ sobre $W$.
+  \item Verifica que $P^2=P=P\transp$.
+  \item Para $v=(1,2,3)$ calcula $T(v)$ y la distancia de $v$ a $W$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.17}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.18}{2}
+Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$ y $T\in\Lin(V)$ con $T^2=T$. Decimos que $T$ es una \emph{proyección ortogonal} si además $\Nuc(T)=\Img(T)^\perp$.
+\begin{enumerate}
+  \item Demuestra que $V=\Img(T)\oplus\Nuc(T)$ y que $T(y)=y$ para toda $y\in\Img(T)$.
+  \item Demuestra que $T$ es una proyección ortogonal si y solo si $T=T^*$.
+  \item Demuestra que si $T$ es proyección ortogonal, entonces $\norm{T(x)}\le\norm{x}$ para toda $x$.
+  \item Recíprocamente, demuestra que si $\norm{T(x)}\le\norm{x}$ para toda $x\in V$, entonces $T$ es proyección ortogonal.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.18}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.19}{3}
+\textbf{Descomposición espectral.} Sean $V$ un espacio con producto interior de dimensión finita sobre $\F$ y $T\in\Lin(V)$ normal si $\F=\C$, o autoadjunto si $\F=\R$. Sean $\lambda_1,\dots,\lambda_k$ los eigenvalores distintos de $T$, $W_i=E_{\lambda_i}$ y $T_i$ la proyección ortogonal sobre $W_i$. Demuestra:
+\begin{enumerate}
+  \item $V=W_1\oplus\cdots\oplus W_k$ y $W_i^\perp=\bigoplus_{j\neq i}W_j$.
+  \item $T_iT_j=\delta_{ij}T_i$, \ $\id=T_1+\cdots+T_k$ \ y \ $T=\lambda_1T_1+\cdots+\lambda_kT_k$.
+  \item $g(T)=\sum_{i=1}^k g(\lambda_i)T_i$ para todo polinomio $g$, y cada $T_i$ es un polinomio en $T$.
+  \item $T^*=\sum_{i=1}^k\overline{\lambda_i}\,T_i$ y existe un polinomio $h$ con $T^*=h(T)$. Deduce que todo subespacio $T$-invariante es $T^*$-invariante.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.19}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Operadores positivos y raíz cuadrada}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.20}{1}
+Sea $V$ un espacio con producto interior de dimensión finita sobre $\F$. Un operador autoadjunto $T$ es \emph{positivo definido} si $\ip{T(x)}{x}>0$ para toda $x\neq0$, y \emph{positivo semidefinido} si $\ip{T(x)}{x}\ge0$ para toda $x$. Una matriz $A\in\Mat{n}{n}$ es positiva (semi)definida si $L_A$ lo es respecto al producto interior estándar de $\F^n$.
+\begin{enumerate}
+  \item Demuestra que un operador autoadjunto $T$ es positivo definido si y solo si todos sus eigenvalores son positivos, y positivo semidefinido si y solo si todos son $\ge0$.
+  \item Sea $B\in\Mat{m}{n}$. Demuestra que $B^*B$ es positiva semidefinida, y que es positiva definida si y solo si $\rango(B)=n$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.20}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.21}{2}
+\begin{enumerate}
+  \item Sea $T$ un operador positivo semidefinido en un espacio con producto interior de dimensión finita. Demuestra que existe un operador positivo semidefinido $S$ con $S^2=T$.
+  \item Calcula la raíz cuadrada positiva semidefinida de $A=\begin{pmatrix}2&1&1\\ 1&2&1\\ 1&1&2\end{pmatrix}$ y comprueba que su cuadrado es $A$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.21}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.22}{3}
+\begin{enumerate}
+  \item \textbf{Unicidad de la raíz.} Sea $T$ positivo semidefinido en un espacio con producto interior de dimensión finita. Demuestra que si $S_1,S_2$ son positivos semidefinidos y $S_1^2=S_2^2=T$, entonces $S_1=S_2$.
+  \item \textbf{Descomposición polar.} Demuestra que toda $A\in\Mat[\C]{n}{n}$ invertible se escribe de manera única como $A=UP$ con $U$ unitaria y $P$ positiva definida.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.22}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Formas bilineales y cuadráticas}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.23}{1}
+Sea $V$ un espacio vectorial de dimensión finita sobre $\F$ y $H\colon V\times V\to\F$ una forma bilineal. Para una base ordenada $\beta=\{v_1,\dots,v_n\}$ define $\psi_\beta(H)\in\Mat{n}{n}$ por $\psi_\beta(H)_{ij}=H(v_i,v_j)$.
+\begin{enumerate}
+  \item Demuestra que $H(x,y)=\coord{x}{\beta}\transp\,\psi_\beta(H)\,\coord{y}{\beta}$ y que, si $\gamma$ es otra base ordenada y $Q$ es la matriz de cambio de coordenadas de $\gamma$ a $\beta$ (es decir, $\coord{x}{\beta}=Q\coord{x}{\gamma}$), entonces $\psi_\gamma(H)=Q\transp\psi_\beta(H)\,Q$.
+  \item En $\R^3$ sea $H(x,y)=x_1y_1+2x_1y_2+2x_2y_1-x_2y_3-x_3y_2+3x_3y_3$. Calcula $\psi_\varepsilon(H)$ para la base canónica $\varepsilon$ y $\psi_\gamma(H)$ para $\gamma=\{(1,0,0),(1,1,0),(1,1,1)\}$, de dos maneras: con la fórmula de (a) y directamente.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.23}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.24}{2}
+Sea $q(x,y,z)=x^2+y^2+z^2+4xy+4xz+4yz$ en $\R^3$.
+\begin{enumerate}
+  \item Encuentra la matriz simétrica $A$ tal que $q(v)=v\transp Av$.
+  \item Completando cuadrados, encuentra una matriz invertible $P$ tal que $P\transp AP$ sea diagonal.
+  \item Encuentra una matriz ortogonal $Q$ tal que $Q\transp AQ$ sea diagonal.
+  \item Compara los signos de las diagonales obtenidas en (b) y (c). ¿Cuál es el rango y la signatura de $q$? ¿Es $q$ positiva definida, negativa definida o indefinida? Da vectores $v,w$ con $q(v)<0<q(w)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.24}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.25}{2}
+\textbf{Ley de inercia de Sylvester.} Sean $V$ un espacio vectorial real de dimensión $n$ y $H$ una forma bilineal simétrica en $V$. Supón que $\beta$ y $\gamma$ son bases ordenadas de $V$ tales que $\psi_\beta(H)$ y $\psi_\gamma(H)$ son diagonales. Demuestra que ambas matrices tienen el mismo número de entradas positivas y el mismo número de entradas negativas.
+\end{ejercicio}
+\begin{respuesta}{AL09.25}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.26}{3}
+\textbf{Criterio de Sylvester.} Sea $A\in\Mat[\R]{n}{n}$ simétrica y, para $1\le k\le n$, sea $A_k$ la submatriz formada por los primeros $k$ renglones y las primeras $k$ columnas de $A$, y $\Delta_k=\det A_k$.
+\begin{enumerate}
+  \item Demuestra que $A$ es positiva definida ($x\transp Ax>0$ para toda $x\neq0$) si y solo si $\Delta_k>0$ para $k=1,\dots,n$.
+  \item Encuentra todos los $a\in\R$ para los que $q(x,y,z)=x^2+2y^2+z^2+2axy+2yz$ es positiva definida. Para $a=1$, da $v\neq0$ con $q(v)=0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.26}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Cónicas y cuádricas}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.27}{1}
+Considera la cónica $5x^2-4xy+8y^2=36$ en $\R^2$.
+\begin{enumerate}
+  \item Encuentra una matriz ortogonal $Q$ con $\det Q=1$ tal que el cambio de variables $\begin{pmatrix}x\\y\end{pmatrix}=Q\begin{pmatrix}x'\\y'\end{pmatrix}$ elimine el término $xy$, y escribe la ecuación en $x',y'$.
+  \item Identifica la cónica, sus semiejes y las direcciones de sus ejes en las coordenadas originales.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL09.27}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL09.28}{2}
+Para cada $a\in\R$ considera la cuádrica
+\[
+S_a:\quad x^2+y^2+z^2+2a(xy+yz+xz)=1 .
+\]
+Clasifica $S_a$ según el valor de $a$ (elipsoide, hiperboloide de una o de dos hojas, cilindro, par de planos, etc.) usando los eigenvalores de su matriz. Indica en cada caso degenerado la ecuación de la superficie.
+\end{ejercicio}
+\begin{respuesta}{AL09.28}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

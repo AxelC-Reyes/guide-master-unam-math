@@ -1,0 +1,156 @@
+\section*{Soluciones: AL07 --- Invariantes y polinomio mínimo}
+
+\begin{solucion}{AL07.01}
+Si $Uv=0$, $U(Tv)=T(Uv)=0$; si $v=Ux$, $Tv=U(Tx)$. Esto prueba (a). Todo polinomio en $T$ conmuta con $T$, dando (b). La linealidad conserva sumas, y pertenecer simultáneamente a dos invariantes se conserva al aplicar $T$, dando (c). En (d), $S(1,0)=(0,1)$ no pertenece a la recta indicada. Las únicas rectas invariantes son las eigenrectas $\gen(1,1)$ y $\gen(1,-1)$: de $(b,a)=\lambda(a,b)$ se obtiene $\lambda=\pm1$ para un vector no nulo. Junto con $\{0\},\R^2$ son todos los subespacios invariantes.
+\end{solucion}
+
+\begin{solucion}{AL07.02}
+Para $a=c$, $T(a,b,a)=(2a,a-b,2a)$ está en $W$. Los dos vectores de $\gamma$ son independientes y generan todos los $(a,b,a)$. Si $P$ tiene las columnas de $\beta$, calcular $P^{-1}AP$ da
+$\boxed{[T]_\beta=\begin{pmatrix}1&2&-3\\1&0&3\\0&0&3\end{pmatrix}}$.
+El bloque superior izquierdo es $[T_W]_\gamma$. Sus polinomios son $f_{T_W}=(t-2)(t+1)$ y $f_T=(t-2)(t+1)(3-t)$. Finalmente $(0,0,1)\in U$ pero su imagen $(0,3,3)\notin U$.
+\end{solucion}
+
+\begin{solucion}{AL07.03}
+Las primeras $k$ imágenes están en $W$, así que sus últimas $n-k$ coordenadas son cero; sus primeras coordenadas forman $B_1$. En la fórmula del determinante por permutaciones, cualquier término no nulo debe asignar las últimas filas a las últimas columnas: de otro modo aparece una entrada del bloque cero. Las permutaciones restantes se separan en dos, y la suma factoriza como $\det B_1\det B_3$. Aplícalo a $[T]_\beta-tI$. Si $v-v'\in W$, $Tv-Tv'\in W$, probando que $\overline T$ está bien definida; la linealidad pasa al cociente. Las clases de los últimos vectores generan $V/W$ y una combinación nula implicaría dependencia de $\beta$. Sus imágenes tienen coordenadas dadas por $B_3$, por lo cual éste es su matriz y se obtiene la factorización pedida.
+
+Para detallar el signo en (b), en todo término no nulo de la fórmula de Leibniz las filas $k+1,\ldots,n$ deben elegir columnas $k+1,\ldots,n$, porque el bloque inferior izquierdo es cero. Al ser una permutación, las primeras $k$ filas eligen entonces exactamente las primeras $k$ columnas. No hay inversiones entre los dos grupos, así el signo total es el producto de los signos de las dos permutaciones internas. Sumar independientemente sobre ellas produce $\det B_1\det B_3$. En el cociente de (c), cualquier relación entre las clases de los últimos vectores equivale a una combinación de éstos que pertenece a $W$; escribirla en la primera parte de la base fuerza todos los coeficientes a cero.
+\end{solucion}
+
+\begin{solucion}{AL07.04}
+En una recta generada por $v\ne0$, la invariancia equivale a $Tv=\lambda v$. Para la rotación dada, el polinomio es $t^2+1$, que no tiene raíces reales; no hay rectas reales invariantes. Sobre $\C$ las únicas rectas son $\gen(1,-i)$ y $\gen(1,i)$, correspondientes a $i,-i$, además de cero y todo el espacio. En dimensión real impar el polinomio característico tiene grado impar, luego una raíz real por el valor intermedio; su eigenvector genera la recta buscada.
+\end{solucion}
+
+\begin{solucion}{AL07.05}
+Derivar reduce el grado, probando (a). Elige $p\in W$ de grado máximo $k$. Los $k+1$ polinomios $p,p',\ldots,p^{(k)}$ pertenecen a $W$ y tienen grados distintos con coeficientes principales no nulos; comparando grados son independientes. Por tanto generan $P_k(\R)$, y $W=P_k(\R)$. Cualesquiera dos invariantes no nulos contienen $P_0$, de modo que su intersección no es cero. Como $D$ es nilpotente no nulo para $n\ge1$, si fuera diagonalizable su diagonal sería cero, contradicción.
+
+En (b), los derivados $p,p',\ldots,p^{(k)}$ están en $W$ y generan $P_k(\R)$, así que $P_k(\R)\subseteq W$. La elección de $k$ como grado máximo da la inclusión inversa. Junto con (a), los invariantes son exactamente $\{0\},P_0,\ldots,P_n$. Para deducir (c) directamente de la imposibilidad de la suma directa, si $D$ tuviera eigenbase $(v_0,\ldots,v_n)$, los espacios $W_1=\gen v_0$ y $W_2=\gen\{v_1,\ldots,v_n\}$ serían invariantes no nulos y $P_n=W_1\oplus W_2$, pues $n\ge1$. Esto contradice que ambos contengan las constantes.
+\end{solucion}
+
+\begin{solucion}{AL07.06}
+Aplicar $\prod_{i\ne j}(T-\lambda_iI)$ a $w$ produce $c_j\prod_{i\ne j}(\lambda_j-\lambda_i)v_j\in W$. El producto escalar no es cero y puede dividirse. Así $W$ es generado exactamente por los eigenvectores que aparecen con coeficiente no nulo en algún elemento suyo. Cada subconjunto produce un subespacio distinto por independencia de los $v_j$; hay $2^n$. Si $u,v$ son independientes en $E_\lambda$, las rectas $\gen(u+av)$, $a\in F$, son invariantes y distintas, proporcionando infinitas cuando $F$ es infinito.
+\end{solucion}
+
+\begin{solucion}{AL07.07}
+Las columnas $e_1,Ae_1,A^2e_1$ son
+$(1,0,0,0),(0,0,-1,0),(-1,-2,-2,0)$; son independientes y generan el hiperplano $d=0$.
+Se verifica $A^3e_1=2e_1-5Ae_1+4A^2e_1$, así que $f_{T_{Z(e_1)}}=-(t^3-4t^2+5t-2)=-(t-1)^2(t-2)$.
+Para $e_4$, las cuatro columnas son $(0,0,0,1),(0,0,1,-1),(1,2,1,1),(1,6,2,-1)$ y su determinante es no nulo. Además $A^4e_4=2e_4-3Ae_4-A^2e_4+3A^3e_4$, por lo que $\boxed{f_T=t^4-3t^3+t^2+3t-2=(t+1)(t-1)^2(t-2)}$. Finalmente $Ae_2=2e_2$, luego $Z(e_2)=\gen e_2$.
+\end{solucion}
+
+\begin{solucion}{AL07.08}
+Aplicar $T$ a cualquier combinación finita de iterados produce otra; todo invariante que contenga a $x$ debe contener cada iterado. La primera relación de dependencia expresa $T^jx$ con los $j$ anteriores. Aplicar $T$ repetidamente muestra que todos los posteriores también pertenecen a ese espacio, dando la base de (b). En esa base la matriz tiene unos en la subdiagonal, última columna $(-a_0,\ldots,-a_{k-1})\transp$ y ceros restantes. Al expandir $\det(tI-C)$ por la última columna, el término de $a_i$ es $a_it^i$ (los signos del cofactor y de la subdiagonal se cancelan), y el término de las diagonales es $t^k$. Esto da $f_{T_W}=(-1)^k(t^k+\sum_{i<k}a_it^i)$.
+
+La existencia de $j$ usa finitud: entre $x,Tx,\ldots,T^nx$ hay dependencia y $x\ne0$ inicia una lista independiente. En la primera dependencia, el coeficiente de $T^jx$ no puede ser cero, pues los anteriores son independientes; puede despejarse ese vector. Si $S=\gen\{x,\ldots,T^{j-1}x\}$, las imágenes de sus primeros $j-1$ generadores están en la lista y la del último es el vector ya despejado. Así $T(S)\subseteq S$, y por inducción todos los iterados están en $S$: no se presupone que la lista ya genere $Z(x)$. Para el determinante compañero, la última columna de $tI-C$ es $(a_0,\ldots,a_{k-2},t+a_{k-1})^\mathsf T$. El cofactor de $a_i$ aporta $t^i$: el signo $(-1)^{i+1+k}$ se multiplica por $k-i-1$ factores $-1$, dando signo positivo. El último término aporta $t^k+a_{k-1}t^{k-1}$.
+\end{solucion}
+
+\begin{solucion}{AL07.09}
+La unicidad de la descomposición en suma directa implica que la unión de las bases es independiente y generadora. La invariancia hace que las imágenes de cada bloque de base sólo tengan coordenadas en su bloque. El determinante de una diagonal por bloques es el producto de los determinantes, y su traza es la suma de las trazas, dando (b). El núcleo de $T$ es la suma directa de los núcleos de las restricciones; es cero exactamente cuando todos lo son. En dimensión finita esto equivale a invertibilidad.
+
+Para independencia, una relación entre vectores de la base concatenada se agrupa como $w_1+\cdots+w_k=0$ con $w_i\in W_i$. La suma directa obliga a $w_i=0$ para cada $i$, y la independencia de la base de $W_i$ anula sus coeficientes. Para generar, descompón cualquier $v$ en sus componentes $w_i$ y expresa cada una en su base. Si las restricciones son invertibles, la inversa de $T$ queda dada explícitamente por $v=\sum w_i\mapsto\sum(T|_{W_i})^{-1}w_i$, bien definida por unicidad de la descomposición.
+\end{solucion}
+
+\begin{solucion}{AL07.10}
+Multiplicar a la izquierda actúa sobre cada columna por separado. Toda matriz es la suma única de sus dos columnas colocadas en $W_1,W_2$, y las bases propuestas dan la matriz $B$ en cada restricción. Por AL07.09, $f_T=f_B^2$. Para la $B$ dada, $B^2=3B+4I$, luego $\boxed{f_T=(t^2-3t-4)^2}$ y $T^2-3T-4I=0$. Las matrices $E_{11},BE_{11}$ son independientes y generan $W_1$; $I,B$ también son independientes, así que $Z(I)=\gen\{I,B\}$. La identidad cuadrática obliga a que todo espacio cíclico tenga dimensión a lo más dos; ninguno es el espacio de dimensión cuatro.
+\end{solucion}
+
+\begin{solucion}{AL07.11}
+$\boxed{f_A=-t^3+t^2+3t+1}$; multiplicación directa verifica $A^3=A^2+3A+I$.
+Por tanto $A^{-1}=A^2-A-3I=\begin{pmatrix}-2&1&1\\1&-1&0\\0&1&0\end{pmatrix}$.
+Reducir potencias con esa identidad da $A^5=8A^2+13A+4I=\begin{pmatrix}12&29&29\\8&20&21\\21&50&49\end{pmatrix}$.
+En general, si $f_M(t)=c_0+c_1t+\cdots+c_nt^n$ y $M$ es invertible, $c_0=\det M\ne0$. Cayley--Hamilton multiplicado por $M^{-1}$ da $M^{-1}=-c_0^{-1}(c_1I+\cdots+c_nM^{n-1})$.
+\end{solucion}
+
+\begin{solucion}{AL07.12}
+Multiplicar las cuatro entradas verifica $A^2-(a+d)A+(ad-bc)I=0$, que es la evaluación de $f_A$. Si $A$ es nilpotente, sobre un campo de descomposición cualquier eigenvalor cumple $\lambda^k=0$, por lo que $f_A=t^2$; la identidad anterior da $A^2=0$ también sobre el campo original. Si la traza es cero la misma identidad da (c), con $\det A=-a^2-bc$. En (d), $A^2=A-I$ implica $A^3=-I$, $A^6=I$ y $\boxed{A^{100}=A^4=-A}$.
+
+La comprobación de (a) puede verse entrada por entrada: $A^2$ tiene entradas $a^2+bc$, $b(a+d)$, $c(a+d)$, $d^2+bc$. Restar $(a+d)A$ y sumar $(ad-bc)I$ anula las cuatro. En (b), pasar a un campo donde se descomponga el característico no cambia la identidad matricial que se busca: $A^k=0$ sigue siendo válida, y un eigenvector no nulo da $\lambda^k=0$, luego $\lambda=0$. El característico mónico es así $t^2$, por lo que traza y determinante originales son cero. En (d), $100=6\cdot16+4$ justifica reducir a $A^4=A\cdot A^3=-A$.
+\end{solucion}
+
+\begin{solucion}{AL07.13}
+Por AL07.08, $f_{T_W}(T)x=(-1)^k(T^kx+\sum a_iT^ix)=0$. Si $W=V$, $f_{T_W}=f_T$ y se toma $q=1$. Si $W$ es propio, AL07.03 da la divisibilidad. En ambos casos $f_T=qf_{T_W}$, se sigue $f_T(T)x=q(T)0=0$. Esto vale para todo $x\ne0$ y también para cero; así el operador es cero. Aplicarlo a $L_A$ da la versión matricial. En (d), $f_A(A)$ significa evaluar el polinomio escalar ya desarrollado: si $f_A(t)=\sum c_it^i$, su evaluación es la matriz $\sum c_iA^i$, con término constante $c_0I$. La aplicación de evaluación sustituye cada entrada polinómica por una matriz, de modo que aplicar esa sustitución dentro del determinante requeriría trabajar con una matriz de bloques y justificar qué operación se usa. No es la operación de tomar el determinante ordinario de $A-AI=0$: éste produce el escalar cero, mientras $f_A(A)$ es una matriz. Confundir ambas evaluaciones no prueba Cayley--Hamilton.
+\end{solucion}
+
+\begin{solucion}{AL07.14}
+El determinante da $f_A=-(t-1)^2(t-2)$ y $\dim\Nuc(A-I)=1$, inferior a la multiplicidad algebraica dos. La divisibilidad por $(t-1)^2$ exige igualar valor y derivada en $1$; por $t-2$, valor en $2$. Resolver esas tres ecuaciones da
+\[
+\alpha_m=2^m-m-1,\quad\beta_m=3m+2-2^{m+1},\quad\gamma_m=2^m-2m.
+\]
+Cayley--Hamilton elimina el múltiplo del divisor. Sustituyendo,
+\[
+\boxed{A^m=\begin{pmatrix}m+1&3\cdot2^m-m-3&m\\0&2^m&0\\-m&-2^{m+1}+m+2&1-m\end{pmatrix}}.
+\]
+En particular $A^{10}=\begin{pmatrix}11&3059&10\\0&1024&0\\-10&-2036&-9\end{pmatrix}$.
+\end{solucion}
+
+\begin{solucion}{AL07.15}
+La identidad $[XY,B]=X[Y,B]+[X,B]Y$ da por inducción $[A^k,B]=kA^k$. Si ninguna potencia se anulara, los $A^k$ serían eigenvectores no nulos de $L$ con eigenvalores distintos $k\in\C$, imposibles en dimensión $n^2$. Por tanto $A$ es nilpotente. Todos sus eigenvalores son cero, luego $f_A=(-t)^n$ y Cayley--Hamilton da $A^n=0$. Para las matrices de (d), $AB=A$ y $BA=0$ por multiplicación.
+\end{solucion}
+
+\begin{solucion}{AL07.16}
+Los determinantes dan los polinomios enunciados. Para $A_1$, $\dim E_2=1$ y $(A_1-2I)^2(A_1-3I)=0$, mientras $(A_1-2I)(A_1-3I)\ne0$: $p_1=(t-2)^2(t-3)$. En $A_2$ ese último producto sí es cero y ambos eigenvalores aparecen: $p_2=(t-2)(t-3)$. Para $A_3$, $A_3-2I\ne0$ pero su cuadrado es cero, dando $p_3=(t-2)^2$. Para $A_4$, el cuadrado no es cero y el cubo sí, dando $p_4=(t-2)^3$. Sólo $A_2$ es diagonalizable. Los dos pares no son semejantes porque sus polinomios mínimos difieren.
+\end{solucion}
+
+\begin{solucion}{AL07.17}
+El espacio $\Lin(V)$ tiene dimensión $n^2$, de modo que $I,T,\ldots,T^{n^2}$ son dependientes. Para cualquier anulador $g$, divide $g=qp+r$, $\deg r<\deg p$. Entonces $r(T)=0$ y la minimalidad obliga a $r=0$. Dos mínimos mónicos se dividen mutuamente y son iguales. Por Cayley--Hamilton, $p\mid f_T$, de donde $\deg p\le n$. Si $B=S^{-1}AS$, se tiene $g(B)=S^{-1}g(A)S$, así que los anuladores y mínimos coinciden. El recíproco falla con $\diag(0,0,0,1)$ y $\diag(0,0,1,1)$: ambos mínimos son $t(t-1)$ pero las trazas son $1,2$.
+\end{solucion}
+
+\begin{solucion}{AL07.18}
+Si $Tv=\lambda v$ con $v\ne0$, $0=p(T)v=p(\lambda)v$ implica $p(\lambda)=0$. Recíprocamente, si $p=(t-\lambda)q$ y $T-\lambda I$ fuera invertible, $0=(T-\lambda I)q(T)$ daría $q(T)=0$, contradiciendo minimalidad. Como $p\mid f_T$, las multiplicidades satisfacen (b). El caso $\lambda=0$ prueba la condición de invertibilidad. Con $p=c_0+\cdots+t^d$ y $c_0\ne0$, $T^{-1}=-c_0^{-1}(c_1I+\cdots+T^{d-1})$. Finalmente $p(T_W)=0$, así que el mínimo de la restricción divide a $p$.
+
+En (b), la divisibilidad $p\mid f_T$ sólo da exponentes $0\le s_i\le m_i$. Para excluir $s_i=0$ se usa (a): cada $\lambda_i$ es eigenvalor y por tanto raíz del mínimo. Así todos los exponentes son al menos uno. En (c), si $d=\deg p$, el polinomio que representa a $T^{-1}$ tiene coeficiente principal $-1/c_0\ne0$ en grado $d-1$, de modo que su grado es exactamente ése. Para la restricción, $(T|_W)^j=T^j|_W$ por invariancia e inducción; así $p(T|_W)=p(T)|_W=0$ y la propiedad universal del mínimo prueba la divisibilidad.
+\end{solucion}
+
+\begin{solucion}{AL07.19}
+Si $T^k=0$, el mínimo divide a $t^k$, luego es $t^j$; para $n\ge1$ su grado está entre $1$ y $n$, dando $T^n=0$. En una suma directa un polinomio anula a $T$ exactamente cuando anula a ambas restricciones, es decir, cuando es múltiplo de ambos mínimos. El mínimo mónico es pues su mínimo común múltiplo. Para la matriz de (c), los bloques tienen mínimos $(t-2)^2$ y $(t-2)(t-3)$. Por tanto $\boxed{f_A=(t-2)^3(t-3),\ p_A=(t-2)^2(t-3)}$ y no es diagonalizable.
+\end{solucion}
+
+\begin{solucion}{AL07.20}
+La base cíclica se obtiene por AL07.08; un anulador de grado menor que $n$ daría una relación entre esos vectores independientes. Luego $\deg p=n$ y $p=(-1)^nf_T$. Para la identidad, todo espacio cíclico no nulo es una recta, de modo que $\R^2$ no es cíclico. Escribe $Ux=\sum_{j<n}a_jT^jx=g(T)x$. Como $U$ conmuta con $T$, coincide con $g(T)$ en cada vector de la base cíclica y por tanto en $V$. Los operadores $I,T,\ldots,T^{n-1}$ son independientes y generan el conmutante, cuya dimensión es $n$. Para $P$, la órbita $e_1,e_2,e_3$ es base. Todas las matrices buscadas son
+$\boxed{aI+bP+cP^2=\begin{pmatrix}a&c&b\\b&a&c\\c&b&a\end{pmatrix}}$.
+
+En (b), si $Ux=g(T)x$ y $UT=TU$, para cada $0\le j<n$ se cumple $UT^jx=T^jUx=T^jg(T)x=g(T)T^jx$. Por ello los dos operadores coinciden sobre cada vector de una base y son iguales en todo $V$. En (c), el conjunto conmutante es un subespacio porque $(aU+bS)T=T(aU+bS)$ cuando $U,S$ conmutan con $T$. Si $\sum_{j<n}a_jT^j=0$, aplicar a $x$ produce una relación en la base cíclica, y todos los $a_j$ son cero; esto justifica la dimensión $n$.
+\end{solucion}
+
+\begin{solucion}{AL07.21}
+$f_A=(t-2)^3(t+1)$. En el bloque superior, $N=A_{3\times3}-2I$ satisface $N^2_{13}=ab$ y $N^3=0$. Su índice es $r=1$ si $a=b=0$, $r=2$ si $ab=0$ y alguno no es cero, y $r=3$ si $ab\ne0$. Luego $\boxed{p_A=(t-2)^r(t+1)}$. Es diagonalizable exactamente cuando $a=b=0$.
+\end{solucion}
+
+\begin{solucion}{AL07.22}
+En una eigenbase, $g(T)=0$ equivale a que $g$ se anule en cada eigenvalor; el mínimo mónico es su producto simple. Para el recíproco, $\sum L_j-1$ tiene grado menor que $k$ y $k$ raíces distintas, luego es cero. Además $(t-\lambda_j)L_j$ es un múltiplo de $p$, así que $(T-\lambda_jI)L_j(T)=0$. Por tanto todo $x=\sum L_j(T)x$ es suma de eigenvectores. Eigenespacios distintos forman suma directa, y sus bases producen una eigenbase de $V$. Un anulador que se descompone sin raíces repetidas tiene un divisor mínimo con esa misma propiedad, probando (d).
+
+La suma de eigenespacios distintos es directa: si $\sum v_i=0$ con $v_i\in E_{\lambda_i}$, aplicar $\prod_{i\ne j}(T-\lambda_iI)$ elimina todos salvo $v_j$, y queda $\prod_{i\ne j}(\lambda_j-\lambda_i)v_j=0$. El coeficiente no es cero, luego $v_j=0$. Como los operadores $L_j(T)$ ya muestran que todo vector es suma de elementos de esos eigenespacios, la suma es directa e igual a $V$. Elegir una base en cada sumando y concatenarlas construye explícitamente una eigenbase, sin suponer la diagonalización que se intenta probar.
+\end{solucion}
+
+\begin{solucion}{AL07.23}
+(a) Verdadera: $t(t-1)(t+1)$ tiene raíces reales simples. (b) Verdadera: una eigenbase para una proyección da sólo ceros y unos; tanto rango como traza cuentan los unos. (c) Verdadera: $t^k-1$ y su derivada $kt^{k-1}$ no tienen raíz común en $\C$. (d) Falsa: la rotación $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ tiene cuarta potencia $I$ pero ningún eigenvalor real. (e) Falsa: en $\Z_3$, $A=I+\begin{pmatrix}0&1\\0&0\end{pmatrix}$ cumple $A^3=I$ y su mínimo es $(t-1)^2$. (f) Falsa: el bloque nilpotente $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ satisface $A^3=A^2=0$ y no es diagonalizable.
+\end{solucion}
+
+\begin{solucion}{AL07.24}
+El mínimo de una restricción divide al de $T$, por lo que si éste tiene raíces simples en $F$, también la restricción. En una suma directa las eigenbases de las restricciones se unen para dar una eigenbase, probando (b). Para (c), por los proyectores de AL07.22, $W=\bigoplus_\lambda(W\cap E_\lambda)$: cada proyector conserva $W$. Elige un complemento de $W\cap E_\lambda$ dentro de cada eigenespacio; su suma es el complemento invariante buscado. En (d), elige una eigenrecta compleja y un complemento invariante. La propiedad se hereda en éste: si $U$ está dentro del complemento y $V=U\oplus Z$, intersectar $Z$ con el complemento da allí un complemento de $U$. La inducción construye una eigenbase. Sobre $\R$ la rotación de AL07.04 sólo tiene los invariantes triviales, que admiten complementos, pero no es diagonalizable.
+
+En (b), la dirección directa usa (a) en cada restricción; la recíproca se obtiene uniendo eigenbases de los dos sumandos. Para (d), el caso $\dim V=0$ es trivial, y en dimensión uno cualquier base diagonaliza. Si $\dim V=n>1$, sobre $\C$ el característico tiene una raíz y existe una eigenrecta $L$. Por hipótesis $V=L\oplus C$ con $C$ invariante. Si $U\subset C$ es invariante, toma un complemento invariante $Z$ suyo en $V$. Para $c\in C$, escribe $c=u+z$; como $u,c\in C$, $z\in C\cap Z$. Así $C=U\oplus(C\cap Z)$ y la propiedad se hereda a la restricción sobre $C$. La inducción da una eigenbase de $C$; al añadir un generador de $L$ queda una eigenbase de $V$.
+\end{solucion}
+
+\begin{solucion}{AL07.25}
+Multiplicación verifica $AB=BA$. Con columnas $e_1,(-1,1,-1),(1,0,1)$, la matriz $Q$ es invertible y
+$\boxed{Q^{-1}AQ=\diag(1,1,2),\quad Q^{-1}BQ=\diag(-1,1,-1)}$.
+Para $C$, toma columnas $(-1,4,-1),(-1,6,0),(0,1,0)$; el determinante es no nulo y multiplicar da
+$\boxed{Q^{-1}CQ=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}}$.
+El eigenespacio de $1$ tiene dimensión uno y su multiplicidad algebraica es dos: no es diagonalizable.
+\end{solucion}
+
+\begin{solucion}{AL07.26}
+Si $Tv=\lambda v$, $T(Uv)=U(Tv)=\lambda Uv$, demostrando invariancia. Sobre $\C$ elige un eigenespacio no nulo de $T$ y un eigenvector de la restricción de $U$ a él: es común. Si ambos son diagonalizables, sus restricciones a los eigenespacios de $T$ son diagonalizables por AL07.24; unir sus eigenbases diagonaliza ambos. Matrices diagonales conmutan, y el cambio de base conserva esa igualdad, dando el recíproco. Sobre $\R$, toma $T$ rotación de un cuarto de vuelta y $U=I$; conmutan pero no hay eigenvector real de $T$.
+\end{solucion}
+
+\begin{solucion}{AL07.27}
+La columna $j$ sólo tiene entradas en las primeras $j$ filas exactamente cuando $Tv_j\in W_j$, dando (a). El determinante triangular es el producto de sus diagonales menos $t$, dando (b). En (c), para $w\in W$, $Tw=(T-\lambda I)w+\lambda w\in W$. Existe tal hiperplano porque $T-\lambda I$ no es suprayectivo. Su restricción tiene polinomio característico que divide al de $T$, así que se descompone; por inducción tiene una base triangular, que se extiende a $V$. En (e), $(T-\lambda_jI)W_j\subset W_{j-1}$, con $W_0=0$. Aplicar los factores desde $j=n$ hasta $1$ manda $V$ a cero; conmutan y por tanto su producto en el orden indicado es cero.
+
+En la inducción de (d), para $n=1$ la matriz de cualquier operador ya es triangular. Para $n>1$, elige una raíz $\lambda$ del característico; $T-\lambda I$ no es suprayectivo, así su imagen cabe en un hiperplano $W$. La parte (c) hace $W$ invariante. Su característico divide al de $T$, por lo que también se descompone en factores lineales. La hipótesis inductiva da una base triangular de $W$. Extiéndela con un vector fuera de $W$: la matriz de $T$ tiene bloque superior izquierdo triangular y bloque inferior izquierdo cero, así toda la matriz es triangular. En (e), para $v\in W_j$, el factor $T-\lambda_jI$ cancela la coordenada $j$ y deja el resultado en $W_{j-1}$; la aplicación sucesiva de los $n$ factores acaba en $W_0=0$.
+\end{solucion}
+
+\begin{solucion}{AL07.28}
+Las transpuestas conmutan, luego AL07.26 da un eigenvector común $u\ne0$. El funcional $x\mapsto u\transp x$ no es cero (sin conjugación), por lo que su núcleo tiene dimensión $n-1$. Si $A\transp u=\lambda u$, entonces $u\transp Ax=\lambda u\transp x$, probando invariancia; lo mismo para $B$. Las restricciones a ese hiperplano conmutan, y la inducción da una base simultáneamente triangular; añadir un vector completa la base. Sumas y productos triangulares tienen diagonales $\lambda_i+\mu_i$ y $\lambda_i\mu_i$. Para dos nilpotentes son todas cero, así que Cayley--Hamilton hace nilpotente su suma. En (d), ambas matrices son nilpotentes, pero $A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ tiene eigenvalores $\pm1$ y $AB=\diag(1,0)$ tiene un eigenvalor $1$, contradiciendo las conclusiones sin conmutatividad.
+
+El funcional $x\mapsto u^\mathsf T x$ no es cero incluso aunque $u^\mathsf T u=0$: basta elegir una coordenada $u_j\ne0$ y evaluar en $e_j$. Por rango-nulidad su núcleo tiene dimensión $n-1$. En la inducción simultánea, el caso $n=1$ es inmediato. En dimensión mayor, las restricciones al hiperplano común conservan la conmutación; por inducción admiten una base que triangulariza ambas. Extender esa misma base con un vector exterior produce para las dos matrices un bloque inferior izquierdo cero, conservando la triangularidad simultánea. La suma de dos matrices triangulares tiene diagonal suma, y el producto diagonal producto, pues en la entrada diagonal sólo sobrevive el índice coincidente.
+\end{solucion}

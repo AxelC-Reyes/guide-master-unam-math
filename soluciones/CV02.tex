@@ -1,0 +1,173 @@
+\section*{Soluciones: CV02 --- Diferenciabilidad, gradiente y regla de la cadena}
+
+\begin{solucion}{CV02.01}
+
+$\nabla f=(2xy,x^2+e^y)$, por lo que $\nabla f(1,0)=(0,2)$. El producto con el vector unitario da $\boxed{D_uf(1,0)=8/5}$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.02}
+
+$DF(x,y)=\begin{pmatrix}2x&-1\\y&x\end{pmatrix}$, así $\boxed{DF(1,2)=\begin{pmatrix}2&-1\\2&1\end{pmatrix}}$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.03}
+
+Las parciales en $(1,1)$ son $2,4$. El plano es $\boxed{z-3=2(x-1)+4(y-1)}$. La función es polinómica y diferenciable, por lo que su aproximación lineal define el plano.
+
+\end{solucion}
+
+\begin{solucion}{CV02.04}
+
+La composición vale uno y su derivada es cero. La cadena da $2x x'+2y y'=2\cos t(-\sin t)+2\sin t\cos t=0$, el mismo resultado.
+
+\end{solucion}
+
+\begin{solucion}{CV02.05}
+
+El gradiente es $(y,x,1)$ y en el punto vale $(2,1,1)$. Cauchy--Schwarz da $\nabla f\cdot u\le\sqrt6$. El máximo es $\boxed{\sqrt6}$ y se alcanza en $\boxed{u=(2,1,1)/\sqrt6}$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.06}
+
+$f_x=3x^2+y^2$, $f_y=2xy$, por lo que $\boxed{H_f=\begin{pmatrix}6x&2y\\2y&2x\end{pmatrix}}$. Las entradas mixtas coinciden porque la función es $C^2$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.07}
+
+$f(3,4)=5$, $\nabla f(3,4)=(3/5,4/5)$. Con incremento $(0.03,-0.04)$, la aproximación es $5+(3/5)(0.03)+(4/5)(-0.04)=\boxed{4.986}$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.08}
+
+Por diferenciabilidad en $a$, $f(a+h)-f(a)=Lh+r(h)$, donde $L=Df(a)$ es lineal y $\norm{r(h)}/\norm h\to0$. En dimensión finita existe $C\ge0$ tal que $\norm{Lh}\le C\norm h$; por ejemplo, si las columnas de la matriz de $L$ son $v_j$, la desigualdad triangular y Cauchy--Schwarz dan $C=(\sum_j\norm{v_j}^2)^{1/2}$. El límite del residuo permite elegir $\delta_0>0$ con $\norm{r(h)}\le\norm h$ si $0<\norm h<\delta_0$. Entonces
+$\norm{f(a+h)-f(a)}\le(C+1)\norm h$.
+Para $\eps>0$, toma $\delta=\min(\delta_0,\eps/(C+1))$ dentro del dominio. Si $\norm h<\delta$, la diferencia es menor que $\eps$ (y para $h=0$ es cero). Esto demuestra continuidad en $a$.
+\end{solucion}
+
+\begin{solucion}{CV02.09}
+
+Supón que $L$ y $M$ son derivadas en $a$. Las dos expansiones dan
+$f(a+h)-f(a)=Lh+r_L(h)=Mh+r_M(h)$,
+con ambos residuos divididos por $\norm h$ tendiendo a cero. Por resta y desigualdad triangular,
+$\norm{(L-M)h}/\norm h\to0$.
+Fija un vector $v\ne0$ y toma $h=tv$, $t\ne0$, suficientemente pequeño. Por linealidad,
+\[
+\frac{\norm{(L-M)(tv)}}{\norm{tv}}=\frac{\norm{(L-M)v}}{\norm v},
+\]
+que es constante en $t$ y debe tender a cero. Así $(L-M)v=0$. Para $v=0$ la igualdad es automática. Como vale para todo $v$, las transformaciones coinciden: $\boxed{L=M}$.
+\end{solucion}
+
+\begin{solucion}{CV02.10}
+
+La diferenciabilidad da $f(a+h)-f(a)=Df(a)h+r(h)$ con $\norm{r(h)}/\norm h\to0$. Fija $u\ne0$ y toma $h=tu$. Para $t\ne0$,
+\[
+\frac{f(a+tu)-f(a)}t=Df(a)u+\frac{r(tu)}t,
+\qquad
+\Big\|\frac{r(tu)}t\Big\|=\norm u\frac{\norm{r(tu)}}{\norm{tu}}\longrightarrow0.
+\]
+Por tanto existe el límite que define la derivada direccional y es $\boxed{D_uf(a)=Df(a)u}$. Si se permite $u=0$, el cociente es cero y la fórmula sigue siendo cierta. En particular, tomando los vectores coordenados, las parciales son las columnas de la derivada lineal.
+\end{solucion}
+
+\begin{solucion}{CV02.11}
+
+Como $f(h,0)=f(0,h)=f(0,0)=0$, para $h\ne0$ los cocientes incrementales sobre ambos ejes son cero. Sus límites existen y dan $f_x(0,0)=f_y(0,0)=0$. Sin embargo, para $t\ne0$,
+$f(t,t)=t^2/(2t^2)=1/2$.
+La trayectoria $(t,t)$ tiende al origen cuando $t\to0$, pero sus imágenes no tienden a $f(0,0)=0$. Así $f$ no es continua en el origen. Puesto que toda función diferenciable es continua, tampoco es diferenciable allí. La existencia de las parciales sólo controla los ejes y no garantiza el comportamiento en otras direcciones.
+\end{solucion}
+
+\begin{solucion}{CV02.12}
+
+Para una dirección $u=(a,b)\ne0$ y $t\ne0$,
+\[
+\frac{f(tu)-f(0)}t=\frac{t^3a^3}{t(t^2a^2+t^2b^2)}=\frac{a^3}{a^2+b^2}.
+\]
+El cociente es constante en $t$, así existen todas las derivadas direccionales. En particular las direcciones coordenadas dan parciales $f_x(0)=1$ y $f_y(0)=0$. Si hubiera una derivada lineal $L$, tendría que satisfacer $L(1,0)=1$, $L(0,1)=0$, luego $L(x,y)=x$. Pero para la dirección unitaria $u=(1,1)/\sqrt2$, la fórmula calculada da $D_uf(0)=1/(2\sqrt2)$, mientras que $Lu=1/\sqrt2$. Esto contradice $D_uf(0)=Lu$, necesaria para diferenciabilidad. Por tanto no existe derivada lineal en el origen.
+\end{solucion}
+
+\begin{solucion}{CV02.13}
+
+Fuera del origen,
+$|f(x,y)|=|y|x^2/(x^2+y^2)\le|y|\le\norm{(x,y)}$.
+La cota también vale en el origen, así $f(x,y)\to0=f(0,0)$: la función es continua. Sobre ambos ejes es idénticamente cero, de modo que sus dos parciales en cero son cero. Si fuera diferenciable, la única transformación candidata sería $L=0$.
+La definición exigiría entonces $|f(h)-f(0)-Lh|/\norm h\to0$. Para $h=(t,t)$, $t\ne0$, se tiene $f(t,t)=t/2$ y
+\[
+\frac{|f(t,t)|}{\norm{(t,t)}}=\frac{|t|/2}{\sqrt2|t|}=\frac1{2\sqrt2}.
+\]
+El cociente no tiende a cero, así falla diferenciabilidad aunque haya continuidad y parciales.
+\end{solucion}
+
+\begin{solucion}{CV02.14}
+
+Descompón el incremento en $f(a+h,b+k)-f(a,b+k)$ y $f(a,b+k)-f(a,b)$. El valor medio en cada variable da $h f_x(a+\theta h,b+k)+k f_y(a,b+\eta k)$, con parámetros entre cero y uno. Restar $h f_x(a,b)+k f_y(a,b)$ produce un residuo acotado por $(|h|+|k|)$ veces cantidades que tienden a cero por continuidad de las parciales. Como $|h|+|k|\le\sqrt2\norm{(h,k)}$, el residuo es del orden requerido.
+
+Elige primero una bola alrededor de $(a,b)$ donde existan las parciales y sean continuas; para incrementos suficientemente pequeños, los dos segmentos coordenados de la descomposición quedan en esa bola. Si alguno de los incrementos es cero, su término es cero y no hace falta aplicar el valor medio a un intervalo degenerado. Dado $\eps>0$, la continuidad permite que ambas diferencias de parciales respecto a sus valores en $(a,b)$ sean menores que $\eps/\sqrt2$. Entonces el residuo absoluto es menor o igual que $\eps(|h|+|k|)/\sqrt2\le\eps\sqrt{h^2+k^2}$. Esto verifica exactamente la definición de diferenciabilidad.
+\end{solucion}
+
+\begin{solucion}{CV02.15}
+
+La composición $f(r(t))$ es constante, así su derivada es cero. La regla de la cadena expresa esa derivada como el producto escalar indicado. Cuando el gradiente no es cero, proporciona un vector normal a todas las direcciones tangentes del nivel.
+
+\end{solucion}
+
+\begin{solucion}{CV02.16}
+
+El gradiente de la función del lado izquierdo en ese punto es $(2,4,6)\ne0$. El plano es $\boxed{(x-1)+2(y-1)+3(z-1)=0}$ y la normal $\boxed{(x,y,z)=(1,1,1)+t(1,2,3)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.17}
+
+La homogeneidad dice $f(tx)=t^kf(x)$ para $t>0$. Deriva respecto a $t$ y evalúa en $t=1$. La cadena da el lado izquierdo y la derivación de la potencia da el derecho. Es la identidad de Euler.
+
+\end{solucion}
+
+\begin{solucion}{CV02.18}
+
+Aplicando la cadena a cada variable se obtiene
+$\boxed{u_r=f_x\cos\theta+f_y\sin\theta}$ y
+$\boxed{u_\theta=-r f_x\sin\theta+r f_y\cos\theta}$,
+con las derivadas de $f$ evaluadas en $(r\cos\theta,r\sin\theta)$.
+
+\end{solucion}
+
+\begin{solucion}{CV02.19}
+
+El segmento $r(t)=x+t(y-x)$ queda en $U$. El teorema fundamental y la cadena dan $f(y)-f(x)=\int_0^1\nabla f(r(t))\cdot(y-x)\dd t$. Cauchy--Schwarz acota cada integrando en valor absoluto por $M\norm{y-x}$, probando el resultado.
+
+\end{solucion}
+
+\begin{solucion}{CV02.20}
+
+Escribe $f(a+h)=f(a)+Ah+r(h)$ con $r=o(\norm h)$ y $g(f(a)+k)=g(f(a))+Bk+s(k)$ con $s=o(\norm k)$. Como $k=Ah+r(h)=O(\norm h)$, se tiene $s(k)=o(\norm h)$, tomando $s(0)=0$. Sustituir produce incremento $BAh+Br(h)+s(k)$, cuyos dos últimos términos son $o(\norm h)$. La derivada es $BA$.
+
+Para el punto delicado del residuo compuesto, de $r(h)=o(\norm h)$ se obtiene $\norm k\le(\norm A+1)\norm h$ para $h$ pequeño. Dado $\eps>0$, la definición de $s(k)=o(\norm k)$ asegura $\norm{s(k)}\le\eps\norm k$ para $k$ suficientemente pequeño, incluyendo $k=0$ al definir $s(0)=0$. Por tanto $\norm{s(k)}/\norm h\le\eps(\norm A+1)$. Como $\eps$ es arbitrario, este cociente tiende a cero. También $\norm{Br(h)}\le\norm B\norm{r(h)}=o(\norm h)$ por continuidad de toda aplicación lineal entre espacios euclidianos finitos.
+\end{solucion}
+
+\begin{solucion}{CV02.21}
+
+Por cocientes incrementales sobre el eje, $f_x(0,y)=-y$ y $f_y(x,0)=x$, incluyendo el origen. Por tanto $\boxed{\partial_yf_x(0,0)=-1}$ y $\boxed{\partial_xf_y(0,0)=1}$. Son distintas; esto no contradice Schwarz porque sus hipótesis de continuidad de las parciales de segundo orden cerca del punto no se satisfacen.
+
+\end{solucion}
+
+\begin{solucion}{CV02.22}
+
+En toda bola contenida en el abierto, los segmentos permanecen dentro; el valor medio sobre ellos implica que la función es constante en la bola. Así la función es localmente constante. Fija un valor $c$ alcanzado: el conjunto donde $f=c$ es abierto por constancia local, y su complemento también lo es por la misma razón. La conexidad obliga a que el primero, no vacío, sea todo el dominio.
+
+\end{solucion}
+
+\begin{solucion}{CV02.23}
+
+La diferencia entre valores extremos es el vector cero. Pero $F'(c)=(-\sin c,\cos c)$ tiene norma uno para todo $c$, así nunca es cero. La igualdad vectorial propuesta es falsa. Sí vale la fórmula integral componente a componente $F(b)-F(a)=\int_a^bF'(t)\dd t$, pero bajo la hipótesis adicional $F\in C^1([a,b])$: con sólo continuidad en $[a,b]$ y diferenciabilidad en $(a,b)$, la derivada puede no ser integrable y la fórmula ni siquiera tiene sentido.
+
+\end{solucion}
+
+\begin{solucion}{CV02.24}
+
+La cadena da $u_x=F'+G'$ y $u_{xx}=F''+G''$. También $u_t=cF'-cG'$ y $u_{tt}=c^2F''+c^2G''$. En cada expresión las funciones se evalúan en sus argumentos respectivos, por lo que $u_{tt}=c^2u_{xx}$.
+
+\end{solucion}

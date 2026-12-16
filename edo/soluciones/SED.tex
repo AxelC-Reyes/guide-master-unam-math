@@ -1,0 +1,349 @@
+\section*{Soluciones: SED --- Simulacros de examen}
+
+\subsection*{Simulacro 1: primer orden y orden superior}
+
+\begin{solucion}{SED1.1}
+\begin{enumerate}
+  \item La ecuación es autónoma, $y' = f(y)$ con $f(y) = y^{2} - 2y - 3 = (y - 3)(y + 1)$. Los puntos críticos son los ceros de $f$: $\boxed{y = -1 \text{ y } y = 3}$. Signo de $f$ con puntos de prueba: $f(-2) = 5 > 0$, $f(0) = -3 < 0$, $f(4) = 5 > 0$. Las soluciones crecen en $(-\infty,-1)$, decrecen en $(-1,3)$ y crecen en $(3,\infty)$:
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9]
+  \draw[-{Stealth}] (-2.5,0) -- (5,0) node[right] {$y$};
+  \foreach \p/\n in {-1/-1,3/3} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+  \draw[-{Stealth},thick] (-2.3,0.25) -- (-1.2,0.25);
+  \draw[-{Stealth},thick] (2.8,0.25) -- (-0.8,0.25);
+  \draw[-{Stealth},thick] (3.2,0.25) -- (4.6,0.25);
+  \end{tikzpicture}
+  \end{center}
+  Por tanto $y = -1$ es \textbf{atractor} ($f$ pasa de $+$ a $-$) y $y = 3$ es \textbf{repulsor} ($f$ pasa de $-$ a $+$). Lo confirma la linealización: $f'(y) = 2y - 2$, $f'(-1) = -4 < 0$ y $f'(3) = 4 > 0$.
+  \item $f$ es un polinomio en $y$ (no depende de $x$), así que $f$ y $\partial f/\partial y$ son continuas en todo $\R^{2}$ y por cada punto pasa una única solución. Las constantes $y \equiv -1$ y $y \equiv 3$ son soluciones. Si una solución $\varphi$ cumpliera $\varphi(x_0) = 3$ para algún $x_0$, entonces $\varphi$ y la constante $3$ resolverían el mismo PVI con dato en $x_0$ y coincidirían en su intervalo común: $\varphi$ sería constante. Igual con $-1$. Así, la solución con $y(0) = 1 \in (-1,3)$ nunca toca $-1$ ni $3$ y, por continuidad (valor intermedio), se queda en $(-1,3)$. Ahí $f < 0$, luego $y'(x) = f(y(x)) < 0$: es \textbf{decreciente}.
+  \item \emph{Separación de variables}: en la franja $-1 < y < 3$ se tiene $f(y) \ne 0$, así que podemos dividir. Por fracciones parciales,
+  \[
+  \frac{1}{(y - 3)(y + 1)} = \frac14\left(\frac{1}{y - 3} - \frac{1}{y + 1}\right),
+  \qquad
+  \frac14\ln\abs{\frac{y - 3}{y + 1}} = x + c.
+  \]
+  Así $\dfrac{y - 3}{y + 1} = Ke^{4x}$, y con $y(0) = 1$: $K = \frac{1-3}{1+1} = -1$. Despejando, $y - 3 = -e^{4x}(y + 1)$, es decir,
+  \[
+  \boxed{y(x) = \frac{3 - e^{4x}}{1 + e^{4x}}}.
+  \]
+  El denominador es positivo para todo $x$, así que la fórmula es derivable en $\R$: la solución está definida en todo $\R$. Límites: dividiendo entre $e^{4x}$, $y = \frac{3e^{-4x} - 1}{e^{-4x} + 1} \to \boxed{-1}$ cuando $x \to \infty$; y como $e^{4x} \to 0$ cuando $x \to -\infty$, $y \to \boxed{3}$. Coincide con la línea fase: sale del repulsor y cae al atractor. Comprobación: $y - 3 = \frac{-4e^{4x}}{1 + e^{4x}}$ y $y + 1 = \frac{4}{1 + e^{4x}}$, cuyo producto es $\frac{-16e^{4x}}{(1 + e^{4x})^{2}}$; por otro lado, $y' = \frac{-4e^{4x}(1 + e^{4x}) - (3 - e^{4x})\,4e^{4x}}{(1 + e^{4x})^{2}} = \frac{-16e^{4x}}{(1 + e^{4x})^{2}}$.
+  \item Con $y(0) = 4$: $K = \frac{4 - 3}{4 + 1} = \frac15$, y despejando de $5(y - 3) = e^{4x}(y + 1)$,
+  \[
+  \boxed{y(x) = \frac{15 + e^{4x}}{5 - e^{4x}}}.
+  \]
+  El denominador se anula cuando $e^{4x} = 5$, es decir en $x^{*} = \frac{\ln 5}{4}$. El intervalo maximal que contiene a $0$ es $\boxed{\left(-\infty, \tfrac{\ln 5}{4}\right)}$. Cuando $x \to (x^{*})^{-}$, el numerador tiende a $20$ y el denominador a $0^{+}$, así que $y \to +\infty$ (\emph{explosión en tiempo finito}); cuando $x \to -\infty$, $y \to \frac{15}{5} = 3$ (se despega del repulsor). No hay contradicción: el teorema de existencia y unicidad es \emph{local}; garantiza solución en algún intervalo alrededor de $0$, no en todo $\R$. El crecimiento cuadrático de $f$ permite que la solución escape a infinito en tiempo finito.
+\end{enumerate}
+\emph{Pauta:} (a) 4, (b) 4, (c) 7, (d) 5.
+\end{solucion}
+
+\begin{solucion}{SED1.2}
+\begin{enumerate}
+  \item La ley de Newton dice que la rapidez de cambio de $T$ es proporcional a la diferencia con el ambiente: $T' = -k(T - A(t))$. Con $k = \frac12$:
+  \[
+  \boxed{T' = -\tfrac12\big(T - 20 - 12t\big), \qquad T(0) = 20.}
+  \]
+  En forma estándar, $T' + \frac12T = 10 + 6t$: es lineal con $p(t) = \frac12$ y $g(t) = 10 + 6t$ continuas en todo $\R$. El teorema de existencia y unicidad para ecuaciones lineales da una única solución definida en todo $\R$, en particular para $t \ge 0$.
+  \item Factor integrante $\mu = e^{\int 1/2\dd t} = e^{t/2}$; multiplicando, $(e^{t/2}T)' = e^{t/2}(10 + 6t)$. Integrando por partes, $\int 6te^{t/2}\dd t = 12te^{t/2} - 24e^{t/2}$, así que
+  \[
+  e^{t/2}T = 20e^{t/2} + 12te^{t/2} - 24e^{t/2} + c = e^{t/2}(12t - 4) + c.
+  \]
+  Con $T(0) = 20$: $-4 + c = 20$, $c = 24$.
+  \[
+  \boxed{T(t) = 12t - 4 + 24e^{-t/2}, \qquad t \ge 0.}
+  \]
+  Comprobación: $T' = 12 - 12e^{-t/2}$ y $-\frac12(T - 20 - 12t) = -\frac12(-24 + 24e^{-t/2}) = 12 - 12e^{-t/2}$.
+  \item $D(t) = 20 + 12t - (12t - 4 + 24e^{-t/2}) = \boxed{24\left(1 - e^{-t/2}\right)}$, que crece de $0$ hacia $\boxed{\lim_{t\to\infty}D(t) = 24\,^{\circ}\mathrm{C}}$: a la larga el termómetro sube al mismo ritmo que el horno pero marcando $24$ grados menos. $D(t) = 12$ equivale a $e^{-t/2} = \frac12$, es decir $\boxed{t = 2\ln 2}$ minutos.
+  \item Como $T' = -k(T - A) = kD$ y $A' = m$,
+  \[
+  D' = A' - T' = m - kD, \qquad D(0) = D_0 := A_0 - T(0) \ge 0.
+  \]
+  Es lineal con coeficientes constantes; con el factor integrante $e^{kt}$, $(e^{kt}D)' = me^{kt}$, así que $e^{kt}D = \frac{m}{k}e^{kt} + c$ y
+  \[
+  D(t) = \frac{m}{k}\left(1 - e^{-kt}\right) + D_0e^{-kt}.
+  \]
+  Para $t > 0$ el primer sumando es positivo ($m, k > 0$ y $e^{-kt} < 1$) y el segundo es $\ge 0$, luego $D(t) > 0$: el termómetro siempre va por debajo del horno. Como $e^{-kt} \to 0$, $\boxed{\lim_{t\to\infty}D(t) = m/k}$, sin importar $T(0)$. En el caso numérico, $m/k = 12/\frac12 = 24$, como en (c).
+\end{enumerate}
+\emph{Pauta:} (a) 4, (b) 6, (c) 4, (d) 6.
+\end{solucion}
+
+\begin{solucion}{SED1.3}
+\emph{Idea:} el cociente $y_1/y_2$ tiene derivada $-W/y_2^{2}$, que nunca se anula; eso choca con el teorema de Rolle.
+\begin{enumerate}
+  \item Por la fórmula de Abel, fijado $x_0 \in I$, $W(x) = W(x_0)\exp\left(-\int_{x_0}^{x}p(s)\dd s\right)$ para $x \in I$ (vale porque $p$ es continua en el intervalo $I$). Que $\{y_1, y_2\}$ sea conjunto fundamental significa que $W(x_0) \neq 0$ para algún $x_0$; como la exponencial es positiva, $W(x)$ tiene el signo de $W(x_0)$ en todo $I$, y en particular no se anula. Si existiera $x_1$ con $y_1(x_1) = y_2(x_1) = 0$, entonces $W(x_1) = y_1(x_1)y_2'(x_1) - y_1'(x_1)y_2(x_1) = 0$: contradicción.
+  \item Probamos algo un poco más general. \emph{Lema:} si $\{u, v\}$ es un conjunto fundamental y $u(\alpha) = u(\beta) = 0$ con $\alpha < \beta$ en $I$, entonces $v$ se anula en $(\alpha,\beta)$.
+
+  Supón que no. Por (a), $v(\alpha) \neq 0$ y $v(\beta) \neq 0$, así que $v \neq 0$ en todo $[\alpha,\beta]$. Entonces $h = u/v$ es derivable en $[\alpha,\beta]$ (cociente de funciones derivables con denominador sin ceros) y $h(\alpha) = h(\beta) = 0$. Por el teorema de Rolle existe $c \in (\alpha,\beta)$ con $h'(c) = 0$. Pero
+  \[
+  h' = \frac{u'v - uv'}{v^{2}} = -\frac{\Wr(u,v)}{v^{2}},
+  \]
+  que no se anula por (a). Contradicción. Aplicando el lema con $u = y_1$, $v = y_2$, $\alpha = a$, $\beta = b$: $y_2$ tiene un cero en $(a,b)$.
+  \item Si $y_2$ tuviera dos ceros $c < d$ en $(a,b)$, el lema con los papeles intercambiados ($u = y_2$, $v = y_1$; $\{y_2,y_1\}$ también es fundamental) daría un cero de $y_1$ en $(c,d) \subset (a,b)$, lo que contradice que $a$ y $b$ sean ceros \emph{consecutivos} de $y_1$. Por tanto hay exactamente uno: los ceros se \textbf{entrelazan}.
+  \item En $(0,\infty)$, la forma estándar es $y'' + \frac1x y' + \frac{4}{x^{2}}y = 0$, con $p = \frac1x$ y $q = \frac{4}{x^{2}}$ continuas. Para $y_1 = \cos(2\ln x)$: $y_1' = -\frac{2}{x}\sin(2\ln x)$ y $y_1'' = \frac{2}{x^{2}}\sin(2\ln x) - \frac{4}{x^{2}}\cos(2\ln x)$, así que
+  \[
+  x^{2}y_1'' + xy_1' + 4y_1 = 2\sin(2\ln x) - 4\cos(2\ln x) - 2\sin(2\ln x) + 4\cos(2\ln x) = 0,
+  \]
+  y la cuenta para $y_2 = \sin(2\ln x)$ es análoga (también sale de Cauchy--Euler: $r^{2} + 4 = 0$, $r = \pm 2i$). El Wronskiano:
+  \[
+  \Wr(y_1,y_2) = \cos(2\ln x)\cdot\frac{2\cos(2\ln x)}{x} + \frac{2\sin(2\ln x)}{x}\cdot\sin(2\ln x) = \boxed{\frac{2}{x}} \neq 0,
+  \]
+  así que forman un conjunto fundamental. Abel con $x_0 = 1$: $W(x) = W(1)e^{-\int_1^{x}ds/s} = 2\cdot\frac1x$. Coincide.
+
+  Ceros: $y_1 = 0 \iff 2\ln x = \frac{\pi}{2} + j\pi \iff x = e^{\pi/4 + j\pi/2}$; $y_2 = 0 \iff 2\ln x = j\pi \iff x = e^{j\pi/2}$ ($j \in \Z$). Dos ceros consecutivos de $y_1$ son $e^{\pi/4 + j\pi/2} < e^{3\pi/4 + j\pi/2}$, y entre ellos está exactamente un cero de $y_2$, $e^{(j+1)\pi/2}$ (los exponentes $\frac{\pi}{4} + \frac{j\pi}{2} < \frac{\pi}{2} + \frac{j\pi}{2} < \frac{3\pi}{4} + \frac{j\pi}{2}$ y el siguiente cero de $y_2$ ya excede el intervalo). Es justo lo que predice (c).
+\end{enumerate}
+\emph{Pauta:} (a) 4, (b) 6, (c) 4, (d) 6.
+\end{solucion}
+
+\begin{solucion}{SED1.4}
+\begin{enumerate}
+  \item Es de Cauchy--Euler. Con $y = x^{r}$: $r(r - 1) - r - 3 = r^{2} - 2r - 3 = (r - 3)(r + 1) = 0$, así que $y_1 = x^{3}$, $y_2 = x^{-1}$ y $y_c = \boxed{c_1x^{3} + c_2x^{-1}}$. Wronskiano:
+  \[
+  \Wr(x^{3}, x^{-1}) = x^{3}\cdot(-x^{-2}) - 3x^{2}\cdot x^{-1} = -4x \neq 0 \quad\text{en } (0,\infty),
+  \]
+  luego es un conjunto fundamental.
+  \item Forma estándar (dividimos entre $x^{2} > 0$): $y'' - \frac1x y' - \frac{3}{x^{2}}y = 8x$, así que $g(x) = 8x$, \emph{no} $8x^{3}$. Con $y_p = u_1y_1 + u_2y_2$ y $W = -4x$:
+  \[
+  u_1' = -\frac{y_2g}{W} = -\frac{x^{-1}\cdot 8x}{-4x} = \frac{2}{x}, \qquad u_2' = \frac{y_1g}{W} = \frac{x^{3}\cdot 8x}{-4x} = -2x^{3}.
+  \]
+  Entonces $u_1 = 2\ln x$, $u_2 = -\frac{x^{4}}{2}$ y $y_p = 2x^{3}\ln x - \frac{x^{3}}{2}$. El término $-\frac{x^{3}}{2}$ es solución de la homogénea, así que podemos tomar $\boxed{y_p = 2x^{3}\ln x}$. Comprobación: $y_p' = 6x^{2}\ln x + 2x^{2}$, $y_p'' = 12x\ln x + 10x$ y $x^{2}y_p'' - xy_p' - 3y_p = (12 - 6 - 6)x^{3}\ln x + (10 - 2)x^{3} = 8x^{3}$.
+  \item Con $x = e^{t}$: $xy' = \dv{y}{t}$ y $x^{2}y'' = \ddv{y}{t} - \dv{y}{t}$, y la ecuación queda
+  \[
+  \ddv{y}{t} - 2\dv{y}{t} - 3y = 8e^{3t},
+  \]
+  con polinomio auxiliar $k^{2} - 2k - 3 = (k - 3)(k + 1)$. Como $e^{3t}$ es solución de la homogénea, la propuesta $Ae^{3t}$ da $0 = 8e^{3t}$: imposible. La regla de modificación multiplica por $t$ (el $3$ es raíz simple): $y_p = Ate^{3t}$, con $y_p' = Ae^{3t}(1 + 3t)$, $y_p'' = Ae^{3t}(6 + 9t)$ y
+  \[
+  y_p'' - 2y_p' - 3y_p = Ae^{3t}\big(6 + 9t - 2 - 6t - 3t\big) = 4Ae^{3t},
+  \]
+  así que $A = 2$ y $y_p = 2te^{3t} = 2x^{3}\ln x$, igual que en (b).
+  \item Solución general: $y = c_1x^{3} + c_2x^{-1} + 2x^{3}\ln x$, con $y' = 3c_1x^{2} - c_2x^{-2} + 6x^{2}\ln x + 2x^{2}$. Las condiciones dan $c_1 + c_2 = 2$ y $3c_1 - c_2 + 2 = 4$, de donde $c_1 = c_2 = 1$:
+  \[
+  \boxed{y(x) = x^{3} + \frac1x + 2x^{3}\ln x, \qquad x > 0.}
+  \]
+  En la forma estándar los coeficientes $-\frac1x$, $-\frac{3}{x^{2}}$ y $8x$ son continuos en $(0,\infty)$, que contiene a $x_0 = 1$: el teorema de existencia y unicidad para lineales garantiza una única solución en todo $(0,\infty)$. En $x = 0$ el coeficiente principal $x^{2}$ se anula (los coeficientes de la forma estándar no son continuos ahí) y el teorema no dice nada; de hecho esta solución no es acotada cerca de $0$ por el término $\frac1x$.
+\end{enumerate}
+\emph{Pauta:} (a) 4, (b) 6, (c) 5, (d) 5.
+\end{solucion}
+
+\begin{solucion}{SED1.5}
+\begin{enumerate}
+  \item La ecuación es $q'' + 2q' + 5q = E(t)$. Homogénea: $k^{2} + 2k + 5 = 0$, $k = -1 \pm 2i$. Raíces complejas con parte real negativa: \textbf{subamortiguado} (equivalentemente $R^{2} = 4 < 4L/C = 20$).
+  \[
+  q_h = e^{-t}\left(c_1\cos 2t + c_2\sin 2t\right).
+  \]
+  \item Coeficientes indeterminados: $\cos t$ no es solución de la homogénea ($\pm i$ no son raíces), así que $q_p = a\cos t + b\sin t$. Como $q_p'' = -q_p$,
+  \[
+  q_p'' + 2q_p' + 5q_p = (4a + 2b)\cos t + (4b - 2a)\sin t = 10\cos t,
+  \]
+  así que $4a + 2b = 10$ y $4b - 2a = 0$: $a = 2$, $b = 1$. Con las condiciones iniciales en $q = e^{-t}(c_1\cos 2t + c_2\sin 2t) + 2\cos t + \sin t$: $q(0) = c_1 + 2 = 0$ y $q'(0) = -c_1 + 2c_2 + 1 = 0$, luego $c_1 = -2$, $c_2 = -\frac32$.
+  \[
+  \boxed{q(t) = \underbrace{-e^{-t}\left(2\cos 2t + \tfrac32\sin 2t\right)}_{\text{transitoria}} + \underbrace{2\cos t + \sin t}_{\text{estacionaria}}.}
+  \]
+  Para otras condiciones iniciales solo cambian $c_1, c_2$; la parte homogénea está acotada por $(\abs{c_1} + \abs{c_2})e^{-t} \to 0$, así que toda solución se acerca a la misma $q_p$.
+  \item $2\cos t + \sin t = \sqrt5\left(\frac{2}{\sqrt5}\cos t + \frac{1}{\sqrt5}\sin t\right) = \sqrt5\cos(t - \phi)$ con $\cos\phi = \frac{2}{\sqrt5}$, $\sin\phi = \frac{1}{\sqrt5}$. Así $\boxed{\mathcal{A} = \sqrt5,\ \tan\phi = \tfrac12}$ (con $\phi \in (0,\frac{\pi}{2})$). Corriente estacionaria: $\boxed{i_p = q_p' = \cos t - 2\sin t}$.
+  \item Con $q_p = a\cos\omega t + b\sin\omega t$ y $q_p'' = -\omega^{2}q_p$:
+  \[
+  (5 - \omega^{2})a + 2\omega b = 10, \qquad (5 - \omega^{2})b - 2\omega a = 0.
+  \]
+  Elevando al cuadrado y sumando, los productos cruzados se cancelan:
+  \[
+  \big((5 - \omega^{2})^{2} + 4\omega^{2}\big)(a^{2} + b^{2}) = 100,
+  \]
+  y como la amplitud es $\mathcal{A} = \sqrt{a^{2} + b^{2}}$ se obtiene la fórmula pedida (el sistema tiene solución porque su determinante $(5-\omega^2)^2 + 4\omega^2 > 0$). Maximizar $\mathcal{A}$ equivale a minimizar
+  \[
+  (5 - \omega^{2})^{2} + 4\omega^{2} = \omega^{4} - 6\omega^{2} + 25 = (\omega^{2} - 3)^{2} + 16,
+  \]
+  cuyo mínimo es $16$ en $\omega^{2} = 3$. Por tanto $\boxed{\omega = \sqrt3,\ \mathcal{A}_{\text{máx}} = \tfrac{10}{4} = \tfrac52}$. (Con $\omega = 1$ se recupera $\mathcal{A} = 10/\sqrt{20} = \sqrt5$.)
+\end{enumerate}
+\emph{Pauta:} (a) 3, (b) 7, (c) 4, (d) 6.
+\end{solucion}
+
+\subsection*{Simulacro 2: series, Laplace, sistemas y EDP}
+
+\begin{solucion}{SED2.1}
+\begin{enumerate}
+  \item En forma estándar, $y'' + P(x)y' + Q(x)y = 0$ con $P = -\frac{1}{2x}$ y $Q = \frac{1 + x}{2x^{2}}$, analíticas salvo en $x = 0$ (el único cero del coeficiente principal $2x^{2}$). Como $xP = -\frac12$ y $x^{2}Q = \frac{1 + x}{2}$ son polinomios (analíticos en $0$), $x = 0$ es \textbf{singular regular}, con $p_0 = -\frac12$ y $q_0 = \frac12$. Ecuación indicial:
+  \[
+  r(r - 1) - \tfrac12r + \tfrac12 = 0 \iff 2r^{2} - 3r + 1 = 0 \iff \boxed{r_1 = 1,\ r_2 = \tfrac12}.
+  \]
+  La diferencia $r_1 - r_2 = \frac12$ no es entera: hay dos soluciones de Frobenius linealmente independientes, sin logaritmos.
+  \item Con $y = \sum c_nx^{n+r}$: $2x^{2}y'' = \sum 2(n + r)(n + r - 1)c_nx^{n+r}$, $-xy' = \sum -(n + r)c_nx^{n+r}$, $y = \sum c_nx^{n+r}$ y $xy = \sum_{n\ge1}c_{n-1}x^{n+r}$. Con $\mu = n + r$, $2\mu(\mu - 1) - \mu + 1 = 2\mu^{2} - 3\mu + 1 = (2\mu - 1)(\mu - 1)$. El coeficiente de $x^{r}$ da la ecuación indicial y, para $n \ge 1$,
+  \[
+  \big(2(n + r) - 1\big)(n + r - 1)\,c_n + c_{n-1} = 0.
+  \]
+  \item \textbf{$r = 1$}: $n(2n + 1)c_n = -c_{n-1}$. Afirmamos $c_n = \dfrac{(-1)^{n}2^{n}}{(2n + 1)!}$. Vale para $n = 0$; si vale para $n - 1$,
+  \[
+  c_n = -\frac{(-1)^{n-1}2^{n-1}}{(2n - 1)!\,n(2n + 1)} = \frac{(-1)^{n}2^{n}}{(2n - 1)!\,(2n)(2n + 1)} = \frac{(-1)^{n}2^{n}}{(2n + 1)!}.
+  \]
+  (Primeros: $1, -\frac13, \frac1{30}, -\frac1{630}$.) \textbf{$r = \frac12$}: $n(2n - 1)c_n = -c_{n-1}$ y, igual, $c_n = \dfrac{(-1)^{n}2^{n}}{(2n)!}$, pues $\frac{2^{n-1}}{(2n - 2)!\,n(2n - 1)} = \frac{2^{n}}{(2n - 2)!\,(2n - 1)(2n)}$. (Primeros: $1, -1, \frac16, -\frac1{90}$.) En ambos casos, por el criterio del cociente, $\abs{c_{n+1}x^{n+1}/(c_nx^{n})} = \frac{2x}{(2n + 2)(2n + 3)}$ o $\frac{2x}{(2n + 1)(2n + 2)}$, que tiende a $0$: las series convergen para todo $x > 0$.
+  \item Con $\sigma = \sqrt{2x}$, $(2x)^{n} = \sigma^{2n}$:
+  \[
+  y_1 = x\sum_{n\ge0}\frac{(-1)^{n}\sigma^{2n}}{(2n + 1)!} = x\,\frac{\sin\sigma}{\sigma} = \boxed{\sqrt{\tfrac{x}{2}}\,\sin\sqrt{2x}}, \qquad
+  y_2 = \sqrt{x}\sum_{n\ge0}\frac{(-1)^{n}\sigma^{2n}}{(2n)!} = \boxed{\sqrt{x}\,\cos\sqrt{2x}}.
+  \]
+  Comprobación para $y_2$ con $\theta = \sqrt{2x}$, $\theta' = \frac{1}{\sqrt{2x}}$: $y_2' = \frac{\cos\theta}{2\sqrt x} - \frac{\sin\theta}{\sqrt2}$ y $y_2'' = -\frac{\cos\theta}{4x^{3/2}} - \frac{\sin\theta}{2\sqrt2\,x} - \frac{\cos\theta}{2\sqrt x}$. Entonces
+  \begin{align*}
+  2x^{2}y_2'' &= -\tfrac12\sqrt x\cos\theta - \tfrac{1}{\sqrt2}x\sin\theta - x^{3/2}\cos\theta,\\
+  -xy_2' &= -\tfrac12\sqrt x\cos\theta + \tfrac{1}{\sqrt2}x\sin\theta,\\
+  (1 + x)y_2 &= \sqrt x\cos\theta + x^{3/2}\cos\theta,
+  \end{align*}
+  y la suma es $0$. Solución general en $(0,\infty)$: $\boxed{y = c_1\sqrt{x/2}\,\sin\sqrt{2x} + c_2\sqrt x\,\cos\sqrt{2x}}$. Cuando $x \to 0^{+}$, $y_1 \sim x$ y $y_2 \sim \sqrt x$, así que \textbf{toda} solución tiende a $0$; pero si $c_2 \neq 0$, $y' \sim \frac{c_2}{2\sqrt x}$ no está acotada: las soluciones no se extienden como funciones analíticas a $x = 0$, como era de esperarse en un punto singular.
+\end{enumerate}
+\emph{Pauta:} (a) 4, (b) 4, (c) 6, (d) 6.
+\end{solucion}
+
+\begin{solucion}{SED2.2}
+\begin{enumerate}
+  \item $g(t) = 2 - 2u(t - 1)$. Con $\Lap\{1\} = \frac1s$ y $\Lap\{u(t - a)\} = \frac{e^{-as}}{s}$: $\boxed{\Lap\{g\}(s) = \dfrac{2(1 - e^{-s})}{s}}$, $s > 0$.
+  \item Transformando, con datos nulos, $(s^{2} + 3s + 2)Y = \frac{2(1 - e^{-s})}{s}$, así que $Y = (1 - e^{-s})H(s)$ con
+  \[
+  H(s) = \frac{2}{s(s + 1)(s + 2)} = \frac1s - \frac{2}{s + 1} + \frac{1}{s + 2}
+  \]
+  (residuos: en $s = 0$, $\frac{2}{2} = 1$; en $s = -1$, $\frac{2}{(-1)(1)} = -2$; en $s = -2$, $\frac{2}{(-2)(-1)} = 1$). Luego $h(t) = \Lap^{-1}\{H\} = 1 - 2e^{-t} + e^{-2t}$ y, por la traslación en $t$, $y(t) = h(t) - u(t - 1)h(t - 1)$:
+  \[
+  \boxed{y(t) = \begin{cases} 1 - 2e^{-t} + e^{-2t}, & 0 \le t < 1,\\[2pt] 2(e - 1)e^{-t} - (e^{2} - 1)e^{-2t}, & t \ge 1.\end{cases}}
+  \]
+  (Para $t \ge 1$: $h(t) - h(t - 1) = -2e^{-t} + e^{-2t} + 2e\,e^{-t} - e^{2}e^{-2t}$.)
+  \item $h(0) = 0$, $h'(t) = 2e^{-t} - 2e^{-2t}$ da $h'(0) = 0$, y $h''(t) = -2e^{-t} + 4e^{-2t}$ da $h''(0) = 2$. Como $y = h(t) - h(t - 1)$ para $t \ge 1$, los saltos en $t = 1$ son $-h(0) = 0$ para $y$, $-h'(0) = 0$ para $y'$ y $\boxed{y''(1^{+}) - y''(1^{-}) = -h''(0) = -2}$. Era de esperarse: $y'' = g - 3y' - 2y$ y, siendo $y, y'$ continuas, $y''$ salta exactamente lo que salta $g$ ($0 - 2 = -2$). Finalmente $\boxed{\lim_{t\to\infty}y(t) = 0}$: al apagarse la fuerza, el sistema sobreamortiguado regresa al equilibrio.
+  \item Con datos nulos, $\Lap\{y''\} = s^{2}Y$ y $\Lap\{y'\} = sY$, así que $(s^{2} + 3s + 2)Y = G$ y
+  \[
+  Y = \frac{1}{(s + 1)(s + 2)}\,G = \left(\frac{1}{s + 1} - \frac{1}{s + 2}\right)G = \Lap\{e^{-t} - e^{-2t}\}\,\Lap\{g\}.
+  \]
+  Por el teorema de convolución, $Y = \Lap\{k * g\}$ con $k(t) = e^{-t} - e^{-2t}$; por la unicidad de la transformada inversa (entre funciones continuas), $y = k * g$, que es la fórmula pedida. Con nuestra $g$: para $0 \le t < 1$,
+  \[
+  y = \int_0^{t}2\big(e^{-(t-\tau)} - e^{-2(t-\tau)}\big)\dd\tau = 2(1 - e^{-t}) - (1 - e^{-2t}) = 1 - 2e^{-t} + e^{-2t};
+  \]
+  para $t \ge 1$ solo contribuye $\tau \in [0,1]$:
+  \[
+  y = 2\big(e^{-(t-1)} - e^{-t}\big) - \big(e^{-2(t-1)} - e^{-2t}\big) = 2(e - 1)e^{-t} - (e^{2} - 1)e^{-2t}.
+  \]
+  Coincide con (b).
+\end{enumerate}
+\emph{Pauta:} (a) 3, (b) 7, (c) 5, (d) 5.
+\end{solucion}
+
+\begin{solucion}{SED2.3}
+\begin{enumerate}
+  \item $\det(A - \lambda\id) = (-3 - \lambda)(-1 - \lambda) + 1 = \lambda^{2} + 4\lambda + 4 = (\lambda + 2)^{2}$: valor propio $\boxed{\lambda = -2}$ doble. $N = A + 2\id = \begin{pmatrix} -1 & 1\\ -1 & 1\end{pmatrix}$ tiene rango $1$, así que el espacio propio $\Nuc(N) = \gen\{(1,1)\transp\}$ tiene \textbf{dimensión 1}. Además
+  \[
+  N^{2} = \begin{pmatrix} 1 - 1 & -1 + 1\\ 1 - 1 & -1 + 1\end{pmatrix} = 0.
+  \]
+  Como $-2\id$ conmuta con toda matriz, $e^{At} = e^{-2t\id}e^{Nt}$ (la identidad $e^{B + C} = e^{B}e^{C}$ vale si $BC = CB$). Además $e^{-2t\id} = e^{-2t}\id$ (serie de una matriz escalar) y la serie de $e^{Nt}$ se corta: $e^{Nt} = \id + tN$. Así
+  \[
+  \boxed{e^{At} = e^{-2t}\begin{pmatrix} 1 - t & t\\ -t & 1 + t\end{pmatrix}.}
+  \]
+  \item $\det e^{At} = e^{-4t}\big((1 - t)(1 + t) + t^{2}\big) = e^{-4t} = e^{t\,\tr A}$, pues $\tr A = -4$. No es casualidad: las columnas de $\Phi(t) = e^{At}$ son soluciones de $\vect{Y}' = A\vect{Y}$, y por Abel--Liouville su Wronskiano $W = \det\Phi$ cumple $W' = (\tr A)W$ con $W(0) = \det\id = 1$, así que $W(t) = e^{t\,\tr A}$.
+  \item $e^{-As} = e^{2s}(\id - sN) = e^{2s}\begin{pmatrix} 1 + s & -s\\ s & 1 - s\end{pmatrix}$ y
+  \[
+  e^{-As}\vect{G}(s) = e^{2s}e^{-2s}\begin{pmatrix} -s\\ 1 - s\end{pmatrix} = \begin{pmatrix} -s\\ 1 - s\end{pmatrix}, \qquad \int_0^{t}e^{-As}\vect{G}(s)\dd s = \begin{pmatrix} -t^{2}/2\\ t - t^{2}/2\end{pmatrix}.
+  \]
+  Multiplicando por $e^{At}$: primera componente $(1 - t)(-\frac{t^{2}}{2}) + t(t - \frac{t^{2}}{2}) = \frac{t^{2}}{2}$; segunda, $-t(-\frac{t^{2}}{2}) + (1 + t)(t - \frac{t^{2}}{2}) = t + \frac{t^{2}}{2}$. Con $e^{At}\vect{Y}(0) = e^{-2t}(1 - t, -t)\transp$:
+  \[
+  \boxed{\vect{Y}(t) = e^{-2t}\begin{pmatrix} 1 - t + \frac{t^{2}}{2}\\[2pt] \frac{t^{2}}{2}\end{pmatrix}.}
+  \]
+  Comprobación de la segunda ecuación, $y' = -x - y + e^{-2t}$: $y' = e^{-2t}(t - t^{2})$ y $-x - y + e^{-2t} = e^{-2t}(-1 + t - t^{2} + 1) = e^{-2t}(t - t^{2})$.
+  \item $T = \tr A = -4$, $D = \det A = 4$, $T^{2} - 4D = 0$ y $A \neq -2\id$: \textbf{nodo impropio (degenerado)}, \textbf{asintóticamente estable} porque $T < 0 < D$. Toda solución es $\vect{Y} = e^{At}\vect{c}$ con $\vect{c} = (c_1,c_2)\transp$ y, como $N\vect{c} = (c_2 - c_1)(1,1)\transp$,
+  \[
+  \vect{Y}(t) = e^{-2t}\Big(\vect{c} + t\,(c_2 - c_1)\begin{pmatrix}1\\1\end{pmatrix}\Big).
+  \]
+  Luego $\norm{\vect{Y}(t)} \le e^{-2t}\big(\norm{\vect{c}} + \sqrt2\,\abs{t}\,\abs{c_2 - c_1}\big) \to 0$ cuando $t \to \infty$, pues $te^{-2t} \to 0$. Si $\vect{Y}$ no está sobre la recta $y = x$, entonces $c_2 \neq c_1$ y, para $t > 0$,
+  \[
+  \frac{\vect{Y}(t)}{\norm{\vect{Y}(t)}} = \frac{\vect{c}/t + (c_2 - c_1)(1,1)\transp}{\norm{\vect{c}/t + (c_2 - c_1)(1,1)\transp}} \longrightarrow \frac{(c_2 - c_1)(1,1)\transp}{\sqrt2\,\abs{c_2 - c_1}} = \pm\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+  \]
+  Las trayectorias entran al origen tangentes a la única recta propia $y = x$ (las que están sobre ella se quedan ahí). Cuando $t \to -\infty$ el signo se invierte, así que cada órbita ``da media vuelta'': sale paralela a la recta propia en un sentido y entra por el otro. En $(1,0)$ el campo es $A(1,0)\transp = (-3,-1)$, lo que fija el sentido de giro (horario).
+  \begin{center}
+  \begin{tikzpicture}[scale=1.2,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{Stealth}}}}]
+  \draw[gray,-{Stealth}] (-2.1,0) -- (2.2,0) node[right,black] {$x$};
+  \draw[gray,-{Stealth}] (0,-2.1) -- (0,2.2) node[above,black] {$y$};
+  \draw[thick,NavyBlue] (-2,-2) -- (2,2) node[right] {$y = x$};
+  \draw[tray] plot coordinates {(1.94,-0.15) (1.66,-0.23) (1.42,-0.29) (1.21,-0.34) (1.02,-0.38) (0.86,-0.40) (0.72,-0.42) (0.60,-0.44) (0.50,-0.44) (0.41,-0.44) (0.33,-0.44) (0.26,-0.43) (0.21,-0.42) (0.16,-0.41) (0.12,-0.40) (0.08,-0.38) (0.05,-0.37) (0.03,-0.35) (0.01,-0.33) (-0.01,-0.32) (-0.02,-0.30) (-0.03,-0.29) (-0.04,-0.27) (-0.05,-0.26) (-0.05,-0.24) (-0.05,-0.23) (-0.06,-0.21) (-0.06,-0.20) (-0.06,-0.19) (-0.06,-0.17) (-0.06,-0.16) (-0.06,-0.15) (-0.06,-0.14) (-0.06,-0.13) (-0.05,-0.12) (-0.05,-0.11) (-0.05,-0.11) (-0.05,-0.10) (-0.05,-0.09) (-0.04,-0.09) (-0.04,-0.08) (-0.04,-0.07) (-0.04,-0.07) (-0.03,-0.06) (-0.03,-0.06) (-0.03,-0.05) (-0.03,-0.05)};
+  \draw[tray] plot coordinates {(1.98,1.14) (1.75,0.99) (1.55,0.86) (1.37,0.75) (1.21,0.65) (1.07,0.56) (0.95,0.48) (0.84,0.42) (0.74,0.36) (0.65,0.31) (0.57,0.26) (0.50,0.22) (0.44,0.19) (0.39,0.16) (0.34,0.13) (0.30,0.11) (0.26,0.09) (0.23,0.08) (0.20,0.06) (0.18,0.05) (0.15,0.04) (0.13,0.03) (0.12,0.02) (0.10,0.02) (0.09,0.01) (0.08,0.01) (0.07,0.00) (0.06,-0.00)};
+  \draw[tray] plot coordinates {(1.15,1.98) (1.08,1.83) (1.01,1.69) (0.95,1.56) (0.89,1.44) (0.83,1.33) (0.77,1.22) (0.72,1.13) (0.67,1.04) (0.62,0.96) (0.58,0.88) (0.54,0.81) (0.50,0.75) (0.46,0.69) (0.43,0.63) (0.40,0.58) (0.37,0.53) (0.34,0.49) (0.31,0.45) (0.29,0.41) (0.27,0.38) (0.25,0.35) (0.23,0.32) (0.21,0.29) (0.19,0.27) (0.18,0.25) (0.17,0.23) (0.15,0.21) (0.14,0.19) (0.13,0.18) (0.12,0.16) (0.11,0.15) (0.10,0.13) (0.09,0.12) (0.09,0.11) (0.08,0.10) (0.07,0.09) (0.07,0.09) (0.06,0.08) (0.06,0.07) (0.05,0.07) (0.05,0.06) (0.04,0.06) (0.04,0.05) (0.04,0.05) (0.03,0.04)};
+  \draw[tray] plot coordinates {(0.29,2.00) (0.34,1.89) (0.38,1.78) (0.40,1.67) (0.42,1.57) (0.44,1.47) (0.44,1.38) (0.44,1.29) (0.44,1.21) (0.43,1.13) (0.42,1.05) (0.41,0.98) (0.40,0.91) (0.38,0.85) (0.37,0.79) (0.35,0.73) (0.33,0.68) (0.32,0.63) (0.30,0.58) (0.29,0.54) (0.27,0.50) (0.26,0.46) (0.24,0.43) (0.23,0.40) (0.21,0.37) (0.20,0.34) (0.19,0.31) (0.17,0.29) (0.16,0.27) (0.15,0.25) (0.14,0.23) (0.13,0.21) (0.12,0.19) (0.11,0.18) (0.11,0.16) (0.10,0.15) (0.09,0.14) (0.09,0.13) (0.08,0.12) (0.07,0.11) (0.07,0.10) (0.06,0.09) (0.06,0.08) (0.05,0.08) (0.05,0.07) (0.05,0.06) (0.04,0.06) (0.04,0.05) (0.04,0.05) (0.03,0.05)};
+  \draw[tray] plot coordinates {(-0.80,1.99) (-0.60,1.93) (-0.43,1.86) (-0.28,1.79) (-0.16,1.71) (-0.06,1.63) (0.02,1.55) (0.09,1.48) (0.14,1.40) (0.19,1.32) (0.22,1.25) (0.25,1.18) (0.26,1.11) (0.28,1.04) (0.29,0.97) (0.29,0.91) (0.29,0.85) (0.29,0.80) (0.28,0.75) (0.28,0.70) (0.27,0.65) (0.26,0.60) (0.25,0.56) (0.24,0.52) (0.23,0.49) (0.22,0.45) (0.21,0.42) (0.20,0.39) (0.19,0.36) (0.18,0.33) (0.17,0.31) (0.16,0.28) (0.15,0.26) (0.14,0.24) (0.13,0.23) (0.12,0.21) (0.12,0.19) (0.11,0.18) (0.10,0.16) (0.09,0.15) (0.09,0.14) (0.08,0.13) (0.08,0.12) (0.07,0.11) (0.07,0.10) (0.06,0.09) (0.06,0.08) (0.05,0.08) (0.05,0.07) (0.05,0.07) (0.04,0.06) (0.04,0.06) (0.04,0.05) (0.03,0.05)};
+  \draw[tray] plot coordinates {(-1.93,1.22) (-1.61,1.24) (-1.33,1.25) (-1.08,1.25) (-0.87,1.24) (-0.70,1.22) (-0.54,1.19) (-0.41,1.15) (-0.30,1.11) (-0.21,1.07) (-0.13,1.03) (-0.07,0.98) (-0.01,0.94) (0.03,0.89) (0.07,0.84) (0.10,0.80) (0.12,0.75) (0.14,0.71) (0.15,0.67) (0.16,0.63) (0.16,0.59) (0.17,0.55) (0.17,0.52) (0.17,0.49) (0.17,0.45) (0.16,0.42) (0.16,0.39) (0.16,0.37) (0.15,0.34) (0.14,0.32) (0.14,0.30) (0.13,0.27) (0.13,0.26) (0.12,0.24) (0.11,0.22) (0.11,0.20) (0.10,0.19) (0.10,0.17) (0.09,0.16) (0.09,0.15) (0.08,0.14) (0.07,0.13) (0.07,0.12) (0.07,0.11) (0.06,0.10) (0.06,0.09) (0.05,0.09) (0.05,0.08) (0.05,0.07) (0.04,0.07) (0.04,0.06) (0.04,0.06) (0.03,0.05) (0.03,0.05)};
+  \draw[tray] plot coordinates {(-1.94,0.15) (-1.66,0.23) (-1.42,0.29) (-1.21,0.34) (-1.02,0.38) (-0.86,0.40) (-0.72,0.42) (-0.60,0.44) (-0.50,0.44) (-0.41,0.44) (-0.33,0.44) (-0.26,0.43) (-0.21,0.42) (-0.16,0.41) (-0.12,0.40) (-0.08,0.38) (-0.05,0.37) (-0.03,0.35) (-0.01,0.33) (0.01,0.32) (0.02,0.30) (0.03,0.29) (0.04,0.27) (0.05,0.26) (0.05,0.24) (0.05,0.23) (0.06,0.21) (0.06,0.20) (0.06,0.19) (0.06,0.17) (0.06,0.16) (0.06,0.15) (0.06,0.14) (0.06,0.13) (0.05,0.12) (0.05,0.11) (0.05,0.11) (0.05,0.10) (0.05,0.09) (0.04,0.09) (0.04,0.08) (0.04,0.07) (0.04,0.07) (0.03,0.06) (0.03,0.06) (0.03,0.05) (0.03,0.05)};
+  \draw[tray] plot coordinates {(-1.98,-1.14) (-1.75,-0.99) (-1.55,-0.86) (-1.37,-0.75) (-1.21,-0.65) (-1.07,-0.56) (-0.95,-0.48) (-0.84,-0.42) (-0.74,-0.36) (-0.65,-0.31) (-0.57,-0.26) (-0.50,-0.22) (-0.44,-0.19) (-0.39,-0.16) (-0.34,-0.13) (-0.30,-0.11) (-0.26,-0.09) (-0.23,-0.08) (-0.20,-0.06) (-0.18,-0.05) (-0.15,-0.04) (-0.13,-0.03) (-0.12,-0.02) (-0.10,-0.02) (-0.09,-0.01) (-0.08,-0.01) (-0.07,-0.00) (-0.06,0.00)};
+  \draw[tray] plot coordinates {(-1.15,-1.98) (-1.08,-1.83) (-1.01,-1.69) (-0.95,-1.56) (-0.89,-1.44) (-0.83,-1.33) (-0.77,-1.22) (-0.72,-1.13) (-0.67,-1.04) (-0.62,-0.96) (-0.58,-0.88) (-0.54,-0.81) (-0.50,-0.75) (-0.46,-0.69) (-0.43,-0.63) (-0.40,-0.58) (-0.37,-0.53) (-0.34,-0.49) (-0.31,-0.45) (-0.29,-0.41) (-0.27,-0.38) (-0.25,-0.35) (-0.23,-0.32) (-0.21,-0.29) (-0.19,-0.27) (-0.18,-0.25) (-0.17,-0.23) (-0.15,-0.21) (-0.14,-0.19) (-0.13,-0.18) (-0.12,-0.16) (-0.11,-0.15) (-0.10,-0.13) (-0.09,-0.12) (-0.09,-0.11) (-0.08,-0.10) (-0.07,-0.09) (-0.07,-0.09) (-0.06,-0.08) (-0.06,-0.07) (-0.05,-0.07) (-0.05,-0.06) (-0.04,-0.06) (-0.04,-0.05) (-0.04,-0.05) (-0.03,-0.04)};
+  \draw[tray] plot coordinates {(-0.29,-2.00) (-0.34,-1.89) (-0.38,-1.78) (-0.40,-1.67) (-0.42,-1.57) (-0.44,-1.47) (-0.44,-1.38) (-0.44,-1.29) (-0.44,-1.21) (-0.43,-1.13) (-0.42,-1.05) (-0.41,-0.98) (-0.40,-0.91) (-0.38,-0.85) (-0.37,-0.79) (-0.35,-0.73) (-0.33,-0.68) (-0.32,-0.63) (-0.30,-0.58) (-0.29,-0.54) (-0.27,-0.50) (-0.26,-0.46) (-0.24,-0.43) (-0.23,-0.40) (-0.21,-0.37) (-0.20,-0.34) (-0.19,-0.31) (-0.17,-0.29) (-0.16,-0.27) (-0.15,-0.25) (-0.14,-0.23) (-0.13,-0.21) (-0.12,-0.19) (-0.11,-0.18) (-0.11,-0.16) (-0.10,-0.15) (-0.09,-0.14) (-0.09,-0.13) (-0.08,-0.12) (-0.07,-0.11) (-0.07,-0.10) (-0.06,-0.09) (-0.06,-0.08) (-0.05,-0.08) (-0.05,-0.07) (-0.05,-0.06) (-0.04,-0.06) (-0.04,-0.05) (-0.04,-0.05) (-0.03,-0.05)};
+  \draw[tray] plot coordinates {(0.80,-1.99) (0.60,-1.93) (0.43,-1.86) (0.28,-1.79) (0.16,-1.71) (0.06,-1.63) (-0.02,-1.55) (-0.09,-1.48) (-0.14,-1.40) (-0.19,-1.32) (-0.22,-1.25) (-0.25,-1.18) (-0.26,-1.11) (-0.28,-1.04) (-0.29,-0.97) (-0.29,-0.91) (-0.29,-0.85) (-0.29,-0.80) (-0.28,-0.75) (-0.28,-0.70) (-0.27,-0.65) (-0.26,-0.60) (-0.25,-0.56) (-0.24,-0.52) (-0.23,-0.49) (-0.22,-0.45) (-0.21,-0.42) (-0.20,-0.39) (-0.19,-0.36) (-0.18,-0.33) (-0.17,-0.31) (-0.16,-0.28) (-0.15,-0.26) (-0.14,-0.24) (-0.13,-0.23) (-0.12,-0.21) (-0.12,-0.19) (-0.11,-0.18) (-0.10,-0.16) (-0.09,-0.15) (-0.09,-0.14) (-0.08,-0.13) (-0.08,-0.12) (-0.07,-0.11) (-0.07,-0.10) (-0.06,-0.09) (-0.06,-0.08) (-0.05,-0.08) (-0.05,-0.07) (-0.05,-0.07) (-0.04,-0.06) (-0.04,-0.06) (-0.04,-0.05) (-0.03,-0.05)};
+  \draw[tray] plot coordinates {(1.93,-1.22) (1.61,-1.24) (1.33,-1.25) (1.08,-1.25) (0.87,-1.24) (0.70,-1.22) (0.54,-1.19) (0.41,-1.15) (0.30,-1.11) (0.21,-1.07) (0.13,-1.03) (0.07,-0.98) (0.01,-0.94) (-0.03,-0.89) (-0.07,-0.84) (-0.10,-0.80) (-0.12,-0.75) (-0.14,-0.71) (-0.15,-0.67) (-0.16,-0.63) (-0.16,-0.59) (-0.17,-0.55) (-0.17,-0.52) (-0.17,-0.49) (-0.17,-0.45) (-0.16,-0.42) (-0.16,-0.39) (-0.16,-0.37) (-0.15,-0.34) (-0.14,-0.32) (-0.14,-0.30) (-0.13,-0.27) (-0.13,-0.26) (-0.12,-0.24) (-0.11,-0.22) (-0.11,-0.20) (-0.10,-0.19) (-0.10,-0.17) (-0.09,-0.16) (-0.09,-0.15) (-0.08,-0.14) (-0.07,-0.13) (-0.07,-0.12) (-0.07,-0.11) (-0.06,-0.10) (-0.06,-0.09) (-0.05,-0.09) (-0.05,-0.08) (-0.05,-0.07) (-0.04,-0.07) (-0.04,-0.06) (-0.04,-0.06) (-0.03,-0.05) (-0.03,-0.05)};
+  \fill (0,0) circle (1.3pt);
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\emph{Pauta:} (a) 6, (b) 3, (c) 5, (d) 6.
+\end{solucion}
+
+\begin{solucion}{SED2.4}
+\begin{enumerate}
+  \item Nulclinas de $x$ ($x' = 0$): $x = 0$ y la recta $x + y = 3$. Nulclinas de $y$ ($y' = 0$): $y = 0$ y la recta $x = 1$. Los equilibrios son las intersecciones de una nulclina de cada tipo: $x = 0, y = 0$ da $\boxed{(0,0)}$; $x + y = 3, y = 0$ da $\boxed{(3,0)}$; $x + y = 3, x = 1$ da $\boxed{(1,2)}$ ($x = 0$ con $x = 1$ es imposible). Interpretación: extinción de ambas; presa sola en su capacidad de carga $3$ (sin depredadores); coexistencia con $100$ presas y $200$ depredadores. Los ejes son invariantes (si $x(0) = 0$, $x \equiv 0$ por unicidad; igual con $y$), así que $Q$ también lo es.
+  \item $\Jac(x,y) = \begin{pmatrix} 3 - 2x - y & -x\\ y & x - 1\end{pmatrix}$.
+  \begin{itemize}
+    \item $(0,0)$: $\Jac = \diag(3,-1)$, valores propios $3, -1$: \textbf{silla} (inestable), con variedad inestable el eje $x$ y estable el eje $y$.
+    \item $(3,0)$: $\Jac = \begin{pmatrix} -3 & -3\\ 0 & 2\end{pmatrix}$, valores propios $-3$ y $2$: \textbf{silla}. Vectores propios: $(1,0)\transp$ para $-3$ (el eje $x$ entra a $(3,0)$) y, de $-5a - 3b = 0$, $(3,-5)\transp$ para $2$; la parte que apunta a $Q$ es $(-3,5)$: la variedad inestable entra al cuadrante (llegan depredadores).
+    \item $(1,2)$: $\Jac = \begin{pmatrix} -1 & -1\\ 2 & 0\end{pmatrix}$, $T = -1$, $D = 2$, $T^{2} - 4D = -7 < 0$: valores propios $\frac{-1 \pm i\sqrt7}{2}$, \textbf{foco asintóticamente estable}; como $\Jac(1,0)\transp = (-1,2)$, el giro es antihorario.
+  \end{itemize}
+  Los tres son hiperbólicos (ningún valor propio con parte real nula), así que Hartman--Grobman \textbf{sí} se aplica en los tres: localmente el sistema no lineal tiene el mismo tipo.
+  \item Sea $\varphi(s) = s - 1 - \ln s$ en $s > 0$: $\varphi'(s) = 1 - \frac1s$ es negativa en $(0,1)$ y positiva en $(1,\infty)$, así que $\varphi \ge \varphi(1) = 0$ con igualdad solo en $s = 1$, y $\varphi(s) \to \infty$ cuando $s \to 0^{+}$ o $s \to \infty$. Como $y - 2 - 2\ln\frac{y}{2} = 2\varphi(\frac{y}{2})$, se tiene $V(x,y) = \varphi(x) + 2\varphi(\frac{y}{2}) \ge 0$ con igualdad solo en $(1,2)$. Derivada orbital:
+  \[
+  \dot V = \Big(1 - \frac1x\Big)x' + \Big(1 - \frac2y\Big)y' = (x - 1)(3 - x - y) + (y - 2)(x - 1).
+  \]
+  Como $3 - x - y = -(x - 1) - (y - 2)$, queda $\dot V = -(x - 1)^{2} - (x - 1)(y - 2) + (x - 1)(y - 2) = \boxed{-(x - 1)^{2}} \le 0$.
+  \item $Q$ es convexo, luego simplemente conexo, y $B = \frac{1}{xy}$ es de clase $C^{1}$ en $Q$. Con $BF = \left(\frac{3 - x - y}{y},\ \frac{x - 1}{x}\right)$,
+  \[
+  \dive(BF) = \pd{}{x}\Big(\frac{3 - x - y}{y}\Big) + \pd{}{y}\Big(\frac{x - 1}{x}\Big) = -\frac1y + 0 < 0 \quad\text{en } Q.
+  \]
+  Por Bendixson--Dulac no hay órbitas periódicas (no constantes) contenidas en $Q$.
+  \item Sea $p_0 = (x(0),y(0)) \in Q$ y $K = \{(x,y) \in Q : V(x,y) \le V(p_0)\}$. $K$ es compacto: $V$ es continua, y $V \le c$ obliga a $\varphi(x) \le c$ y $2\varphi(y/2) \le c$, lo que por las propiedades de $\varphi$ encierra a $x$ y a $y$ en intervalos cerrados $[a_1,a_2]$, $[b_1,b_2]$ con $a_1, b_1 > 0$. Como $\dot V \le 0$, $V$ no crece a lo largo de la solución, que por tanto permanece en $K$ mientras exista; al quedarse en un compacto no puede explotar, así que está definida y es acotada para todo $t \ge 0$.
+
+  Sea $\Omega$ su conjunto $\omega$-límite (no vacío, compacto, invariante, $\Omega \subset K$). $V(\vect{Y}(t))$ es no creciente y acotada inferiormente por $0$, luego tiene límite $V^{*}$, y por continuidad $V = V^{*}$ en todo $\Omega$. Si $\vect{Z}(t)$ es una solución contenida en $\Omega$ (invariancia), $V(\vect{Z}(t))$ es constante, así que $\dot V = -(x - 1)^{2} = 0$ a lo largo de $\vect{Z}$: $x \equiv 1$. Entonces $x' = 0$, es decir $1\cdot(3 - 1 - y) = 0$, y $y \equiv 2$. Así $\Omega = \{(1,2)\}$ y la solución, que se acerca a $\Omega$, \textbf{converge a $(1,2)$}: presa y depredador coexisten en equilibrio, tras oscilaciones amortiguadas (foco).
+  \begin{center}
+  \begin{tikzpicture}[scale=0.95,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{Stealth}}}}]
+  \draw[gray,-{Stealth}] (0,0) -- (3.9,0) node[right,black] {$x$};
+  \draw[gray,-{Stealth}] (0,0) -- (0,4.6) node[above,black] {$y$};
+  \draw[dashed,NavyBlue] (0,3) -- (3,0) node[below] {$x + y = 3$};
+  \draw[dashed,red!70!black] (1,0) node[below] {$1$} -- (1,4.5) node[above] {$x = 1$};
+  \draw[tray] plot coordinates {(0.30,0.30) (0.31,0.30) (0.37,0.28) (0.45,0.27) (0.54,0.26) (0.64,0.25) (0.75,0.24) (0.88,0.24) (1.01,0.24) (1.16,0.24) (1.31,0.25) (1.46,0.25) (1.61,0.26) (1.75,0.28) (1.88,0.30) (2.00,0.32) (2.10,0.35) (2.18,0.38) (2.25,0.42) (2.30,0.47) (2.33,0.52) (2.35,0.58) (2.36,0.64) (2.35,0.72) (2.33,0.80) (2.30,0.89) (2.26,0.99) (2.21,1.09) (2.16,1.20) (2.09,1.31) (2.02,1.42) (1.95,1.54) (1.87,1.66) (1.79,1.77) (1.71,1.88) (1.63,1.98) (1.55,2.08) (1.47,2.17) (1.40,2.24) (1.33,2.31) (1.26,2.37) (1.20,2.41) (1.15,2.44) (1.09,2.47) (1.05,2.48) (1.01,2.49) (0.97,2.48) (0.94,2.47) (0.91,2.46) (0.88,2.44) (0.86,2.41) (0.84,2.38) (0.83,2.35) (0.82,2.32) (0.81,2.29) (0.81,2.25) (0.80,2.22) (0.80,2.18) (0.81,2.15) (0.81,2.12) (0.82,2.08) (0.82,2.05) (0.83,2.03) (0.84,2.00) (0.85,1.98) (0.86,1.95) (0.88,1.93) (0.89,1.92) (0.91,1.90) (0.92,1.89) (0.93,1.88) (0.95,1.87) (0.96,1.86) (0.98,1.86) (0.99,1.85) (1.00,1.85) (1.01,1.85) (1.02,1.86) (1.03,1.86) (1.04,1.86) (1.05,1.87) (1.05,1.88) (1.06,1.89) (1.06,1.90) (1.07,1.91) (1.07,1.92) (1.07,1.93) (1.07,1.94) (1.07,1.95) (1.07,1.96) (1.06,1.97) (1.06,1.98)};
+  \draw[tray] plot coordinates {(3.30,3.00) (3.19,3.07) (2.48,3.55) (1.96,3.91) (1.57,4.15) (1.27,4.29) (1.04,4.35) (0.87,4.33) (0.73,4.26) (0.63,4.15) (0.55,4.02) (0.49,3.86) (0.44,3.70) (0.41,3.54) (0.38,3.37) (0.36,3.20) (0.35,3.04) (0.34,2.89) (0.34,2.74) (0.34,2.60) (0.34,2.46) (0.35,2.34) (0.36,2.22) (0.37,2.11) (0.39,2.01) (0.41,1.91) (0.43,1.82) (0.46,1.75) (0.49,1.67) (0.53,1.61) (0.56,1.55) (0.61,1.50) (0.65,1.46) (0.70,1.42) (0.75,1.39) (0.80,1.36) (0.86,1.34) (0.91,1.33) (0.97,1.33) (1.02,1.32) (1.07,1.33) (1.12,1.34) (1.17,1.36) (1.21,1.38) (1.25,1.40) (1.28,1.43) (1.31,1.47) (1.33,1.50) (1.34,1.54) (1.35,1.59) (1.36,1.63) (1.35,1.68) (1.35,1.73) (1.34,1.78) (1.32,1.82) (1.31,1.87) (1.29,1.92) (1.26,1.96) (1.24,2.00) (1.22,2.04) (1.19,2.07) (1.17,2.10) (1.14,2.13) (1.12,2.15) (1.09,2.17) (1.07,2.18) (1.05,2.19) (1.03,2.20) (1.01,2.20) (1.00,2.20) (0.98,2.20) (0.97,2.20) (0.96,2.19) (0.95,2.18) (0.94,2.17) (0.93,2.16) (0.92,2.15) (0.92,2.13) (0.92,2.12) (0.91,2.11) (0.91,2.09) (0.91,2.08) (0.91,2.06) (0.92,2.05) (0.92,2.03) (0.92,2.02) (0.93,2.01) (0.93,2.00) (0.94,1.99)};
+  \draw[tray] plot coordinates {(2.80,0.20) (2.80,0.20) (2.80,0.24) (2.79,0.27) (2.77,0.31) (2.75,0.36) (2.72,0.41) (2.69,0.47) (2.65,0.54) (2.61,0.62) (2.56,0.70) (2.50,0.79) (2.44,0.89) (2.37,1.00) (2.30,1.11) (2.22,1.23) (2.14,1.35) (2.05,1.47) (1.97,1.60) (1.88,1.72) (1.79,1.84) (1.70,1.95) (1.61,2.06) (1.53,2.15) (1.45,2.24) (1.37,2.31) (1.30,2.37) (1.23,2.42) (1.17,2.46) (1.11,2.49) (1.06,2.51) (1.02,2.52) (0.97,2.51) (0.94,2.51) (0.91,2.49) (0.88,2.47) (0.86,2.44) (0.84,2.41) (0.82,2.38) (0.81,2.35) (0.80,2.31) (0.80,2.27) (0.79,2.24) (0.79,2.20) (0.79,2.17) (0.80,2.13) (0.80,2.10) (0.81,2.06) (0.82,2.03) (0.83,2.01) (0.84,1.98) (0.85,1.96) (0.87,1.93) (0.88,1.91) (0.90,1.90) (0.91,1.88) (0.93,1.87) (0.94,1.86) (0.96,1.85) (0.97,1.85) (0.98,1.84) (1.00,1.84) (1.01,1.84) (1.02,1.85) (1.03,1.85) (1.04,1.86) (1.05,1.86) (1.06,1.87) (1.06,1.88) (1.07,1.89) (1.07,1.90) (1.07,1.91) (1.07,1.92) (1.07,1.93) (1.07,1.94) (1.07,1.95) (1.07,1.96) (1.06,1.97) (1.06,1.98)};
+  \draw[tray] plot coordinates {(0.20,4.20) (0.20,4.17) (0.18,3.90) (0.17,3.65) (0.16,3.42) (0.15,3.19) (0.15,2.98) (0.15,2.79) (0.15,2.60) (0.15,2.43) (0.16,2.27) (0.17,2.13) (0.18,1.99) (0.19,1.86) (0.21,1.75) (0.23,1.64) (0.25,1.55) (0.28,1.46) (0.31,1.38) (0.34,1.30) (0.38,1.24) (0.42,1.18) (0.47,1.13) (0.53,1.09) (0.59,1.05) (0.66,1.02) (0.73,0.99) (0.81,0.97) (0.89,0.96) (0.97,0.96) (1.05,0.96) (1.14,0.97) (1.22,0.98) (1.29,1.00) (1.36,1.03) (1.43,1.06) (1.48,1.10) (1.52,1.14) (1.56,1.19) (1.59,1.25) (1.60,1.31) (1.61,1.38) (1.61,1.44) (1.60,1.52) (1.58,1.59) (1.55,1.66) (1.52,1.74) (1.49,1.81) (1.45,1.88) (1.41,1.94) (1.37,2.01) (1.33,2.06) (1.29,2.12) (1.25,2.16) (1.21,2.20) (1.17,2.23) (1.13,2.26) (1.10,2.28) (1.07,2.30) (1.04,2.31) (1.01,2.31) (0.98,2.31) (0.96,2.31) (0.94,2.30) (0.93,2.28) (0.91,2.27) (0.90,2.25) (0.89,2.23) (0.88,2.21) (0.88,2.19) (0.87,2.17) (0.87,2.15) (0.87,2.13) (0.87,2.10) (0.87,2.08) (0.88,2.06) (0.88,2.04) (0.89,2.02) (0.89,2.01) (0.90,1.99) (0.91,1.97) (0.92,1.96) (0.93,1.95) (0.94,1.94) (0.95,1.93) (0.96,1.92) (0.97,1.92) (0.97,1.91) (0.98,1.91) (0.99,1.91) (1.00,1.91) (1.01,1.91) (1.01,1.91) (1.02,1.91) (1.02,1.91) (1.03,1.92) (1.03,1.92) (1.04,1.93) (1.04,1.93) (1.04,1.94) (1.04,1.95) (1.04,1.95)};
+  \foreach \p in {(0,0),(3,0),(1,2)} {\fill \p circle (1.5pt);}
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\emph{Pauta:} (a) 3, (b) 5, (c) 4, (d) 3, (e) 5.
+\end{solucion}
+
+\begin{solucion}{SED2.5}
+\begin{enumerate}
+  \item Integrando $v'' = -6x$ dos veces, $v = -x^{3} + c_1x + c_0$. $v(0) = 0$ da $c_0 = 0$ y $v(\pi) = -\pi^{3} + c_1\pi = 0$ da $c_1 = \pi^{2}$: $\boxed{v(x) = x(\pi^{2} - x^{2})}$.
+  \item Como $v$ no depende de $t$ y $v'' + 6x = 0$, $w = u - v$ cumple
+  \[
+  w_t = w_{xx}, \qquad w(0,t) = w(\pi,t) = 0, \qquad w(x,0) = -v(x).
+  \]
+  \emph{Separación de variables}: $w = X(x)\mathcal{T}(t)$ da $\frac{\mathcal{T}'}{\mathcal{T}} = \frac{X''}{X} = -\lambda$, con $X'' + \lambda X = 0$, $X(0) = X(\pi) = 0$. Los valores propios de este problema de Dirichlet son $\lambda = n^{2}$ con $X_n = \sin nx$ ($n \ge 1$), y $\mathcal{T}_n = e^{-n^{2}t}$. Superponiendo, $w = \sum_{n\ge1}B_ne^{-n^{2}t}\sin nx$ con $\sum B_n\sin nx = -v$, es decir $B_n = -b_n$, donde
+  \[
+  b_n = \frac{2}{\pi}\int_0^{\pi}(\pi^{2}x - x^{3})\sin nx\dd x.
+  \]
+  Por partes, usando $\cos n\pi = (-1)^{n}$ y $\sin n\pi = 0$:
+  \begin{align*}
+  \int_0^{\pi}x\sin nx\dd x &= \Big[-\frac{x\cos nx}{n}\Big]_0^{\pi} + \frac1n\int_0^{\pi}\cos nx\dd x = \frac{\pi(-1)^{n+1}}{n},\\
+  \int_0^{\pi}x^{2}\cos nx\dd x &= \Big[\frac{x^{2}\sin nx}{n}\Big]_0^{\pi} - \frac2n\int_0^{\pi}x\sin nx\dd x = \frac{2\pi(-1)^{n}}{n^{2}},\\
+  \int_0^{\pi}x^{3}\sin nx\dd x &= \Big[-\frac{x^{3}\cos nx}{n}\Big]_0^{\pi} + \frac3n\int_0^{\pi}x^{2}\cos nx\dd x = \frac{\pi^{3}(-1)^{n+1}}{n} + \frac{6\pi(-1)^{n}}{n^{3}}.
+  \end{align*}
+  Así $\int_0^{\pi}(\pi^{2}x - x^{3})\sin nx\dd x = \frac{6\pi(-1)^{n+1}}{n^{3}}$ y $b_n = \dfrac{12(-1)^{n+1}}{n^{3}}$. Por tanto
+  \[
+  \boxed{u(x,t) = x(\pi^{2} - x^{2}) - 12\sum_{n\ge1}\frac{(-1)^{n+1}}{n^{3}}\,e^{-n^{2}t}\sin nx.}
+  \]
+  La serie converge uniformemente en $[0,\pi]\times[0,\infty)$ (criterio M de Weierstrass con $\sum 12/n^{3}$), y para $t \ge t_0 > 0$ las series derivadas término a término también convergen uniformemente (los factores $n^{2}e^{-n^{2}t_0}$ las dominan), así que $u$ resuelve la ecuación.
+  \item Para $t \ge 0$ y $n \ge 1$, $e^{-n^{2}t} \le e^{-t}$ y $\abs{\sin nx} \le 1$, así que
+  \[
+  \abs{u(x,t) - v(x)} \le 12e^{-t}\sum_{n\ge1}\frac{1}{n^{3}} \le 12e^{-t}\cdot\frac32 = 18e^{-t},
+  \]
+  pues, como $\frac{1}{n^{3}} \le \int_{n-1}^{n}\frac{\mathrm{d}s}{s^{3}}$ para $n \ge 2$, $\sum_{n\ge1}\frac{1}{n^{3}} \le 1 + \int_1^{\infty}\frac{\mathrm{d}s}{s^{3}} = 1 + \frac12$. Por tanto $\boxed{\lim_{t\to\infty}u(x,t) = x(\pi^{2} - x^{2})}$, uniformemente en $x$.
+  \item La extensión impar y $2\pi$-periódica de $v$ es continua (porque $v(0) = v(\pi) = 0$) y de clase $C^{1}$ por tramos, así que su serie de senos converge a $v$ en todo punto de $[0,\pi]$ (teorema de Dirichlet; aquí incluso uniformemente). Por eso la condición inicial $u(x,0) = 0$ se cumple: $v(x) = 12\sum_{n\ge1}\frac{(-1)^{n+1}}{n^{3}}\sin nx$. En $x = \frac{\pi}{2}$: $\sin\frac{n\pi}{2} = 0$ si $n$ es par y $\sin\frac{(2k+1)\pi}{2} = (-1)^{k}$; además $(-1)^{n+1} = 1$ si $n$ es impar. Con $v(\frac{\pi}{2}) = \frac{\pi}{2}\big(\pi^{2} - \frac{\pi^{2}}{4}\big) = \frac{3\pi^{3}}{8}$,
+  \[
+  \frac{3\pi^{3}}{8} = 12\sum_{k\ge0}\frac{(-1)^{k}}{(2k+1)^{3}} \quad\Longrightarrow\quad \boxed{\sum_{k\ge0}\frac{(-1)^{k}}{(2k+1)^{3}} = \frac{\pi^{3}}{32}}.
+  \]
+\end{enumerate}
+\emph{Pauta:} (a) 3, (b) 8, (c) 5, (d) 4.
+\end{solucion}

@@ -1,0 +1,391 @@
+\section*{Soluciones: ED03 --- Ecuaciones no lineales de primer orden}
+
+\begin{solucion}{ED03.01}
+\textbf{(a)} La ecuación es separable, $y' = g(x)h(y)$ con $g(x) = 2x$ y $h(y) = 1 + y^{2}$. Como $h(y) \ge 1 > 0$, se puede dividir entre $h$ sin perder soluciones:
+\[
+\int \frac{\dd y}{1 + y^{2}} = \int 2x\dd x \quad\Longrightarrow\quad \arctan y = x^{2} + c.
+\]
+Con $y(0) = 1$: $\arctan 1 = c$, así que $c = \pi/4$. Despejar $y = \tan(x^{2} + \pi/4)$ es válido mientras $x^{2} + \pi/4$ esté en $(-\pi/2, \pi/2)$, que es el rango de $\arctan$. La desigualdad izquierda siempre se cumple. La derecha es $x^{2} < \pi/4$, es decir, $\abs{x} < \sqrt{\pi}/2$. En los extremos la tangente explota, así que la solución no se puede extender más.
+\[
+\boxed{y(x) = \tan\!\left(x^{2} + \frac{\pi}{4}\right), \qquad -\frac{\sqrt{\pi}}{2} < x < \frac{\sqrt{\pi}}{2}.}
+\]
+Comprobación: $y' = 2x\sec^{2}(x^{2} + \pi/4) = 2x\big(1 + \tan^{2}(x^{2} + \pi/4)\big) = 2x(1 + y^{2})$.
+
+\textbf{(b)} Aquí $g(x) = 3x^{2}$ y $h(y) = y^{2} - 1 = (y-1)(y+1)$. Las soluciones constantes son las raíces de $h$: $\boxed{y \equiv 1 \text{ y } y \equiv -1}$. Donde $y \neq \pm 1$ separamos. Por fracciones parciales, $\frac{1}{y^{2} - 1} = \frac12\left(\frac{1}{y-1} - \frac{1}{y+1}\right)$, así que
+\[
+\frac12\ln\abs{\frac{y-1}{y+1}} = x^{3} + c_1 \quad\Longrightarrow\quad \frac{y-1}{y+1} = Ce^{2x^{3}}, \qquad C = \pm e^{2c_1} \neq 0.
+\]
+Despejando, $y - 1 = Ce^{2x^{3}}(y + 1)$, es decir,
+\[
+\boxed{y = \frac{1 + Ce^{2x^{3}}}{1 - Ce^{2x^{3}}}.}
+\]
+Con $C = 0$ (valor que el despeje excluía, pero que la fórmula admite) se recupera $y \equiv 1$. En cambio, $y \equiv -1$ no se obtiene para ningún $C$: si $\frac{1 + Ce^{2x^{3}}}{1 - Ce^{2x^{3}}} = -1$, entonces $1 + Ce^{2x^{3}} = -1 + Ce^{2x^{3}}$, o sea $1 = -1$. Es la \textbf{solución perdida} al dividir entre $y + 1$. Formalmente corresponde a ``$C = \infty$''.
+
+\textbf{(c)} Con $x = 0$, la familia da $C = \frac{y(0) - 1}{y(0) + 1}$.
+\begin{itemize}
+  \item $y(0) = 0$: $C = -1$ y $y = \frac{1 - e^{2x^{3}}}{1 + e^{2x^{3}}}$. Multiplicando arriba y abajo por $e^{-x^{3}}$ queda $y = \frac{e^{-x^{3}} - e^{x^{3}}}{e^{-x^{3}} + e^{x^{3}}}$. El denominador nunca se anula, así que
+  \[
+  \boxed{y = -\tanh(x^{3}), \qquad x \in \R.}
+  \]
+  \item $y(0) = 3$: $C = \frac{2}{4} = \frac12$ y $y = \frac{1 + \frac12e^{2x^{3}}}{1 - \frac12e^{2x^{3}}} = \frac{2 + e^{2x^{3}}}{2 - e^{2x^{3}}}$. El denominador se anula cuando $e^{2x^{3}} = 2$, es decir, cuando $x^{3} = \frac{\ln 2}{2}$. Para $x$ menor que ese valor el denominador es positivo, y al acercarse a él $y \to +\infty$. Entonces
+  \[
+  \boxed{y = \frac{2 + e^{2x^{3}}}{2 - e^{2x^{3}}}, \qquad -\infty < x < \left(\tfrac{\ln 2}{2}\right)^{1/3}.}
+  \]
+  Esta solución explota en tiempo finito hacia la derecha: la ecuación no es lineal y el término $y^{2}$ hace que $y$ crezca cada vez más rápido.
+  \item $y(0) = -1$: la familia no sirve, porque $C = \frac{-2}{0}$ no está definido. La función constante $y \equiv -1$ es solución y cumple la condición. Además es la única: $f(x,y) = 3x^{2}(y^{2} - 1)$ y $f_y = 6x^{2}y$ son continuas en el plano, así que por el teorema de Picard la solución es única. Entonces $\boxed{y \equiv -1 \text{ en } \R.}$
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{ED03.02}
+\textbf{(a)} Con $M = x^{2} + 3y^{2}$ y $N = -2xy$: $M(tx,ty) = t^{2}x^{2} + 3t^{2}y^{2} = t^{2}M(x,y)$ y $N(tx,ty) = -2t^{2}xy = t^{2}N(x,y)$. Es homogénea de \textbf{grado 2}.
+
+\textbf{(b)} En la región $x > 0$, $y \neq 0$ se tiene $N \neq 0$, y la ecuación es $y' = \frac{x^{2} + 3y^{2}}{2xy} = \frac{1 + 3(y/x)^{2}}{2(y/x)}$, de la forma $F(y/x)$. Con $y = ux$ ($u \neq 0$) y $y' = u + xu'$:
+\[
+u + xu' = \frac{1 + 3u^{2}}{2u} \quad\Longrightarrow\quad xu' = \frac{1 + 3u^{2} - 2u^{2}}{2u} = \frac{1 + u^{2}}{2u}.
+\]
+Es separable, y $1 + u^{2} > 0$, así que no hay soluciones perdidas al dividir:
+\[
+\int \frac{2u}{1 + u^{2}}\dd u = \int \frac{\dd x}{x} \quad\Longrightarrow\quad \ln(1 + u^{2}) = \ln x + c_1 \quad\Longrightarrow\quad 1 + u^{2} = Cx,\quad C = e^{c_1} > 0.
+\]
+Regresando a $u = y/x$ y multiplicando por $x^{2}$:
+\[
+\boxed{x^{2} + y^{2} = Cx^{3}.}
+\]
+
+\textbf{(c)} Con $(1,1)$: $1 + 1 = C$, así que $C = 2$ y $y^{2} = 2x^{3} - x^{2} = x^{2}(2x - 1)$. Como $y(1) = 1 > 0$ y $x > 0$, tomamos la raíz positiva: $y = x\sqrt{2x - 1}$. La raíz exige $x \ge \frac12$. En $x = \frac12$ vale $y = 0$, y ahí la forma $y' = \frac{x^{2} + 3y^{2}}{2xy}$ no tiene sentido. Además $y'$ no existe en $x = \tfrac12$, porque la raíz tiene derivada infinita. Entonces
+\[
+\boxed{y = x\sqrt{2x - 1}, \qquad x > \tfrac12.}
+\]
+Comprobación: $y' = \sqrt{2x-1} + \frac{x}{\sqrt{2x-1}} = \frac{3x - 1}{\sqrt{2x-1}}$ y $\frac{x^{2} + 3x^{2}(2x-1)}{2x\cdot x\sqrt{2x-1}} = \frac{x^{2}(6x - 2)}{2x^{2}\sqrt{2x-1}} = \frac{3x-1}{\sqrt{2x-1}}$.
+\end{solucion}
+
+\begin{solucion}{ED03.03}
+\textbf{(a) Falso.} Sea $h(y) = 3\sqrt[3]{y^{2}}$ (raíz cúbica real). Es continua en $\R$ y $h(0) = 0$. Tanto $y \equiv 0$ como $y = x^{3}$ resuelven el PVI $y' = h(y)$, $y(0) = 0$ en $\R$: para la segunda, $y(0) = 0$ y $h(x^{3}) = 3\sqrt[3]{x^{6}} = 3x^{2} = y'$ para todo $x$ real. Hay (al menos) dos soluciones. Lo que falla es la hipótesis de Picard: $h'(y) = 2y^{-1/3}$ no está acotada cerca de $0$, así que $h$ no es Lipschitz ahí. Al separar variables, $\int \frac{\dd y}{3y^{2/3}} = y^{1/3} = x + c$ produce $y = (x + c)^{3}$. La solución constante $y \equiv 0$ se perdió y, además, no es la única que pasa por $(0,0)$.
+
+\textbf{(b) Verdadero.} \emph{Idea:} la constante $y(x_1)$ es también solución con el mismo dato, y la unicidad local se propaga a todo $J$ por conexidad.
+
+Sea $k = y(x_1)$, con $h(k) = 0$. La función constante $z \equiv k$ resuelve la ecuación en $J$, porque $z' = 0 = g(x)h(k)$. La función $f(x,y) = g(x)h(y)$ es continua en $I\times\R$ y $\partial f/\partial y = g(x)h'(y)$ también, porque $h \in C^{1}$. Sea
+\[
+A = \{x \in J : y(x) = k\}.
+\]
+\begin{itemize}
+  \item $A \neq \emptyset$, porque $x_1 \in A$.
+  \item $A$ es cerrado en $J$: es la preimagen de $\{k\}$ bajo la función continua $y$.
+  \item $A$ es abierto: si $x_2 \in A$, entonces $y$ y $z$ son soluciones que coinciden en $x_2$. Por Picard coinciden en un intervalo abierto alrededor de $x_2$, que queda contenido en $A$.
+\end{itemize}
+Como $J$ es un intervalo (conexo), el único subconjunto no vacío, abierto y cerrado en $J$ es $J$. Entonces $A = J$ y $y \equiv k$ en $J$. \emph{Consecuencia:} con $h \in C^{1}$, al dividir entre $h(y)$ solo se pierden soluciones constantes, porque una solución no constante nunca toca un cero de $h$.
+
+\textbf{(c) Falso.} Separando, $-\frac{1}{y} = x + c$ y, con $y(0) = 1$, $c = -1$. Entonces $y = \frac{1}{1 - x}$, que cumple $y' = \frac{1}{(1-x)^{2}} = y^{2}$ y $y(0) = 1$. El intervalo máximo que contiene a $0$ es $(-\infty, 1)$, porque $y \to +\infty$ cuando $x \to 1^{-}$. La suavidad de $f$ da existencia y unicidad \emph{locales}, pero no que la solución viva en todo $\R$. Lo que sí garantizaría eso es un crecimiento a lo más lineal en $y$, como en las ecuaciones lineales, y $y^{2}$ crece más rápido.
+\end{solucion}
+
+\begin{solucion}{ED03.04}
+\textbf{(a)} Para $\abs{y} \le x$ con $x > 0$, $f(x,y) = \frac{y + \sqrt{x^{2} - y^{2}}}{x} = \frac{y}{x} + \sqrt{1 - \left(\frac{y}{x}\right)^{2}}$, donde se usó $\sqrt{x^{2}} = x$ porque $x > 0$. Tiene la forma $F(y/x)$ con $F(u) = u + \sqrt{1 - u^{2}}$. Equivalentemente, $M = y + \sqrt{x^{2} - y^{2}}$ y $N = -x$ son homogéneas de grado 1 para $t > 0$. Con $y = ux$, $y' = u + xu'$, la ecuación queda $u + xu' = u + \sqrt{1 - u^{2}}$, es decir,
+\[
+xu' = \sqrt{1 - u^{2}}, \qquad \abs{u} \le 1.
+\]
+Donde $\abs{u} < 1$ se puede dividir entre $\sqrt{1 - u^{2}} > 0$:
+\[
+\int \frac{\dd u}{\sqrt{1 - u^{2}}} = \int \frac{\dd x}{x} \quad\Longrightarrow\quad \arcsin u = \ln x + c.
+\]
+Como $\arcsin u \in (-\pi/2, \pi/2)$ para $\abs{u} < 1$, se obtiene $u = \sin(\ln x + c)$ y
+\[
+\boxed{y = x\sin(\ln x + c), \qquad e^{-c - \pi/2} < x < e^{-c + \pi/2},}
+\]
+que es exactamente donde $-\pi/2 < \ln x + c < \pi/2$. Comprobación: $xy' = x\sin(\ln x + c) + x\cos(\ln x + c)$, y $y + \sqrt{x^{2} - y^{2}} = x\sin(\ln x + c) + x\abs{\cos(\ln x + c)}$. Ambas coinciden porque el coseno es positivo en ese intervalo.
+
+\textbf{(b)} Con $y(1) = 0$: $\sin c = 0$ y $c \in (-\pi/2, \pi/2)$, así que $c = 0$:
+\[
+\boxed{y = x\sin(\ln x), \qquad e^{-\pi/2} < x < e^{\pi/2}.}
+\]
+En ese intervalo $\abs{\sin(\ln x)} < 1$, así que $\abs{y} < x$. En los extremos $\sin(\ln x) = \pm 1$ y la solución llega a la frontera $\abs{y} = x$.
+
+\textbf{(c)} Para $y = x$: $xy' = x$ y $y + \sqrt{x^{2} - x^{2}} = x$. Para $y = -x$: $xy' = -x$ y $-x + 0 = -x$. Ambas son soluciones en $(0,\infty)$ y corresponden a $u \equiv \pm 1$, los ceros de $\sqrt{1 - u^{2}}$. Se perdieron al dividir entre $\sqrt{1 - u^{2}}$. No están en la familia, porque ahí $\abs{\sin(\ln x + c)} < 1$.
+
+\textbf{(d)} Cada pieza es solución en su tramo: $-x$ y $x$ por (c), y $x\sin(\ln x)$ por (b). Las piezas pegan de forma continua: $e^{-\pi/2}\sin(-\pi/2) = -e^{-\pi/2}$ y $e^{\pi/2}\sin(\pi/2) = e^{\pi/2}$. Para las derivadas, $(x\sin\ln x)' = \sin(\ln x) + \cos(\ln x)$, que vale $-1 + 0 = -1$ en $x = e^{-\pi/2}$ y $1 + 0 = 1$ en $x = e^{\pi/2}$. Esas son justamente las derivadas de $-x$ y de $x$. Por lo tanto las derivadas laterales coinciden en los puntos de pegado, $Y$ es derivable en $(0,\infty)$ y $Y'$ es continua. En los puntos de pegado la ecuación también se cumple. En $x = e^{\pi/2}$: $xY' = e^{\pi/2}$ y $Y + \sqrt{x^{2} - Y^{2}} = e^{\pi/2} + 0$. En $x = e^{-\pi/2}$: $xY' = -e^{-\pi/2}$ y $-e^{-\pi/2} + 0$. Como $Y(1) = 0$, \textbf{$Y$ resuelve el PVI en todo $(0,\infty)$}.
+
+\textbf{(e) Falso.} La recta $y = x$ pasa por $(e^{\pi}, e^{\pi})$ y es solución en $(0,\infty)$. La función $Y$ de (d) también pasa por ese punto, porque $e^{\pi} \ge e^{\pi/2}$ implica $Y(e^{\pi}) = e^{\pi}$, y también es solución en $(0,\infty)$. Son distintas: $Y(1) = 0 \neq 1$. No hay contradicción con Picard, porque $\partial f/\partial y = \frac{1}{x} - \frac{y}{x\sqrt{x^{2} - y^{2}}}$ no está acotada cerca de la frontera $\abs{y} = x$, y el punto $(e^{\pi}, e^{\pi})$ está en esa frontera.
+\end{solucion}
+
+\begin{solucion}{ED03.05}
+\textbf{(a)} $M = 2xy$ y $N = x^{2} + 2y$ son polinomios, y $M_y = 2x = N_x$ en todo $\R^{2}$ (un rectángulo). Entonces es exacta. Buscamos $f$ con $f_x = 2xy$: $f = x^{2}y + g(y)$. De $f_y = x^{2} + g'(y) = x^{2} + 2y$ sale $g'(y) = 2y$ y $g = y^{2}$. Las soluciones cumplen $x^{2}y + y^{2} = c$, y con $(0,1)$ se obtiene $c = 1$. Es una cuadrática en $y$: $y^{2} + x^{2}y - 1 = 0$, con
+\[
+y = \frac{-x^{2} \pm \sqrt{x^{4} + 4}}{2}.
+\]
+En $x = 0$ el signo $+$ da $1$ y el signo $-$ da $-1$. Nos quedamos con el $+$:
+\[
+\boxed{y = \frac{\sqrt{x^{4} + 4} - x^{2}}{2}, \qquad x \in \R.}
+\]
+Está definida en todo $\R$ y $N = x^{2} + 2y = \sqrt{x^{4} + 4} > 0$, así que la ecuación $y' = -M/N$ tiene sentido en todo punto.
+
+\textbf{(b)} $M_y = \cos x + 2xe^{y}$ y $N_x = \cos x + 2xe^{y}$ coinciden en $\R^{2}$, así que es exacta. Integrando $M$ en $x$: $f = y\sin x + x^{2}e^{y} + g(y)$. Entonces $f_y = \sin x + x^{2}e^{y} + g'(y)$, que debe ser igual a $N = \sin x + x^{2}e^{y} - 1$. De ahí $g' = -1$ y $g = -y$:
+\[
+\boxed{y\sin x + x^{2}e^{y} - y = c.}
+\]
+
+\textbf{(c)} $M_y = 2kxy$ y $N_x = 8xy$. La igualdad para todo $(x,y)$ obliga a $\boxed{k = 4}$. Con $k = 4$: $f = \int (4xy^{2} + 3x^{2})\dd x = 2x^{2}y^{2} + x^{3} + g(y)$ y $f_y = 4x^{2}y + g'(y) = 4x^{2}y - 1$, así que $g = -y$:
+\[
+\boxed{2x^{2}y^{2} + x^{3} - y = c.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED03.06}
+\textbf{(a)} $M = 3xy + 2y^{2}$ y $N = x^{2} + 2xy$. $M_y = 3x + 4y$ y $N_x = 2x + 2y$ difieren (por ejemplo, en $(1,0)$ valen $3$ y $2$), así que no es exacta. Probamos con un factor que dependa de $x$:
+\[
+\frac{M_y - N_x}{N} = \frac{x + 2y}{x(x + 2y)} = \frac{1}{x},
+\]
+que depende solo de $x$. Entonces $\mu(x) = e^{\int \dd x/x} = x$ en $x > 0$ (y también sirve en $x < 0$). Multiplicando por $x$: $(3x^{2}y + 2xy^{2})\dd x + (x^{3} + 2x^{2}y)\dd y = 0$, con $(\mu M)_y = 3x^{2} + 4xy = (\mu N)_x$. Integrando: $f = x^{3}y + x^{2}y^{2} + g(y)$ y $f_y = x^{3} + 2x^{2}y + g'(y)$, así que $g' = 0$:
+\[
+\boxed{x^{3}y + x^{2}y^{2} = c.}
+\]
+Observación: $\mu = x$ se anula en $x = 0$, así que el cálculo se hace por separado en los semiplanos $x > 0$ y $x < 0$. En ambos se obtiene la misma fórmula.
+
+\textbf{(b)} $M = 2xy + y^{2}$ y $N = 2x^{2} + 3xy$. $M_y = 2x + 2y$ y $N_x = 4x + 3y$, que son distintas, así que no es exacta. El cociente $\frac{M_y - N_x}{N} = \frac{-(2x + y)}{x(2x + 3y)}$ no depende solo de $x$ (en $(1,0)$ vale $-1$ y en $(1,1)$ vale $-\tfrac35$). En cambio,
+\[
+\frac{N_x - M_y}{M} = \frac{2x + y}{y(2x + y)} = \frac{1}{y}
+\]
+depende solo de $y$, así que $\mu(y) = e^{\int \dd y/y} = y$. Multiplicando: $(2xy^{2} + y^{3})\dd x + (2x^{2}y + 3xy^{2})\dd y = 0$, con $(\mu M)_y = 4xy + 3y^{2} = (\mu N)_x$. Integrando: $f = x^{2}y^{2} + xy^{3} + g(y)$ y $f_y = 2x^{2}y + 3xy^{2} + g'(y)$, así que $g' = 0$. Con $(1,1)$: $c = 1 + 1 = 2$:
+\[
+\boxed{x^{2}y^{2} + xy^{3} = 2.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED03.07}
+\textbf{(a)} Si $\mu = \mu(x)$ es de clase $C^{1}$ y no se anula, la condición $(\mu M)_y = (\mu N)_x$ es
+\[
+\mu M_y = \mu' N + \mu N_x \quad\Longleftrightarrow\quad \frac{\mu'(x)}{\mu(x)} = \frac{M_y - N_x}{N}, \tag{$*$}
+\]
+usando $N \neq 0$ y $\mu \neq 0$.
+
+($\Rightarrow$) Si existe tal $\mu(x)$, el lado izquierdo de $(*)$ depende solo de $x$, así que el derecho también.
+
+($\Leftarrow$) Si $\frac{M_y - N_x}{N} = \rho(x)$ depende solo de $x$, entonces $\rho$ es continua: coincide con la restricción de una función continua de $(x,y)$ a una recta horizontal. Definimos $\mu(x) = \exp\int \rho(x)\dd x$. Es $C^{1}$, positiva y cumple $\mu'/\mu = \rho$. Por $(*)$, $(\mu M)_y = (\mu N)_x$, y $\mu$ es factor integrante. Como $R$ es un rectángulo, el criterio de exactitud (ED03.08) garantiza además que $\mu M\dd x + \mu N\dd y = 0$ es exacta en $R$.
+
+\textbf{(b)} $M = p(x)y - g(x)$ y $N = 1$, así que $M_y = p(x)$ y $N_x = 0$, y $\frac{M_y - N_x}{N} = p(x)$ depende solo de $x$. El factor integrante es
+\[
+\boxed{\mu(x) = e^{\int p(x)\dd x},}
+\]
+el mismo del método de ecuaciones lineales. Con él, $\mu(py - g)\dd x + \mu\dd y = 0$ es exacta con $f = \mu y - \int \mu g\dd x$, y $f = c$ reproduce $y = \frac{1}{\mu}\left(\int \mu g\dd x + c\right)$.
+
+\textbf{(c) Verdadero.} \emph{Idea:} la relación de Euler convierte la condición de exactitud en una identidad.
+
+Derivando $M(tx,ty) = t^{n}M(x,y)$ respecto a $t$ (regla de la cadena) y evaluando en $t = 1$ se obtiene $xM_x + yM_y = nM$. Análogamente $xN_x + yN_y = nN$. Sea $D = xM + yN \neq 0$. Queremos $\left(\frac{M}{D}\right)_y = \left(\frac{N}{D}\right)_x$, es decir, $M_yD - MD_y = N_xD - ND_x$. Con $D_y = xM_y + N + yN_y$ y $D_x = M + xM_x + yN_x$:
+\begin{align*}
+M_yD - MD_y &= xMM_y + yNM_y - xMM_y - MN - yMN_y = yNM_y - MN - yMN_y,\\
+N_xD - ND_x &= xMN_x + yNN_x - MN - xNM_x - yNN_x = xMN_x - MN - xNM_x.
+\end{align*}
+La diferencia es
+\[
+yNM_y - yMN_y - xMN_x + xNM_x = N(xM_x + yM_y) - M(xN_x + yN_y) = N\cdot nM - M\cdot nN = 0.
+\]
+Entonces $\mu = 1/(xM + yN)$ es factor integrante (es $C^{1}$ y no se anula porque $D$ es $C^{1}$ y no se anula).
+
+\textbf{(d)} En ED03.02, $M = x^{2} + 3y^{2}$ y $N = -2xy$ (grado 2), y $xM + yN = x^{3} + 3xy^{2} - 2xy^{2} = x(x^{2} + y^{2})$, que es positivo si $x > 0$. Con $\mu = \frac{1}{x(x^{2} + y^{2})}$: $\mu N = \frac{-2y}{x^{2} + y^{2}}$, así que $f = -\ln(x^{2} + y^{2}) + g(x)$. Luego
+\[
+f_x = \frac{-2x}{x^{2} + y^{2}} + g'(x) \overset{!}{=} \mu M = \frac{x^{2} + 3y^{2}}{x(x^{2} + y^{2})} \quad\Longrightarrow\quad g'(x) = \frac{x^{2} + 3y^{2} + 2x^{2}}{x(x^{2} + y^{2})} = \frac{3}{x}.
+\]
+Entonces $f = 3\ln x - \ln(x^{2} + y^{2}) = c$, es decir, $\frac{x^{3}}{x^{2} + y^{2}} = e^{c}$, o bien $\boxed{x^{2} + y^{2} = Cx^{3}}$ con $C = e^{-c} > 0$. Coincide con ED03.02.
+\end{solucion}
+
+\begin{solucion}{ED03.08}
+\textbf{(a)} Si $f_x = M$ y $f_y = N$, con $M, N$ de clase $C^{1}$, entonces $f$ es de clase $C^{2}$: sus segundas parciales son $M_x, M_y, N_x, N_y$, todas continuas. Por el teorema de Schwarz (Clairaut), $f_{xy} = f_{yx}$, es decir, $M_y = (f_x)_y = (f_y)_x = N_x$ en $R$.
+
+\textbf{(b)} \emph{Buena definición.} Si $(x,y) \in R$, el segmento horizontal de $(x_0,y)$ a $(x,y)$ está en $R$, porque $x_0, x \in (a,b)$ y $y \in (c,d)$. El vertical de $(x_0,y_0)$ a $(x_0,y)$ también está en $R$. Aquí se usa que $R$ es un rectángulo: sus secciones horizontales y verticales son intervalos completos. Los integrandos son continuos en esos segmentos, así que las integrales existen.
+
+\emph{Derivada en $x$.} El segundo sumando no depende de $x$. Por el teorema fundamental del cálculo aplicado a la función continua $s \mapsto M(s,y)$, se tiene $f_x(x,y) = M(x,y)$.
+
+\emph{Derivada en $y$.} Como $M_y$ es continua en el rectángulo compacto $[x_0,x]\times[y-\delta, y+\delta] \subset R$ (o $[x,x_0]\times\dots$), se puede derivar bajo el signo de integral (regla de Leibniz). Usando la hipótesis $M_y = N_x$:
+\begin{align*}
+f_y(x,y) &= \int_{x_0}^{x} M_y(s,y)\dd s + N(x_0,y) = \int_{x_0}^{x} N_x(s,y)\dd s + N(x_0,y)\\
+&= \big(N(x,y) - N(x_0,y)\big) + N(x_0,y) = N(x,y).
+\end{align*}
+En el penúltimo paso se usó el teorema fundamental del cálculo para $s \mapsto N(s,y)$ en el segmento horizontal, contenido en $R$ otra vez porque $R$ es un rectángulo. Así, $f_x = M$ y $f_y = N$.
+
+\textbf{(c)} $f$ es de clase $C^{1}$ porque sus parciales $M, N$ son continuas. Por la regla de la cadena, para $x \in J$:
+\[
+\dv{}{x}f(x,\varphi(x)) = f_x(x,\varphi(x)) + f_y(x,\varphi(x))\varphi'(x) = M(x,\varphi(x)) + N(x,\varphi(x))\varphi'(x).
+\]
+Si $\varphi$ resuelve la ecuación, esa derivada es $0$ en el intervalo $J$, así que $f(x,\varphi(x))$ es constante. Recíprocamente, si $f(x,\varphi(x))$ es constante, su derivada es $0$ y la igualdad anterior dice que $M + N\varphi' = 0$ en $J$.
+
+\textbf{(d)} Con $r^{2} = x^{2} + y^{2}$:
+\[
+M_y = \frac{-(x^{2} + y^{2}) + y\cdot 2y}{(x^{2} + y^{2})^{2}} = \frac{y^{2} - x^{2}}{(x^{2} + y^{2})^{2}}, \qquad N_x = \frac{(x^{2} + y^{2}) - x\cdot 2x}{(x^{2} + y^{2})^{2}} = \frac{y^{2} - x^{2}}{(x^{2} + y^{2})^{2}},
+\]
+así que $M_y = N_x$ en $U$. Supongamos que existe $f \in C^{1}(U)$ con $f_x = M$ y $f_y = N$. Sea $\gamma(\theta) = f(\cos\theta, \sin\theta)$ para $\theta \in [0,2\pi]$. La circunferencia unitaria está en $U$, y por la regla de la cadena
+\[
+\gamma'(\theta) = M(\cos\theta,\sin\theta)(-\sin\theta) + N(\cos\theta,\sin\theta)\cos\theta = \sin^{2}\theta + \cos^{2}\theta = 1.
+\]
+Entonces $\gamma(2\pi) - \gamma(0) = 2\pi$. Pero $\gamma(2\pi) = f(1,0) = \gamma(0)$, y se llega a $0 = 2\pi$, una contradicción. \textbf{No existe tal $f$}: $U$ no es un rectángulo, porque tiene un agujero en el origen, y el criterio falla.
+
+En el semiplano $x > 0$, que es el rectángulo $(0,\infty)\times\R$, sirve $f = \arctan(y/x)$: $f_x = \frac{-y/x^{2}}{1 + y^{2}/x^{2}} = \frac{-y}{x^{2} + y^{2}} = M$ y $f_y = \frac{1/x}{1 + y^{2}/x^{2}} = \frac{x}{x^{2} + y^{2}} = N$. Las soluciones son $\arctan(y/x) = c$, es decir, $\boxed{y = kx,\ x > 0}$ con $k = \tan c \in \R$: las semirrectas que salen del origen. Directamente, la ecuación es $-y + xy' = 0$ (multiplicando por $x^{2} + y^{2}$), separable, con solución $y = kx$.
+\end{solucion}
+
+\begin{solucion}{ED03.09}
+\textbf{(a)} La ecuación $y' - y = -xy^{3}$ es de Bernoulli con $n = 3$, $P = -1$ y $Q = -x$. Como $n > 0$, $\boxed{y \equiv 0}$ es solución, y es la que se pierde al dividir entre $y^{3}$. Para $y \neq 0$, con $w = y^{1-3} = y^{-2}$:
+\[
+w' = -2y^{-3}y' = -2y^{-3}(y - xy^{3}) = -2y^{-2} + 2x = -2w + 2x,
+\]
+es decir, $w' + 2w = 2x$, lineal. El factor integrante es $e^{2x}$: $(e^{2x}w)' = 2xe^{2x}$, y $\int 2xe^{2x}\dd x = xe^{2x} - \frac12e^{2x}$. Entonces
+\[
+w = x - \tfrac12 + Ce^{-2x}.
+\]
+Con $y(0) = 1$: $w(0) = 1 = -\frac12 + C$, así que $C = \frac32$. Como $y(0) > 0$, $y = w^{-1/2}$:
+\[
+\boxed{y = \frac{1}{\sqrt{x - \frac12 + \frac32e^{-2x}}}.}
+\]
+\emph{Dominio.} Sea $w(x) = x - \frac12 + \frac32e^{-2x}$. Entonces $w'(x) = 1 - 3e^{-2x}$ se anula solo en $x_m = \frac{\ln 3}{2}$, y $w'' = 6e^{-2x} > 0$, así que $x_m$ es un mínimo global. Su valor es $w(x_m) = \frac{\ln 3}{2} - \frac12 + \frac32\cdot\frac13 = \frac{\ln 3}{2} > 0$. Entonces $w > 0$ en todo $\R$ y la solución está definida en $\R$.
+
+\textbf{(b)} La ecuación es de Bernoulli con $n = 2$, $P = 1$ y $Q = e^{x}$. Con $w = y^{-1}$: $w' = -y^{-2}y' = -y^{-2}(e^{x}y^{2} - y) = -e^{x} + w$, es decir, $w' - w = -e^{x}$. El factor integrante es $e^{-x}$: $(e^{-x}w)' = -1$, así que $e^{-x}w = -x + C$ y $w = e^{x}(C - x)$. Con $w(0) = 1$, $C = 1$:
+\[
+\boxed{y = \frac{e^{-x}}{1 - x}, \qquad -\infty < x < 1.}
+\]
+Cuando $x \to 1^{-}$, $y \to +\infty$. Comprobación: $y' = \frac{-e^{-x}(1-x) + e^{-x}}{(1-x)^{2}} = \frac{xe^{-x}}{(1-x)^{2}}$ y $e^{x}y^{2} - y = \frac{e^{-x}}{(1-x)^{2}} - \frac{e^{-x}(1-x)}{(1-x)^{2}} = \frac{xe^{-x}}{(1-x)^{2}}$.
+
+\textbf{(c)} Sustituyendo $y_1 = ae^{x}$: $ae^{x} = e^{2x} + ae^{x} + 2ae^{2x} + a^{2}e^{2x}$, es decir, $(1 + a)^{2}e^{2x} = 0$, así que $\boxed{a = -1}$ y $y_1 = -e^{x}$. Aquí $q_0 = e^{2x}$, $q_1 = 1 + 2e^{x}$ y $q_2 = 1$. Con $y = y_1 + \frac1v$, la ecuación para $v$ es
+\[
+v' = -\big(q_1 + 2q_2y_1\big)v - q_2 = -(1 + 2e^{x} - 2e^{x})v - 1 = -v - 1.
+\]
+Resolviendo, $(e^{x}v)' = -e^{x}$, así que $v = Ce^{-x} - 1$ y
+\[
+\boxed{y = -e^{x} + \frac{1}{Ce^{-x} - 1} = -e^{x} + \frac{e^{x}}{C - e^{x}}}
+\]
+(más la solución $y_1 = -e^{x}$, que corresponde a $v = \infty$). Con $y(0) = 0$: $-1 + \frac{1}{C - 1} = 0$, así que $C = 2$ y
+\[
+\boxed{y = -e^{x} + \frac{e^{x}}{2 - e^{x}} = \frac{e^{x}(e^{x} - 1)}{2 - e^{x}}, \qquad -\infty < x < \ln 2.}
+\]
+El denominador se anula en $x = \ln 2$, donde $y \to +\infty$.
+\end{solucion}
+
+\begin{solucion}{ED03.10}
+\textbf{(a)} Como $v$ es derivable y sin ceros, $y = y_1 + v^{-1}$ es derivable y $y' = y_1' - \frac{v'}{v^{2}}$. Usando $y_1' = q_0 + q_1y_1 + q_2y_1^{2}$:
+\[
+q_0 + q_1y + q_2y^{2} = q_0 + q_1y_1 + q_2y_1^{2} + \frac{q_1 + 2q_2y_1}{v} + \frac{q_2}{v^{2}} = y_1' + \frac{q_1 + 2q_2y_1}{v} + \frac{q_2}{v^{2}}.
+\]
+Entonces $y$ es solución en $J$ si y solo si $-\frac{v'}{v^{2}} = \frac{q_1 + 2q_2y_1}{v} + \frac{q_2}{v^{2}}$ en $J$. Multiplicando por $-v^{2} \neq 0$, esto equivale a $v' = -(q_1 + 2q_2y_1)v - q_2$.
+
+\textbf{(b)} \emph{Idea:} la derivada logarítmica del cociente no depende de $y$.
+
+Sea $\rho = \frac{y - y_1}{y - y_2}$, derivable y sin ceros en $J$ por hipótesis. Restando las ecuaciones,
+\[
+y' - y_1' = q_1(y - y_1) + q_2(y^{2} - y_1^{2}) = (y - y_1)\big(q_1 + q_2(y + y_1)\big),
+\]
+y análogamente $y' - y_2' = (y - y_2)\big(q_1 + q_2(y + y_2)\big)$. Entonces
+\[
+\frac{\rho'}{\rho} = \frac{y' - y_1'}{y - y_1} - \frac{y' - y_2'}{y - y_2} = q_1 + q_2(y + y_1) - q_1 - q_2(y + y_2) = q_2(y_1 - y_2).
+\]
+Sea $E(x) = \exp\left(\int_{x_0}^{x} q_2(y_1 - y_2)\dd s\right) > 0$, con $E' = q_2(y_1 - y_2)E$. Se tiene $\left(\frac{\rho}{E}\right)' = \frac{\rho' - \rho\, q_2(y_1 - y_2)}{E} = 0$, así que $\rho = CE$ en el intervalo $J$, con $C = \rho(x_0) \neq 0$. No hizo falta tomar logaritmos, que habrían requerido fijar el signo de $\rho$.
+
+\textbf{(c)} Aplicando (b) a los pares $(y, y_1, y_2)$ y $(y_3, y_1, y_2)$, con la misma $E$:
+\[
+\frac{y - y_1}{y - y_2} = CE, \qquad \frac{y_3 - y_1}{y_3 - y_2} = C_3E, \qquad C, C_3 \neq 0.
+\]
+Dividiendo,
+\[
+\frac{(y - y_1)(y_3 - y_2)}{(y - y_2)(y_3 - y_1)} = \frac{C}{C_3},
+\]
+que es constante en $J$.
+
+\textbf{(d)} Con $y = b/x$: $y' = -b/x^{2}$ y $y^{2} - 2/x^{2} = (b^{2} - 2)/x^{2}$. Entonces $b^{2} + b - 2 = 0$, es decir, $(b-1)(b+2) = 0$, y
+\[
+\boxed{y_1 = \frac1x, \qquad y_2 = -\frac2x.}
+\]
+Aquí $q_2 = 1$ y $y_1 - y_2 = \frac3x$. Con $x_0 = 1$, $E(x) = \exp\int_1^{x}\frac3s\dd s = x^{3}$. Por (b),
+\[
+\frac{y - \frac1x}{y + \frac2x} = Cx^{3} \quad\Longleftrightarrow\quad \frac{xy - 1}{xy + 2} = Cx^{3} \quad\Longrightarrow\quad \boxed{y = \frac{1 + 2Cx^{3}}{x(1 - Cx^{3})},}
+\]
+junto con $y_2 = -2/x$ (``$C = \infty$''). Con $C = 0$ se recupera $y_1$. Toda otra solución difiere de $y_1$ y de $y_2$ en todo punto, por unicidad, así que (b) la cubre. Para $y(1) = 0$: $\frac{0 - 1}{0 + 2} = C$, así que $C = -\frac12$ y
+\[
+\boxed{y = \frac{1 - x^{3}}{x\left(1 + \frac12x^{3}\right)} = \frac{2(1 - x^{3})}{x(2 + x^{3})}, \qquad x \in (0,\infty),}
+\]
+porque $x(2 + x^{3}) > 0$ para todo $x > 0$. Esta solución no puede tocar a $y_1$ ni a $y_2$, así que vale en todo $(0,\infty)$.
+\end{solucion}
+
+\begin{solucion}{ED03.11}
+\textbf{(a)} Derivando $y^{2} = cx^{3}$: $2yy' = 3cx^{2}$. Eliminamos $c = y^{2}/x^{3}$: $2yy' = 3y^{2}/x$, así que la familia satisface $y' = \frac{3y}{2x}$ (para $y \neq 0$). Las trayectorias ortogonales tienen pendiente recíproca y de signo opuesto:
+\[
+y' = -\frac{2x}{3y} \quad\Longrightarrow\quad 3y\dd y = -2x\dd x \quad\Longrightarrow\quad \boxed{2x^{2} + 3y^{2} = k,\ k > 0.}
+\]
+Son elipses centradas en el origen, con semiejes $\sqrt{k/2}$ en $x$ y $\sqrt{k/3}$ en $y$. En cada punto de corte con $xy \neq 0$ el producto de pendientes es $\frac{3y}{2x}\cdot\left(-\frac{2x}{3y}\right) = -1$.
+
+\textbf{(b)} Derivando $x^{2} + y^{2} = 2cx$: $2x + 2yy' = 2c = \frac{x^{2} + y^{2}}{x}$. Entonces $y' = \frac{y^{2} - x^{2}}{2xy}$, y las trayectorias ortogonales satisfacen
+\[
+y' = \frac{2xy}{x^{2} - y^{2}} = \frac{2(y/x)}{1 - (y/x)^{2}},
+\]
+que es homogénea: $2xy$ y $x^{2} - y^{2}$ son de grado 2. Con $y = ux$:
+\[
+u + xu' = \frac{2u}{1 - u^{2}} \quad\Longrightarrow\quad xu' = \frac{2u - u + u^{3}}{1 - u^{2}} = \frac{u(1 + u^{2})}{1 - u^{2}}.
+\]
+Separando (para $u \neq 0$, $u \neq \pm 1$) y usando $\frac{1 - u^{2}}{u(1 + u^{2})} = \frac1u - \frac{2u}{1 + u^{2}}$:
+\[
+\ln\abs{u} - \ln(1 + u^{2}) = \ln\abs{x} + c_1 \quad\Longrightarrow\quad \frac{u}{1 + u^{2}} = Cx.
+\]
+Con $u = y/x$: $\frac{y/x}{(x^{2} + y^{2})/x^{2}} = \frac{xy}{x^{2} + y^{2}} = Cx$, es decir, $y = C(x^{2} + y^{2})$. Llamando $k = 1/C$:
+\[
+\boxed{x^{2} + y^{2} = ky,\ k \neq 0,}
+\]
+circunferencias con centro $(0, k/2)$ en el eje $y$, tangentes al eje $x$ en el origen. La solución $u \equiv 0$ ($y = 0$, el eje $x$) se perdió al separar y también es trayectoria ortogonal: corta a cada circunferencia de la familia en su punto $(2c,0)$, donde la tangente es vertical.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[-{Stealth}] (-3.4,0) -- (3.4,0) node[right] {$x$};
+\draw[-{Stealth}] (0,-3.4) -- (0,3.4) node[above] {$y$};
+\foreach \c in {0.6,1.1,1.6} {\draw[thick] (\c,0) circle (\c); \draw[thick] (-\c,0) circle (\c);}
+\foreach \c in {0.6,1.1,1.6} {\draw[dashed] (0,\c) circle (\c); \draw[dashed] (0,-\c) circle (\c);}
+\end{tikzpicture}
+\end{center}
+Continuas: la familia dada. Discontinuas: sus trayectorias ortogonales.
+\end{solucion}
+
+\begin{solucion}{ED03.12}
+\textbf{(a)} La ecuación es separable (autónoma). Sus equilibrios son $P = 0$ y $P = K$. Como $P_0 > 0$ y $f(P) = rP(1 - P/K)$ es polinomial, la solución no toca $P = 0$ (unicidad), y si $P_0 \neq K$ tampoco toca $P = K$. Separando, con $\frac{K}{P(K - P)} = \frac1P + \frac{1}{K - P}$:
+\[
+\int\left(\frac1P + \frac{1}{K - P}\right)\dd P = \int r\dd t \quad\Longrightarrow\quad \ln\abs{\frac{P}{K - P}} = rt + c \quad\Longrightarrow\quad \frac{P}{K - P} = \frac{P_0}{K - P_0}\,e^{rt}.
+\]
+Despejando, $P(K - P_0) = (K - P)P_0e^{rt}$, así que $P\big(K - P_0 + P_0e^{rt}\big) = KP_0e^{rt}$ y
+\[
+\boxed{P(t) = \frac{KP_0}{P_0 + (K - P_0)e^{-rt}}.}
+\]
+La fórmula vale también si $P_0 = K$, porque da $P \equiv K$. Para $t \ge 0$ el denominador es positivo: si $P_0 \ge K$, es $\ge P_0 > 0$; si $0 < P_0 < K$, es suma de positivos. Entonces $P$ está definida en $[0,\infty)$, y como $e^{-rt} \to 0$, $P(t) \to \frac{KP_0}{P_0} = K$.
+
+\textbf{(b)} Con $r = \frac65$, $K = 6$ y $P_0 = 2$: $P(t) = \frac{12}{2 + 4e^{-6t/5}} = \frac{6}{1 + 2e^{-6t/5}}$. $P = 3$ exige $1 + 2e^{-6t/5} = 2$, es decir, $e^{-6t/5} = \frac12$:
+\[
+\boxed{t = \tfrac56\ln 2 \text{ años}.}
+\]
+
+\textbf{(c)} $P' = \frac15(6P - P^{2} - 5) = -\frac15(P - 1)(P - 5)$. Los equilibrios son $\boxed{P = 1 \text{ y } P = 5}$. Signos: para $P < 1$, $P' < 0$; para $1 < P < 5$, $P' > 0$; para $P > 5$, $P' < 0$. Entonces $P = 1$ es \textbf{repulsor} (umbral de extinción) y $P = 5$ es \textbf{atractor}.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (-0.5,0) -- (6.5,0) node[right] {$P$};
+\foreach \p in {1,5} {\fill (\p,0) circle (2pt) node[below=3pt] {$\p$};}
+\draw[-{Stealth},thick] (0.8,0.25) -- (-0.3,0.25);
+\draw[-{Stealth},thick] (1.2,0.25) -- (4.8,0.25);
+\draw[-{Stealth},thick] (6.3,0.25) -- (5.2,0.25);
+\end{tikzpicture}
+\end{center}
+Para resolver, $\frac{1}{(P-1)(P-5)} = \frac14\left(\frac{1}{P-5} - \frac{1}{P-1}\right)$, así que
+\[
+\frac14\ln\abs{\frac{P - 5}{P - 1}} = -\frac{t}{5} + c \quad\Longrightarrow\quad \frac{P - 5}{P - 1} = Ae^{-4t/5}, \qquad A = \frac{P_0 - 5}{P_0 - 1}.
+\]
+Con $P_0 = 3$: $A = -1$. Entonces $P - 5 = -(P - 1)e^{-4t/5}$, y despejando,
+\[
+\boxed{P(t) = \frac{5 + e^{-4t/5}}{1 + e^{-4t/5}}, \qquad t \ge 0,\qquad \lim_{t\to\infty}P(t) = 5.}
+\]
+
+\textbf{(d)} Con $P_0 = \frac12$: $A = \frac{-9/2}{-1/2} = 9$, y $P - 5 = 9(P - 1)e^{-4t/5}$ da
+\[
+P(t) = \frac{5 - 9e^{-4t/5}}{1 - 9e^{-4t/5}}.
+\]
+$P = 0$ cuando $9e^{-4t/5} = 5$, así que
+\[
+\boxed{t^{*} = \tfrac54\ln\tfrac95 \text{ años}.}
+\]
+Antes de $t^{*}$ el denominador no se anula: $1 - 9e^{-4t/5} = 0$ ocurriría en $t = \frac54\ln 9 > t^{*}$. Entonces la fórmula describe la población en $[0, t^{*}]$, con $P$ decreciente de $\frac12$ a $0$, en congruencia con la línea fase ($P_0 < 1$).
+
+\textbf{(e)} El máximo de $g(P) = \frac15P(6 - P)$ se alcanza en $P = 3$ y vale $\frac95$. Si $h > \frac95$, entonces
+\[
+P'(t) = g(P) - h \le \tfrac95 - h =: -\delta < 0
+\]
+mientras la solución exista. Mientras $P(t) \in (0, P_0]$, la solución está acotada, así que no puede dejar de existir antes de salir de ese intervalo. Integrando, $P(t) \le P_0 - \delta t$, lo que obliga a que $P$ llegue a $0$ a más tardar en
+\[
+\boxed{T \le \frac{P_0}{\delta} = \frac{5P_0}{5h - 9}.}
+\]
+Con pesca mayor que el rendimiento máximo sostenible $\frac95$, la población siempre se extingue.
+\end{solucion}

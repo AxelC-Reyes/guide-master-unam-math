@@ -1,0 +1,127 @@
+\capitulo{ED10}{Teoría cualitativa de sistemas lineales}
+
+\begin{dominar}
+\begin{itemize}
+  \item Sistema autónomo plano: $x' = F_1(x,y)$, $y' = F_2(x,y)$ ($t$ no aparece explícitamente). El plano $xy$ es el plano fase; el campo vectorial $F = (F_1,F_2)$ es tangente en cada punto a la curva solución que pasa por él. La órbita (trayectoria) de una solución $Y(t) = (x(t),y(t))$ es el conjunto $\{Y(t)\}$, recorrido en el sentido de $t$ creciente.
+  \item Punto de equilibrio: $p$ con $F(p) = (0,0)$, equivalente a que $Y(t) \equiv p$ sea solución. Para $\vect{Y}' = A\vect{Y}$ el origen siempre es equilibrio; si $\det A \neq 0$ es el único; si $\det A = 0$ los equilibrios forman $\Nuc(A)$: una recta si $\rango A = 1$ y todo el plano si $A = 0$.
+  \item Estabilidad de un equilibrio $p$: \emph{estable} si para todo $\eps > 0$ existe $\delta > 0$ tal que toda solución con $\norm{Y(0) - p} < \delta$ cumple $\norm{Y(t) - p} < \eps$ para todo $t \ge 0$; \emph{asintóticamente estable} si es estable y existe $\delta_0 > 0$ tal que $\norm{Y(0) - p} < \delta_0$ implica $Y(t) \to p$ cuando $t \to \infty$; \emph{inestable} si no es estable.
+  \item Propiedades de las trayectorias (con $F_1, F_2$ de clase $C^1$): si $Y(t)$ es solución, $Y(t+c)$ también lo es para toda constante $c$; por cada punto del plano fase pasa una sola órbita (dos órbitas distintas no se cruzan); una solución no constante es periódica si y solo si su órbita es una curva cerrada; una solución no constante no llega a un equilibrio en tiempo finito.
+  \item Valores propios reales $\lambda_1 \neq \lambda_2$ con vectores propios $\vect{v}_1, \vect{v}_2$: $\vect{Y} = c_1e^{\lambda_1t}\vect{v}_1 + c_2e^{\lambda_2t}\vect{v}_2$. Mismo signo: \emph{nodo} (atractor si ambos son negativos, repulsor si ambos son positivos); las trayectorias que no están sobre la otra recta propia llegan al origen (o salen de él) tangentes al vector propio del valor propio de menor valor absoluto. Signos opuestos: \emph{punto silla}; solo las soluciones sobre la recta del valor propio negativo tienden al origen.
+  \item Valores propios $\alpha \pm i\beta$ ($\beta \neq 0$) con vector propio $\vect{a} + i\vect{b}$ de $\alpha + i\beta$: soluciones reales $e^{\alpha t}(\vect{a}\cos\beta t - \vect{b}\sin\beta t)$ y $e^{\alpha t}(\vect{a}\sin\beta t + \vect{b}\cos\beta t)$. \emph{Foco} atractor si $\alpha < 0$, repulsor si $\alpha > 0$; \emph{centro} si $\alpha = 0$ (órbitas elípticas, todas periódicas de periodo $2\pi/\beta$). Si $A = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$, entonces $c \neq 0$ y el giro es antihorario si $c > 0$ y horario si $c < 0$.
+  \item Valor propio doble $\lambda \neq 0$: si $A = \lambda\id$, \emph{estrella} (todas las rectas por el origen son órbitas); si $A \neq \lambda\id$ hay una sola recta propia $\gen\{\vect{v}\}$ y, con $(A - \lambda\id)\vect{w} = \vect{v}$, $\vect{Y} = e^{\lambda t}\left[c_1\vect{v} + c_2(t\vect{v} + \vect{w})\right]$: \emph{nodo impropio} (degenerado), con todas las trayectorias tangentes a $\gen\{\vect{v}\}$ en el origen. En ambos casos $e^{At} = e^{\lambda t}\left(\id + t(A - \lambda\id)\right)$.
+  \item Valores propios nulos ($\det A = 0$): si $\lambda_1 = 0 \neq \lambda_2$, recta de equilibrios $\Nuc(A)$ y las demás órbitas son semirrectas paralelas a $\vect{v}_2$, que se acercan a la recta si $\lambda_2 < 0$ y se alejan si $\lambda_2 > 0$. Si $\lambda_1 = \lambda_2 = 0$ y $A \neq 0$, entonces $A^2 = 0$, $\vect{Y}(t) = (\id + tA)\vect{Y}(0)$ y las órbitas no constantes son rectas paralelas a $\Img(A)$ recorridas con velocidad constante.
+  \item Plano traza--determinante: con $T = \tr A$, $D = \det A$, el polinomio característico es $\lambda^2 - T\lambda + D$, así que $\lambda_1 + \lambda_2 = T$, $\lambda_1\lambda_2 = D$ y el discriminante es $T^2 - 4D$. $D < 0$: silla. $D > 0$ y $T^2 > 4D$: nodo; $T^2 < 4D$: foco si $T \neq 0$, centro si $T = 0$; sobre la parábola $T^2 = 4D$: estrella o nodo impropio. $D = 0$: recta de equilibrios o $A^2 = 0$. Con $D > 0$, el signo de $T$ decide atractor ($T < 0$) o repulsor ($T > 0$).
+  \item Para $A \in \Mat[\R]{2}{2}$: el origen es asintóticamente estable si y solo si $T < 0$ y $D > 0$ (ambos valores propios con parte real negativa); en ese caso toda solución tiende al origen.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Sistemas autónomos, plano fase y estabilidad}
+
+\begin{ejercicio}{ED10.01}{1}
+Un resorte sin fricción obedece $x'' + 4x = 0$, donde $x(t)$ es la posición de la masa.
+\begin{enumerate}
+  \item Con $y = x'$, escribe la ecuación como un sistema autónomo $x' = F_1(x,y)$, $y' = F_2(x,y)$, da su matriz $A$ y encuentra todos sus puntos de equilibrio.
+  \item Demuestra que $E(x,y) = 4x^2 + y^2$ es constante a lo largo de cada solución del sistema. Concluye que cada órbita no constante está contenida en una elipse centrada en el origen y determina el sentido (horario o antihorario) en que se recorre, evaluando el campo vectorial en un punto conveniente.
+  \item Resuelve el sistema con $Y(0) = (1,0)$ y con $Z(0) = (0,-2)$. Comprueba que ambas soluciones recorren la misma elipse, encuentra una constante $c \in [0,\pi)$ con $Z(t) = Y(t + c)$ para todo $t$ y calcula el periodo de las soluciones.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.02}{2}
+En este ejercicio $\norm{\cdot}$ es la norma euclidiana de $\R^2$ y las definiciones de estabilidad son las de la caja del capítulo, con tiempo inicial $t_0 = 0$.
+\begin{enumerate}
+  \item Para $x' = -x$, $y' = -3y$, demuestra directamente con la definición que el origen es asintóticamente estable: dado $\eps > 0$, da un $\delta$ explícito.
+  \item Para $x' = 2y$, $y' = -2x$, demuestra que $\norm{Y(t)}$ es constante en cada solución y concluye que el origen es estable pero no asintóticamente estable.
+  \item Para $x' = x$, $y' = -2y$, escribe la negación de la definición de estabilidad y demuestra que el origen es inestable, exhibiendo para cada $\delta > 0$ una solución y un tiempo explícitos.
+  \item Falso o verdadero, justifica: si $A \in \Mat[\R]{2}{2}$ y todas las soluciones de $\vect{Y}' = A\vect{Y}$ están acotadas en $[0,\infty)$, entonces el origen es un equilibrio estable.
+  \item Falso o verdadero, justifica: si el origen es asintóticamente estable para $\vect{Y}' = A\vect{Y}$, entonces \emph{toda} solución (no solo las que empiezan cerca del origen) tiende a $(0,0)$ cuando $t \to \infty$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.03}{2}
+Sea $F = (F_1,F_2) : \R^2 \to \R^2$ con derivadas parciales continuas y considera el sistema autónomo $\vect{Y}' = F(\vect{Y})$. Supón además que todas sus soluciones están definidas en todo $\R$ (esto ocurre, por ejemplo, en los sistemas lineales con coeficientes constantes). Usa libremente el teorema de existencia y unicidad para sistemas.
+\begin{enumerate}
+  \item Demuestra que si $\vect{Y}(t)$ es solución, entonces $\vect{Z}(t) = \vect{Y}(t + c)$ es solución para cada $c \in \R$. Muestra con el sistema no autónomo $x' = 1$, $y' = 2t$ y la solución $(t, t^2)$ que la conclusión falla si el campo depende de $t$.
+  \item Demuestra que si las órbitas de dos soluciones $\vect{\phi}$ y $\vect{\psi}$ tienen un punto en común, entonces son el mismo conjunto. En particular, dos órbitas distintas no se cruzan.
+  \item Demuestra que si una solución $\vect{\phi}$ cumple $\vect{\phi}(t_0 + T) = \vect{\phi}(t_0)$ para algún $t_0 \in \R$ y algún $T > 0$, entonces $\vect{\phi}(t + T) = \vect{\phi}(t)$ para todo $t \in \R$.
+  \item Demuestra que si $\vect{\phi}(t_1) = p$ para algún $t_1$ y algún equilibrio $p$, entonces $\vect{\phi} \equiv p$. Deduce que la órbita del sistema $x' = -x$, $y' = -y$ que pasa por $(1,1)$ es la semirrecta abierta $\{(s,s) : s > 0\}$, que no contiene al origen, aunque la solución tiende a él.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Clasificación por valores propios}
+
+\begin{ejercicio}{ED10.04}{1}
+\begin{enumerate}
+  \item Resuelve $\vect{Y}' = \begin{pmatrix} -1 & 3\\ 2 & 0\end{pmatrix}\vect{Y}$, clasifica el origen y bosqueja el plano fase indicando las rectas propias. Resuelve el problema de valor inicial $\vect{Y}(0) = (4,-1)$ y describe su comportamiento cuando $t \to \infty$ y cuando $t \to -\infty$. ¿Qué condiciones iniciales producen soluciones que tienden al origen cuando $t \to \infty$?
+  \item Resuelve $\vect{Y}' = \begin{pmatrix} -4 & 1\\ 2 & -3\end{pmatrix}\vect{Y}$, clasifica el origen y di con qué dirección llegan al origen las trayectorias que no están sobre una recta propia. Bosqueja el plano fase.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.05}{1}
+\begin{enumerate}
+  \item Para $\vect{Y}' = \begin{pmatrix} 1 & -4\\ 2 & -3\end{pmatrix}\vect{Y}$ encuentra dos soluciones reales linealmente independientes, clasifica el origen, di si es estable o asintóticamente estable y determina el sentido de giro de las trayectorias. Bosqueja el plano fase.
+  \item Para $\vect{Y}' = \begin{pmatrix} 1 & -2\\ 1 & -1\end{pmatrix}\vect{Y}$ comprueba que $A^2 = -\id$, deduce que $e^{At} = (\cos t)\id + (\sin t)A$ y resuelve el problema de valor inicial $\vect{Y}(0) = (1,0)$. Clasifica el origen, demuestra que $H(x,y) = x^2 - 2xy + 2y^2$ es constante a lo largo de las soluciones y concluye que las órbitas son elipses. Da el periodo y el sentido de giro.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.06}{2}
+\begin{enumerate}
+  \item Resuelve $\vect{Y}' = -2\vect{Y}$ (es decir, $A = -2\id$), describe sus órbitas y clasifica el origen.
+  \item Para $A = \begin{pmatrix} 3 & -1\\ 1 & 1\end{pmatrix}$ encuentra el valor propio, un vector propio $\vect{v}$ y un vector $\vect{w}$ con $(A - \lambda\id)\vect{w} = \vect{v}$. Escribe la solución general, resuelve el problema de valor inicial $\vect{Y}(0) = (1,-1)$, clasifica el origen y bosqueja el plano fase.
+  \item Demuestra que si $A \in \Mat[\R]{2}{2}$ tiene un valor propio doble $\lambda$ y dos vectores propios linealmente independientes, entonces $A = \lambda\id$. Concluye que el origen es una estrella exactamente cuando $A$ es múltiplo escalar no nulo de la identidad.
+  \item Demuestra que si $A \in \Mat[\R]{2}{2}$ tiene un valor propio doble $\lambda$, entonces $e^{At} = e^{\lambda t}\left(\id + t(A - \lambda\id)\right)$, y deduce que si $\lambda < 0$ el origen es asintóticamente estable. \emph{Sugerencia:} Cayley--Hamilton.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.07}{2}
+\begin{enumerate}
+  \item Sea $A = \begin{pmatrix} -1 & 2\\ 2 & -4\end{pmatrix}$. Encuentra todos los puntos de equilibrio de $\vect{Y}' = A\vect{Y}$, la solución general y la forma de las órbitas. Demuestra que cada equilibrio es estable pero no asintóticamente estable, y encuentra el límite, cuando $t \to \infty$, de la solución con $\vect{Y}(0) = (5,0)$. Bosqueja el plano fase.
+  \item Sea $B = \begin{pmatrix} 2 & -4\\ 1 & -2\end{pmatrix}$. Comprueba que $B^2 = 0$, resuelve $\vect{Y}' = B\vect{Y}$ con $\vect{Y}(0) = (x_0,y_0)$ y demuestra que $x - 2y$ es constante a lo largo de cada solución. Describe las órbitas y su sentido en cada lado de la recta de equilibrios y demuestra que todos los equilibrios son inestables.
+  \item Falso o verdadero, justifica: si $\det A = 0$, entonces todos los puntos de equilibrio de $\vect{Y}' = A\vect{Y}$ son estables.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.08}{3}
+Sea $A \in \Mat[\R]{2}{2}$ y escribe $\hat{\vect{u}} = \vect{u}/\norm{\vect{u}}$ para $\vect{u} \neq \vect{0}$.
+\begin{enumerate}
+  \item Supón que $A$ tiene valores propios $\lambda_2 < \lambda_1 < 0$ con vectores propios $\vect{v}_1, \vect{v}_2$, y sea $\vect{Y} = c_1e^{\lambda_1t}\vect{v}_1 + c_2e^{\lambda_2t}\vect{v}_2$ con $c_1 \neq 0$. Demuestra que $\widehat{\vect{Y}(t)} \to \sgn(c_1)\,\hat{\vect{v}}_1$ cuando $t \to \infty$ (la trayectoria llega al origen tangente a la dirección \emph{lenta}), y que si además $c_2 \neq 0$, entonces $\norm{\vect{Y}(t)} \to \infty$ y $\widehat{\vect{Y}(t)} \to \sgn(c_2)\,\hat{\vect{v}}_2$ cuando $t \to -\infty$.
+  \item Supón que $A$ tiene valores propios $\lambda_2 < 0 < \lambda_1$. Demuestra que una solución tiende al origen cuando $t \to \infty$ si y solo si $\vect{Y}(0) \in \gen\{\vect{v}_2\}$, y que si $c_1c_2 \neq 0$ la solución no está acotada ni hacia adelante ni hacia atrás en el tiempo.
+  \item Supón que $A$ tiene un valor propio doble $\lambda \neq 0$ y que $A \neq \lambda\id$; sean $\vect{v}$, $\vect{w}$ como en la caja del capítulo y $\vect{Y} = e^{\lambda t}\left[c_1\vect{v} + c_2(t\vect{v} + \vect{w})\right]$ con $c_2 \neq 0$. Demuestra que $\widehat{\vect{Y}(t)}$ tiende a $\sgn(c_2)\,\hat{\vect{v}}$ cuando $t \to \infty$ y a $-\sgn(c_2)\,\hat{\vect{v}}$ cuando $t \to -\infty$, y que la órbita corta exactamente una vez a cada recta por el origen distinta de $\gen\{\vect{v}\}$, y nunca a $\gen\{\vect{v}\}$.
+  \item Aplica (a) al sistema de ED10.04(b) y (c) al de ED10.06(b): para este último, encuentra los puntos en que la solución con $\vect{Y}(0) = (1,-1)$ corta a los ejes coordenados.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{El plano traza--determinante}
+
+\begin{ejercicio}{ED10.09}{1}
+Usa solo la traza $T$, el determinante $D$ y el discriminante $T^2 - 4D$ para clasificar el origen de $\vect{Y}' = A\vect{Y}$ y decidir si es estable, asintóticamente estable o inestable. En el caso de focos y centros, da el sentido de giro; en el caso del discriminante nulo, decide si es estrella o nodo impropio.
+\[
+A_1 = \begin{pmatrix} 2 & -3\\ 1 & -2\end{pmatrix},\quad
+A_2 = \begin{pmatrix} -1 & -4\\ 2 & -5\end{pmatrix},\quad
+A_3 = \begin{pmatrix} 4 & -1\\ 2 & 1\end{pmatrix},\quad
+A_4 = \begin{pmatrix} 1 & -4\\ 1 & -3\end{pmatrix},\quad
+A_5 = \begin{pmatrix} 3 & 5\\ -2 & -3\end{pmatrix}.
+\]
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.10}{2}
+Un oscilador de masa $1$ obedece $x'' + bx' + kx = 0$, con $b, k \in \R$ constantes ($b$ es el coeficiente de fricción y $k$ la constante del resorte; permitimos valores negativos para ver todo el panorama).
+\begin{enumerate}
+  \item Escribe el sistema para $\vect{Y} = (x, x')$ y calcula $T$, $D$ y el discriminante en términos de $b$ y $k$.
+  \item Fija $k = 4$. Clasifica el origen para cada $b \in \R$ (incluye los valores frontera $b = 0$ y $b = \pm 4$) e interpreta físicamente los casos $b > 4$, $b = 4$ y $0 < b < 4$.
+  \item Fija $b = 2$. Clasifica el origen para cada $k \in \R$, incluido $k = 0$. ¿Qué significa físicamente $k < 0$?
+  \item Dibuja en el plano traza--determinante la parábola $T^2 = 4D$ y las dos familias de puntos $(T,D)$ de los incisos (b) y (c).
+  \item Con $b = 5$, $k = 4$, resuelve el problema de valor inicial $x(0) = 1$, $x'(0) = 0$ y demuestra que la masa nunca pasa por la posición de equilibrio $x = 0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED10.11}{3}
+Sea $A = \begin{pmatrix} a & b\\ c & d\end{pmatrix} \in \Mat[\R]{2}{2}$, $T = \tr A$, $D = \det A$.
+\begin{enumerate}
+  \item Demuestra que el polinomio característico de $A$ es $\lambda^2 - T\lambda + D$, que $\lambda_1 + \lambda_2 = T$ y $\lambda_1\lambda_2 = D$, y que los valores propios son reales y distintos, reales iguales o complejos no reales según $T^2 - 4D$ sea positivo, cero o negativo.
+  \item Demuestra que el origen es un punto silla (valores propios reales de signos opuestos) si y solo si $D < 0$.
+  \item Supón $T = 0$ y $D > 0$ y escribe $\omega = \sqrt{D}$. Demuestra que $A^2 = -D\,\id$, que $e^{At} = (\cos\omega t)\id + \dfrac{\sin\omega t}{\omega}A$ y que toda solución es periódica de periodo $2\pi/\omega$. Demuestra además que $H(x,y) = cx^2 - 2axy - by^2$ es constante a lo largo de las soluciones y que $H$ es una forma cuadrática definida, de modo que las órbitas no constantes son elipses: el origen es un centro.
+  \item Demuestra que el origen es asintóticamente estable si y solo si $T < 0$ y $D > 0$.
+  \item Falso o verdadero, justifica: si $\tr A < 0$, el origen es asintóticamente estable.
+  \item Falso o verdadero, justifica: si $\det A \neq 0$ y el origen es estable pero no asintóticamente estable, entonces el origen es un centro.
+\end{enumerate}
+\end{ejercicio}

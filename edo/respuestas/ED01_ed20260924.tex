@@ -1,0 +1,222 @@
+% Mis respuestas: ED01 --- Conceptos básicos y análisis cualitativo en una dimensión
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED01_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED01_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED01 --- Conceptos básicos y análisis cualitativo en una dimensión}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Clasificación, soluciones y problemas de valor inicial}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.01}{1}
+Para cada ecuación indica si es EDO o EDP, su orden, la variable dependiente y la independiente, y si es lineal o no lineal (justifica en una línea).
+\begin{enumerate}
+  \item $x^{3}y''' - 2xy' + (\sin x)\,y = e^{x}$.
+  \item $y'' + y\,y' = x$.
+  \item $\displaystyle\pd{u}{t} = 4\,\frac{\partial^{2}u}{\partial x^{2}}$.
+  \item $(y')^{2} + xy = 1$. Además, escribe sus formas normales e indica en qué región del plano $xy$ tienen sentido.
+  \item $\displaystyle\dv{x}{t} = t^{2}x - \cos t$.
+  \item $\displaystyle\ddv{\theta}{t} + 4\sin\theta = 0$.
+  \item $y\dd x + (x - y^{3})\dd y = 0$: decide si es lineal tomando $y$ como función de $x$ y, por separado, tomando $x$ como función de $y$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.02}{1}
+\begin{enumerate}
+  \item Verifica que $y = \tan x - x$ es solución de $y' = (x + y)^{2}$ en el intervalo $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$. Explica por qué no es solución en $(0, \pi)$ aunque la fórmula tenga sentido en casi todo ese intervalo, y di cuál es el intervalo abierto más grande que contiene a $0$ en el que $y = \tan x - x$ es solución.
+  \item Demuestra que la relación $x^{2} - xy + y^{2} = 3$ es una solución implícita de $y' = \dfrac{y - 2x}{2y - x}$. Despeja la solución explícita cuya gráfica pasa por $(1, 2)$ y da el intervalo abierto más grande en el que es solución.
+  \item Verifica que $y = c_1e^{x} + c_2e^{-3x} + 2$ es solución de $y'' + 2y' - 3y = -6$ en $\R$ para cualesquiera constantes $c_1, c_2$, y resuelve el PVI $y(0) = 3$, $y'(0) = -3$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.03}{2}
+Considera la ecuación de primer orden (no está en forma normal)
+\[
+y = x\,y' - (y')^{2}.
+\]
+\begin{enumerate}
+  \item Verifica que para cada $c \in \R$ la recta $y = cx - c^{2}$ es solución en $\R$.
+  \item Verifica que $y = \dfrac{x^{2}}{4}$ es solución en $\R$ y que no se obtiene de la familia del inciso (a) para ningún valor de $c$ (es una solución singular). Demuestra que cada recta de la familia es tangente a la parábola $y = x^{2}/4$.
+  \item Demuestra que si $y_0 > x_0^{2}/4$, ninguna solución definida en un intervalo que contiene a $x_0$ cumple $y(x_0) = y_0$. Encuentra dos soluciones distintas con $y(1) = 0$.
+  \item Falso o verdadero, justifica: el PVI $y = xy' - (y')^{2}$, $y(2) = 1$, tiene exactamente una solución definida en $\R$. Explica por qué este ejemplo no contradice el teorema de existencia y unicidad.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Familias de curvas y campos de pendientes}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.04}{1}
+Encuentra una ecuación diferencial, sin constantes arbitrarias, que satisfagan todas las curvas de cada familia.
+\begin{enumerate}
+  \item $y = cx^{3}$, con $x \neq 0$ y $c \in \R$ (ecuación de primer orden).
+  \item $y = c_1e^{2x} + c_2e^{-x}$, con $c_1, c_2 \in \R$ (ecuación de segundo orden).
+  \item Las circunferencias de radio $1$ con centro en el eje $x$: $(x - c)^{2} + y^{2} = 1$, con $c \in \R$ (primer orden). Verifica que $y = 1$ y $y = -1$ también satisfacen la ecuación que obtuviste aunque no son de la familia, e interprétalo geométricamente.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.05}{2}
+Considera $y' = y - 2x$.
+\begin{enumerate}
+  \item Describe las isoclinas y dibuja, en el cuadrado $-2 \le x \le 2$, $-2 \le y \le 4$, las de pendiente $m = -2, 0, 2, 4$ con algunos elementos lineales sobre cada una.
+  \item Demuestra que exactamente una de las isoclinas es, a la vez, una curva solución. ¿Cuál?
+  \item Calcula $y''$ en términos de $x$ y $y$ para una solución cualquiera y determina en qué región del plano las curvas solución son cóncavas hacia arriba y en cuál hacia abajo. ¿Puede una curva solución pasar de una región a la otra? Justifica.
+  \item Aproxima $y(1)$ para el PVI $y(0) = 1$ con el método de Euler con paso $h = \frac12$. Verifica que la solución exacta es $y = 2x + 2 - e^{x}$, compara y explica con el inciso (c) por qué la aproximación de Euler queda por encima del valor exacto.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Ecuaciones autónomas y línea fase}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.06}{1}
+Para cada ecuación autónoma encuentra los puntos críticos, dibuja la línea fase y clasifica cada punto crítico como atractor, repulsor o semiestable. Cuando el criterio de linealización ($f'(k)$) decida, compruébalo con él.
+\begin{enumerate}
+  \item $y' = 6 + y - y^{2}$. Determina además $\lim_{x\to\infty} y(x)$ y $\lim_{x\to-\infty} y(x)$ para la solución con $y(0) = 0$.
+  \item $y' = y^{3} - 2y^{2} + y$.
+  \item $y' = \sin y$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.07}{2}
+Sea $y' = f(y)$ con $f(y) = y^{2}(4 - y^{2})$. Puedes usar sin demostrar: por cada punto del plano pasa exactamente una solución, definida en un intervalo maximal $(\alpha, \beta)$, y si $\beta < \infty$ entonces $y$ no es acotada en $[0, \beta)$.
+\begin{enumerate}
+  \item Dibuja la línea fase y clasifica los puntos críticos. ¿En cuáles decide el criterio de linealización?
+  \item Usa $y'' = f'(y)f(y)$ para determinar en qué franjas horizontales las soluciones son cóncavas hacia arriba o hacia abajo, y localiza las alturas de los puntos de inflexión.
+  \item Bosqueja en el plano $xy$ las soluciones de equilibrio y las soluciones con $y(0) = -1$ y $y(0) = 1$, e indica los límites de cada una cuando $x \to \infty$ y cuando $x \to -\infty$.
+  \item Sea $y$ la solución con $y(0) = -3$. Demuestra que para $x \ge 0$ en su intervalo de definición se cumple $y' \le -\frac59 y^{4}$, deduce que $\beta \le \frac{1}{45}$ y que $y(x) \to -\infty$ cuando $x \to \beta^{-}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.08}{2}
+Falso o verdadero. Justifica con una demostración o con un contraejemplo explícito y verificado.
+\begin{enumerate}
+  \item Si $f$ es de clase $C^1$ en $\R$, $f(k) = 0$ y $f'(k) = 0$, entonces $k$ es un punto crítico semiestable de $y' = f(y)$.
+  \item Si $f$ es de clase $C^1$ en $\R$, ninguna solución no constante de $y' = f(y)$ tiene un máximo local.
+  \item Existe una función $f$ continua en $\R$ y una solución no constante de $y' = f(y)$, definida en todo $\R$, que alcanza un punto crítico en un valor finito de $x$.
+  \item Si $f$ es continua en $\R$ y $y' = f(y)$ tiene exactamente dos puntos críticos, no pueden ser ambos atractores.
+  \item Si $y(x)$ es solución de $y' = f(x, y)$ en $\R$, entonces $z(x) = y(x + 1)$ también es solución en $\R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.09}{3}
+Sea $f : \R \to \R$ de clase $C^1$ y considera $y' = f(y)$. Puedes usar sin demostrar: (U) dos soluciones definidas en un mismo intervalo que coinciden en un punto coinciden en todo el intervalo; (P) toda solución se extiende a un intervalo maximal $(\alpha, \beta)$ y, si la solución es acotada en $[x_0, \beta)$, entonces $\beta = \infty$.
+\begin{enumerate}
+  \item Demuestra que si $y(x)$ es solución en $(a, b)$ y $c \in \R$, entonces $z(x) = y(x - c)$ es solución en $(a + c, b + c)$.
+  \item Sea $y$ una solución en un intervalo $I$ y $x_0 \in I$ con $f(y(x_0)) \neq 0$. Demuestra que $f(y(x)) \neq 0$ para todo $x \in I$ (la solución nunca alcanza un punto crítico) y que $y$ es estrictamente monótona en $I$. Concluye que $y' = f(y)$ no tiene soluciones periódicas no constantes.
+  \item Sea $y$ una solución con intervalo maximal $(\alpha, \beta)$, $x_0 \in (\alpha, \beta)$, acotada en $[x_0, \beta)$. Demuestra que $\beta = \infty$, que existe $L = \lim_{x\to\infty} y(x)$ y que $f(L) = 0$.
+  \item (Criterio de linealización.) Sea $k$ con $f(k) = 0$ y $f'(k) < 0$. Demuestra que existe $\delta > 0$ tal que toda solución con $\abs{y(x_0) - k} < \delta$ está definida en $[x_0, \infty)$ y cumple $\lim_{x\to\infty} y(x) = k$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Modelos y bifurcaciones}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.10}{2}
+Plantea cada modelo como una ecuación diferencial (indica unidades y signo de las constantes) y analízalo cualitativamente sin resolverlo.
+\begin{enumerate}
+  \item Un café a $90\,^\circ$C se deja en un cuarto a $20\,^\circ$C (temperatura constante). Según la ley de enfriamiento de Newton, la rapidez de cambio de la temperatura $T(t)$ ($t$ en minutos) es proporcional a la diferencia con el ambiente. Dibuja la línea fase, demuestra que $T$ es decreciente y convexa, y describe qué pasa con un refresco que se saca del refrigerador a $5\,^\circ$C.
+  \item Una población con crecimiento malthusiano de tasa $k > 0$ (por año) pierde además $m > 0$ individuos por año por emigración constante. Encuentra el equilibrio, clasifícalo y demuestra que si $0 < P(0) < m/k$ la población se extingue en un tiempo finito no mayor que $\dfrac{P(0)}{m - kP(0)}$.
+  \item En una comunidad aislada de $N$ personas, la rapidez con que se difunde un rumor es proporcional al producto del número $x(t)$ de personas que ya lo conocen por el número de las que no. Plantea la ecuación, demuestra que la rapidez de difusión es máxima cuando $x = N/2$ y describe la forma de la curva $x(t)$ si $0 < x(0) < N/2$ (monotonía, concavidad, límite).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.11}{2}
+Una población de peces $P(t)$ (en miles; $t$ en años) sigue sin pesca el modelo logístico $P' = P(6 - P)$. Se pesca a razón constante de $h \ge 0$ miles de peces por año, de modo que
+\[
+P' = P(6 - P) - h.
+\]
+\begin{enumerate}
+  \item Con $h = 0$: equilibrios, clasificación e interpretación de $P = 6$.
+  \item Con $h = 5$: equilibrios y línea fase. Describe el destino de la población según $P(0) \in (0,1)$, $P(0) \in (1,5)$ y $P(0) > 5$. Demuestra que si $0 < P(0) < 1$ la población llega a $0$ en un tiempo finito.
+  \item Para $h \ge 0$ general, encuentra los equilibrios en función de $h$, dibuja el diagrama de bifurcación en el plano $(h, P)$ marcando ramas atractoras y repulsoras, y determina el valor de bifurcación $h^{*}$.
+  \item Demuestra que si $h > h^{*}$ la población se extingue desde cualquier $P(0) > 0$, en un tiempo no mayor que $\dfrac{P(0)}{h - h^{*}}$. ¿Por qué pescar exactamente $h = h^{*}$ es arriesgado?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED01.12}{3}
+Considera, con parámetro $\mu \in \R$,
+\[
+y' = y\left(\mu - (y - 1)^{2}\right).
+\]
+\begin{enumerate}
+  \item Encuentra los puntos críticos en función de $\mu$ y clasifícalos (atractor, repulsor o semiestable) en cada rango de $\mu$.
+  \item Dibuja el diagrama de bifurcación en el plano $(\mu, y)$ con ramas atractoras en trazo continuo y repulsoras en trazo discontinuo. Identifica los dos valores de bifurcación y describe qué cambia en la línea fase al cruzar cada uno.
+  \item Para $\mu = \frac14$ determina $\lim_{x\to\infty} y(x)$ de las soluciones con $y(0) = -5$, $y(0) = \frac14$, $y(0) = 1$ y $y(0) = 3$.
+  \item Demuestra que si $\mu < 0$ toda solución está definida en $[0, \infty)$ y tiende a $0$ cuando $x \to \infty$. (Usa los hechos (U) y (P) del ejercicio ED01.09.)
+  \item Para $\mu$ ligeramente mayor que $1$, ¿a dónde van las soluciones con $y(0)$ positivo pequeño? ¿Y con $y(0)$ negativo pequeño? Compáralo con lo que ocurre para $\mu$ ligeramente menor que $1$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED01.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

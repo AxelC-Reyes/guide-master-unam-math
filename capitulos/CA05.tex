@@ -1,0 +1,183 @@
+\capitulo{CA05}{Tangentes, gráficas y optimización}
+
+\begin{dominar}
+
+\begin{itemize}
+
+\item La tangente a $y=f(x)$ en $a$ es $y=f(a)+f'(a)(x-a)$; la normal es perpendicular.
+
+\item Para una curva regular parametrizada, el vector velocidad determina la dirección tangente.
+
+\item El ángulo agudo entre rectas de pendientes $m_1,m_2$ satisface $\tan\theta=|(m_2-m_1)/(1+m_1m_2)|$, salvo perpendicularidad.
+
+\item En razones de cambio todas las cantidades dependen del tiempo: deriva la relación antes de sustituir valores.
+
+\item En optimización identifica dominio, puntos críticos y frontera; justifica que el extremo es global.
+
+\item Un cambio de signo de $f'$ de menos a más da mínimo; de más a menos da máximo.
+
+\item $f''>0$ implica convexidad; un punto de inflexión requiere cambio de concavidad.
+
+\item Newton: $x_{n+1}=x_n-f(x_n)/f'(x_n)$ cuando el denominador no es cero.
+
+\end{itemize}
+
+\end{dominar}
+
+\begin{ejercicio}{CA05.01}{1}
+
+Encuentra tangente y normal a $y=x^2$ en $(1,1)$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.02}{1}
+
+Calcula el ángulo agudo entre $y=x^2$ y $y=2-x$ en el punto de intersección $(1,1)$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.03}{1}
+
+Para $r(t)=(t^2,t^3)$ encuentra la recta tangente en $t=1$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.04}{1}
+
+Una esfera tiene radio que crece a $2$ cm/s. Calcula la rapidez de cambio de su volumen cuando $r=3$ cm.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.05}{1}
+
+Una escalera de $5$ m tiene su pie a $3$ m de la pared, alejándose a $1$ m/s. ¿A qué rapidez baja la parte superior?
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.06}{1}
+
+Usa aproximación lineal para estimar $\sqrt{4.04}$ y determina si la estimación es mayor o menor que el valor exacto.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.07}{1}
+
+Aplica dos pasos de Newton a $f(x)=x^2-2$, comenzando en $x_0=1$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.08}{2}
+
+Entre rectángulos de perímetro $20$, encuentra el de área máxima y demuestra que es global.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.09}{2}
+
+Se recortan cuadrados de lado $x$ en las esquinas de una lámina cuadrada de lado $12$ para formar una caja sin tapa. Maximiza su volumen.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.10}{2}
+
+Un cilindro cerrado tiene volumen fijo $16\pi$. Encuentra sus dimensiones de superficie mínima.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.11}{2}
+
+Encuentra el rectángulo con lados paralelos a los ejes de área máxima inscrito en $x^2/9+y^2/4=1$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.12}{2}
+
+Dos postes de alturas $6$ y $9$ están separados $20$. Un cable une sus extremos superiores pasando por un punto del suelo entre ellos. Encuentra el punto que minimiza la longitud.
+\begin{center}\begin{tikzpicture}[scale=.19]
+\draw[thick] (0,0)--(20,0);\draw[thick] (0,0)--(0,6) node[above]{$6$};\draw[thick] (20,0)--(20,9) node[above]{$9$};
+\draw[NavyBlue] (0,6)--(8,0)--(20,9);\node[below] at (8,0){$x$};\node[below] at (15,0){$20-x$};
+\end{tikzpicture}\end{center}
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.13}{2}
+
+Demuestra que la distancia mínima de $(a,b)$ a la recta $y=mx+c$ se alcanza en $x=(a+m(b-c))/(1+m^2)$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.14}{2}
+
+Estudia crecimiento, extremos y concavidad de $f(x)=x^3-3x$; encuentra cuántas soluciones tiene $f(x)=c$ según $c$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.15}{2}
+
+Determina extremos y asíntotas de $f(x)=x/(1+x^2)$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.16}{2}
+
+Demuestra que si $f''>0$ en un intervalo, $f$ tiene a lo más un punto crítico y todo punto crítico es un mínimo estricto.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.17}{2}
+
+Demuestra que para una función derivable y convexa en un intervalo, su gráfica queda por encima de cada tangente.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.18}{2}
+
+Verdadero o falso, justifica: (a) $f'(a)=0$ garantiza un extremo local; (b) $f''(a)=0$ garantiza inflexión; (c) un mínimo interior de una función derivable es punto crítico.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.19}{2}
+
+Demuestra que el producto de dos funciones convexas no tiene por qué ser convexo. Da condiciones suficientes usando derivadas segundas.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.20}{2}
+
+Demuestra que si $f,g$ son convexas y $f$ es no decreciente, entonces $f\circ g$ es convexa, cuando los dominios permiten la composición.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.21}{3}
+
+Sea $f$ cóncava en $\R$ y fija $a$. Demuestra que las pendientes $(f(x)-f(a))/(x-a)$ son no crecientes para $x>a$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.22}{2}
+
+Una ventana tiene forma de rectángulo coronado por un semicírculo. Su perímetro exterior fijo es $P>0$. Demuestra que el área máxima ocurre cuando la altura rectangular es igual al radio.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.23}{3}
+
+Demuestra que el ángulo de incidencia es igual al de reflexión para el camino más corto de $A=(0,a)$ a $B=(d,b)$ pasando por el eje horizontal, con $a,b,d>0$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.24}{3}
+
+Sea $f\in C^2([a,b])$ con $f'>0$ y $f''\ge0$, y sea $r\in(a,b)$ su raíz. Demuestra que Newton iniciado en $x_0\in(r,b]$ produce términos $r\le x_{n+1}<x_n$ mientras no llegue a la raíz, y que converge a $r$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.25}{2}
+La figura muestra $f'$ de una función $f\in C^2([-2,2])$; supón $f(0)=0$. A partir de la gráfica: (a) encuentra intervalos de crecimiento y decrecimiento de $f$; (b) clasifica sus extremos locales interiores; (c) identifica concavidad e inflexiones; (d) bosqueja $f$. Explica por qué los ceros de $f'$ no son necesariamente ceros de $f$.
+\begin{center}\begin{tikzpicture}\begin{axis}[width=6.5cm,height=4.5cm,axis lines=middle,xmin=-2.1,xmax=2.1,ymin=-1.3,ymax=3.3,xtick={-2,-1,0,1,2},ytick={-1,0,1,2,3},xlabel={$x$},ylabel={$f'(x)$}]
+\addplot[domain=-2:2,samples=70,thick,NavyBlue]{x^2-1};\end{axis}\end{tikzpicture}\end{center}
+\end{ejercicio}
+
+\begin{ejercicio}{CA05.26}{2}
+Una partícula recorre $r(t)=(t,t^2,0)$, $t\in\R$, y un observador está en $P=(0,1,1)$. (a) Escribe la distancia al cuadrado. (b) Encuentra todos sus puntos críticos y clasifícalos. (c) Determina los instantes y posiciones de distancia mínima; justifica que el mínimo es global.
+\end{ejercicio}

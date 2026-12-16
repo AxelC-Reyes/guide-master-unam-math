@@ -1,0 +1,158 @@
+\capitulo{ED04}{Existencia y unicidad}
+
+\begin{dominar}
+\begin{itemize}
+  \item PVI y ecuación integral: si $f$ es continua en una región $D \subset \R^2$, $\delta$ es un intervalo con $x_0 \in \delta$ y $y : \delta \to \R$ es continua con gráfica en $D$, entonces $y$ es solución de $y' = f(x,y)$, $y(x_0) = y_0$ en $\delta$ si y solo si $y(x) = y_0 + \int_{x_0}^{x} f(t,y(t))\dd t$ para todo $x \in \delta$.
+  \item $f$ es lipschitziana respecto de $y$ en $U$ con constante $L$ si $\abs{f(x,y_1) - f(x,y_2)} \le L\abs{y_1 - y_2}$ para todos $(x,y_1), (x,y_2) \in U$. Criterio: si $U$ es convexo en $y$ (un rectángulo o una banda $[a,b]\times\R$), $\pd{f}{y}$ existe en $U$ y $\abs{\pd{f}{y}} \le L$, entonces $f$ es lipschitziana con constante $L$ (teorema del valor medio). El criterio es suficiente, no necesario: $\abs{y}$ es lipschitziana sin ser derivable. No lo son $\sqrt{\abs{y}}$ ni $\sqrt[3]{y}$ cerca de $y = 0$, ni $y^2$ en una banda $[a,b]\times\R$.
+  \item Iterantes de Picard: $y_0(x) = y_0$, \ $y_{n+1}(x) = y_0 + \int_{x_0}^{x} f(t, y_n(t))\dd t$. En general $y_n$ coincide con el polinomio de Taylor de la solución hasta el grado $n$.
+  \item Lema de Gronwall: si $u$ es continua en $[x_0,x_1]$, $u \ge 0$, $\alpha, \beta \ge 0$ y $u(x) \le \alpha + \beta\int_{x_0}^{x} u(t)\dd t$ para todo $x \in [x_0,x_1]$, entonces $u(x) \le \alpha e^{\beta(x - x_0)}$ en $[x_0,x_1]$. Con $\alpha = 0$: $u \equiv 0$.
+  \item Picard--Lindelöf (local): sean $R = \{(x,y) : \abs{x - x_0} \le a,\ \abs{y - y_0} \le b\}$, $f$ continua en $R$ y lipschitziana respecto de $y$ en $R$, $M \ge \max_R \abs{f} > 0$ y $h = \min\{a, b/M\}$. Entonces el PVI $y' = f(x,y)$, $y(x_0) = y_0$ tiene una única solución en $\delta = [x_0 - h, x_0 + h]$, y las iterantes de Picard convergen uniformemente a ella en $\delta$, con $\abs{y(x) - y_n(x)} \le \frac{M}{L}\sum_{k \ge n+1}\frac{(Lh)^k}{k!}$.
+  \item Picard--Lindelöf (global): si $f$ es continua en la banda $[a,b]\times\R$ y lipschitziana respecto de $y$ en toda la banda, el PVI con $x_0 \in [a,b]$ tiene una única solución definida en todo $[a,b]$. Ejemplo: las ecuaciones lineales $y' + p(x)y = g(x)$ con $p, g$ continuas.
+  \item Esquema de la demostración: (1) ecuación integral; (2) las iterantes no salen de $R$ porque $\abs{y_n - y_0} \le M\abs{x - x_0} \le b$; (3) $\abs{y_{n+1} - y_n} \le ML^n\abs{x - x_0}^{n+1}/(n+1)!$; (4) prueba M de Weierstrass: convergencia uniforme; (5) paso al límite bajo la integral; (6) unicidad con Gronwall. Si $Lh < 1$, el operador $T[\varphi](x) = y_0 + \int_{x_0}^{x} f(t,\varphi(t))\dd t$ es una contracción.
+  \item Peano: si $f$ solo es continua cerca de $(x_0,y_0)$ hay al menos una solución local, pero puede haber infinitas: $y' = 3y^{2/3}$ y $y' = \sqrt{\abs{y}}$ con $y(0) = 0$.
+  \item Consecuencia de la unicidad: si $f$ y $\pd{f}{y}$ son continuas en una región abierta $D$, dos soluciones definidas en un mismo intervalo que coinciden en un punto coinciden en todo el intervalo; las gráficas de soluciones distintas no se cruzan ni se tocan.
+  \item Dependencia continua (vía Gronwall): si $f$ es lipschitziana en $y$ con constante $L$ y $y, z$ resuelven $y' = f(x,y)$ con gráficas en la región, $\abs{y(x) - z(x)} \le \abs{y(x_0) - z(x_0)}\,e^{L\abs{x - x_0}}$.
+  \item Intervalo maximal y explosión: si $f, \pd{f}{y}$ son continuas en $\R^2$, cada PVI tiene una única solución definida en un intervalo abierto maximal $(\alpha,\omega)$; si $\omega < \infty$, entonces $\abs{y(x)} \to \infty$ cuando $x \to \omega^-$ (análogo en $\alpha$). Ejemplos: $y' = y^2$, $y(0) = 1$ da $y = \frac{1}{1-x}$ en $(-\infty,1)$; $y' = 1 + y^2$, $y(0) = 0$ da $\tan x$ en $(-\frac{\pi}{2},\frac{\pi}{2})$. Si $\abs{f(x,y)} \le A + B\abs{y}$ (crecimiento lineal), no hay explosión y $(\alpha,\omega) = \R$.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Ecuación integral y funciones lipschitzianas}
+
+\begin{ejercicio}{ED04.01}{1}
+Para cada función decide si es lipschitziana respecto de $y$ en la región $U$ indicada. Si lo es, da una constante de Lipschitz y justifícala; si no lo es, demuéstralo.
+\begin{enumerate}
+  \item $f(x,y) = x^{2}\sin y + e^{x}$ en $U = [0,2]\times\R$.
+  \item $f(x,y) = \abs{y} + x$ en $U = \R^{2}$. ¿Se puede usar aquí el criterio de la derivada parcial acotada?
+  \item $f(x,y) = xy^{2}$, primero en $U_1 = [0,1]\times[-3,3]$ y después en $U_2 = [0,1]\times\R$.
+  \item $f(x,y) = \sqrt{\abs{y}}$ en $U = [0,1]\times[-1,1]$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.02}{1}
+\begin{enumerate}
+  \item Sean $f$ continua en una región $D \subset \R^{2}$, $(x_0,y_0) \in D$, $\delta$ un intervalo que contiene a $x_0$ y $y : \delta \to \R$ una función continua con gráfica contenida en $D$. Demuestra que $y$ es derivable y resuelve el PVI $y' = f(x,y)$, $y(x_0) = y_0$ en $\delta$ si y solo si
+  \[
+  y(x) = y_0 + \int_{x_0}^{x} f(t,y(t))\dd t \qquad \text{para todo } x \in \delta .
+  \]
+  Señala en qué paso se usa la continuidad de $f$ y de $y$.
+  \item Encuentra la función continua $y : \R \to \R$ que satisface $y(x) = 2 + \int_{0}^{x} t\,y(t)\dd t$ para todo $x \in \R$, y explica por qué es la única.
+  \item Encuentra la función continua $y : \R \to \R$ que satisface $y(x) = \int_{0}^{x} \big(y(t) + t\big)\dd t$ para todo $x \in \R$.
+  \item Demuestra que no existe ninguna función continua $y : [0,1] \to \R$ tal que $y(x) = 1 + \int_{0}^{x} y(t)^{2}\dd t$ para todo $x \in [0,1]$. \emph{Sugerencia:} prueba primero que una tal $y$ sería creciente y $y \ge 1$, y deriva $1/y$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Iterantes de Picard}
+
+\begin{ejercicio}{ED04.03}{1}
+Considera el PVI $y' = x - y$, $y(0) = 1$.
+\begin{enumerate}
+  \item Escribe la ecuación integral equivalente y calcula las iterantes de Picard $y_1, y_2, y_3$ (con $y_0(x) = 1$).
+  \item Resuelve el PVI como ecuación lineal con factor integrante.
+  \item Compara $y_3$ con el polinomio de Taylor de grado $4$ de la solución exacta alrededor de $x = 0$: ¿hasta qué grado coinciden?
+  \item Demuestra por inducción que para todo $n \ge 0$
+  \[
+  y_n(x) = x - 1 + 2\sum_{k=0}^{n}\frac{(-x)^{k}}{k!} + (-1)^{n+1}\frac{x^{n+1}}{(n+1)!},
+  \]
+  y concluye que $y_n(x)$ converge a la solución exacta para cada $x \in \R$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.04}{2}
+Considera el PVI $y' = 1 + y^{2}$, $y(0) = 0$.
+\begin{enumerate}
+  \item Demuestra que $f(x,y) = 1 + y^{2}$ es lipschitziana respecto de $y$ en $R_{a,b} = [-a,a]\times[-b,b]$ con constante $L = 2b$, y que no es lipschitziana en ninguna banda $[-a,a]\times\R$ con $a > 0$. ¿Se puede aplicar la versión global del teorema de Picard--Lindelöf?
+  \item Con la versión local en $R_{a,b}$, el teorema da la solución en $[-h,h]$ con $h = \min\{a, b/M\}$ y $M = \max_{R_{a,b}}\abs{f}$. Calcula $M$ y encuentra el mayor $h$ que se puede obtener eligiendo $a, b > 0$.
+  \item Calcula las iterantes de Picard $y_1, y_2, y_3$.
+  \item Resuelve el PVI exactamente, da su intervalo maximal de existencia y compara $y_3$ con el desarrollo de Taylor de la solución hasta $x^{7}$. ¿Qué pasa con $y(x)$ en los extremos del intervalo maximal? ¿Por qué el intervalo del inciso (b) es mucho más chico?
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Lema de Gronwall y el teorema de Picard--Lindelöf}
+
+\begin{ejercicio}{ED04.05}{2}
+\begin{enumerate}
+  \item (Lema de Gronwall.) Sean $u$ continua en $[x_0,x_1]$ con $u \ge 0$, y $\alpha, \beta \ge 0$ constantes tales que $u(x) \le \alpha + \beta\int_{x_0}^{x} u(t)\dd t$ para todo $x \in [x_0,x_1]$. Demuestra que $u(x) \le \alpha e^{\beta(x - x_0)}$ para todo $x \in [x_0,x_1]$. \emph{Sugerencia:} estudia $G(x) = e^{-\beta(x - x_0)}\big(\alpha + \beta\int_{x_0}^{x}u(t)\dd t\big)$.
+  \item Concluye que si $\alpha = 0$, entonces $u \equiv 0$ en $[x_0,x_1]$.
+  \item Sean $R = [x_0 - a, x_0 + a]\times[y_0 - b, y_0 + b]$, $f$ continua en $R$ y lipschitziana respecto de $y$ en $R$ con constante $L$, y $0 < h \le a$. Demuestra que si $y, z : [x_0 - h, x_0 + h] \to \R$ son soluciones del PVI $y' = f(x,y)$, $y(x_0) = y_0$ con gráficas contenidas en $R$, entonces $y = z$. Trata con cuidado el lado izquierdo $[x_0 - h, x_0]$.
+  \item Para $f(x,y) = 3y^{2/3}$ (con $y^{2/3} = (\sqrt[3]{y})^{2}$), las funciones $y \equiv 0$ y $z = x^{3}$ resuelven el PVI con $y(0) = 0$. Señala con precisión en qué desigualdad falla la demostración del inciso (c).
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.06}{2}
+\begin{enumerate}
+  \item (Dependencia continua.) Sean $S = [t_0, t_0 + T]\times[c,d]$, $f$ continua en $S$ y lipschitziana respecto de $y$ en $S$ con constante $L > 0$, y $g$ continua en $S$ con $\abs{f(t,y) - g(t,y)} \le \eps$ en $S$. Sean $y, z : [t_0,t_0+T] \to \R$ con gráficas en $S$ tales que $y' = f(t,y)$ y $z' = g(t,z)$. Demuestra que para todo $t \in [t_0,t_0+T]$
+  \[
+  \abs{y(t) - z(t)} \le \big(\abs{y(t_0) - z(t_0)} + \eps\,(t - t_0)\big)\,e^{L(t - t_0)}.
+  \]
+  \emph{Sugerencia:} fija $t_1$ y aplica Gronwall en $[t_0,t_1]$ con $\alpha = \abs{y(t_0) - z(t_0)} + \eps(t_1 - t_0)$.
+  \item Con $f = g$ ($\eps = 0$), muestra con $y' = Ly$ que la cota no se puede mejorar en general.
+  \item (Modelo.) Una población, medida en unidades de su capacidad de carga, sigue la ley logística $P' = P(1 - P)$ con $P(0) = \frac12$. Si se le aplica una cosecha constante, obedece $Q' = Q(1 - Q) - \frac{3}{16}$ con $Q(0) = \frac12$. Verifica que
+  \[
+  P(t) = \frac12 + \frac12\tanh\frac{t}{2}, \qquad Q(t) = \frac12 + \frac14\tanh\frac{t}{4}
+  \]
+  resuelven sus PVI, que ambas toman valores en $(0,1)$ para $t \ge 0$, y usa el inciso (a) en $S = [0,T]\times[0,1]$ para obtener una cota de $\abs{P(t) - Q(t)}$. Calcula el valor exacto de $\lim_{t\to\infty}\big(P(t) - Q(t)\big)$ y compáralo con lo que dice la cota para $t$ pequeño y para $t$ grande.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.07}{3}
+(Demostración del teorema local de Picard--Lindelöf.) Sean $R = \{(x,y) : \abs{x - x_0} \le a,\ \abs{y - y_0} \le b\}$ con $a, b > 0$, $f$ continua en $R$ y lipschitziana respecto de $y$ en $R$ con constante $L > 0$, $M = \max_R \abs{f} > 0$, $h = \min\{a, b/M\}$ y $\delta = [x_0 - h, x_0 + h]$. Define las iterantes $y_0(x) = y_0$ y $y_{n+1}(x) = y_0 + \int_{x_0}^{x} f(t,y_n(t))\dd t$.
+\begin{enumerate}
+  \item Demuestra por inducción que cada $y_n$ está bien definida y es continua en $\delta$, y que $\abs{y_n(x) - y_0} \le M\abs{x - x_0} \le b$ para $x \in \delta$.
+  \item Demuestra que $\abs{y_{n+1}(x) - y_n(x)} \le \dfrac{ML^{n}\abs{x - x_0}^{n+1}}{(n+1)!}$ para todo $x \in \delta$ y todo $n \ge 0$.
+  \item Concluye que $y_n$ converge uniformemente en $\delta$ a una función continua $y$ con $\abs{y(x) - y_0} \le b$.
+  \item Demuestra que $y$ satisface la ecuación integral y, por tanto, resuelve el PVI en $\delta$.
+  \item Demuestra la estimación del error $\abs{y(x) - y_n(x)} \le \dfrac{M}{L}\displaystyle\sum_{k = n+1}^{\infty}\frac{(Lh)^{k}}{k!}$ en $\delta$, y evalúala para el PVI $y' = 1 + y^{2}$, $y(0) = 0$ del ejercicio ED04.04 con $a = \frac12$, $b = 1$ y $n = 3$.
+  \item Sea $X$ el conjunto de funciones continuas $\varphi : \delta \to \R$ con $\abs{\varphi(x) - y_0} \le b$, y $T[\varphi](x) = y_0 + \int_{x_0}^{x} f(t,\varphi(t))\dd t$. Demuestra que $T(X) \subset X$ y que $\norm{T[\varphi] - T[\psi]}_\infty \le Lh\,\norm{\varphi - \psi}_\infty$. Concluye que si $Lh < 1$, el PVI no tiene dos soluciones distintas con gráfica en $R$ definidas en $\delta$, sin usar Gronwall.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{No unicidad, explosión en tiempo finito e intervalo maximal}
+
+\begin{ejercicio}{ED04.08}{1}
+Resuelve cada PVI, da el intervalo maximal de existencia y describe qué le pasa a la solución en cada extremo finito de ese intervalo.
+\begin{enumerate}
+  \item $y' = y^{2}$, $y(0) = y_0$, distinguiendo los casos $y_0 > 0$, $y_0 = 0$ y $y_0 < 0$.
+  \item $y' = 2xy^{2}$, $y(0) = \frac14$.
+  \item $y' = y^{3}$, $y(0) = 1$.
+  \item En los tres incisos $f$ tiene derivadas de todos los órdenes en $\R^{2}$. Explica por qué eso no contradice la explosión, y di cómo depende el instante de explosión del inciso (a) del dato inicial $y_0 > 0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.09}{2}
+\begin{enumerate}
+  \item Para $y' = 3y^{2/3}$ (con $y^{2/3} = (\sqrt[3]{y})^{2}$) y $y(0) = 0$, demuestra que para cualesquiera $c_1 \le 0 \le c_2$ la función
+  \[
+  y(x) = \begin{cases} (x - c_1)^{3}, & x < c_1,\\ 0, & c_1 \le x \le c_2,\\ (x - c_2)^{3}, & x > c_2, \end{cases}
+  \]
+  es solución en $\R$. Concluye que el PVI tiene infinitas soluciones.
+  \item Demuestra que $f(x,y) = 3y^{2/3}$ no es lipschitziana respecto de $y$ en ningún rectángulo que contenga un punto $(x_0, 0)$ en su interior, y que sí lo es en todo rectángulo $[\,x_0 - a, x_0 + a\,]\times[\,y_1, y_2\,]$ con $0 < y_1 < y_2$.
+  \item Demuestra que el PVI $y' = 3y^{2/3}$, $y(0) = 1$ tiene una única solución en $(-1,\infty)$, pero infinitas soluciones en $\R$.
+  \item Para $y' = \sqrt{\abs{y}}$, $y(0) = 0$, encuentra todas las soluciones definidas en $\R$. \emph{Sugerencia:} toda solución es no decreciente; en un intervalo donde $y > 0$ deriva $\sqrt{y}$, y donde $y < 0$ deriva $\sqrt{-y}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.10}{2}
+Falso o verdadero. Justifica cada respuesta: demostración si es verdadera, contraejemplo explícito y verificado si es falsa.
+\begin{enumerate}
+  \item Si $f$ es continua en $\R^{2}$, entonces cada PVI $y' = f(x,y)$, $y(x_0) = y_0$ tiene a lo más una solución en cada intervalo que contiene a $x_0$.
+  \item Si $f$ es lipschitziana respecto de $y$ en $[a,b]\times\R$, entonces $\pd{f}{y}$ existe en todo punto de $[a,b]\times\R$.
+  \item Si $f$ y $\pd{f}{y}$ son continuas en $\R^{2}$, entonces la solución maximal de cada PVI está definida en todo $\R$.
+  \item Si $f$ y $\pd{f}{y}$ son continuas en $\R^{2}$, y $y_1, y_2$ son soluciones de $y' = f(x,y)$ en un intervalo $I$ con $y_1(x_1) < y_2(x_1)$ para algún $x_1 \in I$, entonces $y_1(x) < y_2(x)$ para todo $x \in I$.
+  \item Si $f$ y $\pd{f}{y}$ son continuas en $\R^{2}$ y $f$ es acotada, entonces la solución maximal de cada PVI está definida en todo $\R$.
+  \item La solución de $y' = (y - 1)^{2}$, $y(0) = 0$ alcanza el valor $1$ en algún $x > 0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED04.11}{3}
+Supón que $f$ y $\pd{f}{y}$ son continuas en $\R^{2}$, de modo que cada PVI tiene una solución maximal en un intervalo abierto $(\alpha,\omega)$, y que vale el criterio de explosión: si $\omega < \infty$, entonces $\abs{y(x)} \to \infty$ cuando $x \to \omega^-$.
+\begin{enumerate}
+  \item (Crecimiento lineal.) Supón además que existen constantes $A, B \ge 0$ con $\abs{f(x,y)} \le A + B\abs{y}$ en $\R^{2}$. Sea $y$ la solución maximal con $y(x_0) = y_0$. Demuestra que
+  \[
+  \abs{y(x)} \le \big(\abs{y_0} + A(x - x_0)\big)e^{B(x - x_0)} \qquad \text{para } x_0 \le x < \omega,
+  \]
+  y concluye que $\omega = \infty$. Explica cómo se obtiene $\alpha = -\infty$.
+  \item Aplica el inciso (a) para demostrar que toda solución maximal de $y' = y\cos(xy) + \sin x$ está definida en $\R$.
+  \item (Comparación.) Sea $y$ la solución maximal de $y' = x^{2} + y^{2}$, $y(0) = 1$, en $(\alpha,\omega)$. Demuestra que $\frac{\pi}{4} \le \omega \le 1$. \emph{Sugerencia:} para la cota superior compara con $y' \ge y^{2}$ derivando $1/y$; para la inferior usa $x^{2} \le 1$ si $0 \le x \le 1$ y deriva $\arctan y$.
+  \item Explica por qué el inciso (a) no se aplica a $y' = x^{2} + y^{2}$.
+\end{enumerate}
+\end{ejercicio}

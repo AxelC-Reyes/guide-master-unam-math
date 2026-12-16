@@ -1,0 +1,185 @@
+\section*{Soluciones: SAL1 --- Simulacro 1 de Álgebra Lineal}
+
+\begin{solucion}{SAL1.1}
+
+Es el núcleo del funcional lineal $p\mapsto p(1)-p(0)$. Si $p=a+bt+ct^2+dt^3$, la condición es $b+c+d=0$, así $p=a+c(t^2-t)+d(t^3-t)$. Los tres polinomios $1,t^2-t,t^3-t$ son independientes comparando coeficientes, por lo que forman una base y $\boxed{\dim W=3}$.
+
+\end{solucion}
+
+\begin{solucion}{SAL1.2}
+
+$T^2=0$ implica $\Img T\subset\Nuc T$. Luego $\rango T\le\nulidad T=n-\rango T$, dando la cota. En $\R^4$, toma $Te_2=e_1,Te_4=e_3,Te_1=Te_3=0$. Tiene cuadrado cero y rango dos, así alcanza la igualdad.
+
+\end{solucion}
+
+\begin{solucion}{SAL1.3}
+
+Los vectores de la base son eigenvectores con eigenvalores $3,1$. Así $[T]_\beta=\diag(3,1)$. Para $v=(x,y)$, sus coordenadas son $((x+y)/2,(x-y)/2)$. Las coordenadas de $Tv$ son $(3(x+y)/2,(x-y)/2)$, exactamente el producto de la matriz diagonal por $[v]_\beta$.
+
+\end{solucion}
+
+\begin{solucion}{SAL1.4}
+
+El característico es $(t-5)(t-2)$. Eigenvectores son $(1,1)$ y $(1,-2)$. Con $P=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$, $P^{-1}AP=\diag(5,2)$. Por tanto
+$\boxed{A^m=\frac13\begin{pmatrix}2\cdot5^m+2^m&5^m-2^m\\2\cdot5^m-2\cdot2^m&5^m+2\cdot2^m\end{pmatrix}}$.
+
+\end{solucion}
+
+\begin{solucion}{SAL1.5}
+
+$W^\perp=\gen(1,1,1)$ y la componente de $v$ allí es $(1,1,1)$. Así $\boxed{P_Wv=(1,-1,0)}$. Para $w\in W$, $v-w=(v-P_Wv)+(P_Wv-w)$ es suma ortogonal, por lo que $\norm{v-w}^2=\norm{v-P_Wv}^2+\norm{P_Wv-w}^2$, minimizada únicamente en $w=P_Wv$.
+
+\end{solucion}
+
+\section*{Soluciones: SAL2 --- Simulacro 2 de Álgebra Lineal}
+
+\begin{solucion}{SAL2.1}
+
+Extiende una base $(e_i)$ de la intersección a bases $(e_i,u_j)$ de $U$ y $(e_i,w_k)$ de $W$. Su unión genera $U+W$. Si una combinación es cero, la combinación de $u_j$ pertenece a $U\cap W$, obligando a que esos coeficientes sean cero; lo mismo para los $w_k$, y luego para los $e_i$. La unión es base y contar da $\boxed{\dim(U+W)=\dim U+\dim W-\dim(U\cap W)}$.
+
+Escribe la base de la intersección como $(e_1,\ldots,e_k)$ y sus extensiones como $(e_i,u_1,\ldots,u_p)$ y $(e_i,w_1,\ldots,w_q)$. Ante una relación $\sum a_ie_i+\sum b_ju_j+\sum c_lw_l=0$, se tiene $\sum b_ju_j=-\sum a_ie_i-\sum c_lw_l\in W$, y también pertenece a $U$. Por tanto es combinación de los $e_i$; la independencia de la base de $U$ obliga a todos los $b_j=0$. La relación restante está en la base de $W$, así también $a_i=c_l=0$. La lista tiene $k+p+q$ vectores; como $\dim U=k+p$, $\dim W=k+q$, restar $k$ da la fórmula.
+\end{solucion}
+
+\begin{solucion}{SAL2.2}
+
+El núcleo es $\gen\{1\}$ y la imagen es todo $P_2$, porque $a+bt+ct^2$ es derivada de $at+bt^2/2+ct^3/3$. La aplicación $p+\Nuc T\mapsto p'$ está bien definida, pues sumar una constante no cambia la derivada. Es lineal, sobreyectiva e inyectiva: derivada cero significa clase cero. Es el isomorfismo pedido.
+
+\end{solucion}
+
+\begin{solucion}{SAL2.3}
+
+$\tr(AB)=\sum_i\sum_j a_{ij}b_{ji}$. Intercambiar los índices finitos da $\sum_j\sum_i b_{ji}a_{ij}=\tr(BA)$. Por tanto todo conmutador tiene traza cero, mientras $\tr I=n\ne0$ sobre $\R$. La igualdad propuesta es imposible.
+
+\end{solucion}
+
+\begin{solucion}{SAL2.4}
+
+El mínimo divide a $(t-2)(t+2)$, con raíces reales simples, así es diagonalizable. Los operadores $P_+=(T+2I)/4$, $P_-=(2I-T)/4$ satisfacen $P_++P_-=I$, $P_+P_-=0$ y $P_\pm^2=P_\pm$. Además $(T-2I)P_+=0$ y $(T+2I)P_-=0$, por lo que sus imágenes son los eigenespacios correspondientes (posiblemente nulos).
+
+Para la inclusión inversa, si $Tv=2v$, entonces $P_+v=(Tv+2v)/4=v$, de modo que $v\in\Img P_+$. Si $Tv=-2v$, $P_-v=(2v-Tv)/4=v$. Por tanto las imágenes son exactamente $E_2$ y $E_{-2}$. Como $P_++P_-=I$, sus imágenes generan $V$; su intersección es cero, porque un vector con eigenvalores $2$ y $-2$ cumple $4v=0$. Unir sus bases da la diagonalización.
+\end{solucion}
+
+\begin{solucion}{SAL2.5}
+
+Si $Tv=\lambda v$, $\lambda\norm v^2=\ip{Tv}{v}=\ip{v}{Tv}=\overline\lambda\norm v^2$, luego $\lambda$ es real. Para $Tv=\lambda v,Tw=\mu w$, la misma identidad da $\lambda\ip{v}{w}=\mu\ip{v}{w}$, porque ambos eigenvalores son reales. Si difieren, el producto interior es cero.
+
+\end{solucion}
+
+\section*{Soluciones: SAL3 --- Simulacro 3 de Álgebra Lineal}
+
+\begin{solucion}{SAL3.1}
+
+La suma directa da una descomposición única, probando buena definición. La suma y escala de descomposiciones permanecen en los subespacios, así $P$ es lineal. Para $u\in U$, $P(u)=u$, de donde $P^2=P$. Se tiene $P(u+w)=0$ exactamente si $u=0$, luego $\boxed{\Nuc P=W,\ \Img P=U}$.
+
+\end{solucion}
+
+\begin{solucion}{SAL3.2}
+
+Elige $u$ con $\ell(u)=1$. Para cualquier $v$, $v-\ell(v)u\in\Nuc\ell=\Nuc m$, así $m(v)=m(u)\ell(v)$. Toma $c=m(u)$; si fuera cero, $m$ sería el funcional cero, contradicción.
+
+\end{solucion}
+
+\begin{solucion}{SAL3.3}
+
+Con $f_A=\det(A-tI)$, $f_A=-(t-1)^2(t-2)$. El bloque de tamaño dos en $1$ exige $p_A=(t-1)^2(t-2)=t^3-4t^2+5t-2$. Cayley--Hamilton da $A^3-4A^2+5A-2I=0$, luego $\boxed{A^{-1}=(A^2-4A+5I)/2}$.
+
+\end{solucion}
+
+\begin{solucion}{SAL3.4}
+
+La idempotencia da $\R^n=\Img A\oplus\Nuc A$. Si $u=Ay$ y $Av=0$, entonces $u\cdot v=y\cdot A\transp v=y\cdot Av=0$. La suma es ortogonal, así $A$ es la proyección sobre su imagen. De $x=Ax+(I-A)x$ y Pitágoras resulta la cota de normas.
+
+\end{solucion}
+
+\begin{solucion}{SAL3.5}
+
+$1$ ya tiene norma uno. Al restar su proyección de $t$ queda $t-1/2$, cuya norma al cuadrado es $1/12$. La base ortonormal es $\boxed{1,\sqrt{12}(t-1/2)}$. La proyección de $t$ sobre las constantes es $\boxed{1/2}$, la mejor aproximación por ortogonalidad.
+
+\end{solucion}
+
+\section*{Soluciones: SAL4 --- Simulacro 4 de Álgebra Lineal}
+
+\begin{solucion}{SAL4.1}
+
+Para $x=(a,b,c,d)$ toma $w=((a+b)/2,(a+b)/2,0,0)$ y $u=((a-b)/2,(b-a)/2,c,d)$. Son de $W,U$ y suman $x$. Un vector $(t,t,0,0)$ en $U$ satisface $2t=0$, luego la intersección es cero y la descomposición es única.
+
+\end{solucion}
+
+\begin{solucion}{SAL4.2}
+
+Si $v=Tu$ está en $\Nuc T$, $T^2u=0$, así $u\in\Nuc T^2=\Nuc T$ y $v=0$. La intersección es cero. Rango-nulidad da que la suma de dimensiones es $\dim V$, así la suma directa es todo el espacio.
+
+\end{solucion}
+
+\begin{solucion}{SAL4.3}
+
+La matriz de las coordenadas de $w_j$ es $Q$. Una combinación nula de ellos equivale a $Qc=0$; por invertibilidad $c=0$. Hay $n$ vectores independientes y forman base. Para $x=\sum c_jw_j$, sus coordenadas originales son $\boxed{[x]_v=Q[x]_w}$.
+
+\end{solucion}
+
+\begin{solucion}{SAL4.4}
+
+Para $Tv=\lambda v$, $T(Sv)=S(Tv)=\lambda Sv$, así hay invariancia. El mínimo de la restricción de $S$ a cada eigenespacio divide al mínimo de $S$, que tiene raíces simples, por lo que esa restricción es diagonalizable. Unir sus eigenbases, sobre la suma directa de eigenespacios de $T$, da una base común.
+
+Si $W=E_\lambda(T)$, la invariancia ya probada permite definir $S|_W$. Todo polinomio $p$ que anule a $S$ anula a la restricción, pues las potencias restringen correctamente por invariancia. Su mínimo divide por tanto al mínimo de $S$. Si $S$ es diagonalizable, éste es producto de factores lineales distintos; cualquier divisor mónico tiene la misma propiedad, así $S|_W$ es diagonalizable. Cada vector de una eigenbase de esa restricción es a la vez eigenvector de $T$, por pertenecer a $W$. Como $T$ es diagonalizable, $V$ es suma directa de todos sus eigenespacios; concatenar esas bases no sólo genera sino que es independiente. Si $V=0$, la base vacía resuelve la afirmación.
+\end{solucion}
+
+\begin{solucion}{SAL4.5}
+
+Los eigenvalores son $5,1$ con eigenvectores ortonormales $(1,1)/\sqrt2,(1,-1)/\sqrt2$. Para $u=(x+y)/\sqrt2,v=(x-y)/\sqrt2$, la forma es $\boxed{5u^2+v^2}$. La matriz ortogonal formada por esos vectores satisface $Q\transp AQ=\diag(5,1)$.
+
+\end{solucion}
+
+\section*{Soluciones: SAL5 --- Simulacro 5 de Álgebra Lineal}
+
+\begin{solucion}{SAL5.1}
+
+Si uno está contenido en el otro, la unión es ese subespacio propio. Si ninguno contiene al otro, elige $u\in U\setminus W$, $w\in W\setminus U$. El vector $u+w$ no puede estar en $U$, pues entonces $w$ también estaría; tampoco en $W$, por el argumento simétrico. Por tanto la unión no es todo $V$.
+
+\end{solucion}
+
+\begin{solucion}{SAL5.2}
+
+$\Img(AB)=A(\Img B)\subset\Img A$, dando la primera cota. Restringir $A$ al espacio $\Img B$ muestra que la dimensión de su imagen no supera $\dim\Img B$, dando la segunda. Juntas prueban la desigualdad.
+
+\end{solucion}
+
+\begin{solucion}{SAL5.3}
+
+Aplicar dos veces da $T^2x=u(v\transp u)(v\transp x)$. Si $c=v\transp u\ne0$, el mínimo divide a $t(t-c)$, de raíces distintas, y $T$ es diagonalizable. Si $c=0$, $T^2=0$ pero $T\ne0$ (pues $u,v\ne0$), así es nilpotente no nulo y no diagonalizable.
+
+\end{solucion}
+
+\begin{solucion}{SAL5.4}
+
+Si $Tx=0$, entonces $T^*Tx=0$. Recíprocamente, $T^*Tx=0$ implica $\norm{Tx}^2=\ip{x}{T^*Tx}=0$, luego $Tx=0$. Por tanto los núcleos coinciden. El operador $T^*T$ sobre $V$ es invertible exactamente cuando su núcleo es cero, equivalente a que $T$ sea inyectivo.
+
+\end{solucion}
+
+\begin{solucion}{SAL5.5}
+
+(a) En la base canónica
+\[
+A=\begin{pmatrix}5&-3&-3\\3&-1&-3\\3&-3&-1\end{pmatrix},\qquad
+f_T(t)=\det(A-t\id)=-(t-2)^2(t+1),
+\]
+así que los eigenvalores son $\boxed{\lambda=2}$, de multiplicidad algebraica dos, y $\boxed{\lambda=-1}$, simple.
+
+(b) Los tres renglones de $A-2\id$ son iguales a $(3,-3,-3)$, luego su rango es uno y $\nulidad(A-2\id)=3-1=2$. La ecuación $a-b-c=0$ da la base $\{(1,1,0),(1,0,1)\}$ de $E_2$. Para $\lambda=-1$,
+\[
+A+\id=\begin{pmatrix}6&-3&-3\\3&0&-3\\3&-3&0\end{pmatrix},
+\]
+cuyo primer renglón es la suma de los otros dos, así que el sistema $(A+\id)x=0$ se reduce a $3a-3c=0$ y $3a-3b=0$, es decir $a=b=c$, y $E_{-1}=\gen\{(1,1,1)\}$ y $\dim E_{-1}=1$. En ambos eigenvalores la multiplicidad geométrica iguala a la algebraica, de modo que los eigenespacios suman dimensión $2+1=3$ y $T$ \textbf{sí} es diagonalizable.
+
+(c) Colocando esos eigenvectores como columnas,
+\[
+Q=\begin{pmatrix}1&1&1\\1&0&1\\0&1&1\end{pmatrix},\qquad D=\diag(2,2,-1),\qquad Q^{-1}AQ=D,
+\]
+y $\det Q=-1\ne0$ confirma que $Q$ es invertible. El orden de las columnas de $Q$ fija el orden de las entradas de $D$.
+
+(d) Cuando el polinomio característico se descompone en factores lineales sobre el campo, como ocurre aquí, lo que decide la diagonalización no es que un eigenvalor se repita, sino que cada eigenespacio sea tan grande como su multiplicidad algebraica; aquí el eigenvalor repetido aporta dos eigenvectores independientes. Sobre $\R$ puede fallar incluso esa primera condición: la rotación de noventa grados $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ tiene polinomio característico $t^2+1$, sin raíces reales, y no es diagonalizable sobre $\R$. Cuando la descomposición sí ocurre pero un eigenespacio queda corto tampoco hay eigenbase: para
+\[
+N=\begin{pmatrix}2&1\\0&2\end{pmatrix}
+\]
+el polinomio característico es $(t-2)^2$, pero $N-2\id$ tiene rango uno, así que $\dim E_2=1<2$ y $N$ no es diagonalizable.
+\end{solucion}

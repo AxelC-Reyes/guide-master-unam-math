@@ -1,0 +1,103 @@
+% Mis respuestas: SED1 --- Simulacro 1: primer orden y orden superior
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/SED1_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/SED1_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: SED1 --- Simulacro 1: primer orden y orden superior}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\reservarespuesta
+\begin{ejercicio}{SED1.1}{2}
+(20 puntos) Considera la ecuación autónoma
+\[
+y' = y^{2} - 2y - 3.
+\]
+\begin{enumerate}
+  \item Encuentra los puntos críticos, dibuja la línea fase y clasifica cada uno (atractor, repulsor o semiestable).
+  \item Usa el teorema de existencia y unicidad para justificar que una solución no constante nunca toma los valores $-1$ ni $3$. Deduce, sin resolver, que la solución con $y(0) = 1$ es decreciente y queda en la franja $-1 < y < 3$.
+  \item Resuelve el PVI con $y(0) = 1$ por separación de variables. Demuestra que la solución está definida en todo $\R$ y calcula $\lim_{x\to\infty}y(x)$ y $\lim_{x\to-\infty}y(x)$.
+  \item Resuelve el PVI con $y(0) = 4$, encuentra su intervalo maximal de existencia y describe qué pasa en cada extremo. ¿Contradice la explosión al teorema de existencia y unicidad?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{SED1.1}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{SED1.2}{2}
+(20 puntos) Un termómetro que marca $20\,^{\circ}$C se mete en el instante $t = 0$ a un horno que también está a $20\,^{\circ}$C y que a partir de ese momento se calienta a razón constante de $12\,^{\circ}$C por minuto: la temperatura del horno es $A(t) = 20 + 12t$ ($t$ en minutos). La lectura $T(t)$ del termómetro sigue la ley de enfriamiento (o calentamiento) de Newton con constante $k = \frac12$ por minuto.
+\begin{enumerate}
+  \item Plantea el PVI para $T(t)$ y explica por qué tiene solución única definida para todo $t \ge 0$.
+  \item Resuélvelo con un factor integrante.
+  \item El \emph{retraso} del termómetro es $D(t) = A(t) - T(t)$. Calcula $D(t)$ y $\lim_{t\to\infty}D(t)$. ¿En qué instante el retraso llega a $12\,^{\circ}$C?
+  \item Ahora el horno se calienta como $A(t) = A_0 + mt$ con $m > 0$, la constante es cualquier $k > 0$ y el termómetro empieza a una temperatura $T(0) \le A_0$. Demuestra, sin resolver la ecuación para $T$, que $D = A - T$ satisface una ecuación lineal de primer orden con coeficientes constantes, que $D(t) > 0$ para todo $t > 0$ y que $\lim_{t\to\infty}D(t) = m/k$, independientemente de $T(0)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{SED1.2}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{SED1.3}{2}
+(20 puntos) \textbf{Teorema de separación de Sturm.} Sean $p, q$ continuas en un intervalo abierto $I$ y $\{y_1, y_2\}$ un conjunto fundamental de soluciones de $y'' + p(x)y' + q(x)y = 0$ en $I$. Puedes usar la fórmula de Abel.
+\begin{enumerate}
+  \item Demuestra que $W = \Wr(y_1,y_2)$ no se anula en $I$ y tiene signo constante. Concluye que $y_1$ y $y_2$ no tienen ceros en común.
+  \item Sean $a < b$ dos ceros consecutivos de $y_1$ en $I$ (es decir, $y_1(a) = y_1(b) = 0$ y $y_1 \neq 0$ en $(a,b)$). Demuestra que $y_2$ tiene al menos un cero en $(a,b)$. \emph{Sugerencia:} si no, estudia $y_1/y_2$ en $[a,b]$.
+  \item Demuestra que ese cero es único: entre dos ceros consecutivos de $y_1$ hay exactamente un cero de $y_2$.
+  \item Verifica que $y_1 = \cos(2\ln x)$ y $y_2 = \sin(2\ln x)$ forman un conjunto fundamental de $x^{2}y'' + xy' + 4y = 0$ en $(0,\infty)$, calcula $\Wr(y_1,y_2)$ y compáralo con la fórmula de Abel. Encuentra todos los ceros de $y_1$ y de $y_2$ y comprueba que se entrelazan como predice (c).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{SED1.3}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{SED1.4}{2}
+(20 puntos) Considera, en el intervalo $(0,\infty)$,
+\[
+x^{2}y'' - xy' - 3y = 8x^{3}.
+\]
+\begin{enumerate}
+  \item Resuelve la ecuación homogénea asociada y verifica con el Wronskiano que obtuviste un conjunto fundamental en $(0,\infty)$.
+  \item Encuentra una solución particular por variación de parámetros. Cuida la forma estándar de la ecuación.
+  \item Con el cambio $x = e^{t}$, escribe la ecuación como una de coeficientes constantes en la variable $t$ y vuelve a obtener una solución particular por coeficientes indeterminados. Explica por qué la propuesta $Ae^{3t}$ falla y qué se propone en su lugar. Compara con (b).
+  \item Resuelve el PVI con $y(1) = 2$, $y'(1) = 4$, y explica por qué su solución existe y es única en todo $(0,\infty)$ pero el teorema no garantiza nada en un intervalo que contenga a $0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{SED1.4}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{SED1.5}{2}
+(20 puntos) Un circuito RLC en serie tiene inductancia $L = 1$ H, resistencia $R = 2\ \Omega$ y capacitancia $C = \frac15$ F. La carga $q(t)$ del capacitor (en coulombs) satisface $Lq'' + Rq' + \frac1C q = E(t)$.
+\begin{enumerate}
+  \item Con $E \equiv 0$ decide si el circuito es sobreamortiguado, críticamente amortiguado o subamortiguado, y escribe la solución general.
+  \item Con $E(t) = 10\cos t$ V y el circuito inicialmente descargado y sin corriente ($q(0) = 0$, $q'(0) = 0$), encuentra $q(t)$. Separa la parte transitoria de la estacionaria y explica por qué, para cualesquiera condiciones iniciales, la carga se acerca a la misma solución estacionaria.
+  \item Escribe la carga estacionaria como $\mathcal{A}\cos(t - \phi)$: da la amplitud $\mathcal{A}$ y $\tan\phi$. Calcula también la corriente estacionaria $i = q'$.
+  \item Ahora $E(t) = 10\cos(\omega t)$ con $\omega > 0$. Demuestra que la amplitud de la carga estacionaria es
+  \[
+  \mathcal{A}(\omega) = \frac{10}{\sqrt{(5 - \omega^{2})^{2} + 4\omega^{2}}},
+  \]
+  y encuentra la frecuencia $\omega$ que la maximiza y el valor máximo.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{SED1.5}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

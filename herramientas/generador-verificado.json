@@ -1,0 +1,11 @@
+{
+  "comprobaciones": 5,
+  "detalle": [
+    "Genera 34 plantillas de la edición revisada",
+    "Regenerar conserva respuestas antiguas y revisadas byte por byte",
+    "Crea intento nuevo y rechaza sobrescribirlo",
+    "Rechaza número de intento inválido e identificador inexistente",
+    "Solución faltante impide regenerar sin alterar documentos existentes"
+  ],
+  "entorno": "Copia temporal aislada"
+}

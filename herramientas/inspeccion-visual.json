@@ -1,0 +1,390 @@
+{
+  "capitulos": [
+    {
+      "pdf": "pruebas/AL01.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL01.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL01.pdf",
+      "pagina": 21
+    },
+    {
+      "pdf": "pruebas/AL02.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL02.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL02.pdf",
+      "pagina": 21
+    },
+    {
+      "pdf": "pruebas/AL03.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL03.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL03.pdf",
+      "pagina": 20
+    },
+    {
+      "pdf": "pruebas/AL04.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL04.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL04.pdf",
+      "pagina": 21
+    },
+    {
+      "pdf": "pruebas/AL05.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL05.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL05.pdf",
+      "pagina": 21
+    },
+    {
+      "pdf": "pruebas/AL06.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL06.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL06.pdf",
+      "pagina": 21
+    },
+    {
+      "pdf": "pruebas/AL07.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL07.pdf",
+      "pagina": 9
+    },
+    {
+      "pdf": "pruebas/AL07.pdf",
+      "pagina": 16
+    },
+    {
+      "pdf": "pruebas/AL08.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL08.pdf",
+      "pagina": 5
+    },
+    {
+      "pdf": "pruebas/AL08.pdf",
+      "pagina": 8
+    },
+    {
+      "pdf": "pruebas/AL09.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL09.pdf",
+      "pagina": 11
+    },
+    {
+      "pdf": "pruebas/AL09.pdf",
+      "pagina": 20
+    },
+    {
+      "pdf": "pruebas/AL10.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/AL10.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/AL10.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CA01.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA01.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA01.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CA02.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA02.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA02.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CA03.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA03.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA03.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CA04.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA04.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA04.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CA05.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA05.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA05.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CA06.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA06.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA06.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CA07.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA07.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA07.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CA08.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CA08.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CA08.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CV01.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV01.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV01.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CV02.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV02.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV02.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CV03.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV03.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV03.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CV04.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV04.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV04.pdf",
+      "pagina": 7
+    },
+    {
+      "pdf": "pruebas/CV05.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV05.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV05.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/CV06.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/CV06.pdf",
+      "pagina": 4
+    },
+    {
+      "pdf": "pruebas/CV06.pdf",
+      "pagina": 6
+    },
+    {
+      "pdf": "pruebas/SAL.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/SAL.pdf",
+      "pagina": 5
+    },
+    {
+      "pdf": "pruebas/SAL.pdf",
+      "pagina": 9
+    },
+    {
+      "pdf": "pruebas/SCA.pdf",
+      "pagina": 1
+    },
+    {
+      "pdf": "pruebas/SCA.pdf",
+      "pagina": 5
+    },
+    {
+      "pdf": "pruebas/SCA.pdf",
+      "pagina": 9
+    }
+  ],
+  "adicionales": [
+    {
+      "pdf": "guia",
+      "busqueda": "Cómo usar",
+      "pagina": 2,
+      "imagen": "guia-Cómo-usar.png"
+    },
+    {
+      "pdf": "guia",
+      "busqueda": "Calendario con reserva",
+      "pagina": 3,
+      "imagen": "guia-Calendario-con-reserva.png"
+    },
+    {
+      "pdf": "guia",
+      "busqueda": "Glosario de notaciones",
+      "pagina": 4,
+      "imagen": "guia-Glosario-de-notaciones.png"
+    },
+    {
+      "pdf": "guia",
+      "busqueda": "CA05.25",
+      "pagina": 94,
+      "imagen": "guia-CA05.25.png"
+    },
+    {
+      "pdf": "guia",
+      "busqueda": "AL08.28",
+      "pagina": 68,
+      "imagen": "guia-AL08.28.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "AL07.13",
+      "pagina": 82,
+      "imagen": "soluciones-AL07.13.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "AL08.27",
+      "pagina": 91,
+      "imagen": "soluciones-AL08.27.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "CA02.17",
+      "pagina": 115,
+      "imagen": "soluciones-CA02.17.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "CA08.27",
+      "pagina": 137,
+      "imagen": "soluciones-CA08.27.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "CV04.12",
+      "pagina": 151,
+      "imagen": "soluciones-CV04.12.png"
+    },
+    {
+      "pdf": "soluciones",
+      "busqueda": "CV03.09",
+      "pagina": 146,
+      "imagen": "soluciones-CV03.09.png"
+    }
+  ],
+  "alcance": "Inspección visual de 78 páginas de documentos por capítulo y muestras adicionales. Se corrigió el espaciado de comandos en las instrucciones y se inspeccionó la página final.",
+  "fecha": "2026-09-16",
+  "pdf_sha256": {
+    "guia.pdf": "8ba9ba36eab8065e9357429fd7d1aef518b95f4a8f7aa92054d3010611db32f3",
+    "soluciones.pdf": "ba3df696bc00478c99cfe09b46c506ffb49e4ee76edc9f7f114111dbbea758ed"
+  }
+}

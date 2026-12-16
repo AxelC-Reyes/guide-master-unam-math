@@ -1,0 +1,419 @@
+\section*{Soluciones: ED12 --- Puente a las ecuaciones en derivadas parciales}
+
+\begin{solucion}{ED12.01}
+\textbf{(a)} Para $Au_{xx} + 2Bu_{xy} + Cu_{yy} + \dots = 0$ el tipo lo decide el signo de $B^2 - AC$; los términos de orden $\le 1$ no influyen. Cuidado: el coeficiente de $u_{xy}$ es $2B$, no $B$.
+\begin{enumerate}
+  \item[(i)] $A = 1$, $2B = 4$ (así que $B = 2$), $C = 3$: $B^2 - AC = 4 - 3 = 1 > 0$. \textbf{Hiperbólica} en todo el plano.
+  \item[(ii)] $A = 1$, $B = -1$, $C = 1$: $B^2 - AC = 1 - 1 = 0$. \textbf{Parabólica} en todo el plano.
+  \item[(iii)] $A = 2$, $B = 1$, $C = 1$: $B^2 - AC = 1 - 2 = -1 < 0$. \textbf{Elíptica} en todo el plano (los términos $u_x - u$ no cuentan).
+  \item[(iv)] $A = 1$, $B = 0$, $C = x$: $B^2 - AC = -x$. \textbf{Hiperbólica} en el semiplano $x < 0$, \textbf{parabólica} en la recta $x = 0$ y \textbf{elíptica} en el semiplano $x > 0$ (es una ecuación de tipo mixto, como la de Tricomi).
+  \item[(v)] Las variables son $(S,t)$: el coeficiente de $V_{SS}$ es $A = \frac12\sigma^2S^2$, no hay $V_{St}$ ($B = 0$) ni $V_{tt}$ ($C = 0$). Entonces $B^2 - AC = 0$ con $A \neq 0$ (porque $S>0$): \textbf{parabólica} en toda la región $S > 0$, como la del calor (que tampoco tiene $u_{tt}$).
+\end{enumerate}
+
+\textbf{(b)} Sea $\xi = 3x - y$. Por la regla de la cadena, $\partial_x F(\xi) = 3F'(\xi)$ y $\partial_y F(\xi) = -F'(\xi)$, así que
+\[
+\partial_{xx}F = 9F'', \qquad \partial_{xy}F = -3F'', \qquad \partial_{yy}F = F''.
+\]
+Sustituyendo: $9F'' + 4(-3F'') + 3F'' = 0$. Para $G(x-y)$: $\partial_{xx}G = G''$, $\partial_{xy}G = -G''$, $\partial_{yy}G = G''$ y $G'' - 4G'' + 3G'' = 0$. Por linealidad, $u = F(3x-y) + G(x-y)$ es solución. (Las rectas $3x - y = $ cte y $x - y = $ cte son las \emph{características}: salen de factorizar $a^2 + 4ab + 3b^2 = (a + b)(a + 3b)$ para $u = F(ax + by)$.)
+
+\textbf{(c)} Para $F(x+y)$: $u_{xx} = u_{xy} = u_{yy} = F''$ y $F'' - 2F'' + F'' = 0$. Para $u = xG(x+y)$:
+\[
+u_x = G + xG', \quad u_{xx} = 2G' + xG'', \quad u_{xy} = G' + xG'', \quad u_{yy} = xG'',
+\]
+y $u_{xx} - 2u_{xy} + u_{yy} = (2G' + xG'') - 2(G' + xG'') + xG'' = 0$. Así, $\boxed{u = F(x+y) + xG(x+y)}$ es solución. Es el análogo de la raíz doble en EDO: el operador es $(\partial_x - \partial_y)^2$, con una sola familia de características $x + y = $ cte, y la segunda solución lleva el factor $x$ como $xe^{kx}$ en ED05.
+\end{solucion}
+
+\begin{solucion}{ED12.02}
+Con $L = \pi$: $b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin nx\dd x$ y $a_n = \frac{2}{\pi}\int_0^\pi f(x)\cos nx\dd x$. Usaremos $\cos n\pi = (-1)^n$ y $\sin n\pi = 0$.
+
+\textbf{(a) Senos de $x$.} Por partes con $U = x$, $\mathrm{d}V = \sin nx\dd x$:
+\[
+\int_0^\pi x\sin nx\dd x = \left[-\frac{x\cos nx}{n}\right]_0^\pi + \frac1n\int_0^\pi\cos nx\dd x = -\frac{\pi(-1)^n}{n} + 0,
+\]
+así que $b_n = \frac{2}{\pi}\cdot\frac{\pi(-1)^{n+1}}{n} = \frac{2(-1)^{n+1}}{n}$ y
+\[
+\boxed{x \sim 2\sum_{n\ge1}\frac{(-1)^{n+1}}{n}\sin nx = 2\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \dots\right).}
+\]
+\textbf{Cosenos de $x$.} $a_0 = \frac{2}{\pi}\int_0^\pi x\dd x = \frac{2}{\pi}\cdot\frac{\pi^2}{2} = \pi$. Para $n\ge1$, por partes:
+\[
+\int_0^\pi x\cos nx\dd x = \left[\frac{x\sin nx}{n}\right]_0^\pi - \frac1n\int_0^\pi\sin nx\dd x = 0 - \frac1n\cdot\frac{1 - (-1)^n}{n} = \frac{(-1)^n - 1}{n^2}.
+\]
+Así $a_n = \frac{2((-1)^n - 1)}{\pi n^2}$: vale $0$ si $n$ es par y $-\frac{4}{\pi n^2}$ si $n$ es impar. Entonces
+\[
+\boxed{x \sim \frac{\pi}{2} - \frac{4}{\pi}\sum_{j\ge0}\frac{\cos(2j+1)x}{(2j+1)^2}.}
+\]
+
+\textbf{(b) Senos de $1$.} $b_n = \frac{2}{\pi}\int_0^\pi\sin nx\dd x = \frac{2}{\pi}\cdot\frac{1 - (-1)^n}{n}$: $\frac{4}{\pi n}$ si $n$ es impar, $0$ si es par. Así $\boxed{1 \sim \frac{4}{\pi}\sum_{j\ge0}\frac{\sin(2j+1)x}{2j+1}}$ en $(0,\pi)$.
+
+\textbf{Senos de $x(\pi - x)$.} Por partes dos veces (los términos de frontera se anulan porque $x(\pi-x)$ vale $0$ en $0$ y $\pi$, y $\sin nx$ también):
+\begin{align*}
+\int_0^\pi x(\pi - x)\sin nx\dd x &= \left[-\frac{x(\pi-x)\cos nx}{n}\right]_0^\pi + \frac1n\int_0^\pi(\pi - 2x)\cos nx\dd x \\
+&= \frac1n\left(\left[\frac{(\pi-2x)\sin nx}{n}\right]_0^\pi + \frac2n\int_0^\pi\sin nx\dd x\right) = \frac{2(1 - (-1)^n)}{n^3}.
+\end{align*}
+Por tanto $b_n = \frac{4(1 - (-1)^n)}{\pi n^3}$, es decir $\frac{8}{\pi n^3}$ para $n$ impar y $0$ para $n$ par:
+\[
+\boxed{x(\pi - x) \sim \frac{8}{\pi}\sum_{j\ge0}\frac{\sin(2j+1)x}{(2j+1)^3}.}
+\]
+
+\textbf{(c)} La serie de senos es la serie de Fourier de la extensión impar $2\pi$-periódica $\tilde f$ de $f$: $\tilde f(x) = x$ en $(-\pi,\pi)$, repetida. En $x = \pi$ hay un salto: $\tilde f(\pi^-) = \pi$ y $\tilde f(\pi^+) = \tilde f(-\pi^+) = -\pi$. Como $f$ y $f'$ son continuas por tramos, el teorema de Dirichlet da convergencia al promedio $\frac12(\pi + (-\pi)) = \boxed{0}$. Se ve también directamente: cada término $\sin n\pi = 0$. No es $\pi$ porque toda función $\sin nx$ se anula en $\pi$: la serie de senos ``impone'' el valor $0$ en los extremos, sea cual sea $f$ ahí.
+
+\textbf{(d)} En $x = \pi/2$ la extensión impar es continua y $f$ es derivable, así que la serie converge a $f(\pi/2) = \pi/2$. Para $n$ par $\sin(n\pi/2) = 0$; para $n = 2j+1$, $\sin\frac{(2j+1)\pi}{2} = (-1)^j$ y $(-1)^{n+1} = 1$. Entonces
+\[
+\frac{\pi}{2} = 2\sum_{j\ge0}\frac{(-1)^j}{2j+1} \quad\Longrightarrow\quad \boxed{1 - \frac13 + \frac15 - \frac17 + \dots = \frac{\pi}{4}.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED12.03}
+\emph{Idea:} la identidad clave es $\int_0^L X''X\dd x = [X'X]_0^L - \int_0^L (X')^2\dd x$, y en los tres problemas el término de frontera $[X'X]_0^L$ vale $0$.
+
+\textbf{Paso común.} Sea $X \not\equiv 0$ solución de $X'' + \lambda X = 0$ con cualquiera de las tres condiciones. Multiplicando por $X$ e integrando por partes,
+\[
+0 = \int_0^L (X'' + \lambda X)X\dd x = \big[X'X\big]_0^L - \int_0^L (X')^2\dd x + \lambda\int_0^L X^2\dd x.
+\]
+El término $X'(L)X(L) - X'(0)X(0)$ es cero: en Dirichlet porque $X(0) = X(L) = 0$; en Neumann porque $X'(0) = X'(L) = 0$; en el mixto porque $X(0) = 0$ y $X'(L) = 0$. Por tanto
+\[
+\lambda\int_0^L X^2\dd x = \int_0^L (X')^2\dd x \ge 0. \tag{$\ast$}
+\]
+Como $X$ es continua y no idénticamente cero, $\int_0^L X^2\dd x > 0$; así que $\lambda \ge 0$ en los tres problemas. Si $\lambda = 0$, $(\ast)$ da $\int (X')^2 = 0$, luego $X' \equiv 0$ (integrando continuo y no negativo) y $X$ es constante.
+
+\textbf{(a) Dirichlet.} Si $\lambda = 0$, $X$ es constante y $X(0) = 0$, así que $X \equiv 0$: no es valor propio. Luego $\boxed{\lambda > 0}$. Escribe $\lambda = \mu^2$ con $\mu > 0$: $X = c_1\cos\mu x + c_2\sin\mu x$. $X(0) = c_1 = 0$ y $X(L) = c_2\sin\mu L = 0$ con $c_2 \neq 0$ (si no, $X \equiv 0$), así que $\sin\mu L = 0$, $\mu L = n\pi$ con $n \ge 1$:
+\[
+\boxed{\lambda_n = \left(\frac{n\pi}{L}\right)^2, \qquad X_n(x) = \sin\frac{n\pi x}{L}, \qquad n = 1, 2, \dots}
+\]
+
+\textbf{(b) Neumann.} Por $(\ast)$, $\lambda \ge 0$. Con $\lambda = 0$, $X \equiv 1$ cumple $X'' = 0$ y $X'(0) = X'(L) = 0$: $\lambda_0 = 0$ \emph{sí} es valor propio, con $X_0 = 1$. Con $\lambda = \mu^2 > 0$: $X' = -c_1\mu\sin\mu x + c_2\mu\cos\mu x$; $X'(0) = c_2\mu = 0$ da $c_2 = 0$, y $X'(L) = -c_1\mu\sin\mu L = 0$ con $c_1 \neq 0$ da $\mu L = n\pi$:
+\[
+\boxed{\lambda_0 = 0,\ X_0 = 1; \qquad \lambda_n = \left(\frac{n\pi}{L}\right)^2,\ X_n = \cos\frac{n\pi x}{L}, \quad n \ge 1.}
+\]
+
+\textbf{(c) Mixto.} Como en (a), $\lambda = 0$ da $X$ constante con $X(0) = 0$: trivial. Con $\lambda = \mu^2$: $X(0) = 0$ da $c_1 = 0$ y $X'(L) = c_2\mu\cos\mu L = 0$ da $\cos\mu L = 0$, $\mu L = \frac{(2n-1)\pi}{2}$:
+\[
+\boxed{\lambda_n = \left(\frac{(2n-1)\pi}{2L}\right)^2, \qquad X_n = \sin\frac{(2n-1)\pi x}{2L}, \quad n \ge 1.}
+\]
+
+\textbf{(d)} Sean $X'' = -\lambda X$ y $Y'' = -\mu Y$. Entonces
+\[
+(XY' - X'Y)' = X'Y' + XY'' - X''Y - X'Y' = X(-\mu Y) - (-\lambda X)Y = (\lambda - \mu)XY.
+\]
+Integrando en $[0,L]$: $(\lambda - \mu)\int_0^L XY\dd x = \big[XY' - X'Y\big]_0^L$. En cada extremo, cada producto tiene un factor nulo: en Dirichlet $X = Y = 0$; en Neumann $X' = Y' = 0$; en el mixto, en $0$ se anulan $X, Y$ y en $L$ se anulan $X', Y'$. Así el lado derecho es $0$, y como $\lambda \neq \mu$, $\boxed{\int_0^L XY\dd x = 0}$. Esta es la razón estructural (el operador $-\mathrm{d}^2/\mathrm{d}x^2$ con esas condiciones es simétrico) de la ortogonalidad de senos y cosenos.
+\end{solucion}
+
+\begin{solucion}{ED12.04}
+\textbf{(a)} Usa $\sin A\sin B = \frac12\big(\cos(A - B) - \cos(A + B)\big)$ con $A = n\pi x/L$, $B = m\pi x/L$. Para un entero $p \neq 0$, $\int_0^L\cos\frac{p\pi x}{L}\dd x = \frac{L}{p\pi}\big[\sin\frac{p\pi x}{L}\big]_0^L = 0$.
+\begin{itemize}
+  \item Si $n \neq m$: $n - m \neq 0$ y $n + m \neq 0$, así que la integral es $\frac12(0 - 0) = 0$.
+  \item Si $n = m$: $\int_0^L\sin^2\frac{n\pi x}{L}\dd x = \frac12\int_0^L\left(1 - \cos\frac{2n\pi x}{L}\right)\dd x = \frac{L}{2}$.
+\end{itemize}
+Si $f = \sum_n b_n\sin\frac{n\pi x}{L}$ uniformemente en $[0,L]$, multiplicar por la función acotada $\sin\frac{m\pi x}{L}$ conserva la convergencia uniforme, y una serie uniformemente convergente de funciones continuas se integra término a término (\emph{aquí} se usa la uniformidad):
+\[
+\int_0^L f(x)\sin\frac{m\pi x}{L}\dd x = \sum_{n\ge1}b_n\int_0^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\dd x = b_m\frac{L}{2},
+\]
+es decir, $\boxed{b_m = \frac{2}{L}\int_0^L f(x)\sin\frac{m\pi x}{L}\dd x}$.
+
+\textbf{(b) Falso.} Con $n = 1$, $m = 2$ y $\sin A\cos B = \frac12\big(\sin(A+B) + \sin(A - B)\big)$:
+\[
+\int_0^\pi\sin x\cos 2x\dd x = \frac12\int_0^\pi(\sin 3x - \sin x)\dd x = \frac12\left(\frac23 - 2\right) = -\frac23 \neq 0.
+\]
+(En $[-\pi,\pi]$ sí son ortogonales: el integrando es impar. En $[0,\pi]$ los senos son ortogonales entre sí y los cosenos entre sí, pero no senos contra cosenos.)
+
+\textbf{(c) Falso.} Las sumas parciales $S_N(x) = 2\sum_{n=1}^N\frac{(-1)^{n+1}}{n}\sin nx$ son continuas en $[0,\pi]$ y $S_N(\pi) = 0$. Por el teorema de Dirichlet $S_N(x) \to x$ para $0 \le x < \pi$ (la extensión impar es continua y derivable ahí) y $S_N(\pi) \to 0$. Si la convergencia fuera uniforme en $[0,\pi]$, el límite sería continuo; pero la función límite vale $x$ en $[0,\pi)$ y $0$ en $\pi$, y $\lim_{x\to\pi^-}x = \pi \neq 0$. Contradicción.
+
+\textbf{(d) Verdadero.} La extensión par de $x$ a $[-\pi,\pi]$ es $\abs{x}$, y su extensión $2\pi$-periódica es continua (vale $\pi$ en $\pm\pi$ por ambos lados) con derivada continua por tramos. Por Dirichlet, la serie de cosenos converge a $\abs{x}$, es decir a $x$, en cada punto de $[0,\pi]$. Además $\abs{a_n\cos nx} \le \frac{4}{\pi n^2}$ y $\sum\frac{4}{\pi n^2} < \infty$, así que por el criterio M de Weierstrass la convergencia es uniforme. El contraste con (c) es que aquí la extensión no tiene saltos, y por eso los coeficientes decaen como $1/n^2$ y no como $1/n$.
+
+\textbf{(e) Verdadero.} Por (d), en $x = 0$: $0 = \frac{\pi}{2} - \frac{4}{\pi}\sum_{j\ge0}\frac{1}{(2j+1)^2}$, de donde $\sum_{j\ge0}\frac{1}{(2j+1)^2} = \frac{\pi^2}{8}$. Sea $S = \sum_{n\ge1}\frac1{n^2}$, que converge absolutamente, así que se puede separar en pares e impares: $S = \frac{\pi^2}{8} + \sum_{m\ge1}\frac{1}{(2m)^2} = \frac{\pi^2}{8} + \frac{S}{4}$. Entonces $\frac34S = \frac{\pi^2}{8}$ y $\boxed{S = \frac{\pi^2}{6}}$.
+\end{solucion}
+
+\begin{solucion}{ED12.05}
+\textbf{Separación de variables.} Con $u = X(x)T(t)$: $XT' = 2X''T$, así que $\frac{T'}{2T} = \frac{X''}{X} = -\lambda$ (constante, porque el lado izquierdo depende solo de $t$ y el derecho solo de $x$). Las condiciones $u(0,t) = u(\pi,t) = 0$ con $T \not\equiv 0$ dan $X(0) = X(\pi) = 0$. Por ED12.03(a) con $L = \pi$: $\lambda_n = n^2$, $X_n = \sin nx$, y $T' = -2n^2T$ da $T_n = e^{-2n^2t}$. Por superposición, $u = \sum_n b_ne^{-2n^2t}\sin nx$ con $\sum b_n\sin nx = f$.
+
+\textbf{(a)} $f$ ya es una combinación finita de funciones propias: $b_2 = 3$, $b_5 = -1$ y los demás cero.
+\[
+\boxed{u(x,t) = 3e^{-8t}\sin 2x - e^{-50t}\sin 5x.}
+\]
+Comprobación: $u_t = -24e^{-8t}\sin 2x + 50e^{-50t}\sin 5x$ y $2u_{xx} = 2(-12e^{-8t}\sin 2x + 25e^{-50t}\sin 5x)$, iguales; $u(0,t) = u(\pi,t) = 0$ y $u(x,0) = f(x)$.
+
+\textbf{(b)} Por ED12.02(b), $b_n = \frac{8}{\pi n^3}$ para $n$ impar y $0$ para $n$ par:
+\[
+\boxed{u(x,t) = \frac{8}{\pi}\sum_{j\ge0}\frac{e^{-2(2j+1)^2t}}{(2j+1)^3}\sin(2j+1)x.}
+\]
+La serie converge uniformemente en $[0,\pi]\times[0,\infty)$ (términos acotados por $\frac{8}{\pi n^3}$), y para $t > 0$ el factor $e^{-2n^2t}$ permite derivar término a término, así que $u$ resuelve la ecuación; cada término cumple la EDP y las condiciones de frontera.
+
+\textbf{(c)} Restando el primer término ($n = 1$),
+\[
+u(x,t) - \frac{8}{\pi}e^{-2t}\sin x = \frac{8}{\pi}\sum_{\substack{n\ge3\\ n\text{ impar}}}\frac{e^{-2n^2t}}{n^3}\sin nx.
+\]
+Para $n \ge 3$ y $t \ge 0$, $e^{-2n^2t} \le e^{-18t}$, $\abs{\sin nx} \le 1$ y $\frac{1}{n^3} \le \frac{1}{n^2}$. Entonces
+\[
+\abs{u - \frac{8}{\pi}e^{-2t}\sin x} \le \frac{8}{\pi}e^{-18t}\sum_{\substack{n\ge3\\ n\text{ impar}}}\frac{1}{n^2} = \frac{8}{\pi}\left(\frac{\pi^2}{8} - 1\right)e^{-18t} = \boxed{\left(\pi - \frac{8}{\pi}\right)e^{-18t}.}
+\]
+Interpretación: los modos altos mueren mucho más rápido ($e^{-18t}$ contra $e^{-2t}$). Ya para $t = 1/2$ el error es menor que $0{,}6\,e^{-9} \approx 7{,}4\times10^{-5}$, mientras que el modo principal vale del orden de $\frac{8}{\pi}e^{-1} \approx 0{,}94$: la barra tiene prácticamente el perfil $\sin x$ que se va apagando.
+\end{solucion}
+
+\begin{solucion}{ED12.06}
+\textbf{(a)} \emph{Temperatura estacionaria.} Una solución que no depende de $t$ cumple $v'' = 0$, $v(0) = 2$, $v(\pi) = 5$: $v(x) = 2 + \frac{3x}{\pi}$.
+
+\emph{Problema para $w = u - v$.} Como $v_t = 0 = v_{xx}$, $w_t = u_t = u_{xx} = w_{xx}$; en los extremos $w(0,t) = 2 - 2 = 0$ y $w(\pi,t) = 5 - 5 = 0$; y $w(x,0) = 2 - v(x) = -\frac{3x}{\pi}$. Es un problema de Dirichlet homogéneo, así que (como en ED12.05, ahora con $k = 1$) $w = \sum b_ne^{-n^2t}\sin nx$ con $b_n$ los coeficientes de senos de $-\frac{3x}{\pi}$. Por ED12.02(a),
+\[
+b_n = -\frac{3}{\pi}\cdot\frac{2(-1)^{n+1}}{n} = \frac{6(-1)^n}{n\pi}.
+\]
+Por tanto
+\[
+\boxed{u(x,t) = 2 + \frac{3x}{\pi} + \frac{6}{\pi}\sum_{n\ge1}\frac{(-1)^n}{n}e^{-n^2t}\sin nx.}
+\]
+Para $t \ge t_0 > 0$ la serie está acotada por $\frac{6}{\pi}\sum_n e^{-n^2t_0} \cdot e^{-(t - t_0)} \to 0$, así que $\boxed{\lim_{t\to\infty}u(x,t) = 2 + \frac{3x}{\pi}}$: la barra olvida el dato inicial y se queda con el perfil lineal entre las dos temperaturas.
+
+\textbf{(b)} Con $u = X(x)T(t)$ y las condiciones $X'(0) = X'(\pi) = 0$, ED12.03(b) da $X_0 = 1$ ($T_0$ constante) y $X_n = \cos nx$, $T_n = e^{-n^2t}$. Entonces $u = \frac{a_0}{2} + \sum_n a_ne^{-n^2t}\cos nx$, con $a_n$ los coeficientes de cosenos de $x$ (ED12.02(a)):
+\[
+\boxed{u(x,t) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{j\ge0}\frac{e^{-(2j+1)^2t}}{(2j+1)^2}\cos(2j+1)x,} \qquad \boxed{\lim_{t\to\infty}u(x,t) = \frac{\pi}{2}.}
+\]
+
+\textbf{(c)} Para $t > 0$, derivando bajo la integral (las derivadas son continuas en $[0,\pi]$) y usando la ecuación,
+\[
+Q'(t) = \int_0^\pi u_t\dd x = \int_0^\pi u_{xx}\dd x = u_x(\pi,t) - u_x(0,t) = 0 - 0 = 0.
+\]
+Así $Q$ es constante en $(0,\infty)$; como $u$ es continua en $[0,\pi]\times[0,\infty)$, $Q$ es continua en $t = 0$ y $Q(t) = Q(0) = \int_0^\pi x\dd x = \frac{\pi^2}{2}$. Físicamente: con los extremos aislados no entra ni sale calor, solo se redistribuye. Si la temperatura tiende a una constante $c$ (uniformemente en $x$), entonces $Q(t) \to c\pi$, y como $Q \equiv \pi^2/2$, $c = \pi/2$: el límite es el \emph{promedio} del dato inicial, que coincide con el término $a_0/2$ de la serie.
+\end{solucion}
+
+\begin{solucion}{ED12.07}
+\textbf{(a)} Para $0 < t \le T$, $u$ y $u_t$ son continuas en $[0,L]\times[t_1,T]$ ($0 < t_1 < t$), así que se puede derivar bajo la integral:
+\[
+E'(t) = \int_0^L 2uu_t\dd x = 2k\int_0^L uu_{xx}\dd x = 2k\big[uu_x\big]_{x=0}^{x=L} - 2k\int_0^L u_x^2\dd x = -2k\int_0^L u_x^2\dd x \le 0,
+\]
+porque $u(0,t) = u(L,t) = 0$ anula el término de frontera.
+
+\emph{Unicidad.} Sean $u_1, u_2$ dos soluciones del problema con $F, f, g, h$. Entonces $w = u_1 - u_2$ cumple $w_t = kw_{xx}$ (el término $F$ se cancela), $w(0,t) = w(L,t) = 0$ y $w(x,0) = 0$. Su energía $E(t) = \int_0^L w^2\dd x$ es continua en $[0,T]$ ($w$ es continua en el compacto $[0,L]\times[0,T]$, luego uniformemente continua), tiene $E' \le 0$ en $(0,T]$ y $E(0) = 0$. Por el teorema del valor medio, $E$ es no creciente en $(0,T]$, y por continuidad en $0$, $0 \le E(t) \le E(0) = 0$. Así $\int_0^L w(x,t)^2\dd x = 0$ con integrando continuo y no negativo, de donde $w(\cdot,t) \equiv 0$ para cada $t$: $\boxed{u_1 = u_2}$.
+
+\textbf{(b)} $w = u_1 - u_2$ resuelve la ecuación del calor, vale $0$ en $x = 0$ y $x = L$, y $w(x,0) = f_1(x) - f_2(x)$. Sea $M = \max_{[0,L]}\abs{f_1 - f_2}$. En la frontera parabólica, $w \le M$ (en la base $w = f_1 - f_2 \le M$; en los lados $w = 0 \le M$). Por el principio del máximo, $w \le M$ en todo el rectángulo. Aplicándolo a $-w$ (que también resuelve la ecuación), $-w \le M$. Por tanto
+\[
+\boxed{\max_{[0,L]\times[0,T]}\abs{u_1 - u_2} \le \max_{[0,L]}\abs{f_1 - f_2}.}
+\]
+Estabilidad: un error pequeño en la temperatura inicial produce un error igual de pequeño o menor, en todo instante. (Junto con la existencia y la unicidad, el problema está \emph{bien planteado}.)
+
+\textbf{(c) Verdadero.} Sean $0 \le t_1 < t_2$. La función $u$ restringida a $[0,L]\times[t_1,t_2]$ cumple las hipótesis del principio del máximo (con el tiempo trasladado). Su máximo se alcanza en la frontera parabólica: en la base $\{t = t_1\}$ el máximo es $M(t_1)$ y en los lados $u = 0$. Además $M(t_1) \ge u(0,t_1) = 0$. Así
+\[
+M(t_2) \le \max_{[0,L]\times[t_1,t_2]}u = \max\{M(t_1), 0\} = M(t_1).
+\]
+
+\textbf{(d) Falso.} Con $u(x,t) = -e^{-k\pi^2t/L^2}\sin\frac{\pi x}{L}$ (que resuelve $u_t = ku_{xx}$: ambos lados valen $\frac{k\pi^2}{L^2}e^{-k\pi^2t/L^2}\sin\frac{\pi x}{L}$, y se anula en $x = 0, L$):
+\[
+Q(t) = -e^{-k\pi^2t/L^2}\int_0^L\sin\frac{\pi x}{L}\dd x = -\frac{2L}{\pi}e^{-k\pi^2t/L^2},
+\]
+que es \emph{creciente}. En general $Q'(t) = k\big(u_x(L,t) - u_x(0,t)\big)$ es el flujo neto de calor por los extremos, que puede tener cualquier signo; lo que sí decrece es $E(t)$, por (a).
+\end{solucion}
+
+\begin{solucion}{ED12.08}
+\textbf{(a)} Sea $w(\xi,\eta) = u\big(\frac{\xi + \eta}{2}, \frac{\xi - \eta}{2c}\big)$, de modo que $u(x,t) = w(x + ct, x - ct)$; el cambio es lineal e invertible, así que $w \in C^2(\R^2)$. Por la regla de la cadena,
+\begin{align*}
+u_x &= w_\xi + w_\eta, & u_{xx} &= w_{\xi\xi} + 2w_{\xi\eta} + w_{\eta\eta},\\
+u_t &= c(w_\xi - w_\eta), & u_{tt} &= c^2(w_{\xi\xi} - 2w_{\xi\eta} + w_{\eta\eta}).
+\end{align*}
+Por tanto $u_{tt} - c^2u_{xx} = -4c^2w_{\xi\eta}$, y como $c \neq 0$, $\boxed{w_{\xi\eta} = 0}$.
+
+\emph{Integración.} Para $\xi, \eta$ cualesquiera, integrando $w_{\xi\eta} = 0$ en el rectángulo de vértices $(0,0)$ y $(\xi,\eta)$:
+\[
+0 = \int_0^\xi\!\!\int_0^\eta w_{\xi\eta}\dd\eta\dd\xi = w(\xi,\eta) - w(\xi,0) - w(0,\eta) + w(0,0).
+\]
+Así $w(\xi,\eta) = F(\xi) + G(\eta)$ con $F(\xi) = w(\xi,0)$ y $G(\eta) = w(0,\eta) - w(0,0)$, ambas $C^2$. Es decir, $u = F(x + ct) + G(x - ct)$: dos ondas que viajan a velocidad $c$ a la izquierda y a la derecha.
+
+\emph{Datos iniciales.} $u(x,0) = F(x) + G(x) = f(x)$ y $u_t(x,0) = cF'(x) - cG'(x) = g(x)$. Integrando la segunda, $F(x) - G(x) = \frac1c\int_0^x g(s)\dd s + A$ con $A$ constante. Resolviendo el sistema,
+\[
+F(x) = \frac{f(x)}{2} + \frac{1}{2c}\int_0^x g + \frac{A}{2}, \qquad G(x) = \frac{f(x)}{2} - \frac{1}{2c}\int_0^x g - \frac{A}{2}.
+\]
+Evaluando $F$ en $x + ct$ y $G$ en $x - ct$ y sumando (la constante $A$ se cancela):
+\[
+\boxed{u(x,t) = \frac{f(x+ct) + f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\dd s.}
+\]
+En particular, la solución de clase $C^2$ con esos datos es \emph{única}.
+
+\textbf{(b)} Sea $\Gamma(z) = \int_0^z g(s)\dd s$; como $g \in C^1$, $\Gamma \in C^2$. Entonces $u = \frac12\big(f(x+ct) + f(x-ct)\big) + \frac{1}{2c}\big(\Gamma(x+ct) - \Gamma(x-ct)\big)$ es suma de funciones de la forma $H(x \pm ct)$ con $H \in C^2$, y cada una cumple $\partial_t^2H(x\pm ct) = c^2H'' = c^2\partial_x^2H(x\pm ct)$. Así $u \in C^2$ y $u_{tt} = c^2u_{xx}$. Datos: $u(x,0) = f(x) + \frac{1}{2c}(\Gamma(x) - \Gamma(x)) = f(x)$, y
+\[
+u_t = \frac c2\big(f'(x+ct) - f'(x-ct)\big) + \frac12\big(g(x+ct) + g(x-ct)\big) \ \Rightarrow\ u_t(x,0) = g(x).
+\]
+
+\textbf{(c)} Con $c = 1$:
+\begin{align*}
+u &= \frac{\sin(x+t) + \sin(x-t)}{2} + \frac12\big[\sin s\big]_{x-t}^{x+t}\\
+&= \frac{\sin(x+t) + \sin(x-t)}{2} + \frac{\sin(x+t) - \sin(x-t)}{2} = \boxed{\sin(x+t).}
+\end{align*}
+Es una onda pura que viaja hacia la izquierda; se comprueba $u(x,0) = \sin x$ y $u_t(x,0) = \cos x$.
+
+\textbf{(d)} Separando $u = X(x)T(t)$ con $X(0) = X(\pi) = 0$: $X_n = \sin nx$ y $T'' + 4n^2T = 0$, $T_n = A_n\cos 2nt + B_n\sin 2nt$. Así $u = \sum(A_n\cos 2nt + B_n\sin 2nt)\sin nx$. De $u(x,0) = \sum A_n\sin nx = \sin 3x$: $A_3 = 1$ y los demás $A_n = 0$. De $u_t(x,0) = \sum 2nB_n\sin nx = 6\sin 2x$: $4B_2 = 6$, $B_2 = \frac32$, y los demás $B_n = 0$.
+\[
+\boxed{u(x,t) = \cos 6t\,\sin 3x + \tfrac32\sin 4t\,\sin 2x.}
+\]
+
+\textbf{(e)} En general, $\mathcal{E}'(t) = \int_0^\pi(u_tu_{tt} + 4u_xu_{xt})\dd x = \int_0^\pi(4u_tu_{xx} + 4u_xu_{xt})\dd x = 4\big[u_tu_x\big]_0^\pi = 0$, porque $u(0,t) = u(\pi,t) = 0$ para todo $t$ implica $u_t = 0$ en los extremos. Para nuestra $u$: $u_t = -6\sin 6t\sin 3x + 6\cos 4t\sin 2x$ y $u_x = 3\cos 6t\cos 3x + 3\sin 4t\cos 2x$. Por ortogonalidad los productos cruzados integran $0$, y $\int_0^\pi\sin^2 nx = \int_0^\pi\cos^2 nx = \frac{\pi}{2}$:
+\[
+\int_0^\pi u_t^2 = 18\pi(\sin^2 6t + \cos^2 4t), \qquad 4\int_0^\pi u_x^2 = 18\pi(\cos^2 6t + \sin^2 4t).
+\]
+Sumando y dividiendo entre $2$: $\boxed{\mathcal{E}(t) = 18\pi}$ para todo $t$.
+\end{solucion}
+
+\begin{solucion}{ED12.09}
+\textbf{(a)} Con $u = X(x)Y(y)$: $X''Y + XY'' = 0$, y donde $XY \neq 0$, $\frac{X''}{X} = -\frac{Y''}{Y} = -\lambda$ constante. La condición $u(0,y) = X(0)Y(y) = 0$ para todo $y$ con $Y \not\equiv 0$ obliga a $X(0) = 0$; igual $X(\pi) = 0$ y $Y(0) = 0$. Por ED12.03(a), $\lambda = n^2$ y $X = \sin nx$ ($n \ge 1$). Entonces $Y'' - n^2Y = 0$, $Y = c_1\cosh ny + c_2\sinh ny$, y $Y(0) = c_1 = 0$. Así, salvo múltiplos, $\boxed{u_n = \sin(nx)\sinh(ny)}$. (Aquí $Y$ crece exponencialmente en lugar de oscilar: es el sello de la ecuación elíptica.)
+
+\textbf{(b)} Buscamos $u = \sum b_n\sin(nx)\sinh(ny)$ con $u(x,\pi) = \sum b_n\sinh(n\pi)\sin nx = \sin 2x$: $b_2\sinh 2\pi = 1$ y los demás cero.
+\[
+\boxed{u(x,y) = \frac{\sinh 2y}{\sinh 2\pi}\sin 2x.}
+\]
+Como $\sinh$ es creciente y $0 \le y \le \pi$, $0 \le \frac{\sinh 2y}{\sinh 2\pi} \le 1$, y así $\abs{u} \le \abs{\sin 2x} \le 1$; el valor $1$ se alcanza en $(\pi/4, \pi)$, que está en la frontera, como predice el principio del máximo.
+
+\textbf{(c)} Ahora $b_n\sinh(n\pi)$ debe ser el coeficiente de senos de $x(\pi-x)$, que por ED12.02(b) es $\frac{8}{\pi n^3}$ para $n$ impar y $0$ para $n$ par:
+\[
+\boxed{u(x,y) = \frac{8}{\pi}\sum_{j\ge0}\frac{\sinh\big((2j+1)y\big)}{(2j+1)^3\sinh\big((2j+1)\pi\big)}\sin(2j+1)x.}
+\]
+Como $0 \le \frac{\sinh ny}{\sinh n\pi} \le 1$, la serie converge uniformemente en $\overline{Q}$; en el interior ($y \le \pi - \delta$) el cociente es menor que $2e^{-n\delta}$, lo que permite derivar término a término.
+
+\textbf{(d)} Superposición: $u = u_1 + u_2$, donde $u_1$ tiene dato $\sin 2x$ arriba y $0$ en los otros tres lados (es la de (b)), y $u_2$ tiene dato $\sin y$ en $x = \pi$ y $0$ en los otros tres. Para $u_2$ se intercambian los papeles: $Y(0) = Y(\pi) = 0$ da $Y = \sin ny$, luego $X'' = n^2X$ con $X(0) = 0$, $X = \sinh nx$; con $n = 1$ y ajustando en $x = \pi$, $u_2 = \frac{\sinh x}{\sinh\pi}\sin y$.
+\[
+\boxed{u(x,y) = \frac{\sinh x}{\sinh\pi}\sin y + \frac{\sinh 2y}{\sinh 2\pi}\sin 2x.}
+\]
+Comprobación en la frontera: $x = 0$: $0 + 0$; $x = \pi$: $\sin y + 0$ (porque $\sin 2\pi = 0$); $y = 0$: $0 + 0$; $y = \pi$: $0 + \sin 2x$ (porque $\sin\pi = 0$). Ambos sumandos son armónicos.
+\end{solucion}
+
+\begin{solucion}{ED12.10}
+\textbf{(a)} Escribe $\Phi = (4\pi k)^{-1/2}\,t^{-1/2}e^{-x^2/(4kt)}$. Derivando,
+\begin{align*}
+\Phi_t &= \Phi\left(-\frac{1}{2t} + \frac{x^2}{4kt^2}\right), \qquad \Phi_x = -\frac{x}{2kt}\Phi,\\
+\Phi_{xx} &= -\frac{1}{2kt}\Phi + \frac{x^2}{4k^2t^2}\Phi = \frac1k\,\Phi\left(-\frac{1}{2t} + \frac{x^2}{4kt^2}\right),
+\end{align*}
+así que $\boxed{\Phi_t = k\Phi_{xx}}$. Con $x = \sqrt{4kt}\,s$, $\mathrm{d}x = \sqrt{4kt}\dd s$:
+\[
+\int_{-\infty}^\infty\Phi(x,t)\dd x = \frac{1}{\sqrt{4\pi kt}}\int_{-\infty}^\infty e^{-s^2}\sqrt{4kt}\dd s = \frac{\sqrt{\pi}}{\sqrt{\pi}} = 1.
+\]
+
+\textbf{(b)} En los tres casos cambia a $z = x - y$: $u(x,t) = \int\Phi(z,t)f(x - z)\dd z$.
+
+\emph{$f = \cos$.} $\cos(x - z) = \cos x\cos z + \sin x\sin z$, y $\int\Phi\sin z\dd z = 0$ por imparidad. Sea $I(b) = \int_{-\infty}^\infty\Phi(z,t)\cos bz\dd z$. Derivando bajo la integral y por partes con $z\Phi = -2kt\,\Phi_z$:
+\[
+I'(b) = -\int z\Phi\sin bz\dd z = 2kt\int\Phi_z\sin bz\dd z = -2kt\,b\int\Phi\cos bz\dd z = -2ktb\,I(b),
+\]
+(el término de frontera se anula por el decaimiento gaussiano). Con $I(0) = 1$, $I(b) = e^{-ktb^2}$, e $I(1) = e^{-kt}$. Así $\boxed{u = e^{-kt}\cos x}$. Comprobación: $u_t = -ke^{-kt}\cos x = ku_{xx}$.
+
+\emph{$f(y) = y^2$.} $(x - z)^2 = x^2 - 2xz + z^2$. $\int\Phi = 1$, $\int z\Phi = 0$ (impar), y por partes $\int z^2\Phi\dd z = -2kt\int z\Phi_z\dd z = 2kt\int\Phi\dd z = 2kt$. Así $\boxed{u = x^2 + 2kt}$. Comprobación: $u_t = 2k = k\cdot 2 = ku_{xx}$. (La integral converge aunque $f$ no es acotada, por el decaimiento gaussiano.)
+
+\emph{$f$ = indicadora de $(0,\infty)$.} $f(x - z) = 1$ exactamente cuando $z < x$, así que $u = \int_{-\infty}^x\Phi(z,t)\dd z$. Con $z = \sqrt{2kt}\,s$: $\Phi\dd z = \frac{1}{\sqrt{2\pi}}e^{-s^2/2}\dd s$, y
+\[
+\boxed{u(x,t) = N\!\left(\frac{x}{\sqrt{2kt}}\right).}
+\]
+Comprobación: con $\zeta = x/\sqrt{2kt}$ y $N''(\zeta) = -\zeta N'(\zeta)$,
+\[
+u_t = N'(\zeta)\,\frac{\partial\zeta}{\partial t} = -\frac{\zeta}{2t}N'(\zeta), \qquad ku_{xx} = k\,\frac{N''(\zeta)}{2kt} = -\frac{\zeta}{2t}N'(\zeta).
+\]
+El escalón se suaviza instantáneamente en una función de distribución normal con varianza $2kt$: ya aparece la $N$ de Black--Scholes.
+
+\textbf{(c)} Sea $M$ una cota de $\abs{f}$ y fija $x$ y $\eps > 0$. Por continuidad en $x$ hay $\delta > 0$ con $\abs{f(x - z) - f(x)} < \eps$ si $\abs{z} < \delta$. Como $\int\Phi = 1$,
+\[
+u(x,t) - f(x) = \int_{-\infty}^\infty\Phi(z,t)\big(f(x - z) - f(x)\big)\dd z,
+\]
+y separando $\abs{z} < \delta$ y $\abs{z} \ge \delta$ (usando $\Phi > 0$):
+\[
+\abs{u(x,t) - f(x)} \le \eps\int_{\abs{z}<\delta}\Phi\dd z + 2M\int_{\abs{z}\ge\delta}\Phi\dd z \le \eps + 2M\cdot\frac{2}{\sqrt{\pi}}\int_{\delta/\sqrt{4kt}}^\infty e^{-s^2}\dd s.
+\]
+La última integral es la cola de una integral convergente con límite inferior $\to\infty$ cuando $t \to 0^+$, así que tiende a $0$. Entonces $\limsup_{t\to0^+}\abs{u(x,t) - f(x)} \le \eps$ para todo $\eps > 0$, y $\boxed{\lim_{t\to0^+}u(x,t) = f(x)}$. (La masa de $\Phi(\cdot,t)$ se concentra en $0$: $\Phi$ tiende a la delta de Dirac.)
+
+\textbf{(d) Verdadero.} $u(x,t) = \int_{-1}^1\Phi(x - y,t)f(y)\dd y$ con $\Phi > 0$ y $f \ge 0$. Como $f$ es continua y no idénticamente cero, existe $y_0$ con $f(y_0) > 0$ y un intervalo $J \ni y_0$ de longitud positiva donde $f > f(y_0)/2$. Entonces $u(x,t) \ge \frac{f(y_0)}{2}\int_J\Phi(x - y,t)\dd y > 0$ para todo $x$ y todo $t > 0$. El calor se propaga con \emph{velocidad infinita}: un instante después, la temperatura es positiva en todo $\R$. En la onda, por d'Alembert (con $g = 0$), $u(x,t) = \frac12(f(x + ct) + f(x - ct))$ se anula si $\abs{x} > 1 + ct$: la perturbación viaja a velocidad finita $c$.
+\end{solucion}
+
+\begin{solucion}{ED12.11}
+Escribe $\mathcal{B}[V] = V_t + \frac12\sigma^2S^2V_{SS} + rSV_S - rV$; es un operador lineal.
+
+\textbf{(a)} $V = S$: $V_t = 0$, $V_S = 1$, $V_{SS} = 0$, y $\mathcal{B}[S] = 0 + 0 + rS - rS = 0$. $V = Ke^{-r(T-t)}$: $V_t = rKe^{-r(T-t)}$, $V_S = V_{SS} = 0$, y $\mathcal{B}[V] = rKe^{-r(T-t)} - rKe^{-r(T-t)} = 0$. En $t = T$ los pagos son $S$ (la acción misma) y $K$ (un bono cupón cero que paga $K$). Por linealidad, $V = S - Ke^{-r(T-t)}$ es solución con pago $S - K$ en $T$; si se acepta la unicidad del problema terminal (en la clase de crecimiento adecuada), $\boxed{V_{\text{forward}}(S,t) = S - Ke^{-r(T-t)}}$.
+
+\textbf{(b)} $V = S^\alpha$: $V_t = 0$, $SV_S = \alpha S^\alpha$, $S^2V_{SS} = \alpha(\alpha - 1)S^\alpha$. Así
+\[
+\mathcal{B}[S^\alpha] = S^\alpha\left(\tfrac12\sigma^2\alpha(\alpha-1) + r\alpha - r\right) = S^\alpha(\alpha - 1)\left(\tfrac12\sigma^2\alpha + r\right).
+\]
+Como $S^\alpha > 0$, se anula si y solo si $\boxed{\alpha = 1 \ \text{o}\ \alpha = -\dfrac{2r}{\sigma^2}}$. (Es una ecuación de Cauchy--Euler en $S$, como en ED06: el cambio $S = e^x$ la vuelve de coeficientes constantes, que es exactamente lo que se hace en ED12.12.)
+
+\textbf{(c)} $P = C - S + Ke^{-r(T-t)}$ es combinación lineal de tres soluciones, luego $\mathcal{B}[P] = \mathcal{B}[C] - \mathcal{B}[S] + \mathcal{B}[Ke^{-r(T-t)}] = 0$. En $t = T$: $P(S,T) = (S - K)^+ - S + K$. Si $S \ge K$ esto es $S - K - S + K = 0 = (K - S)^+$; si $S < K$ es $0 - S + K = K - S = (K - S)^+$. Así $\boxed{P(S,T) = (K - S)^+}$: $C - P = S - Ke^{-r(T-t)}$, la paridad put-call.
+
+\textbf{(d) Falso.} Con $u = x^2 + 2t$ (que resuelve $u_t = u_{xx}$: $2 = 2$), $w(x,t) = x^2 - 2t$ cumple $w_t = -2$ y $w_{xx} = 2$: $w_t - w_{xx} = -4 \neq 0$. En general, invertir el tiempo cambia $u_t = u_{xx}$ en $w_t = -w_{xx}$ (ecuación ``hacia atrás'', mal planteada como problema de valor inicial). Con $\theta = T - t$, $V_t = -V_\theta$ y Black--Scholes queda
+\[
+V_\theta = \tfrac12\sigma^2S^2V_{SS} + rSV_S - rV,
+\]
+con coeficiente de $V_{SS}$ \emph{positivo}: es una ecuación de tipo calor hacia adelante en $\theta$. Por eso el dato se impone en $\theta = 0$, es decir $t = T$ (el pago al vencimiento), y se resuelve hacia $t < T$.
+\end{solucion}
+
+\begin{solucion}{ED12.12}
+\emph{Idea:} tres cambios, cada uno con un objetivo: $S = Ke^x$ quita los coeficientes variables (Cauchy--Euler), $\tau$ invierte y reescala el tiempo para que la difusión sea $1$ hacia adelante, y el factor exponencial elimina los términos de orden $0$ y $1$.
+
+\textbf{(a)} Las nuevas variables son $x = \ln(S/K)$ y $\tau = \frac{\sigma^2}{2}(T - t)$; el cambio es una biyección de $\{S > 0,\ t < T\}$ en $\{x \in \R,\ \tau > 0\}$, y $V(S,t) = Kv(x,\tau)$. Derivadas parciales de las nuevas variables: $\pd{x}{S} = \frac1S$, $\pd{x}{t} = 0$, $\pd{\tau}{S} = 0$, $\pd{\tau}{t} = -\frac{\sigma^2}{2}$. Regla de la cadena:
+\begin{align*}
+V_t &= Kv_\tau\,\pd{\tau}{t} = -\frac{\sigma^2K}{2}v_\tau,\\
+V_S &= Kv_x\,\pd{x}{S} = \frac{K}{S}v_x,\\
+V_{SS} &= \pd{}{S}\left(\frac{K}{S}v_x\right) = -\frac{K}{S^2}v_x + \frac{K}{S}v_{xx}\cdot\frac1S = \frac{K}{S^2}(v_{xx} - v_x).
+\end{align*}
+Sustituyendo en Black--Scholes (las potencias de $S$ se cancelan, que es el objetivo del primer cambio):
+\[
+-\frac{\sigma^2K}{2}v_\tau + \frac{\sigma^2K}{2}(v_{xx} - v_x) + rKv_x - rKv = 0.
+\]
+Multiplicando por $\frac{2}{\sigma^2K} \neq 0$ y escribiendo $k = \frac{2r}{\sigma^2}$:
+\[
+-v_\tau + v_{xx} - v_x + kv_x - kv = 0 \iff \boxed{v_\tau = v_{xx} + (k - 1)v_x - kv.}
+\]
+Como cada paso es reversible, $V$ resuelve Black--Scholes si y solo si $v$ resuelve esta ecuación. La condición terminal: $t = T$ corresponde a $\tau = 0$, y $V(S,T) = (S - K)^+ = (Ke^x - K)^+ = K(e^x - 1)^+$ (porque $K > 0$ sale del máximo), así que $\boxed{v(x,0) = (e^x - 1)^+}$. El problema terminal se volvió un problema de \emph{valor inicial}, con un solo parámetro adimensional $k$.
+
+\textbf{(b)} Con $v = e^{\alpha x + \beta\tau}u$ y $E = e^{\alpha x + \beta\tau} > 0$:
+\[
+v_\tau = E(\beta u + u_\tau), \qquad v_x = E(\alpha u + u_x), \qquad v_{xx} = E(\alpha^2u + 2\alpha u_x + u_{xx}).
+\]
+Sustituyendo y dividiendo entre $E$:
+\[
+\beta u + u_\tau = \alpha^2u + 2\alpha u_x + u_{xx} + (k-1)(\alpha u + u_x) - ku,
+\]
+es decir,
+\[
+u_\tau = u_{xx} + \big(2\alpha + k - 1\big)u_x + \big(\alpha^2 + (k-1)\alpha - k - \beta\big)u.
+\]
+Para que quede $u_\tau = u_{xx}$ se anulan los dos paréntesis. Primero $2\alpha + k - 1 = 0$, así que $\alpha = -\frac{k-1}{2}$. Luego
+\[
+\beta = \alpha^2 + (k-1)\alpha - k = \frac{(k-1)^2}{4} - \frac{(k-1)^2}{2} - k = -\frac{(k-1)^2 + 4k}{4} = -\frac{(k+1)^2}{4}.
+\]
+\[
+\boxed{\alpha = -\frac{k-1}{2}, \qquad \beta = -\frac{(k+1)^2}{4}, \qquad u_\tau = u_{xx}.}
+\]
+Dato inicial: $u(x,0) = e^{-\alpha x}v(x,0) = e^{\frac{k-1}{2}x}(e^x - 1)^+$, es decir,
+\[
+\boxed{u(x,0) = \left(e^{\frac{k+1}{2}x} - e^{\frac{k-1}{2}x}\right)^+.}
+\]
+(Es positivo exactamente para $x > 0$, es decir $S > K$.) Con ED12.10 (ahí con $k = 1$), $u(x,\tau) = \int\Phi(x - y,\tau)u(y,0)\dd y$; al completar el cuadrado en las dos integrales gaussianas resultantes aparecen $N(d_1)$ y $N(d_2)$, y deshaciendo los cambios se llega a la fórmula de la call del inciso (c).
+
+\textbf{(c)} Sea $\theta = T - t > 0$. Entonces
+\[
+d_1 = \frac{\ln(S/K)}{\sigma\sqrt\theta} + \frac{(r + \sigma^2/2)\sqrt\theta}{\sigma}, \qquad d_2 = \frac{\ln(S/K)}{\sigma\sqrt\theta} + \frac{(r - \sigma^2/2)\sqrt\theta}{\sigma}.
+\]
+Cuando $t \to T^-$, $\theta \to 0^+$: el segundo sumando tiende a $0$ y el primero manda.
+\begin{itemize}
+  \item $S > K$: $\ln(S/K) > 0$, $d_1, d_2 \to +\infty$, $N(d_i) \to 1$ y $C \to S - K\cdot1\cdot1 = S - K$.
+  \item $S < K$: $d_1, d_2 \to -\infty$, $N(d_i) \to 0$ y $C \to 0$.
+  \item $S = K$: $d_{1,2} = \frac{(r \pm \sigma^2/2)\sqrt\theta}{\sigma} \to 0$, $N(d_i) \to \frac12$ y $C \to \frac K2 - \frac K2 = 0$.
+\end{itemize}
+En los tres casos (se usó que $N$ es continua, con límites $1$ en $+\infty$ y $0$ en $-\infty$, y que $e^{-r\theta} \to 1$)
+\[
+\boxed{\lim_{t\to T^-}C(S,t) = (S - K)^+.}
+\]
+
+\textbf{(d)} \emph{Identidad.} $d_1 - d_2 = \sigma\sqrt\theta$ y $d_1 + d_2 = \frac{2\ln(S/K) + 2r\theta}{\sigma\sqrt\theta}$, así que $d_1^2 - d_2^2 = 2\ln(S/K) + 2r\theta$. Entonces
+\[
+\frac{N'(d_2)}{N'(d_1)} = e^{(d_1^2 - d_2^2)/2} = \frac{S}{K}e^{r\theta} \quad\Longrightarrow\quad \boxed{SN'(d_1) = Ke^{-r\theta}N'(d_2).}
+\]
+\emph{Delta.} $\pd{d_1}{S} = \pd{d_2}{S} = \frac{1}{S\sigma\sqrt\theta}$. Derivando $C$:
+\[
+C_S = N(d_1) + \frac{1}{S\sigma\sqrt\theta}\Big(SN'(d_1) - Ke^{-r\theta}N'(d_2)\Big) = \boxed{N(d_1)},
+\]
+porque el paréntesis es cero por la identidad. \emph{Gamma:} $C_{SS} = N'(d_1)\pd{d_1}{S} = \dfrac{N'(d_1)}{S\sigma\sqrt\theta}$.
+
+\emph{Theta.} $\pd{\theta}{t} = -1$, y $\pd{d_1}{\theta} - \pd{d_2}{\theta} = \pd{}{\theta}(\sigma\sqrt\theta) = \frac{\sigma}{2\sqrt\theta}$. Derivando respecto a $\theta$:
+\[
+C_\theta = SN'(d_1)\pd{d_1}{\theta} + rKe^{-r\theta}N(d_2) - Ke^{-r\theta}N'(d_2)\pd{d_2}{\theta} = SN'(d_1)\frac{\sigma}{2\sqrt\theta} + rKe^{-r\theta}N(d_2),
+\]
+usando otra vez la identidad. Así $C_t = -C_\theta = -\dfrac{\sigma SN'(d_1)}{2\sqrt\theta} - rKe^{-r\theta}N(d_2)$.
+
+\emph{Sustitución.}
+\begin{align*}
+C_t + \tfrac12\sigma^2S^2C_{SS} &= -\frac{\sigma SN'(d_1)}{2\sqrt\theta} - rKe^{-r\theta}N(d_2) + \frac{\sigma SN'(d_1)}{2\sqrt\theta} = -rKe^{-r\theta}N(d_2),\\
+rSC_S - rC &= rSN(d_1) - rSN(d_1) + rKe^{-r\theta}N(d_2) = rKe^{-r\theta}N(d_2).
+\end{align*}
+Sumando, $\boxed{C_t + \tfrac12\sigma^2S^2C_{SS} + rSC_S - rC = 0}$ en $S > 0$, $t < T$. Junto con (c), $C$ resuelve el problema terminal de la call europea.
+\end{solucion}

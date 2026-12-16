@@ -1,0 +1,314 @@
+\capitulo{AL04}{Matrices de transformaciones, cambio de base, rango y sistemas}
+
+\begin{dominar}
+\begin{itemize}
+  \item Si $\beta=\{v_1,\dots,v_n\}$ y $\gamma$ son bases ordenadas de $V$ y $W$, la columna $j$ de $[T]_\beta^\gamma$ es $\coord{T(v_j)}{\gamma}$; además $\coord{T(x)}{\gamma}=[T]_\beta^\gamma\coord{x}{\beta}$ y $T\mapsto[T]_\beta^\gamma$ es un isomorfismo $\Lin(V,W)\to\Mat{m}{n}$.
+  \item $[UT]_\alpha^\gamma=[U]_\beta^\gamma[T]_\alpha^\beta$; $T$ es invertible si y solo si $[T]_\beta^\gamma$ lo es, y entonces $[T^{-1}]_\gamma^\beta=([T]_\beta^\gamma)^{-1}$.
+  \item Si $x'_j=\sum_{i=1}^n Q_{ij}x_i$ con $Q$ invertible, entonces $\beta'=\{x'_1,\dots,x'_n\}$ es base, $Q=[\id_V]_{\beta'}^{\beta}$, $\coord{x}{\beta}=Q\coord{x}{\beta'}$ y $[T]_{\beta'}=Q^{-1}[T]_\beta Q$.
+  \item Matrices semejantes tienen igual traza, determinante, rango y $\rango(A-\lambda\id)$ para todo $\lambda$; por eso $\tr T$ y $\det T$ están bien definidos.
+  \item $\rango(A)=\rango(L_A)=$ dimensión del espacio columna; no cambia al multiplicar por matrices invertibles; $A$ es equivalente a $\begin{pmatrix}\id_r&O\\O&O\end{pmatrix}$ y $\rango(A\transp)=\rango(A)$ (rango fila $=$ rango columna).
+  \item Matrices elementales: $EA$ ejecuta la operación de renglón; son invertibles; $A$ es invertible si y solo si es producto de elementales; Gauss--Jordan: $(A\mid\id)\sim(\id\mid A^{-1})$.
+  \item $\rango(AB)\le\min(\rango A,\rango B)$ y (Sylvester) $\rango(AB)\ge\rango A+\rango B-n$ si $A$ tiene $n$ columnas.
+  \item $Ax=b$ es consistente si y solo si $\rango(A)=\rango(A\mid b)$; en ese caso el conjunto solución es $s+\Nuc(L_A)$, con $s$ cualquier solución particular.
+  \item La forma escalonada reducida de una matriz es única; el conjunto solución se lee de ella.
+  \item $\tr(AB)=\tr(BA)$; en consecuencia no existen $A,B\in\Mat[\R]{n}{n}$ con $AB-BA=\id_n$.
+  \item Los bloques se multiplican como entradas (respetando el orden); complemento de Schur $S=D-CA^{-1}B$, y si $A$, $D$ son invertibles,
+  \[
+  \begin{pmatrix}A&B\\O&D\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\O&D^{-1}\end{pmatrix}.
+  \]
+\end{itemize}
+\end{dominar}
+
+\subsection*{La matriz de una transformación lineal}
+
+\begin{ejercicio}{AL04.01}{1}
+Sea $T\colon P_2(\R)\to\R^3$ dada por $T(f)=\bigl(f(0),\,f(1),\,f(-1)\bigr)$. Sean $\beta=\{1,x,x^2\}$, $\gamma$ la base canónica de $\R^3$ y $\gamma'=\{(1,0,0),(1,1,0),(1,1,1)\}$.
+\begin{enumerate}
+  \item Calcula $[T]_\beta^\gamma$ y $[T]_\beta^{\gamma'}$.
+  \item Usando $\coord{T(f)}{\gamma}=[T]_\beta^\gamma\coord{f}{\beta}$, encuentra $f\in P_2(\R)$ con $T(f)=(1,3,1)$ y justifica que es la única.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.02}{1}
+Sean $\beta=\{(1,1),(1,-1)\}$ base ordenada de $\R^2$ y $\gamma=\{1,\;1+x,\;1+x+x^2\}$ base ordenada de $P_2(\R)$. Sea $T\colon\R^2\to P_2(\R)$ la transformación lineal con
+\[
+[T]_\beta^\gamma=\begin{pmatrix}1&0\\2&1\\0&3\end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Calcula $T(3,1)$ usando coordenadas.
+  \item Encuentra una fórmula explícita para $T(a,b)$.
+  \item Decide si $T$ es inyectiva y calcula $\rango(T)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.03}{1}
+Sea $T\colon P_3(\R)\to P_3(\R)$ dada por $T(f)(x)=f(x+1)$, sea $D(f)=f'$ y sea $\beta=\{1,x,x^2,x^3\}$.
+\begin{enumerate}
+  \item Calcula $[T]_\beta$ y $[D]_\beta$.
+  \item Justifica que $T$ es invertible y, sin hacer eliminación gaussiana, calcula $([T]_\beta)^{-1}$.
+  \item Explica, sin multiplicar matrices, por qué $[T]_\beta[D]_\beta=[D]_\beta[T]_\beta$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.04}{2}
+Sean $V$ y $W$ espacios vectoriales de dimensión finita sobre $\F$, con bases ordenadas $\beta=\{v_1,\dots,v_n\}$ y $\gamma=\{w_1,\dots,w_m\}$, y sea $T\colon V\to W$ lineal.
+\begin{enumerate}
+  \item Demuestra que $\coord{T(x)}{\gamma}=[T]_\beta^\gamma\coord{x}{\beta}$ para todo $x\in V$.
+  \item Demuestra que si $A\in\Mat{m}{n}$ cumple $\coord{T(x)}{\gamma}=A\coord{x}{\beta}$ para todo $x\in V$, entonces $A=[T]_\beta^\gamma$.
+  \item Demuestra que $\Phi\colon\Lin(V,W)\to\Mat{m}{n}$, $\Phi(T)=[T]_\beta^\gamma$, es un isomorfismo, y concluye que $\dim\Lin(V,W)=mn$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.05}{2}
+Sean $V$, $W$ y $Z$ espacios vectoriales de dimensión finita sobre $\F$ con bases ordenadas $\alpha$, $\beta$ y $\gamma$, respectivamente, y sean $T\colon V\to W$ y $U\colon W\to Z$ lineales.
+\begin{enumerate}
+  \item Demuestra que $[UT]_\alpha^\gamma=[U]_\beta^\gamma[T]_\alpha^\beta$.
+  \item Supón $\dim V=\dim W$. Demuestra que $T$ es invertible si y solo si $[T]_\alpha^\beta$ es invertible, y que en ese caso $[T^{-1}]_\beta^\alpha=([T]_\alpha^\beta)^{-1}$.
+  \item Deduce que si $A,B\in\Mat{n}{n}$ cumplen $AB=\id_n$, entonces $BA=\id_n$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Cambio de coordenadas y matrices semejantes}
+
+\begin{ejercicio}{AL04.06}{1}
+En $\R^2$ sean $\beta$ la base canónica y $\beta'=\{(1,1),(1,2)\}$.
+\begin{enumerate}
+  \item Calcula la matriz $Q$ que transforma coordenadas respecto a $\beta'$ en coordenadas respecto a $\beta$, y la matriz que transforma coordenadas respecto a $\beta$ en coordenadas respecto a $\beta'$.
+  \item Calcula $\coord{(3,5)}{\beta'}$.
+  \item Para $T(a,b)=(4a-b,\;2a+b)$ calcula $[T]_{\beta'}$ usando $Q$, y comprueba el resultado evaluando $T$ en los vectores de $\beta'$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.07}{2}
+Sea $V$ un espacio vectorial sobre $\F$ con base ordenada $\beta=\{x_1,\dots,x_n\}$ y sea $Q\in\Mat{n}{n}$ invertible. Define
+\[
+x'_j=\sum_{i=1}^n Q_{ij}\,x_i,\qquad 1\le j\le n.
+\]
+\begin{enumerate}
+  \item Demuestra que $\beta'=\{x'_1,\dots,x'_n\}$ es una base de $V$.
+  \item Demuestra que $\coord{x}{\beta}=Q\coord{x}{\beta'}$ para todo $x\in V$; es decir, $Q=[\id_V]_{\beta'}^{\beta}$.
+  \item Demuestra que $[T]_{\beta'}=Q^{-1}[T]_\beta Q$ para todo operador lineal $T\colon V\to V$.
+  \item Deduce que $A,B\in\Mat{n}{n}$ son semejantes si y solo si existen un operador lineal $T$ en $V$ y bases ordenadas $\beta_1,\beta_2$ de $V$ con $[T]_{\beta_1}=A$ y $[T]_{\beta_2}=B$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.08}{2}
+Sea $T\colon P_2(\R)\to P_2(\R)$ dada por $T(f)(x)=(x+1)f'(x)$. Sean $\beta=\{1,x,x^2\}$ y $\beta'=\{1,\;{1+x},\;{(1+x)^2}\}$.
+\begin{enumerate}
+  \item Calcula $[T]_\beta$ y la matriz $Q=[\id]_{\beta'}^{\beta}$.
+  \item Calcula $[T]_{\beta'}=Q^{-1}[T]_\beta Q$ y verifica el resultado directamente.
+  \item Calcula $[T^k]_\beta$ para todo entero $k\ge1$.
+  \item Describe $\Nuc(T)$ e $\Img(T)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.09}{2}
+\begin{enumerate}
+  \item Demuestra que si $A,B\in\Mat{n}{n}$ son semejantes, entonces $\tr A=\tr B$, $\det A=\det B$ y $\rango A=\rango B$.
+  \item Demuestra que si $A$ y $B$ son semejantes, entonces $A-\lambda\id_n$ y $B-\lambda\id_n$ son semejantes para todo $\lambda\in\F$.
+  \item Demuestra que $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $\id_2$ tienen la misma traza, determinante y rango, pero no son semejantes.
+  \item Decide si $M=\begin{pmatrix}1&2&0\\0&1&0\\0&0&2\end{pmatrix}$ y $N=\begin{pmatrix}1&0&0\\0&2&0\\0&0&1\end{pmatrix}$ son semejantes.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.10}{2}
+Sea $V$ un espacio vectorial de dimensión finita sobre $\F$.
+\begin{enumerate}
+  \item Demuestra que para un operador lineal $T$ en $V$ los números $\tr\bigl([T]_\beta\bigr)$ y $\det\bigl([T]_\beta\bigr)$ no dependen de la base ordenada $\beta$. (Así se definen $\tr T$ y $\det T$.)
+  \item En $V=\Mat{n}{n}$ sea $T(A)=A\transp$. Calcula $\tr T$ y $\det T$.
+  \item En $V=\Mat{n}{n}$, fija $M\in\Mat{n}{n}$ y sea $L(A)=MA$. Demuestra que $\tr L=n\,\tr M$ y que $\det L=(\det M)^n$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.11}{3}
+Sea $n\ge2$ y denota por $E_{ij}\in\Mat{n}{n}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás.
+\begin{enumerate}
+  \item Demuestra que si $A\in\Mat{n}{n}$ conmuta con toda matriz invertible, entonces $A=\lambda\id_n$ para algún $\lambda\in\F$.
+  \item Demuestra que la única matriz semejante a $A$ es $A$ misma si y solo si $A=\lambda\id_n$.
+  \item Sea $V$ de dimensión $n$ y $T$ un operador lineal en $V$ tal que $[T]_\beta=[T]_\gamma$ para cualesquiera bases ordenadas $\beta,\gamma$ de $V$. Demuestra que $T=\lambda\id_V$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.12}{3}
+Sea $V$ un espacio vectorial sobre $\F$ de dimensión $n\ge1$ y $T$ un operador lineal en $V$ con $T^n=0$ y $T^{n-1}\neq0$.
+\begin{enumerate}
+  \item Sea $x\in V$ con $T^{n-1}(x)\neq0$. Demuestra que $\beta=\{T^{n-1}(x),\dots,T(x),x\}$ es una base ordenada de $V$ y calcula $[T]_\beta$.
+  \item Deduce que si $A,B\in\Mat{n}{n}$ cumplen $A^n=B^n=O$, $A^{n-1}\neq O$ y $B^{n-1}\neq O$, entonces $A$ y $B$ son semejantes.
+  \item Decide cuáles de las siguientes matrices de $\Mat[\R]{3}{3}$ son semejantes entre sí:
+  \[
+  N_1=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix},\quad
+  N_2=\begin{pmatrix}0&0&0\\1&0&0\\1&1&0\end{pmatrix},\quad
+  N_3=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}.
+  \]
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Rango, matrices elementales e inversas}
+
+\begin{ejercicio}{AL04.13}{1}
+\begin{enumerate}
+  \item Calcula, en función de $t\in\R$, el rango de
+  \[
+  A(t)=\begin{pmatrix}t&1&1&1\\1&t&1&1\\1&1&t&1\\1&1&1&t\end{pmatrix}.
+  \]
+  \item Calcula el rango de $C=\begin{pmatrix}1&1&0&1\\0&1&1&1\\1&0&1&0\end{pmatrix}$ vista como matriz con entradas en $\R$ y vista como matriz con entradas en $\Z_2$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.14}{1}
+\begin{enumerate}
+  \item Calcula la inversa de $A=\begin{pmatrix}1&2&1\\2&5&1\\1&1&1\end{pmatrix}$ reduciendo $(A\mid\id_3)$.
+  \item Escribe $B=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ como producto de matrices elementales.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.15}{2}
+\begin{enumerate}
+  \item Sea $E\in\Mat{m}{m}$ la matriz obtenida al aplicar a $\id_m$ una operación elemental de renglón. Demuestra que para toda $A\in\Mat{m}{n}$, $EA$ es la matriz obtenida al aplicar a $A$ esa misma operación.
+  \item Demuestra que toda matriz elemental es invertible y que su inversa es elemental.
+  \item Demuestra que $A\in\Mat{n}{n}$ es invertible si y solo si es producto de matrices elementales.
+  \item Demuestra que si una sucesión de operaciones de renglón lleva $(A\mid\id_n)$ a $(\id_n\mid B)$, entonces $B=A^{-1}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.16}{2}
+Para $A\in\Mat{m}{n}$ definimos $\rango(A)=\rango(L_A)$, donde $L_A\colon\F^n\to\F^m$, $L_A(x)=Ax$.
+\begin{enumerate}
+  \item Sea $T\colon V\to W$ lineal con $\dim V=n$, $\dim W=m$ y $\rango T=r$. Demuestra que existen bases ordenadas $\beta$ de $V$ y $\gamma$ de $W$ tales que
+  $[T]_\beta^\gamma=\begin{pmatrix}\id_r&O\\O&O\end{pmatrix}$.
+  \item Demuestra que si $P\in\Mat{m}{m}$ y $Q\in\Mat{n}{n}$ son invertibles, entonces $\rango(PAQ)=\rango(A)$, y deduce que existen tales $P,Q$ con $PAQ=\begin{pmatrix}\id_r&O\\O&O\end{pmatrix}$, donde $r=\rango A$.
+  \item Demuestra que $\rango(A\transp)=\rango(A)$; es decir, el rango por renglones coincide con el rango por columnas.
+  \item Demuestra que $\rango(A)=1$ si y solo si $A=uv\transp$ con $u\in\F^m$ y $v\in\F^n$ no nulos.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.17}{2}
+\begin{enumerate}
+  \item Sean $T\colon V\to W$ y $U\colon W\to Z$ lineales entre espacios de dimensión finita. Demuestra que $\rango(UT)\le\rango(U)$ y $\rango(UT)\le\rango(T)$.
+  \item Deduce que $\rango(AB)\le\min(\rango A,\rango B)$ para $A\in\Mat{m}{n}$ y $B\in\Mat{n}{p}$, y que la igualdad $\rango(AB)=\rango(A)$ se cumple si $B$ es invertible.
+  \item Demuestra que si $m>n$, $A\in\Mat{m}{n}$ y $B\in\Mat{n}{m}$, entonces $AB$ no es invertible.
+  \item Da un ejemplo de $A,B\in\Mat[\R]{2}{2}$ con $\rango A=\rango B=1$ y $\rango(AB)<1$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.18}{2}
+Sea $A\in\Mat[\R]{m}{n}$.
+\begin{enumerate}
+  \item Demuestra que $\Nuc(A\transp A)=\Nuc(A)$, donde $\Nuc(M)=\{x:Mx=0\}$.
+  \item Deduce que $\rango(A\transp A)=\rango(A)=\rango(AA\transp)$.
+  \item Demuestra que si $\rango A=n$, entonces $A\transp A$ es invertible.
+  \item Muestra con un ejemplo que $\rango(A\transp A)=\rango(A)$ puede fallar para matrices con entradas complejas.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.19}{3}
+\begin{enumerate}
+  \item (Desigualdad de Sylvester.) Sean $A\in\Mat{m}{n}$ y $B\in\Mat{n}{p}$. Demuestra que
+  \[
+  \rango(AB)\ge\rango(A)+\rango(B)-n.
+  \]
+  \item Demuestra que si $A\in\Mat{n}{n}$ y $A^2=O$, entonces $\rango A\le n/2$, y que para $n$ par la cota se alcanza.
+  \item Más en general, demuestra que si $A\in\Mat{n}{n}$ y $A^k=O$ con $k\ge1$, entonces $\rango A\le\dfrac{(k-1)\,n}{k}$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Sistemas de ecuaciones lineales}
+
+\begin{ejercicio}{AL04.20}{1}
+Considera el sistema en $\R^4$
+\[
+\begin{aligned}
+x_1+2x_2\phantom{{}+x_3}+4x_4&=5,\\
+2x_1+4x_2+x_3+9x_4&=11,\\
+-x_1-2x_2+3x_3-x_4&=-2.
+\end{aligned}
+\]
+\begin{enumerate}
+  \item Calcula la forma escalonada reducida de la matriz aumentada.
+  \item Escribe el conjunto solución en la forma $s+\Nuc(A)$, dando una solución particular $s$ y una base de $\Nuc(A)$.
+  \item Verifica que $\rango(A)+\dim\Nuc(A)=4$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.21}{2}
+Sean $A\in\Mat{m}{n}$ y $b\in\F^m$.
+\begin{enumerate}
+  \item Demuestra que el sistema $Ax=b$ tiene solución si y solo si $\rango(A)=\rango(A\mid b)$.
+  \item Demuestra que si $s$ es una solución de $Ax=b$, entonces el conjunto de soluciones es $s+\Nuc(L_A)=\{s+z: Az=0\}$.
+  \item Clasifica, según los valores de $a,c\in\R$, el sistema
+  \[
+  x+y+az=1,\qquad x+ay+z=1,\qquad ax+y+z=c,
+  \]
+  en incompatible, con solución única o con infinitas soluciones, con matriz de coeficientes $A_a$, y describe el conjunto solución en los casos de infinitas soluciones.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.22}{2}
+Sea $A\in\Mat{m}{n}$ con $\rango A=r$.
+\begin{enumerate}
+  \item Demuestra que $Ax=b$ tiene solución para todo $b\in\F^m$ si y solo si $r=m$.
+  \item Demuestra que $Ax=b$ tiene a lo más una solución para cada $b\in\F^m$ si y solo si $r=n$.
+  \item Sean $F\subseteq K$ campos (por ejemplo $\Q\subseteq\R$), $A\in M_{m\times n}(F)$ y $b\in F^m$. Demuestra que si $Ax=b$ tiene una solución en $K^n$, entonces tiene una solución en $F^n$, y que si la solución en $K^n$ es única, entonces pertenece a $F^n$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.23}{2}
+\begin{enumerate}
+  \item Sean $A\in\Mat{m}{n}$ y $b\in\F^m$. Demuestra que se cumple exactamente una de las siguientes afirmaciones: (i) $Ax=b$ tiene solución; (ii) existe $y\in\F^m$ con $y\transp A=0$ y $y\transp b\neq0$.
+  \item Sea $A=\begin{pmatrix}1&2&1\\2&3&1\\3&5&2\end{pmatrix}\in\Mat[\R]{3}{3}$. Encuentra $y$ como en (ii) para $b=(1,1,3)\transp$ y determina todos los $b=(b_1,b_2,b_3)\transp$ para los que $Ax=b$ tiene solución.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.24}{3}
+Una matriz está en forma escalonada reducida si cada renglón no nulo tiene un $1$ como primera entrada no nula (pivote), los pivotes avanzan estrictamente hacia la derecha al bajar, los renglones nulos están al final y cada columna con pivote tiene ceros en todas sus demás entradas. Sean $R,R'\in\Mat{m}{n}$ en forma escalonada reducida tales que $R'=PR$ para alguna $P\in\Mat{m}{m}$ invertible.
+\begin{enumerate}
+  \item Demuestra que $R$ y $R'$ tienen el mismo espacio de renglones.
+  \item Demuestra que los renglones no nulos de $R$ forman una base de su espacio de renglones, y que $j$ es columna pivote de $R$ si y solo si existe un vector no nulo en el espacio de renglones cuya primera entrada no nula está en la posición $j$.
+  \item Concluye que $R=R'$. En particular, la forma escalonada reducida de una matriz es única.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Traza y matrices de bloques}
+
+\begin{ejercicio}{AL04.25}{1}
+\begin{enumerate}
+  \item Sean $A\in\Mat{n}{n}$ y $D\in\Mat{p}{p}$ invertibles y $B\in\Mat{n}{p}$. Demuestra que
+  \[
+  \begin{pmatrix}A&B\\O&D\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}BD^{-1}\\O&D^{-1}\end{pmatrix}.
+  \]
+  \item Demuestra que $\rango\begin{pmatrix}A&O\\O&D\end{pmatrix}=\rango A+\rango D$ para $A\in\Mat{m}{n}$ y $D\in\Mat{p}{q}$ cualesquiera.
+  \item Usa (a) para calcular la inversa de $M=\begin{pmatrix}1&2&1&0\\1&3&0&1\\0&0&2&1\\0&0&1&1\end{pmatrix}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.26}{2}
+\begin{enumerate}
+  \item Demuestra que $\tr(AB)=\tr(BA)$ para $A\in\Mat{m}{n}$ y $B\in\Mat{n}{m}$.
+  \item Demuestra que no existen $A,B\in\Mat[\R]{n}{n}$ con $AB-BA=\id_n$.
+  \item Muestra que la conclusión de (b) es falsa sobre $\Z_2$: da $A,B\in M_{2\times2}(\Z_2)$ con $AB-BA=\id_2$.
+  \item Demuestra que $\tr(ABC)=\tr(CAB)$ para $A,B,C\in\Mat{n}{n}$, y da un ejemplo con $\tr(ABC)\neq\tr(ACB)$.
+  \item Demuestra que si $A\in\Mat[\R]{m}{n}$ cumple $\tr(AA\transp)=0$, entonces $A=O$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.27}{2}
+Sean $A\in\Mat{n}{n}$ invertible, $B\in\Mat{n}{p}$, $C\in\Mat{p}{n}$, $D\in\Mat{p}{p}$, y sean
+\[
+M=\begin{pmatrix}A&B\\C&D\end{pmatrix},\qquad S=D-CA^{-1}B.
+\]
+\begin{enumerate}
+  \item Demuestra que $M=\begin{pmatrix}\id_n&O\\CA^{-1}&\id_p\end{pmatrix}\begin{pmatrix}A&O\\O&S\end{pmatrix}\begin{pmatrix}\id_n&A^{-1}B\\O&\id_p\end{pmatrix}$.
+  \item Deduce que $\rango M=n+\rango S$, que $M$ es invertible si y solo si $S$ lo es, y que $\det M=\det A\cdot\det S$.
+  \item Calcula, en función de $t\in\R$, el rango de
+  $M(t)=\begin{pmatrix}1&0&1&1\\0&1&1&2\\1&1&t+2&4\\1&2&4&t+5\end{pmatrix}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL04.28}{3}
+Sea $n\ge1$ y $E_{ij}\in\Mat{n}{n}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás. Sean $W=\gen\{AB-BA: A,B\in\Mat{n}{n}\}$ y $\operatorname{sl}_n=\{X\in\Mat{n}{n}:\tr X=0\}$.
+\begin{enumerate}
+  \item Demuestra que $W=\operatorname{sl}_n$ y que $\dim W=n^2-1$.
+  \item Demuestra que para cada funcional lineal $f\colon\Mat{n}{n}\to\F$ existe una única $P\in\Mat{n}{n}$ con $f(X)=\tr(PX)$ para toda $X$.
+  \item Demuestra que un funcional lineal $f$ en $\Mat{n}{n}$ cumple $f(AB)=f(BA)$ para todas $A,B$ si y solo si $f=c\,\tr$ para algún $c\in\F$.
+\end{enumerate}
+\end{ejercicio}

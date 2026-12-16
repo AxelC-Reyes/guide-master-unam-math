@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# LaTeX: artefactos de compilación
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Respaldos locales (no van al repo)
+respaldo/
+
+# Material de apoyo de terceros: libros con derechos de autor.
+# Si de verdad los quieres versionar, haz el repo privado y usa `git add -f apoyo`.
+apoyo/

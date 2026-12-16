@@ -1,0 +1,677 @@
+id,dificultad,incisos_explicitos,prioridad,minutos_min,minutos_max
+AL01.01,1,5,Primera vuelta,25,40
+AL01.02,1,2,Refuerzo,10,16
+AL01.03,1,5,Refuerzo,25,40
+AL01.04,2,4,Primera vuelta,40,60
+AL01.05,3,4,Refuerzo,60,100
+AL01.06,1,8,Refuerzo,40,64
+AL01.07,1,3,Primera vuelta,15,24
+AL01.08,1,3,Primera vuelta,15,24
+AL01.09,2,3,Refuerzo,30,45
+AL01.10,3,3,Refuerzo,45,75
+AL01.11,1,3,Refuerzo,15,24
+AL01.12,1,4,Primera vuelta,20,32
+AL01.13,2,3,Refuerzo,30,45
+AL01.14,2,3,Refuerzo,30,45
+AL01.15,2,3,Primera vuelta,30,45
+AL01.16,2,3,Primera vuelta,30,45
+AL01.17,2,6,Refuerzo,60,90
+AL01.18,3,4,Refuerzo,60,100
+AL01.19,1,3,Refuerzo,15,24
+AL01.20,2,3,Primera vuelta,30,45
+AL01.21,2,3,Primera vuelta,30,45
+AL01.22,3,4,Refuerzo,60,100
+AL01.23,1,4,Refuerzo,20,32
+AL01.24,2,4,Primera vuelta,40,60
+AL01.25,2,3,Primera vuelta,30,45
+AL01.26,2,3,Refuerzo,30,45
+AL01.27,3,4,Refuerzo,60,100
+AL02.01,1,3,Refuerzo,15,24
+AL02.02,1,3,Refuerzo,15,24
+AL02.03,2,4,Primera vuelta,40,60
+AL02.04,1,2,Refuerzo,10,16
+AL02.05,1,2,Primera vuelta,10,16
+AL02.06,2,3,Refuerzo,30,45
+AL02.07,2,6,Refuerzo,60,90
+AL02.08,1,2,Refuerzo,10,16
+AL02.09,2,2,Primera vuelta,20,30
+AL02.10,2,3,Primera vuelta,30,45
+AL02.11,3,4,Refuerzo,60,100
+AL02.12,1,2,Refuerzo,10,16
+AL02.13,2,3,Primera vuelta,30,45
+AL02.14,1,5,Primera vuelta,25,40
+AL02.15,2,3,Refuerzo,30,45
+AL02.16,2,4,Refuerzo,40,60
+AL02.17,1,3,Primera vuelta,15,24
+AL02.18,2,4,Refuerzo,40,60
+AL02.19,3,4,Primera vuelta,60,100
+AL02.20,1,5,Refuerzo,25,40
+AL02.21,2,4,Refuerzo,40,60
+AL02.22,3,2,Refuerzo,30,50
+AL02.23,2,2,Primera vuelta,20,30
+AL02.24,2,4,Refuerzo,40,60
+AL02.25,2,3,Primera vuelta,30,45
+AL02.26,3,3,Refuerzo,45,75
+AL02.27,2,4,Refuerzo,40,60
+AL02.28,3,3,Refuerzo,45,75
+AL03.01,1,7,Primera vuelta,35,56
+AL03.02,1,4,Refuerzo,20,32
+AL03.03,1,5,Refuerzo,25,40
+AL03.04,1,2,Refuerzo,10,16
+AL03.05,2,0,Primera vuelta,15,25
+AL03.06,2,5,Refuerzo,50,75
+AL03.07,2,4,Refuerzo,40,60
+AL03.08,3,4,Primera vuelta,60,100
+AL03.09,1,3,Primera vuelta,15,24
+AL03.10,1,3,Refuerzo,15,24
+AL03.11,2,3,Primera vuelta,30,45
+AL03.12,2,3,Primera vuelta,30,45
+AL03.13,1,3,Refuerzo,15,24
+AL03.14,2,3,Primera vuelta,30,45
+AL03.15,2,2,Refuerzo,20,30
+AL03.16,1,4,Refuerzo,20,32
+AL03.17,2,4,Refuerzo,40,60
+AL03.18,2,4,Primera vuelta,40,60
+AL03.19,2,5,Refuerzo,50,75
+AL03.20,3,4,Refuerzo,60,100
+AL03.21,3,4,Refuerzo,60,100
+AL03.22,2,4,Primera vuelta,40,60
+AL03.23,2,3,Refuerzo,30,45
+AL03.24,1,4,Primera vuelta,20,32
+AL03.25,2,4,Refuerzo,40,60
+AL03.26,2,4,Refuerzo,40,60
+AL03.27,2,5,Refuerzo,50,75
+AL03.28,3,5,Primera vuelta,75,125
+AL03.29,2,0,Primera vuelta,15,25
+AL03.30,2,0,Primera vuelta,15,25
+AL03.31,2,0,Primera vuelta,15,25
+AL04.01,1,2,Primera vuelta,10,16
+AL04.02,1,3,Refuerzo,15,24
+AL04.03,1,3,Refuerzo,15,24
+AL04.04,2,3,Primera vuelta,30,45
+AL04.05,2,3,Refuerzo,30,45
+AL04.06,1,3,Primera vuelta,15,24
+AL04.07,2,4,Primera vuelta,40,60
+AL04.08,2,4,Refuerzo,40,60
+AL04.09,2,4,Refuerzo,40,60
+AL04.10,2,3,Primera vuelta,30,45
+AL04.11,3,3,Refuerzo,45,75
+AL04.12,3,3,Primera vuelta,45,75
+AL04.13,1,2,Refuerzo,10,16
+AL04.14,1,2,Primera vuelta,10,16
+AL04.15,2,4,Refuerzo,40,60
+AL04.16,2,4,Refuerzo,40,60
+AL04.17,2,4,Refuerzo,40,60
+AL04.18,2,4,Primera vuelta,40,60
+AL04.19,3,3,Refuerzo,45,75
+AL04.20,1,3,Refuerzo,15,24
+AL04.21,2,3,Primera vuelta,30,45
+AL04.22,2,3,Primera vuelta,30,45
+AL04.23,2,2,Refuerzo,20,30
+AL04.24,3,3,Refuerzo,45,75
+AL04.25,1,3,Refuerzo,15,24
+AL04.26,2,5,Refuerzo,50,75
+AL04.27,2,3,Refuerzo,30,45
+AL04.28,3,3,Refuerzo,45,75
+AL05.01,1,2,Primera vuelta,10,16
+AL05.02,1,3,Refuerzo,15,24
+AL05.03,2,3,Primera vuelta,30,45
+AL05.04,2,2,Refuerzo,20,30
+AL05.05,1,6,Refuerzo,30,48
+AL05.06,2,3,Primera vuelta,30,45
+AL05.07,1,3,Refuerzo,15,24
+AL05.08,2,2,Refuerzo,20,30
+AL05.09,2,7,Primera vuelta,70,105
+AL05.10,3,2,Refuerzo,30,50
+AL05.11,3,0,Refuerzo,25,45
+AL05.12,1,2,Primera vuelta,10,16
+AL05.13,1,2,Refuerzo,10,16
+AL05.14,2,3,Refuerzo,30,45
+AL05.15,2,2,Primera vuelta,20,30
+AL05.16,3,3,Refuerzo,45,75
+AL05.17,1,2,Refuerzo,10,16
+AL05.18,2,4,Primera vuelta,40,60
+AL05.19,2,3,Refuerzo,30,45
+AL05.20,2,2,Refuerzo,20,30
+AL05.21,2,4,Primera vuelta,40,60
+AL05.22,3,0,Refuerzo,25,45
+AL05.23,1,4,Refuerzo,20,32
+AL05.24,2,4,Refuerzo,40,60
+AL05.25,2,4,Refuerzo,40,60
+AL05.26,2,3,Primera vuelta,30,45
+AL05.27,2,4,Refuerzo,40,60
+AL05.28,3,3,Refuerzo,45,75
+AL06.01,1,3,Primera vuelta,15,24
+AL06.02,1,4,Refuerzo,20,32
+AL06.03,2,4,Primera vuelta,40,60
+AL06.04,1,3,Refuerzo,15,24
+AL06.05,2,4,Primera vuelta,40,60
+AL06.06,2,0,Refuerzo,15,25
+AL06.07,1,2,Primera vuelta,10,16
+AL06.08,2,3,Refuerzo,30,45
+AL06.09,2,2,Primera vuelta,20,30
+AL06.10,2,3,Refuerzo,30,45
+AL06.11,2,4,Primera vuelta,40,60
+AL06.12,3,4,Refuerzo,60,100
+AL06.13,3,4,Refuerzo,60,100
+AL06.14,1,3,Primera vuelta,15,24
+AL06.15,2,5,Refuerzo,50,75
+AL06.16,2,3,Refuerzo,30,45
+AL06.17,1,4,Primera vuelta,20,32
+AL06.18,2,4,Refuerzo,40,60
+AL06.19,3,4,Refuerzo,60,100
+AL06.20,1,3,Refuerzo,15,24
+AL06.21,2,4,Refuerzo,40,60
+AL06.22,2,3,Primera vuelta,30,45
+AL06.23,3,3,Refuerzo,45,75
+AL06.24,2,5,Refuerzo,50,75
+AL06.25,1,3,Refuerzo,15,24
+AL06.26,2,4,Primera vuelta,40,60
+AL06.27,2,4,Refuerzo,40,60
+AL06.28,3,4,Refuerzo,60,100
+AL07.01,1,4,Primera vuelta,20,32
+AL07.02,1,4,Primera vuelta,20,32
+AL07.03,2,3,Primera vuelta,30,45
+AL07.04,2,4,Refuerzo,40,60
+AL07.05,2,3,Refuerzo,30,45
+AL07.06,3,3,Refuerzo,45,75
+AL07.07,1,4,Refuerzo,20,32
+AL07.08,2,3,Primera vuelta,30,45
+AL07.09,2,3,Refuerzo,30,45
+AL07.10,2,4,Refuerzo,40,60
+AL07.11,1,4,Primera vuelta,20,32
+AL07.12,1,4,Refuerzo,20,32
+AL07.13,2,4,Primera vuelta,40,60
+AL07.14,2,4,Refuerzo,40,60
+AL07.15,3,4,Refuerzo,60,100
+AL07.16,1,3,Refuerzo,15,24
+AL07.17,2,5,Primera vuelta,50,75
+AL07.18,2,4,Primera vuelta,40,60
+AL07.19,2,3,Refuerzo,30,45
+AL07.20,3,4,Refuerzo,60,100
+AL07.21,1,3,Refuerzo,15,24
+AL07.22,2,4,Primera vuelta,40,60
+AL07.23,2,6,Refuerzo,60,90
+AL07.24,3,5,Refuerzo,75,125
+AL07.25,1,2,Refuerzo,10,16
+AL07.26,2,5,Primera vuelta,50,75
+AL07.27,2,5,Refuerzo,50,75
+AL07.28,3,4,Refuerzo,60,100
+AL08.01,1,0,Primera vuelta,5,10
+AL08.02,1,0,Refuerzo,5,10
+AL08.03,1,0,Primera vuelta,5,10
+AL08.04,1,0,Refuerzo,5,10
+AL08.05,2,0,Primera vuelta,15,25
+AL08.06,2,0,Primera vuelta,15,25
+AL08.07,2,0,Refuerzo,15,25
+AL08.08,2,0,Refuerzo,15,25
+AL08.09,1,0,Primera vuelta,5,10
+AL08.10,1,0,Primera vuelta,5,10
+AL08.11,2,0,Primera vuelta,15,25
+AL08.12,2,0,Primera vuelta,15,25
+AL08.13,1,0,Refuerzo,5,10
+AL08.14,2,0,Primera vuelta,15,25
+AL08.15,2,0,Primera vuelta,15,25
+AL08.16,2,0,Primera vuelta,15,25
+AL08.17,2,0,Refuerzo,15,25
+AL08.18,2,0,Primera vuelta,15,25
+AL08.19,2,0,Primera vuelta,15,25
+AL08.20,2,0,Refuerzo,15,25
+AL08.21,2,0,Primera vuelta,15,25
+AL08.22,3,0,Refuerzo,25,45
+AL08.23,3,0,Refuerzo,25,45
+AL08.24,2,0,Refuerzo,15,25
+AL08.25,2,0,Primera vuelta,15,25
+AL08.26,2,0,Primera vuelta,15,25
+AL08.27,2,0,Primera vuelta,15,25
+AL08.28,2,0,Primera vuelta,15,25
+AL09.01,1,0,Primera vuelta,5,10
+AL09.02,1,4,Refuerzo,20,32
+AL09.03,2,3,Primera vuelta,30,45
+AL09.04,2,4,Refuerzo,40,60
+AL09.05,3,0,Primera vuelta,25,45
+AL09.06,1,4,Refuerzo,20,32
+AL09.07,2,2,Primera vuelta,20,30
+AL09.08,2,2,Refuerzo,20,30
+AL09.09,2,0,Primera vuelta,15,25
+AL09.10,1,2,Primera vuelta,10,16
+AL09.11,2,3,Refuerzo,30,45
+AL09.12,2,3,Refuerzo,30,45
+AL09.13,1,3,Primera vuelta,15,24
+AL09.14,2,5,Refuerzo,50,75
+AL09.15,2,3,Refuerzo,30,45
+AL09.16,3,0,Refuerzo,25,45
+AL09.17,1,3,Primera vuelta,15,24
+AL09.18,2,4,Primera vuelta,40,60
+AL09.19,3,4,Primera vuelta,60,100
+AL09.20,1,2,Primera vuelta,10,16
+AL09.21,2,2,Refuerzo,20,30
+AL09.22,3,2,Refuerzo,30,50
+AL09.23,1,2,Primera vuelta,10,16
+AL09.24,2,4,Primera vuelta,40,60
+AL09.25,2,0,Refuerzo,15,25
+AL09.26,3,2,Primera vuelta,30,50
+AL09.27,1,2,Refuerzo,10,16
+AL09.28,2,0,Refuerzo,15,25
+AL10.01,1,0,Ampliación,5,10
+AL10.02,1,0,Ampliación,5,10
+AL10.03,1,0,Ampliación,5,10
+AL10.04,1,0,Ampliación,5,10
+AL10.05,1,0,Ampliación,5,10
+AL10.06,1,0,Ampliación,5,10
+AL10.07,1,0,Ampliación,5,10
+AL10.08,2,0,Ampliación,15,25
+AL10.09,2,0,Ampliación,15,25
+AL10.10,2,0,Ampliación,15,25
+AL10.11,2,0,Ampliación,15,25
+AL10.12,2,0,Ampliación,15,25
+AL10.13,2,0,Ampliación,15,25
+AL10.14,2,0,Ampliación,15,25
+AL10.15,2,0,Ampliación,15,25
+AL10.16,2,0,Ampliación,15,25
+AL10.17,2,0,Ampliación,15,25
+AL10.18,2,0,Ampliación,15,25
+AL10.19,2,0,Ampliación,15,25
+AL10.20,3,0,Ampliación,25,45
+AL10.21,3,0,Ampliación,25,45
+AL10.22,3,0,Ampliación,25,45
+AL10.23,3,0,Ampliación,25,45
+AL10.24,2,0,Ampliación,15,25
+CA01.01,1,0,Primera vuelta,5,10
+CA01.02,1,0,Primera vuelta,5,10
+CA01.03,1,0,Refuerzo,5,10
+CA01.04,1,0,Primera vuelta,5,10
+CA01.05,1,0,Refuerzo,5,10
+CA01.06,1,0,Refuerzo,5,10
+CA01.07,1,0,Refuerzo,5,10
+CA01.08,2,0,Primera vuelta,15,25
+CA01.09,2,0,Primera vuelta,15,25
+CA01.10,1,0,Refuerzo,5,10
+CA01.11,1,0,Refuerzo,5,10
+CA01.12,2,0,Primera vuelta,15,25
+CA01.13,2,0,Primera vuelta,15,25
+CA01.14,2,0,Refuerzo,15,25
+CA01.15,2,0,Primera vuelta,15,25
+CA01.16,2,0,Primera vuelta,15,25
+CA01.17,2,0,Primera vuelta,15,25
+CA01.18,2,0,Primera vuelta,15,25
+CA01.19,2,0,Refuerzo,15,25
+CA01.20,3,0,Primera vuelta,25,45
+CA01.21,3,0,Primera vuelta,25,45
+CA01.22,2,0,Primera vuelta,15,25
+CA01.23,3,0,Refuerzo,25,45
+CA01.24,2,0,Refuerzo,15,25
+CA02.01,1,0,Primera vuelta,5,10
+CA02.02,1,0,Primera vuelta,5,10
+CA02.03,1,0,Primera vuelta,5,10
+CA02.04,1,0,Primera vuelta,5,10
+CA02.05,1,0,Refuerzo,5,10
+CA02.06,1,0,Refuerzo,5,10
+CA02.07,1,0,Primera vuelta,5,10
+CA02.08,2,0,Primera vuelta,15,25
+CA02.09,2,0,Primera vuelta,15,25
+CA02.10,2,0,Primera vuelta,15,25
+CA02.11,2,0,Primera vuelta,15,25
+CA02.12,2,0,Primera vuelta,15,25
+CA02.13,2,0,Primera vuelta,15,25
+CA02.14,2,0,Primera vuelta,15,25
+CA02.15,2,0,Primera vuelta,15,25
+CA02.16,2,0,Primera vuelta,15,25
+CA02.17,2,0,Primera vuelta,15,25
+CA02.18,2,0,Primera vuelta,15,25
+CA02.19,2,0,Primera vuelta,15,25
+CA02.20,3,0,Primera vuelta,25,45
+CA02.21,3,0,Refuerzo,25,45
+CA02.22,3,0,Refuerzo,25,45
+CA02.23,3,0,Refuerzo,25,45
+CA02.24,3,0,Refuerzo,25,45
+CA02.25,2,0,Primera vuelta,15,25
+CA02.26,2,0,Primera vuelta,15,25
+CA03.01,1,0,Primera vuelta,5,10
+CA03.02,1,0,Primera vuelta,5,10
+CA03.03,1,0,Primera vuelta,5,10
+CA03.04,1,0,Refuerzo,5,10
+CA03.05,1,0,Primera vuelta,5,10
+CA03.06,1,0,Primera vuelta,5,10
+CA03.07,1,0,Refuerzo,5,10
+CA03.08,2,0,Primera vuelta,15,25
+CA03.09,2,0,Refuerzo,15,25
+CA03.10,2,0,Primera vuelta,15,25
+CA03.11,2,0,Primera vuelta,15,25
+CA03.12,2,0,Primera vuelta,15,25
+CA03.13,2,0,Primera vuelta,15,25
+CA03.14,2,0,Primera vuelta,15,25
+CA03.15,2,0,Primera vuelta,15,25
+CA03.16,2,0,Primera vuelta,15,25
+CA03.17,2,0,Refuerzo,15,25
+CA03.18,2,0,Primera vuelta,15,25
+CA03.19,2,0,Refuerzo,15,25
+CA03.20,1,0,Primera vuelta,5,10
+CA03.21,2,0,Primera vuelta,15,25
+CA03.22,2,0,Primera vuelta,15,25
+CA03.23,2,0,Primera vuelta,15,25
+CA03.24,1,0,Primera vuelta,5,10
+CA04.01,1,0,Primera vuelta,5,10
+CA04.02,1,0,Primera vuelta,5,10
+CA04.03,1,0,Primera vuelta,5,10
+CA04.04,1,0,Primera vuelta,5,10
+CA04.05,1,0,Primera vuelta,5,10
+CA04.06,1,0,Primera vuelta,5,10
+CA04.07,1,0,Refuerzo,5,10
+CA04.08,2,0,Primera vuelta,15,25
+CA04.09,2,0,Primera vuelta,15,25
+CA04.10,2,0,Primera vuelta,15,25
+CA04.11,2,0,Primera vuelta,15,25
+CA04.12,2,0,Primera vuelta,15,25
+CA04.13,2,0,Primera vuelta,15,25
+CA04.14,2,0,Primera vuelta,15,25
+CA04.15,2,0,Primera vuelta,15,25
+CA04.16,2,0,Primera vuelta,15,25
+CA04.17,2,0,Primera vuelta,15,25
+CA04.18,2,0,Primera vuelta,15,25
+CA04.19,2,0,Primera vuelta,15,25
+CA04.20,3,0,Refuerzo,25,45
+CA04.21,3,0,Refuerzo,25,45
+CA04.22,3,0,Refuerzo,25,45
+CA04.23,1,0,Primera vuelta,5,10
+CA04.24,3,0,Primera vuelta,25,45
+CA05.01,1,0,Primera vuelta,5,10
+CA05.02,1,0,Primera vuelta,5,10
+CA05.03,1,0,Primera vuelta,5,10
+CA05.04,1,0,Primera vuelta,5,10
+CA05.05,1,0,Primera vuelta,5,10
+CA05.06,1,0,Primera vuelta,5,10
+CA05.07,1,0,Refuerzo,5,10
+CA05.08,2,0,Primera vuelta,15,25
+CA05.09,2,0,Primera vuelta,15,25
+CA05.10,2,0,Primera vuelta,15,25
+CA05.11,2,0,Primera vuelta,15,25
+CA05.12,2,0,Primera vuelta,15,25
+CA05.13,2,0,Primera vuelta,15,25
+CA05.14,2,0,Primera vuelta,15,25
+CA05.15,2,0,Primera vuelta,15,25
+CA05.16,2,0,Primera vuelta,15,25
+CA05.17,2,0,Primera vuelta,15,25
+CA05.18,2,0,Primera vuelta,15,25
+CA05.19,2,0,Refuerzo,15,25
+CA05.20,2,0,Primera vuelta,15,25
+CA05.21,3,0,Primera vuelta,25,45
+CA05.22,2,0,Primera vuelta,15,25
+CA05.23,3,0,Primera vuelta,25,45
+CA05.24,3,0,Refuerzo,25,45
+CA05.25,2,0,Primera vuelta,15,25
+CA05.26,2,0,Primera vuelta,15,25
+CA06.01,1,0,Primera vuelta,5,10
+CA06.02,1,0,Primera vuelta,5,10
+CA06.03,1,0,Primera vuelta,5,10
+CA06.04,1,0,Primera vuelta,5,10
+CA06.05,1,0,Primera vuelta,5,10
+CA06.06,1,0,Refuerzo,5,10
+CA06.07,1,0,Primera vuelta,5,10
+CA06.08,2,0,Primera vuelta,15,25
+CA06.09,2,0,Primera vuelta,15,25
+CA06.10,2,0,Primera vuelta,15,25
+CA06.11,2,0,Primera vuelta,15,25
+CA06.12,2,0,Primera vuelta,15,25
+CA06.13,2,0,Primera vuelta,15,25
+CA06.14,2,0,Primera vuelta,15,25
+CA06.15,2,0,Primera vuelta,15,25
+CA06.16,2,0,Primera vuelta,15,25
+CA06.17,2,0,Primera vuelta,15,25
+CA06.18,2,0,Primera vuelta,15,25
+CA06.19,2,0,Primera vuelta,15,25
+CA06.20,3,0,Primera vuelta,25,45
+CA06.21,2,0,Primera vuelta,15,25
+CA06.22,1,0,Primera vuelta,5,10
+CA06.23,3,0,Refuerzo,25,45
+CA06.24,3,0,Primera vuelta,25,45
+CA06.25,2,0,Primera vuelta,15,25
+CA06.26,2,0,Primera vuelta,15,25
+CA07.01,1,0,Primera vuelta,5,10
+CA07.02,1,0,Primera vuelta,5,10
+CA07.03,1,0,Primera vuelta,5,10
+CA07.04,1,0,Primera vuelta,5,10
+CA07.05,1,0,Primera vuelta,5,10
+CA07.06,1,0,Primera vuelta,5,10
+CA07.07,1,0,Refuerzo,5,10
+CA07.08,2,0,Primera vuelta,15,25
+CA07.09,2,0,Primera vuelta,15,25
+CA07.10,2,0,Primera vuelta,15,25
+CA07.11,2,0,Primera vuelta,15,25
+CA07.12,2,0,Primera vuelta,15,25
+CA07.13,2,0,Primera vuelta,15,25
+CA07.14,2,0,Primera vuelta,15,25
+CA07.15,2,0,Primera vuelta,15,25
+CA07.16,2,0,Primera vuelta,15,25
+CA07.17,2,0,Primera vuelta,15,25
+CA07.18,2,0,Primera vuelta,15,25
+CA07.19,2,0,Refuerzo,15,25
+CA07.20,3,0,Primera vuelta,25,45
+CA07.21,3,0,Primera vuelta,25,45
+CA07.22,3,0,Refuerzo,25,45
+CA07.23,3,0,Refuerzo,25,45
+CA07.24,2,0,Primera vuelta,15,25
+CA07.25,2,0,Primera vuelta,15,25
+CA07.26,2,0,Primera vuelta,15,25
+CA08.01,1,0,Primera vuelta,5,10
+CA08.02,1,0,Primera vuelta,5,10
+CA08.03,1,0,Primera vuelta,5,10
+CA08.04,1,0,Primera vuelta,5,10
+CA08.05,1,0,Primera vuelta,5,10
+CA08.06,1,0,Primera vuelta,5,10
+CA08.07,1,0,Primera vuelta,5,10
+CA08.08,1,0,Primera vuelta,5,10
+CA08.09,2,0,Primera vuelta,15,25
+CA08.10,2,0,Primera vuelta,15,25
+CA08.11,2,0,Primera vuelta,15,25
+CA08.12,2,0,Primera vuelta,15,25
+CA08.13,2,0,Primera vuelta,15,25
+CA08.14,2,0,Primera vuelta,15,25
+CA08.15,2,0,Primera vuelta,15,25
+CA08.16,2,0,Primera vuelta,15,25
+CA08.17,2,0,Primera vuelta,15,25
+CA08.18,2,0,Primera vuelta,15,25
+CA08.19,2,0,Primera vuelta,15,25
+CA08.20,2,0,Primera vuelta,15,25
+CA08.21,2,0,Primera vuelta,15,25
+CA08.22,2,0,Primera vuelta,15,25
+CA08.23,3,0,Primera vuelta,25,45
+CA08.24,3,0,Refuerzo,25,45
+CA08.25,3,0,Primera vuelta,25,45
+CA08.26,3,0,Refuerzo,25,45
+CA08.27,3,0,Refuerzo,25,45
+CA08.28,2,0,Primera vuelta,15,25
+CV01.01,1,0,Primera vuelta,5,10
+CV01.02,1,0,Primera vuelta,5,10
+CV01.03,1,0,Primera vuelta,5,10
+CV01.04,1,0,Primera vuelta,5,10
+CV01.05,1,0,Primera vuelta,5,10
+CV01.06,1,0,Refuerzo,5,10
+CV01.07,1,0,Refuerzo,5,10
+CV01.08,2,0,Primera vuelta,15,25
+CV01.09,2,0,Primera vuelta,15,25
+CV01.10,2,0,Primera vuelta,15,25
+CV01.11,2,0,Primera vuelta,15,25
+CV01.12,2,0,Primera vuelta,15,25
+CV01.13,2,0,Primera vuelta,15,25
+CV01.14,2,0,Primera vuelta,15,25
+CV01.15,2,0,Primera vuelta,15,25
+CV01.16,2,0,Primera vuelta,15,25
+CV01.17,2,0,Refuerzo,15,25
+CV01.18,2,0,Primera vuelta,15,25
+CV01.19,2,0,Primera vuelta,15,25
+CV01.20,3,0,Refuerzo,25,45
+CV01.21,3,0,Refuerzo,25,45
+CV01.22,2,0,Refuerzo,15,25
+CV01.23,3,0,Primera vuelta,25,45
+CV01.24,1,0,Primera vuelta,5,10
+CV02.01,1,0,Primera vuelta,5,10
+CV02.02,1,0,Primera vuelta,5,10
+CV02.03,1,0,Primera vuelta,5,10
+CV02.04,1,0,Primera vuelta,5,10
+CV02.05,1,0,Primera vuelta,5,10
+CV02.06,1,0,Primera vuelta,5,10
+CV02.07,1,0,Refuerzo,5,10
+CV02.08,2,0,Primera vuelta,15,25
+CV02.09,2,0,Primera vuelta,15,25
+CV02.10,2,0,Primera vuelta,15,25
+CV02.11,2,0,Primera vuelta,15,25
+CV02.12,2,0,Primera vuelta,15,25
+CV02.13,2,0,Primera vuelta,15,25
+CV02.14,2,0,Primera vuelta,15,25
+CV02.15,2,0,Primera vuelta,15,25
+CV02.16,2,0,Primera vuelta,15,25
+CV02.17,2,0,Primera vuelta,15,25
+CV02.18,2,0,Primera vuelta,15,25
+CV02.19,2,0,Primera vuelta,15,25
+CV02.20,3,0,Primera vuelta,25,45
+CV02.21,3,0,Refuerzo,25,45
+CV02.22,3,0,Refuerzo,25,45
+CV02.23,1,0,Refuerzo,5,10
+CV02.24,1,0,Refuerzo,5,10
+CV03.01,1,0,Primera vuelta,5,10
+CV03.02,1,0,Primera vuelta,5,10
+CV03.03,1,0,Primera vuelta,5,10
+CV03.04,1,0,Primera vuelta,5,10
+CV03.05,1,0,Primera vuelta,5,10
+CV03.06,1,0,Primera vuelta,5,10
+CV03.07,1,0,Refuerzo,5,10
+CV03.08,2,0,Primera vuelta,15,25
+CV03.09,2,0,Primera vuelta,15,25
+CV03.10,2,0,Primera vuelta,15,25
+CV03.11,2,0,Primera vuelta,15,25
+CV03.12,2,0,Primera vuelta,15,25
+CV03.13,2,0,Primera vuelta,15,25
+CV03.14,2,0,Primera vuelta,15,25
+CV03.15,2,0,Primera vuelta,15,25
+CV03.16,2,0,Primera vuelta,15,25
+CV03.17,2,0,Primera vuelta,15,25
+CV03.18,2,0,Primera vuelta,15,25
+CV03.19,2,0,Primera vuelta,15,25
+CV03.20,3,0,Primera vuelta,25,45
+CV03.21,3,0,Refuerzo,25,45
+CV03.22,3,0,Refuerzo,25,45
+CV03.23,3,0,Refuerzo,25,45
+CV03.24,2,0,Refuerzo,15,25
+CV04.01,1,0,Primera vuelta,5,10
+CV04.02,1,0,Primera vuelta,5,10
+CV04.03,1,0,Primera vuelta,5,10
+CV04.04,1,0,Primera vuelta,5,10
+CV04.05,1,0,Primera vuelta,5,10
+CV04.06,1,0,Refuerzo,5,10
+CV04.07,1,0,Primera vuelta,5,10
+CV04.08,2,0,Primera vuelta,15,25
+CV04.09,2,0,Refuerzo,15,25
+CV04.10,2,0,Primera vuelta,15,25
+CV04.11,2,0,Primera vuelta,15,25
+CV04.12,2,0,Primera vuelta,15,25
+CV04.13,2,0,Primera vuelta,15,25
+CV04.14,2,0,Refuerzo,15,25
+CV04.15,2,0,Refuerzo,15,25
+CV04.16,2,0,Refuerzo,15,25
+CV04.17,2,0,Refuerzo,15,25
+CV04.18,2,0,Refuerzo,15,25
+CV04.19,2,0,Refuerzo,15,25
+CV04.20,3,0,Primera vuelta,25,45
+CV04.21,3,0,Refuerzo,25,45
+CV04.22,2,0,Refuerzo,15,25
+CV04.23,1,0,Refuerzo,5,10
+CV04.24,2,0,Refuerzo,15,25
+CV05.01,1,0,Primera vuelta,5,10
+CV05.02,1,0,Primera vuelta,5,10
+CV05.03,1,0,Primera vuelta,5,10
+CV05.04,1,0,Primera vuelta,5,10
+CV05.05,1,0,Primera vuelta,5,10
+CV05.06,1,0,Primera vuelta,5,10
+CV05.07,1,0,Primera vuelta,5,10
+CV05.08,2,0,Primera vuelta,15,25
+CV05.09,2,0,Primera vuelta,15,25
+CV05.10,2,0,Primera vuelta,15,25
+CV05.11,2,0,Primera vuelta,15,25
+CV05.12,2,0,Primera vuelta,15,25
+CV05.13,2,0,Primera vuelta,15,25
+CV05.14,2,0,Primera vuelta,15,25
+CV05.15,2,0,Primera vuelta,15,25
+CV05.16,2,0,Primera vuelta,15,25
+CV05.17,2,0,Primera vuelta,15,25
+CV05.18,2,0,Primera vuelta,15,25
+CV05.19,2,0,Primera vuelta,15,25
+CV05.20,3,0,Primera vuelta,25,45
+CV05.21,3,0,Primera vuelta,25,45
+CV05.22,3,0,Primera vuelta,25,45
+CV05.23,3,0,Refuerzo,25,45
+CV05.24,3,0,Refuerzo,25,45
+CV06.01,1,0,Ampliación,5,10
+CV06.02,1,0,Ampliación,5,10
+CV06.03,1,0,Ampliación,5,10
+CV06.04,1,0,Ampliación,5,10
+CV06.05,1,0,Ampliación,5,10
+CV06.06,1,0,Ampliación,5,10
+CV06.07,1,0,Ampliación,5,10
+CV06.08,2,0,Ampliación,15,25
+CV06.09,2,0,Ampliación,15,25
+CV06.10,2,0,Ampliación,15,25
+CV06.11,2,0,Ampliación,15,25
+CV06.12,2,0,Ampliación,15,25
+CV06.13,2,0,Ampliación,15,25
+CV06.14,2,0,Ampliación,15,25
+CV06.15,2,0,Ampliación,15,25
+CV06.16,2,0,Ampliación,15,25
+CV06.17,2,0,Ampliación,15,25
+CV06.18,2,0,Ampliación,15,25
+CV06.19,2,0,Ampliación,15,25
+CV06.20,3,0,Ampliación,25,45
+CV06.21,3,0,Ampliación,25,45
+CV06.22,3,0,Ampliación,25,45
+CV06.23,2,0,Ampliación,15,25
+CV06.24,2,0,Ampliación,15,25
+SAL1.1,2,0,Simulacro,12,18
+SAL1.2,2,0,Simulacro,12,18
+SAL1.3,2,0,Simulacro,12,18
+SAL1.4,2,0,Simulacro,12,18
+SAL1.5,2,0,Simulacro,12,18
+SAL2.1,2,0,Simulacro,12,18
+SAL2.2,2,0,Simulacro,12,18
+SAL2.3,2,0,Simulacro,12,18
+SAL2.4,2,0,Simulacro,12,18
+SAL2.5,2,0,Simulacro,12,18
+SAL3.1,2,0,Simulacro,12,18
+SAL3.2,2,0,Simulacro,12,18
+SAL3.3,2,0,Simulacro,12,18
+SAL3.4,2,0,Simulacro,12,18
+SAL3.5,2,0,Simulacro,12,18
+SAL4.1,2,0,Simulacro,12,18
+SAL4.2,2,0,Simulacro,12,18
+SAL4.3,2,0,Simulacro,12,18
+SAL4.4,2,0,Simulacro,12,18
+SAL4.5,2,0,Simulacro,12,18
+SAL5.1,2,0,Simulacro,12,18
+SAL5.2,2,0,Simulacro,12,18
+SAL5.3,2,0,Simulacro,12,18
+SAL5.4,2,0,Simulacro,12,18
+SAL5.5,2,4,Simulacro,12,18
+SCA1.1,2,0,Simulacro,12,18
+SCA1.2,2,0,Simulacro,12,18
+SCA1.3,2,0,Simulacro,12,18
+SCA1.4,2,0,Simulacro,12,18
+SCA1.5,2,0,Simulacro,12,18
+SCA2.1,2,0,Simulacro,12,18
+SCA2.2,2,0,Simulacro,12,18
+SCA2.3,2,0,Simulacro,12,18
+SCA2.4,2,0,Simulacro,12,18
+SCA2.5,2,0,Simulacro,12,18
+SCA3.1,2,0,Simulacro,12,18
+SCA3.2,2,0,Simulacro,12,18
+SCA3.3,2,0,Simulacro,12,18
+SCA3.4,2,0,Simulacro,12,18
+SCA3.5,2,0,Simulacro,12,18
+SCA4.1,2,0,Simulacro,12,18
+SCA4.2,2,0,Simulacro,12,18
+SCA4.3,2,0,Simulacro,12,18
+SCA4.4,2,0,Simulacro,12,18
+SCA4.5,2,0,Simulacro,12,18
+SCA5.1,2,0,Simulacro,12,18
+SCA5.2,2,0,Simulacro,12,18
+SCA5.3,2,0,Simulacro,12,18
+SCA5.4,2,4,Simulacro,12,18
+SCA5.5,2,4,Simulacro,12,18

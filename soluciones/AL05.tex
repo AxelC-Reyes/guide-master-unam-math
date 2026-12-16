@@ -1,0 +1,484 @@
+\section*{Soluciones: AL05 --- Determinantes}
+
+\begin{solucion}{AL05.01}
+\begin{enumerate}
+  \item La columna $2$ tiene una sola entrada no nula, $a_{32}=4$. Expandiendo por esa columna,
+  \[
+  \det A=(-1)^{3+2}\cdot4\cdot\det\begin{pmatrix}2&1&3\\1&0&2\\3&2&1\end{pmatrix}.
+  \]
+  El menor $3\times3$ se expande por su renglón $2$ (tiene un cero):
+  $-1\cdot\det\begin{pmatrix}1&3\\2&1\end{pmatrix}+0-2\cdot\det\begin{pmatrix}2&1\\3&2\end{pmatrix}=-1(1-6)-2(4-3)=3$.
+  Por lo tanto $\boxed{\det A=-12}$.
+  \item Expandiendo por el renglón $2$ (tiene un cero):
+  \[
+  \det B=-1\cdot\det\begin{pmatrix}-1&2\\1&5\end{pmatrix}+4\det\begin{pmatrix}3&2\\2&5\end{pmatrix}-0=-1(-5-2)+4(15-4)=7+44=\boxed{51}.
+  \]
+  Con las seis permutaciones: $a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}
+  =60+0+2-16-0+5=51$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.02}
+\begin{enumerate}
+  \item El producto corresponde a $\sigma$ con $\sigma(1)=3$, $\sigma(2)=1$, $\sigma(3)=4$, $\sigma(4)=2$, es decir, al ciclo $(1\,3\,4\,2)$, que es producto de $3$ transposiciones. Así $\sgn\sigma=-1$ y el producto aparece con signo \textbf{menos}.
+  \item Ahora $\sigma=(1\,2)(3\,5)$, producto de $2$ transposiciones: $\sgn\sigma=+1$, aparece con signo \textbf{más}.
+  \item Las entradas que contienen $x$ son $(1,1)$, $(1,2)$, $(2,2)$, $(3,3)$, $(4,4)$, y cada una es de grado $1$; las demás son constantes. El término de $\sigma$ tiene grado igual al número de renglones $i$ tales que $(i,\sigma(i))$ es una de esas posiciones.
+
+  \emph{Grado $4$.} Necesitamos $\sigma(3)=3$, $\sigma(4)=4$, $\sigma(2)=2$ y entonces $\sigma(1)=1$: solo la identidad, con término $2x\cdot x\cdot x\cdot x$. El coeficiente de $x^4$ es $\boxed{2}$.
+
+  \emph{Grado $3$.} Exactamente un renglón no usa una entrada con $x$.
+  Si ese renglón es el $3$, entonces $\sigma(1)\in\{1,2\}$, $\sigma(2)=2$, $\sigma(4)=4$, luego $\sigma(1)=1$ y $\sigma(3)=3$, contradicción; igual si es el $4$.
+  Si es el $1$, entonces $\sigma(2)=2,\sigma(3)=3,\sigma(4)=4$ fuerzan $\sigma(1)=1$, que sí usa $2x$: contradicción.
+  Si es el $2$: $\sigma(3)=3$, $\sigma(4)=4$, $\sigma(1)\in\{1,2\}$ y $\sigma(2)\neq2$; como $\sigma(1)=1$ obligaría $\sigma(2)=2$, queda $\sigma(1)=2$, $\sigma(2)=1$, la transposición $(1\,2)$, con término $-a_{12}a_{21}a_{33}a_{44}=-x\cdot1\cdot x\cdot x$.
+  El coeficiente de $x^3$ es $\boxed{-1}$. (En efecto, $f(x)=2x^4-x^3-7x^2+12x-8$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.03}
+\begin{enumerate}
+  \item Afirmación: si $\sigma\in S_n$ cumple $\sigma(i)\ge i$ para toda $i$, entonces $\sigma=\id$. En efecto, $\sum_i\sigma(i)=\sum_i i$ y cada sumando cumple $\sigma(i)-i\ge0$, así que todos son cero.
+  Por lo tanto, si $\sigma\neq\id$ existe $i$ con $\sigma(i)<i$, y como $A$ es triangular superior, $a_{i\sigma(i)}=0$. Todos los términos con $\sigma\ne\id$ se anulan y $\det A=\sgn(\id)a_{11}\cdots a_{nn}=a_{11}\cdots a_{nn}$.
+  \item Como $(A\transp)_{ij}=a_{ji}$,
+  \[
+  \det A\transp=\sum_{\sigma\in S_n}\sgn(\sigma)\prod_{i=1}^n a_{\sigma(i)\,i}.
+  \]
+  Reindexando el producto con $j=\sigma(i)$ (que recorre $\{1,\dots,n\}$ una vez) queda $\prod_{i}a_{\sigma(i)i}=\prod_j a_{j\,\sigma^{-1}(j)}$. Además $\sgn(\sigma^{-1})=\sgn(\sigma)$ porque $\sgn(\sigma)\sgn(\sigma^{-1})=\sgn(\id)=1$, y $\sigma\mapsto\sigma^{-1}$ es una biyección de $S_n$. Entonces
+  \[
+  \det A\transp=\sum_{\sigma}\sgn(\sigma^{-1})\prod_j a_{j\sigma^{-1}(j)}=\sum_{\tau\in S_n}\sgn(\tau)\prod_j a_{j\tau(j)}=\det A.
+  \]
+  \item Si $A$ es triangular inferior, $A\transp$ es triangular superior con la misma diagonal; por (a) y (b), $\det A=\det A\transp=a_{11}\cdots a_{nn}$.
+  Si la columna $j$ de $A$ es cero, el renglón $j$ de $A\transp$ es cero; cada término $\prod_i (A\transp)_{i\tau(i)}$ contiene el factor $(A\transp)_{j\tau(j)}=0$, así que $\det A\transp=0$ y, por (b), $\det A=0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.04}
+\begin{enumerate}
+  \item Inducción sobre $n$. Para $n=1$, $\delta\bigl((b+kc)\bigr)=b+kc=\delta((b))+k\,\delta((c))$.
+
+  Sea $n\ge2$ y supón el resultado para matrices $(n-1)\times(n-1)$.
+
+  \emph{Caso $r=1$.} Al borrar el renglón $1$, las tres matrices dan lo mismo: $\tilde A_{1j}=\tilde B_{1j}=\tilde C_{1j}$. Como $a_{1j}=b_{1j}+kc_{1j}$,
+  \[
+  \delta(A)=\sum_j(-1)^{1+j}(b_{1j}+kc_{1j})\,\delta(\tilde A_{1j})=\delta(B)+k\,\delta(C).
+  \]
+  \emph{Caso $r\ge2$.} Ahora $a_{1j}=b_{1j}=c_{1j}$ para toda $j$. Para cada $j$, las matrices $\tilde A_{1j}$, $\tilde B_{1j}$, $\tilde C_{1j}$ coinciden salvo en su renglón $r-1$, y el de $\tilde A_{1j}$ es (renglón $r$ de $B$ sin la entrada $j$) $+\,k\,$(renglón $r$ de $C$ sin la entrada $j$). Por hipótesis de inducción $\delta(\tilde A_{1j})=\delta(\tilde B_{1j})+k\,\delta(\tilde C_{1j})$, y
+  \[
+  \delta(A)=\sum_j(-1)^{1+j}a_{1j}\bigl(\delta(\tilde B_{1j})+k\,\delta(\tilde C_{1j})\bigr)=\delta(B)+k\,\delta(C).
+  \]
+  \item Si el renglón $r$ de $A$ es cero, aplica (a) con $B=C=A$ y $k=1$ (pues $0=0+1\cdot0$): $\delta(A)=\delta(A)+\delta(A)$, luego $\delta(A)=0$.
+
+  Si $A'$ se obtiene de $A$ multiplicando el renglón $r$ por $k$, aplica (a) con $B$ igual a $A$ pero con renglón $r$ nulo y $C=A$: $\delta(A')=\delta(B)+k\,\delta(A)=k\,\delta(A)$. Multiplicando sucesivamente los $n$ renglones por $k$ se obtiene $\delta(kA)=k^n\delta(A)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.05}
+Denota por $r_1,r_2,r_3$ los renglones de $M$.
+\begin{enumerate}
+  \item La matriz es $(r_2,r_3,r_1)$; se llega a ella desde $M$ con dos intercambios ($r_1\leftrightarrow r_2$ y luego los renglones $2\leftrightarrow3$). Valor: $(-1)^2\cdot5=\boxed{5}$.
+  \item Sacando el $2$ del primer renglón y sumando $3$ veces el primer renglón al segundo (no cambia el determinante): $2\det M=\boxed{10}$.
+  \item Por multilinealidad, $\det(r_1+r_2,\,r_2+r_3,\,r_3+r_1)$ es la suma de $8$ determinantes $\det(s_1,s_2,s_3)$ con $s_1\in\{r_1,r_2\}$, $s_2\in\{r_2,r_3\}$, $s_3\in\{r_3,r_1\}$. Solo sobreviven los que no repiten renglón: $\det(r_1,r_2,r_3)+\det(r_2,r_3,r_1)=5+5=\boxed{10}$ (el segundo por el inciso (a)).
+  \item Los renglones son $-1$ por la primera columna de $M$, la segunda columna y $3$ veces la tercera; es decir, la matriz se obtiene de $M\transp$ multiplicando su renglón $1$ por $-1$ y su renglón $3$ por $3$. Valor: $(-1)(3)\det M\transp=-3\cdot5=\boxed{-15}$.
+  \item $\det(-2M)=(-2)^3\det M=\boxed{-40}$.
+  \item La suma de las tres columnas es la columna cero, así que las columnas son linealmente dependientes; entonces los renglones de la transpuesta son dependientes y el determinante es $\boxed{0}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.06}
+Escribe $\delta(\dots,x,\dots,y,\dots)$ para indicar los renglones $i<j$ que cambian, con los demás fijos.
+\begin{enumerate}
+  \item Por linealidad en los renglones $i$ y $j$ y la alternancia,
+  \begin{align*}
+  0&=\delta(\dots,u+v,\dots,u+v,\dots)\\
+  &=\delta(\dots,u,\dots,u,\dots)+\delta(\dots,u,\dots,v,\dots)+\delta(\dots,v,\dots,u,\dots)+\delta(\dots,v,\dots,v,\dots),
+  \end{align*}
+  y el primer y último sumandos valen $0$. Queda $\delta(\dots,v,\dots,u,\dots)=-\delta(\dots,u,\dots,v,\dots)$.
+  \item $\delta(\dots,u+kv,\dots,v,\dots)=\delta(\dots,u,\dots,v,\dots)+k\,\delta(\dots,v,\dots,v,\dots)=\delta(\dots,u,\dots,v,\dots)$.
+  \item Sean $e_1,\dots,e_n$ los renglones canónicos; el renglón $i$ de $A$ es $\sum_{j}a_{ij}e_j$. Aplicando linealidad en cada renglón,
+  \[
+  \delta(A)=\sum_{\varphi}a_{1\varphi(1)}\cdots a_{n\varphi(n)}\,\delta\bigl(e_{\varphi(1)},\dots,e_{\varphi(n)}\bigr),
+  \]
+  donde $\varphi$ recorre todas las funciones $\{1,\dots,n\}\to\{1,\dots,n\}$. Si $\varphi$ no es inyectiva, la matriz tiene dos renglones iguales y el término vale $0$; quedan las permutaciones $\sigma\in S_n$.
+
+  Sea $I_\sigma$ la matriz con renglones $e_{\sigma(1)},\dots,e_{\sigma(n)}$. Si $\tau=(p\,q)$ es una transposición, los renglones de $I_{\sigma\tau}$ son los de $I_\sigma$ con los lugares $p$ y $q$ intercambiados, así que $\delta(I_{\sigma\tau})=-\delta(I_\sigma)$ por (a). Escribiendo $\sigma=\tau_1\cdots\tau_k$ como producto de transposiciones y aplicando esto $k$ veces, partiendo de $I_\sigma=\id_n$ para $\sigma$ la permutación identidad, obtenemos $\delta(I_\sigma)=(-1)^k\delta(\id_n)=\sgn(\sigma)\,\delta(\id_n)$. Por lo tanto
+  \[
+  \delta(A)=\delta(\id_n)\sum_{\sigma\in S_n}\sgn(\sigma)\,a_{1\sigma(1)}\cdots a_{n\sigma(n)}=\delta(\id_n)\det A.
+  \]
+  Si además $\delta(\id_n)=1$, entonces $\delta=\det$: hay a lo más una función así (y $\det$ lo es).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.07}
+\begin{enumerate}
+  \item $1=\det\id_n=\det(AA^{-1})=\det A\det A^{-1}$. Luego $\det A\neq0$ y $\det A^{-1}=(\det A)^{-1}$.
+  \item Si $\rango(A)<n$, los renglones $a_1,\dots,a_n$ de $A$ son linealmente dependientes, así que algún renglón es combinación de los otros: $a_r=\sum_{i\neq r}c_ia_i$. Por linealidad en el renglón $r$,
+  \[
+  \det A=\sum_{i\ne r}c_i\det(a_1,\dots,\underbrace{a_i}_{\text{lugar }r},\dots,a_n),
+  \]
+  y cada sumando tiene el renglón $a_i$ repetido (en los lugares $i$ y $r$), por lo que vale $0$. Así $\det A=0$.
+
+  Conclusión: si $A$ es invertible, $\det A\neq0$ por (a); si $A$ no es invertible, $\rango A<n$ y $\det A=0$ por lo anterior.
+  \item $\det(A^2B^{-1})=\dfrac{(\det A)^2}{\det B}=\boxed{-\tfrac43}$; \quad
+  $\det(2A\transp B)=2^3\det A\det B=8\cdot2\cdot(-3)=\boxed{-48}$; \quad
+  $\det(B^{-1}A^3B)=(\det B)^{-1}(\det A)^3\det B=\boxed{8}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.08}
+\begin{enumerate}
+  \item $EB$ es el resultado de aplicar a $B$ la operación de renglón que produce $E$ a partir de $\id_n$. Hay tres tipos:
+  \begin{itemize}
+    \item Intercambio de dos renglones: $\det(EB)=-\det B$ y $\det E=-\det\id_n=-1$.
+    \item Multiplicar un renglón por $k\neq0$: $\det(EB)=k\det B$ y $\det E=k$.
+    \item Sumar a un renglón $c$ veces otro: $\det(EB)=\det B$ y $\det E=1$.
+  \end{itemize}
+  En los tres casos $\det(EB)=\det E\det B$.
+  \item \emph{$A$ invertible.} Escribe $A=E_1E_2\cdots E_r$ con $E_i$ elementales. Aplicando (a) $r$ veces,
+  $\det(AB)=\det E_1\det(E_2\cdots E_rB)=\dots=\det E_1\cdots\det E_r\det B$. Con $B=\id_n$ esto da $\det A=\det E_1\cdots\det E_r$, así que $\det(AB)=\det A\det B$.
+
+  \emph{$A$ no invertible.} $\Img(L_{AB})\subseteq\Img(L_A)$, luego $\rango(AB)\le\rango(A)<n$. Por AL05.07(b), $\det(AB)=0=\det A\det B$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.09}
+\begin{enumerate}
+  \item \textbf{Falso.} $A=\diag(1,0)$ y $B=\diag(0,1)$: $\det(A+B)=1$ pero $\det A+\det B=0$. Este contraejemplo funciona sobre cualquier campo.
+  \item \textbf{Verdadero.} $\det A=\det(A^2)=(\det A)^2$, así que $\det A\in\{0,1\}$. Si $\det A\ne0$, $A$ es invertible y $A=A^{-1}A^2=A^{-1}A=\id_n$, contradicción. Luego $\det A=0$.
+  \item \textbf{Verdadero.} $(\det A)^2=\det(A^2)=\det(-\id_n)=(-1)^n$. Como $\det A\in\R$, $(-1)^n=(\det A)^2\ge0$, así que $(-1)^n=1$ y $n$ es par.
+  \item \textbf{Falso.} $n=1$, $A=(i)$: $A^2=(-1)=-\id_1$.
+  \item \textbf{Verdadero.} Si $\det A\neq0$, $A$ es invertible y $B=A^{-1}(AB)=0$, contradicción. Si $\det B\neq0$, $A=(AB)B^{-1}=0$, contradicción.
+  \item \textbf{Falso.} $A=\id_2$ y $B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tienen determinante $1$, pero la única matriz semejante a $\id_2$ es $P\id_2P^{-1}=\id_2\neq B$.
+  \item \textbf{Falso.} $A=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix}$, $B=A\transp$: $AB=\id_2$ tiene determinante $1$ y $BA=\diag(1,1,0)$ tiene determinante $0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.10}
+\begin{enumerate}
+  \item Supón $Ax=0$ con $x\neq0$ y elige $k$ con $\abs{x_k}=\max_j\abs{x_j}>0$. El renglón $k$ da $a_{kk}x_k=-\sum_{j\neq k}a_{kj}x_j$, así que
+  \[
+  a_{kk}\abs{x_k}\le\sum_{j\neq k}\abs{a_{kj}}\abs{x_j}\le\Bigl(\sum_{j\neq k}\abs{a_{kj}}\Bigr)\abs{x_k}<a_{kk}\abs{x_k},
+  \]
+  contradicción. Entonces $\Nuc(L_A)=\{0\}$ y $A$ es invertible.
+  \item \emph{Idea:} deformar $A$ continuamente hasta su diagonal sin perder la dominancia.
+  Sea $D=\diag(a_{11},\dots,a_{nn})$ y $A(t)=D+t(A-D)$ para $t\in[0,1]$. $A(t)$ tiene la misma diagonal que $A$ y entradas fuera de la diagonal $ta_{ij}$, con $\sum_{j\ne i}\abs{ta_{ij}}\le\sum_{j\ne i}\abs{a_{ij}}<a_{ii}$; así cada $A(t)$ tiene diagonal estrictamente dominante y, por (a), $g(t)=\det A(t)\neq0$.
+  Por la fórmula de permutaciones, $g$ es un polinomio en $t$, luego continua. Además $g(0)=\det D=a_{11}\cdots a_{nn}>0$ porque $a_{ii}>\sum_{j\ne i}\abs{a_{ij}}\ge0$. Si fuera $g(1)<0$, el teorema del valor intermedio daría $t\in(0,1)$ con $g(t)=0$, imposible. Como $g(1)\ne0$, concluimos $\det A=g(1)>0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.11}
+Notación: $e_{ij}$ es la matriz con un $1$ en $(i,j)$ y ceros en lo demás; para $i\neq j$ y $c\in\F$, $E_{ij}(c)=\id+c\,e_{ij}$; $D_i(a)$ es la matriz diagonal con $a$ en el lugar $i$ y unos en los demás; $P_{ij}$ es la matriz de permutación que intercambia $i$ y $j$.
+
+\emph{Paso 0.} $f(\id)=f(D_1(1))=1$. Si $X$ es invertible, $f(X)f(X^{-1})=f(\id)=1$, así que $f(X)\neq0$, y como $\F$ es conmutativo, $f(YXY^{-1})=f(Y)f(X)f(Y^{-1})=f(X)$ para toda $Y$ invertible.
+
+\emph{Paso 1: $f(D_i(a))=a$.} Para $i\neq1$, $D_i(a)=P_{1i}D_1(a)P_{1i}^{-1}$ (conjugar por una permutación permuta las entradas diagonales). Por el paso 0, $f(D_i(a))=f(D_1(a))=a$ para toda $a\in\F$ (incluso $a=0$).
+
+\emph{Paso 2: $f(E_{ij}(c))=1$.} Si $c\neq0$: $D_i(c)\,e_{ij}\,D_i(c)^{-1}=c\,e_{ij}$ (multiplicar por la izquierda escala el renglón $i$ por $c$ y por la derecha escala la columna $j\ne i$ por $1$), así que $D_i(c)E_{ij}(1)D_i(c)^{-1}=E_{ij}(c)$ y $f(E_{ij}(c))=f(E_{ij}(1))=:s$, con $s\ne0$. Si $c=0$, $E_{ij}(0)=\id$ y $f=1$.
+Como $e_{ij}^2=0$, $E_{ij}(1)^2=E_{ij}(2)$. Si $2\neq0$ en $\F$, $s^2=f(E_{ij}(2))=s$ y $s\neq0$ da $s=1$. Si $2=0$ en $\F$, $E_{ij}(2)=\id$, así que $s^2=1$ y $(s-1)^2=s^2-2s+1=s^2+1=s^2-1=0$, luego $s=1$.
+
+\emph{Paso 3: $f(P_{ij})=-1$.} En los renglones y columnas $i,j$ (identidad en lo demás) se comprueba
+\[
+\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+es decir, $P_{ij}=E_{ij}(1)E_{ji}(-1)E_{ij}(1)D_i(-1)$. Por los pasos 1 y 2, $f(P_{ij})=-1$.
+
+\emph{Paso 4: matrices invertibles.} Las matrices elementales son $P_{ij}$ ($\det=-1$), $D_i(a)$ con $a\neq0$ ($\det=a$) y $E_{ij}(c)$ ($\det=1$); en todas $f=\det$. Toda $A$ invertible es producto de elementales, y como $f$ y $\det$ son multiplicativas, $f(A)=\det A$.
+
+\emph{Paso 5: matrices singulares.} Si $\rango A=r<n$, existen $P,Q$ invertibles (productos de elementales de renglón y de columna) con $PAQ=J_r=\diag(1,\dots,1,0,\dots,0)$ ($r$ unos). Como $J_r=D_{r+1}(0)\cdots D_n(0)$, el paso 1 da $f(J_r)=0$. Entonces $f(A)=f(P^{-1})f(J_r)f(Q^{-1})=0=\det A$.
+\end{solucion}
+
+\begin{solucion}{AL05.12}
+\begin{enumerate}
+  \item Cofactores $c_{ij}=(-1)^{i+j}\det\tilde A_{ij}$:
+  \[
+  c_{11}=-1,\ c_{12}=-1,\ c_{13}=1,\quad c_{21}=-1,\ c_{22}=1,\ c_{23}=-1,\quad c_{31}=1,\ c_{32}=-1,\ c_{33}=-1.
+  \]
+  Por ejemplo $c_{11}=\det\begin{pmatrix}0&1\\1&1\end{pmatrix}=-1$ y $c_{23}=-\det\begin{pmatrix}1&1\\0&1\end{pmatrix}=-1$. La matriz de cofactores es simétrica, así que
+  \[
+  \operatorname{adj}A=\begin{pmatrix}-1&-1&1\\-1&1&-1\\1&-1&-1\end{pmatrix}.
+  \]
+  Expandiendo por el primer renglón, $\det A=1\cdot c_{11}+1\cdot c_{12}+0=-2$, y
+  \[
+  \boxed{A^{-1}=-\frac12\operatorname{adj}A=\frac12\begin{pmatrix}1&1&-1\\1&-1&1\\-1&1&1\end{pmatrix}}.
+  \]
+  \item Con $R_3-R_1$ y $R_4-2R_1$:
+  \[
+  \det B=\det\begin{pmatrix}1&0&2&1\\0&1&1&0\\0&1&-2&0\\0&0&-3&-1\end{pmatrix}=\det\begin{pmatrix}1&1&0\\1&-2&0\\0&-3&-1\end{pmatrix}=(-1)\det\begin{pmatrix}1&1\\1&-2\end{pmatrix}=\boxed{3}.
+  \]
+  $(B^{-1})_{23}=(\operatorname{adj}B)_{23}/\det B=c_{32}/3$. Borrando el renglón $3$ y la columna $2$:
+  \[
+  c_{32}=(-1)^{5}\det\begin{pmatrix}1&2&1\\0&1&0\\2&1&1\end{pmatrix}=-\det\begin{pmatrix}1&1\\2&1\end{pmatrix}=-(-1)=1,
+  \]
+  (el menor $3\times3$ se expandió por su segundo renglón). Así $\boxed{(B^{-1})_{23}=\tfrac13}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.13}
+\begin{enumerate}
+  \item $\det A=\det\begin{pmatrix}1&2&1\\2&-1&1\\1&1&-1\end{pmatrix}=1(1-1)-2(-2-1)+1(2+1)=9$. Además
+  \[
+  \det\begin{pmatrix}4&2&1\\-1&-1&1\\4&1&-1\end{pmatrix}=9,\quad
+  \det\begin{pmatrix}1&4&1\\2&-1&1\\1&4&-1\end{pmatrix}=18,\quad
+  \det\begin{pmatrix}1&2&4\\2&-1&-1\\1&1&4\end{pmatrix}=-9.
+  \]
+  Por Cramer, $\boxed{x=1,\ y=2,\ z=-1}$ (se comprueba sustituyendo).
+  \item La matriz del sistema tiene $a$ en la diagonal y $1$ fuera; por AL05.20, $\det A=(a-1)^2(a+2)$. Hay solución única si y solo si $\boxed{a\neq1\text{ y }a\neq-2}$.
+
+  Para $D_x$ usamos $R_2-aR_1$ y $R_3-a^2R_1$, y expandimos por la primera columna:
+  \[
+  D_x=\det\begin{pmatrix}1&1&1\\a&a&1\\a^2&1&a\end{pmatrix}=\det\begin{pmatrix}1&1&1\\0&0&1-a\\0&1-a^2&a-a^2\end{pmatrix}=-(1-a)(1-a^2)=-(a-1)^2(a+1).
+  \]
+  Para $D_y$, con $C_2-C_3$ la segunda columna queda $(0,\,a-1,\,a^2-a)\transp=(a-1)(0,1,a)\transp$:
+  \[
+  D_y=\det\begin{pmatrix}a&1&1\\1&a&1\\1&a^2&a\end{pmatrix}=(a-1)\det\begin{pmatrix}a&0&1\\1&1&1\\1&a&a\end{pmatrix}=(a-1)\bigl(a(a-a)+(a-1)\bigr)=(a-1)^2.
+  \]
+  Para $D_z$, con $C_3-C_2$ y expandiendo por la tercera columna:
+  \[
+  D_z=\det\begin{pmatrix}a&1&1\\1&a&a\\1&1&a^2\end{pmatrix}=\det\begin{pmatrix}a&1&0\\1&a&0\\1&1&a^2-1\end{pmatrix}=(a^2-1)(a^2-1)=(a-1)^2(a+1)^2.
+  \]
+
+  Dividiendo entre $\det A$:
+  \[
+  \boxed{x=-\frac{a+1}{a+2},\qquad y=\frac{1}{a+2},\qquad z=\frac{(a+1)^2}{a+2}}.
+  \]
+  (Con $a=0$: $x=-\tfrac12$, $y=z=\tfrac12$ satisface $y+z=1$, $x+z=0$, $x+y=0$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.14}
+\begin{enumerate}
+  \item Sea $B$ la matriz que resulta de sustituir el renglón $k$ de $A$ por el renglón $i$. $B$ tiene dos renglones iguales, así que $\det B=0$. Al borrar el renglón $k$, $B$ y $A$ dan lo mismo, luego los cofactores del renglón $k$ de $B$ son $c_{k1},\dots,c_{kn}$. Expandiendo $\det B$ por el renglón $k$: $0=\sum_j b_{kj}c_{kj}=\sum_j a_{ij}c_{kj}$.
+  \item $(A\operatorname{adj}A)_{ik}=\sum_j a_{ij}(\operatorname{adj}A)_{jk}=\sum_j a_{ij}c_{kj}$. Si $i=k$ esto es la expansión de $\det A$ por el renglón $i$; si $i\ne k$ vale $0$ por (a). Así $A\operatorname{adj}A=(\det A)\id_n$.
+
+  Para el otro orden: el cofactor $(i,j)$ de $A\transp$ es $(-1)^{i+j}\det\bigl((\tilde A_{ji})\transp\bigr)=c_{ji}$, así que $\operatorname{adj}(A\transp)=(\operatorname{adj}A)\transp$. Aplicando lo anterior a $A\transp$: $A\transp(\operatorname{adj}A)\transp=(\det A\transp)\id_n=(\det A)\id_n$, y transponiendo, $(\operatorname{adj}A)A=(\det A)\id_n$.
+
+  Si $\det A\neq0$, dividiendo entre $\det A$ ambas identidades se ve que $(\det A)^{-1}\operatorname{adj}A$ es inversa de $A$ por los dos lados.
+  \item Como $A$ es invertible, la única solución es $x=A^{-1}b=(\det A)^{-1}(\operatorname{adj}A)b$, es decir,
+  \[
+  x_k=\frac{1}{\det A}\sum_{j}(\operatorname{adj}A)_{kj}b_j=\frac{1}{\det A}\sum_j c_{jk}\,b_j.
+  \]
+  Por otro lado, al borrar la columna $k$, $M_k$ y $A$ coinciden, así que los cofactores de la columna $k$ de $M_k$ son $c_{1k},\dots,c_{nk}$; expandiendo por esa columna (válido pues $\det M_k=\det M_k\transp$), $\det M_k=\sum_j b_jc_{jk}$. Por lo tanto $x_k=\det M_k/\det A$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.15}
+\begin{enumerate}
+  \item Por la fórmula de permutaciones, el determinante de una matriz de enteros es suma de productos de enteros, luego es entero.
+
+  ($\Rightarrow$) Si $A^{-1}$ tiene entradas enteras, $\det A$ y $\det A^{-1}$ son enteros con $\det A\det A^{-1}=\det\id_n=1$; los únicos enteros con inverso entero son $\pm1$.
+
+  ($\Leftarrow$) Si $\det A=\pm1$, $A$ es invertible y $A^{-1}=(\det A)^{-1}\operatorname{adj}A=\pm\operatorname{adj}A$. Cada entrada de $\operatorname{adj}A$ es $\pm$ el determinante de una submatriz de enteros, luego entera.
+  \item $\det=k^2-3\in\{1,-1\}$ si y solo si $k^2\in\{4,2\}$; como $2$ no es cuadrado de un entero, $\boxed{k=\pm2}$, y en ambos casos $\det=1$. Con $A^{-1}=\operatorname{adj}A$:
+  \[
+  \begin{pmatrix}2&1\\3&2\end{pmatrix}^{-1}=\begin{pmatrix}2&-1\\-3&2\end{pmatrix},\qquad
+  \begin{pmatrix}-2&1\\3&-2\end{pmatrix}^{-1}=\begin{pmatrix}-2&-1\\-3&-2\end{pmatrix}.
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.16}
+Usamos $A\operatorname{adj}A=\operatorname{adj}(A)A=(\det A)\id_n$ (AL05.14).
+\begin{enumerate}
+  \item Tomando determinantes: $\det A\det(\operatorname{adj}A)=(\det A)^n$. Si $\det A\ne0$, se divide y queda $\det(\operatorname{adj}A)=(\det A)^{n-1}$.
+  Si $\det A=0$, entonces $A\operatorname{adj}A=0$. Si fuera $\det(\operatorname{adj}A)\ne0$, $\operatorname{adj}A$ sería invertible y $A=(A\operatorname{adj}A)(\operatorname{adj}A)^{-1}=0$; pero la adjunta de la matriz cero es cero (sus cofactores son determinantes de matrices $(n-1)\times(n-1)$ nulas, y $n-1\ge1$), contradicción. Así $\det(\operatorname{adj}A)=0=(\det A)^{n-1}$.
+  \item Si $A$ es invertible, $\operatorname{adj}A=(\det A)A^{-1}$ es invertible con inversa $(\det A)^{-1}A$. Aplicando la misma fórmula a $\operatorname{adj}A$ y usando (a):
+  \[
+  \operatorname{adj}(\operatorname{adj}A)=\det(\operatorname{adj}A)\,(\operatorname{adj}A)^{-1}=(\det A)^{n-1}(\det A)^{-1}A=(\det A)^{n-2}A.
+  \]
+  \item \emph{$\rango A=n$.} $\operatorname{adj}A=(\det A)A^{-1}$ es invertible: rango $n$.
+
+  \emph{$\rango A\le n-2$.} Cada $\tilde A_{ji}$ tiene rango $\le\rango A$: sus columnas se obtienen de $n-1$ columnas de $A$ borrando la coordenada $j$, que es aplicarles una transformación lineal $\F^n\to\F^{n-1}$, y eso no aumenta la dimensión del espacio generado. Así $\rango\tilde A_{ji}\le n-2<n-1$, $\det\tilde A_{ji}=0$ para todos $i,j$ y $\operatorname{adj}A=0$.
+
+  \emph{$\rango A=n-1$.} Ahora $A\operatorname{adj}A=0$, así que cada columna de $\operatorname{adj}A$ está en $\Nuc(L_A)$, de dimensión $n-(n-1)=1$; luego $\rango(\operatorname{adj}A)\le1$. Falta ver que $\operatorname{adj}A\ne0$. $A$ tiene $n-1$ renglones linealmente independientes; borrando el renglón restante $j$ queda una matriz $(n-1)\times n$ de rango $n-1$, que tiene $n-1$ columnas independientes; borrando la columna restante $i$ queda $\tilde A_{ji}$, de rango $n-1$. Entonces $\det\tilde A_{ji}\neq0$, $(\operatorname{adj}A)_{ij}\neq0$ y $\rango(\operatorname{adj}A)=1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.17}
+\begin{enumerate}
+  \item La matriz es triangular por bloques $\begin{pmatrix}A&B\\0&D\end{pmatrix}$ con $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ y $D=\begin{pmatrix}1&2&0\\3&1&1\\0&2&1\end{pmatrix}$. $\det A=1$ y $\det D=1(1-2)-2(3-0)+0=-7$. Por AL05.18(a), el determinante es $\boxed{-7}$.
+  \item Aplica, en este orden, $R_n-R_{n-1}$, $R_{n-1}-R_{n-2}$, \dots, $R_2-R_1$; cada paso usa un renglón que aún no se ha modificado, y ninguno cambia el determinante. Para $i\ge2$,
+  \[
+  \min(i,j)-\min(i-1,j)=\begin{cases}0,& j\le i-1,\\ 1,& j\ge i,\end{cases}
+  \]
+  así que el renglón $i$ queda $(0,\dots,0,1,\dots,1)$ con el primer $1$ en la columna $i$, y el renglón $1$ es $(1,\dots,1)$. La matriz es triangular superior con unos en la diagonal: $\boxed{\det A=1}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.18}
+\begin{enumerate}
+  \item Inducción sobre $k$, expandiendo por la primera columna de $M=\begin{pmatrix}A&B\\0&D\end{pmatrix}$, cuyas únicas entradas posiblemente no nulas son $a_{11},\dots,a_{k1}$.
+  Si $k=1$, $\det M=a_{11}\det D$. Si $k\ge2$, al borrar el renglón $i\le k$ y la columna $1$ queda $\begin{pmatrix}\tilde A_{i1}&B_i\\0&D\end{pmatrix}$, con $B_i$ igual a $B$ sin su renglón $i$; por hipótesis de inducción su determinante es $\det\tilde A_{i1}\det D$. Entonces
+  \[
+  \det M=\sum_{i=1}^k(-1)^{i+1}a_{i1}\det\tilde A_{i1}\det D=\det A\det D.
+  \]
+  Transponiendo se obtiene también $\det\begin{pmatrix}A&0\\C&D\end{pmatrix}=\det A\det D$.
+  \item Toma $k=m=2$, $A=D=I_2$ y $B=C=\diag(1,0)$. La fórmula escalar propuesta da $\det A\det D-\det B\det C=1$. En cambio, en $M$ la primera y la tercera filas coinciden, por lo que $\det M=0$. Esto vale incluso en característica $2$.
+  \item Se verifica multiplicando por bloques que
+  \[
+  \begin{pmatrix}A&B\\C&D\end{pmatrix}=\begin{pmatrix}\id_k&0\\CA^{-1}&\id_m\end{pmatrix}\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}
+  \]
+  (bloque inferior izquierdo: $CA^{-1}A=C$; inferior derecho: $CA^{-1}B+D-CA^{-1}B=D$). Por (a) y su versión transpuesta, el primer factor tiene determinante $1$ y el segundo $\det A\det(D-CA^{-1}B)$.
+  \item Por (c) y la multiplicatividad,
+  $\det A\det(D-CA^{-1}B)=\det\bigl(AD-ACA^{-1}B\bigr)=\det\bigl(AD-CAA^{-1}B\bigr)=\det(AD-CB)$, usando $AC=CA$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.19}
+\begin{enumerate}
+  \item Inducción sobre $n$; para $n=1$ el determinante es $1$ (producto vacío). Sea $n\ge2$. Aplica $C_j\leftarrow C_j-x_1C_{j-1}$ para $j=n,n-1,\dots,2$ (en ese orden, así cada paso usa una columna original); el determinante no cambia. La entrada $(i,j)$ con $j\ge2$ queda $x_i^{j-1}-x_1x_i^{j-2}=x_i^{j-2}(x_i-x_1)$, y el renglón $1$ queda $(1,0,\dots,0)$. Expandiendo por ese renglón, $\det V$ es el determinante de la matriz $(n-1)\times(n-1)$ cuyo renglón $i-1$ es $(x_i-x_1)(1,x_i,\dots,x_i^{n-2})$, $i=2,\dots,n$. Sacando el factor de cada renglón y usando la hipótesis de inducción,
+  \begin{align*}
+  \det V(x_1,\dots,x_n)&=\prod_{i=2}^n(x_i-x_1)\,\det V(x_2,\dots,x_n)\\
+  &=\prod_{i=2}^n(x_i-x_1)\prod_{2\le i<j\le n}(x_j-x_i)=\prod_{1\le i<j\le n}(x_j-x_i).
+  \end{align*}
+  \item $p(x)=c_0+c_1x+\dots+c_nx^n$ cumple $p(x_i)=y_i$ para todo $i$ si y solo si $V(x_0,\dots,x_n)\,(c_0,\dots,c_n)\transp=(y_0,\dots,y_n)\transp$. Como los $x_i$ son distintos, por (a) $\det V\ne0$, así que $V$ es invertible y el sistema tiene exactamente una solución.
+  \item Es $V(1,2,3,4)$: $(2-1)(3-1)(4-1)(3-2)(4-2)(4-3)=1\cdot2\cdot3\cdot1\cdot2\cdot1=\boxed{12}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.20}
+\begin{enumerate}
+  \item Suma a la columna $1$ todas las demás: cada entrada de la columna $1$ queda $a+(n-1)b$. Sacando ese factor, queda una matriz $M'$ con primera columna de unos y, en las demás columnas, $a$ en la diagonal y $b$ fuera. Resta el renglón $1$ de $M'$, que es $(1,b,\dots,b)$, a cada renglón $i\ge2$: en la columna $1$ queda $0$, en la columna $i$ queda $a-b$ y en las demás columnas $j\ge2$ queda $b-b=0$. El resultado es triangular superior con diagonal $(1,a-b,\dots,a-b)$, así que
+  \[
+  \det M_n=\bigl(a+(n-1)b\bigr)(a-b)^{n-1}.
+  \]
+  \item Con $a=1$, $b=x$: $\det=(1-x)^{n-1}(1+(n-1)x)$, que se anula exactamente si $x=1$ o $x=-\frac{1}{n-1}$. La matriz es invertible si y solo si $\boxed{x\ne1\text{ y }x\neq-\tfrac{1}{n-1}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.21}
+\begin{enumerate}
+  \item Sea $T_n$ la matriz. Expandiendo por el primer renglón, que es $(a,b,0,\dots,0)$:
+  $D_n=a\det\tilde{(T_n)}_{11}-b\det N$, con $\tilde{(T_n)}_{11}=T_{n-1}$. La matriz $N$ (se borran el renglón $1$ y la columna $2$) tiene primera columna $(c,0,\dots,0)\transp$, y al borrar su primer renglón y su primera columna queda $T_{n-2}$. Expandiendo $N$ por su primera columna, $\det N=c\,D_{n-2}$. Así $D_n=aD_{n-1}-bc\,D_{n-2}$. Además $D_1=a$ y $D_2=a^2-bc$.
+  \item Aquí $D_n=2D_{n-1}-D_{n-2}$, $D_1=2$, $D_2=3$. Si $D_{n-1}=n$ y $D_{n-2}=n-1$, entonces $D_n=2n-(n-1)=n+1$. Por inducción (fuerte), $D_n=n+1$.
+  \item $D_n=5D_{n-1}-4D_{n-2}$, $D_1=5=\frac{4^2-1}{3}$ y $D_2=25-4=21=\frac{4^3-1}{3}$. Si la fórmula vale para $n-1$ y $n-2$:
+  \[
+  D_n=\frac{5(4^n-1)-4(4^{n-1}-1)}{3}=\frac{5\cdot4^n-4^n-1}{3}=\frac{4^{n+1}-1}{3}.
+  \]
+  \item $bc=-1$, así que $D_n=D_{n-1}+D_{n-2}$, con $D_1=1=F_2$ y $D_2=1+1=2=F_3$. Como $(D_n)$ y $(F_{n+1})$ cumplen la misma recurrencia con los mismos valores iniciales, $D_n=F_{n+1}$ para toda $n$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.22}
+\emph{Idea:} restar renglones consecutivos dos veces vuelve la matriz casi diagonal.
+
+\emph{Paso 1.} Aplica $R_i\leftarrow R_i-R_{i+1}$ para $i=1,2,\dots,n-1$, en ese orden (cada paso usa $R_{i+1}$ todavía sin modificar). Como $\abs{i-j}-\abs{i+1-j}$ vale $-1$ si $j\le i$ y $+1$ si $j\ge i+1$, el nuevo renglón $i$ ($i\le n-1$) es
+\[
+s_i=(\underbrace{-1,\dots,-1}_{i},\underbrace{1,\dots,1}_{n-i}),
+\]
+y el renglón $n$ sigue siendo $(n-1,n-2,\dots,1,0)$.
+
+\emph{Paso 2.} Aplica $R_i\leftarrow R_i-R_{i+1}$ para $i=1,\dots,n-2$, en ese orden. Como $s_i-s_{i+1}$ solo difiere de cero en la posición $i+1$, donde vale $1-(-1)=2$, el renglón $i$ queda $2e_{i+1}$ para $i\le n-2$. El renglón $n-1$ es $s_{n-1}=(-1,\dots,-1,1)$ y el $n$ es $(n-1,\dots,1,0)$. Nada de esto cambió el determinante.
+
+\emph{Paso 3.} Lleva los renglones $n-1$ y $n$ a los lugares $1$ y $2$: cada uno cruza $n-2$ renglones, signo $(-1)^{2(n-2)}=1$. Después lleva la columna $n$ al lugar $2$: cruza $n-2$ columnas, signo $(-1)^{n-2}$. Queda la matriz triangular por bloques
+\[
+\begin{pmatrix}-1&1&*\\ n-1&0&*\\ 0&0&2\,\id_{n-2}\end{pmatrix},
+\]
+porque los renglones $2e_2,\dots,2e_{n-1}$ tienen ceros en las columnas $1$ y $n$. Por AL05.18(a),
+\[
+\det A=(-1)^{n-2}\det\begin{pmatrix}-1&1\\n-1&0\end{pmatrix}2^{n-2}=(-1)^{n-2}\bigl(-(n-1)\bigr)2^{n-2}=\boxed{(-1)^{n-1}(n-1)\,2^{n-2}}.
+\]
+(Comprobación: $n=2$, $\det\begin{pmatrix}0&1\\1&0\end{pmatrix}=-1$; $n=3$ da $4$; $n=4$ da $-12$.)
+\end{solucion}
+
+\begin{solucion}{AL05.23}
+\begin{enumerate}
+  \item Lados desde $(1,2)$: $(3,1)$ y $(1,5)$. Área $=\frac12\abs{\det\begin{pmatrix}3&1\\1&5\end{pmatrix}}=\frac12\cdot14=\boxed{7}$.
+  \item $\det\begin{pmatrix}1&0&2\\2&1&0\\0&3&1\end{pmatrix}=1(1-0)-0+2(6-0)=13$. Volumen del paralelepípedo: $\boxed{13}$; el tetraedro ocupa $\frac16$ de él: $\boxed{\tfrac{13}{6}}$.
+  \item $T([0,1]^2)$ es el paralelogramo generado por $Te_1=(2,1)$ y $Te_2=(1,3)$: área $\abs{\det\begin{pmatrix}2&1\\1&3\end{pmatrix}}=\boxed{5}$.
+  $E=\{p:T(p)\in\text{disco unitario}\}=T^{-1}(\text{disco})$, y una transformación lineal invertible $S$ multiplica áreas por $\abs{\det S}$. Con $S=T^{-1}$, $\det S=\frac15$, así que el área de $E$ es $\boxed{\pi/5}$.
+  \item Los cuatro puntos están en un plano si y solo si los tres vectores son linealmente dependientes, es decir, si
+  \[
+  \det\begin{pmatrix}1&1&t\\t&1&1\\1&t&1\end{pmatrix}=(1-t)-(t-1)+t(t^2-1)=(t-1)(t^2+t-2)=(t-1)^2(t+2)=0.
+  \]
+  Respuesta: $\boxed{t=1\text{ o }t=-2}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.24}
+\begin{enumerate}
+  \item Sea $Q=[\id_V]_\gamma^\beta$ la matriz de cambio de coordenadas de $\gamma$ a $\beta$; es invertible y $[T]_\gamma=Q^{-1}[T]_\beta Q$. Por multiplicatividad, $\det[T]_\gamma=(\det Q)^{-1}\det[T]_\beta\det Q=\det[T]_\beta$.
+  \item Con $\beta=\{1,x,x^2\}$: $T(1)=1$, $T(x)=x+(x+1)=1+2x$, $T(x^2)=x^2+2x(x+1)=2x+3x^2$. Entonces
+  $[T]_\beta=\begin{pmatrix}1&1&0\\0&2&2\\0&0&3\end{pmatrix}$ y $\boxed{\det T=6}$.
+  \item Con $\beta=\{e_{11},e_{12},e_{21},e_{22}\}$, $T$ fija $e_{11}$ y $e_{22}$ e intercambia $e_{12}$ y $e_{21}$; $[T]_\beta$ es la matriz de una transposición y $\boxed{\det T=-1}$.
+  \item Ordena la base canónica por columnas: $\beta=\{e_{11},e_{21},\dots,e_{n1},\,e_{12},\dots,e_{n2},\,\dots,e_{nn}\}$. Así $[X]_\beta$ es la concatenación de las columnas $X^{(1)},\dots,X^{(n)}$ de $X$. Como la columna $k$ de $AX$ es $AX^{(k)}$, $[L_A]_\beta$ es la matriz diagonal por bloques con $n$ copias de $A$, y aplicando AL05.18(a) repetidamente, $\det L_A=(\det A)^n$.
+
+  Para $R_A$, sea $\tau(X)=X\transp$, que cumple $\tau\circ\tau=\id$. Como $XA=(A\transp X\transp)\transp$, se tiene $R_A=\tau\circ L_{A\transp}\circ\tau$, y
+  $\det R_A=(\det\tau)^2\det L_{A\transp}=\det(\tau\circ\tau)\,(\det A\transp)^n=(\det A)^n$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.25}
+\begin{enumerate}
+  \item $1=\det\id_n=\det(Q\transp Q)=\det Q\transp\det Q=(\det Q)^2$, así que $\det Q=\pm1$.
+  \item $Q$ es cuadrada con $Q\transp Q=\id$, luego $Q\transp=Q^{-1}$ y también $QQ\transp=\id$. Entonces
+  $Q+\id=Q+QQ\transp=Q(\id+Q\transp)=Q(\id+Q)\transp$, y
+  \[
+  \det(Q+\id)=\det Q\det(\id+Q)=-\det(Q+\id).
+  \]
+  Así $2\det(Q+\id)=0$, es decir, $\det(Q-(-1)\id)=0$, y $-1$ es eigenvalor.
+  \item Igual que antes, $Q-\id=Q(\id-Q)\transp$, luego
+  \[
+  \det(Q-\id)=\det Q\det(\id-Q)=1\cdot(-1)^n\det(Q-\id)=-\det(Q-\id),
+  \]
+  porque $n$ es impar. Así $\det(Q-\id)=0$ y existe $x\ne0$ con $Qx=x$.
+  \item $B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tiene $\det B=1$, pero $B\transp B=\begin{pmatrix}1&1\\1&2\end{pmatrix}\ne\id_2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.26}
+\begin{enumerate}
+  \item $\det A=\det A\transp=\det(-A)=(-1)^n\det A=-\det A$, pues $n$ es impar. Luego $2\det A=0$ y, como $2\neq0$ en $\R$, $\det A=0$.
+  \item En $\Z_2$ se tiene $-1=1$, así que $\id_3\transp=\id_3=-\id_3$: $\id_3$ es antisimétrica de orden impar y $\det\id_3=1\neq0$. (El argumento de (a) falla porque $2=0$.)
+  \item Sea $P=af-be+cd$. Expandiendo por el primer renglón, $\det A=-a\det\tilde A_{12}+b\det\tilde A_{13}-c\det\tilde A_{14}$ (pues $a_{11}=0$). Los menores:
+  \[
+  \det\tilde A_{12}=\det\begin{pmatrix}-a&d&e\\-b&0&f\\-c&-f&0\end{pmatrix}=-a f^2-d(cf)+e(bf)=-fP,
+  \]
+  \[
+  \det\tilde A_{13}=\det\begin{pmatrix}-a&0&e\\-b&-d&f\\-c&-e&0\end{pmatrix}=-a(ef)-0+e(be-cd)=-eP,
+  \]
+  \[
+  \det\tilde A_{14}=\det\begin{pmatrix}-a&0&d\\-b&-d&0\\-c&-e&-f\end{pmatrix}=-a(df)-0+d(be-cd)=-dP.
+  \]
+  Por lo tanto $\det A=afP-beP+cdP=P^2=(af-be+cd)^2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.27}
+\begin{enumerate}
+  \item El producto de los dos primeros factores es
+  \[
+  \begin{pmatrix}\id+uv\transp&u\\v\transp(\id+uv\transp)&v\transp u+1\end{pmatrix}.
+  \]
+  Multiplicando por el tercero:
+  bloque superior izquierdo $\id+uv\transp-uv\transp=\id$; superior derecho $u$; inferior izquierdo $v\transp+(v\transp u)v\transp-(v\transp u+1)v\transp=0$; inferior derecho $v\transp u+1$. Esto prueba la identidad.
+  Por AL05.18(a) (y su versión triangular inferior), el primer y el tercer factor tienen determinante $1$, el segundo $\det(\id+uv\transp)$, y el lado derecho $1+v\transp u$. Luego $\det(\id_n+uv\transp)=1+v\transp u$.
+  \item $A+uv\transp=A\bigl(\id+(A^{-1}u)v\transp\bigr)$, así que por (a) $\det(A+uv\transp)=\det A\,\bigl(1+v\transp A^{-1}u\bigr)$.
+  \item Sea $\mathbf 1=(1,\dots,1)\transp$, de modo que $J=\mathbf 1\mathbf 1\transp$. Con $A=\diag(d_i)$ en (b):
+  \[
+  \boxed{\det\bigl(\diag(d_1,\dots,d_n)+J\bigr)=d_1\cdots d_n\Bigl(1+\sum_{i=1}^n\frac1{d_i}\Bigr)}.
+  \]
+  Para AL05.20: $M_n=(a-b)\id_n+(b\mathbf 1)\mathbf 1\transp$; con $A=(a-b)\id_n$, $u=b\mathbf 1$, $v=\mathbf 1$ en (b),
+  $\det M_n=(a-b)^n\bigl(1+\frac{nb}{a-b}\bigr)=(a-b)^{n-1}\bigl(a+(n-1)b\bigr)$.
+  \item Sea $s=u\transp u>0$. $H\transp=H$ y
+  $H^2=\id-\frac4s uu\transp+\frac4{s^2}u(u\transp u)u\transp=\id$, así que $H\transp H=\id$. Por (a) con $v=-\frac2s u$: $\det H=1-\frac2s u\transp u=1-2=-1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL05.28}
+\begin{enumerate}
+  \item Sea $M=\begin{pmatrix}\id_m&-A\\B&\id_n\end{pmatrix}$. Multiplicando por bloques,
+  \[
+  \begin{pmatrix}\id_m&0\\-B&\id_n\end{pmatrix}M=\begin{pmatrix}\id_m&-A\\0&\id_n+BA\end{pmatrix},\qquad
+  \begin{pmatrix}\id_m&A\\0&\id_n\end{pmatrix}M=\begin{pmatrix}\id_m+AB&0\\B&\id_n\end{pmatrix}.
+  \]
+  Los factores de la izquierda son triangulares por bloques con bloques identidad, de determinante $1$. Por AL05.18(a) y su versión transpuesta, la primera igualdad da $\det M=\det(\id_n+BA)$ y la segunda $\det M=\det(\id_m+AB)$.
+  \item Si $\lambda\neq0$, $\lambda\id_m-AB=\lambda\bigl(\id_m+(-\lambda^{-1}A)B\bigr)$, y por (a) con $-\lambda^{-1}A$ en lugar de $A$:
+  \[
+  \det(\lambda\id_m-AB)=\lambda^m\det(\id_n-\lambda^{-1}BA)=\lambda^{m-n}\det(\lambda\id_n-BA).
+  \]
+  Multiplicando por $\lambda^n$ se obtiene la identidad. Si $\lambda=0$, ambos lados valen $0$ porque $m,n\ge1$.
+  Para $\lambda\neq0$, la identidad muestra que $\det(\lambda\id_m-AB)=0$ si y solo si $\det(\lambda\id_n-BA)=0$: $AB$ y $BA$ tienen los mismos eigenvalores no nulos.
+  \item $BA=\begin{pmatrix}3&1\\2&2\end{pmatrix}$, así que $\det(\id_3+AB)=\det\begin{pmatrix}4&1\\2&3\end{pmatrix}=\boxed{10}$.
+  El polinomio característico de $BA$ es $\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$. Por (b) con $m=3$, $n=2$: $\lambda^2\det(\lambda\id_3-AB)=\lambda^3(\lambda-1)(\lambda-4)$, luego $\det(\lambda\id_3-AB)=\lambda(\lambda-1)(\lambda-4)$ y los eigenvalores de $AB$ son $\boxed{0,\ 1,\ 4}$.
+\end{enumerate}
+
+Para cancelar el factor $\lambda^2$ en (c), trabaja primero con una indeterminada $t$. Sobre el campo de funciones racionales $F(t)$, $t$ es invertible y la demostración de (b) da la identidad polinómica $t^2\det(tI_3-AB)=t^3\det(tI_2-BA)$. Como $F[t]$ es un dominio íntegro, se cancela $t^2$ para obtener $\det(tI_3-AB)=t\det(tI_2-BA)$. La identidad resultante vale también al evaluar $t=0$. Esto evita dividir por cero y no depende de que el campo tenga infinitos elementos.
+\end{solucion}

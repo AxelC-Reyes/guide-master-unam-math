@@ -1,0 +1,106 @@
+% preambulo.tex
+% Común a guia.tex, soluciones.tex, respuestas/*.tex y pruebas/*.tex.
+% Se compila con Tectonic (motor XeTeX): `tectonic guia.tex`
+
+\usepackage{fontspec}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[letterpaper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{array,booktabs,longtable}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate,1]{label=(\alph*)}
+
+% ---------------------------------------------------------------------------
+% Conjuntos numéricos
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}          % campo arbitrario
+
+% Álgebra lineal
+\DeclareMathOperator{\Img}{Im}       % imagen de T
+\DeclareMathOperator{\Nuc}{N}        % núcleo de T
+\DeclareMathOperator{\rango}{rango}
+\DeclareMathOperator{\nulidad}{nulidad}
+\DeclareMathOperator{\gen}{gen}      % subespacio generado
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\id}{\mathrm{I}}         % identidad
+\newcommand{\transp}{^{\mathsf{T}}}  % transpuesta: A\transp
+\newcommand{\Mat}[3][\F]{M_{#2\times #3}(#1)}   % \Mat{m}{n}, \Mat[\R]{n}{n}
+\newcommand{\Lin}{\mathcal{L}}       % \Lin(V,W)
+\newcommand{\coord}[2]{[#1]_{#2}}    % \coord{x}{\beta}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+% Cálculo
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}       % \int f(x)\dd x
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\rot}{rot}
+
+% ---------------------------------------------------------------------------
+% Estructura
+\newcommand{\dificultad}[1]{%
+  \ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+
+% \capitulo{AL01}{Título}
+\newcommand{\capitulo}[2]{\clearpage\section[#1\texorpdfstring{\quad}{ } #2]{#2}\label{cap:#1}%
+  {\small\color{gray} Capítulo #1}\par\medskip}
+
+% \simulacro{SAL1}{Título}
+\newcommand{\simulacro}[2]{\clearpage\section[#1\texorpdfstring{\quad}{ } #2]{#2}\label{cap:#1}%
+  \begin{tcolorbox}[colback=gray!6,colframe=gray!60,boxrule=0.4pt,sharp corners]
+  \textbf{Instrucciones.} Tiempo máximo: 2 horas. Sin libros, notas ni calculadora.
+  Cinco problemas de 20 puntos cada uno. Justifica todas tus respuestas.
+  \end{tcolorbox}}
+
+% Resumen de lo que hay que dominar al inicio de cada capítulo
+\newtcolorbox{dominar}{breakable,enhanced,colback=NavyBlue!4,colframe=NavyBlue!60,
+  boxrule=0.4pt,sharp corners,fonttitle=\bfseries,title={Lo que tienes que dominar}}
+
+% \begin{ejercicio}{AL01.03}{2} ... \end{ejercicio}   (dificultad 1, 2 o 3)
+\newtcolorbox{ejercicio}[2]{breakable,enhanced,colback=white,colframe=NavyBlue,
+  boxrule=0pt,leftrule=2pt,sharp corners,left=6pt,right=0pt,top=2pt,bottom=2pt,
+  before skip=8pt,after skip=8pt,
+  before upper={{\color{NavyBlue}\bfseries Ejercicio #1}\enspace
+    {\small\color{Goldenrod!80!black}\dificultad{#2}}\par\nopagebreak}}
+
+% \begin{solucion}{AL01.03} ... \end{solucion}
+\newtcolorbox{solucion}[1]{breakable,enhanced,colback=ForestGreen!3,colframe=ForestGreen!70!black,
+  boxrule=0pt,leftrule=2pt,sharp corners,left=6pt,right=4pt,top=2pt,bottom=2pt,
+  before skip=8pt,after skip=8pt,
+  before upper={{\color{ForestGreen!70!black}\bfseries Solución #1}\par\nopagebreak}}
+
+% \begin{respuesta}{AL01.03} ... \end{respuesta}   (lo escribe el alumno)
+\newtcolorbox{respuesta}[1]{breakable,enhanced,colback=Goldenrod!5,colframe=Goldenrod!80!black,
+  boxrule=0.4pt,sharp corners,left=6pt,right=4pt,top=2pt,bottom=2pt,
+  before skip=4pt,after skip=12pt,
+  before upper={{\color{Goldenrod!60!black}\bfseries Mi respuesta (#1)}\par\nopagebreak}}
+
+% ---------------------------------------------------------------------------
+% Macros añadidas para la guía de ecuaciones diferenciales (edo/)
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}        % \dv{y}{x}
+\newcommand{\ddv}[2]{\frac{\mathrm{d}^2 #1}{\mathrm{d}#2^2}}   % \ddv{y}{x}
+\DeclareMathOperator{\Wr}{W}                                   % Wronskiano \Wr(y_1,y_2)
+\newcommand{\Lap}{\mathcal{L}}                                 % transformada de Laplace \Lap\{f\}
+\newcommand{\vect}[1]{\mathbf{#1}}                             % vectores \vect{x}
+\DeclareMathOperator{\Jac}{J}                                  % jacobiana \Jac(x,y)
+\DeclareMathOperator{\e}{e}                                    % (no usar; escribe e^{x})

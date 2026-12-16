@@ -1,0 +1,503 @@
+\section*{Soluciones: AL09 --- Operadores normales, autoadjuntos y unitarios; teorema espectral y formas cuadráticas}
+
+\begin{solucion}{AL09.01}
+Recuerda que $M^*=\overline{M}\transp$.
+\begin{itemize}
+  \item $A^*=\begin{pmatrix}1&-i\\-i&1\end{pmatrix}$, y $AA^*=\begin{pmatrix}2&0\\0&2\end{pmatrix}=A^*A$. Es \textbf{normal}; no es autoadjunta ($A_{12}=i\neq-i=\overline{A_{21}}$) ni unitaria ($AA^*=2\id\neq\id$). Su polinomio característico es $(1-t)^2-i^2=(1-t)^2+1$, así que sus eigenvalores son $\boxed{1\pm i}$.
+  \item $B^*=B\transp=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, $BB^*=\begin{pmatrix}2&1\\1&1\end{pmatrix}\neq\begin{pmatrix}1&1\\1&2\end{pmatrix}=B^*B$. \textbf{No es normal}, y por lo tanto tampoco es autoadjunta ni unitaria (ambas clases son normales).
+  \item $C^*=\begin{pmatrix}2&\overline{1+i}\\ \overline{1-i}&3\end{pmatrix}=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}=C$: es \textbf{autoadjunta}, luego normal. No es unitaria: $(CC^*)_{11}=(C^2)_{11}=4+(1-i)(1+i)=6\neq1$. Polinomio característico $(2-t)(3-t)-2=t^2-5t+4$, eigenvalores $\boxed{1,\ 4}$.
+  \item $D^*=\frac15\begin{pmatrix}3&-4i\\-4i&3\end{pmatrix}$ y $D^*D=\frac1{25}\begin{pmatrix}9+16&12i-12i\\-12i+12i&16+9\end{pmatrix}=\id$; como $D$ es cuadrada, también $DD^*=\id$. Es \textbf{unitaria}, luego normal; no es autoadjunta ($D^*\neq D$). Polinomio característico $\left(\frac35-t\right)^2+\frac{16}{25}$, eigenvalores $\boxed{\frac35\pm\frac45 i}$ (de módulo $1$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{AL09.02}
+\begin{enumerate}
+  \item Usando $(T^*)^*=T$ y $TT^*=T^*T$:
+  \[
+  \norm{T(x)}^2=\ip{T(x)}{T(x)}=\ip{T^*T(x)}{x}=\ip{TT^*(x)}{x}=\ip{T^*(x)}{T^*(x)}=\norm{T^*(x)}^2 .
+  \]
+  \item $(T-c\id)^*=T^*-\overline{c}\,\id$. Entonces
+  \begin{align*}
+  (T-c\id)(T^*-\overline{c}\id)&=TT^*-\overline{c}\,T-c\,T^*+\abs{c}^2\id,\\
+  (T^*-\overline{c}\id)(T-c\id)&=T^*T-c\,T^*-\overline{c}\,T+\abs{c}^2\id,
+  \end{align*}
+  que coinciden porque $TT^*=T^*T$.
+  \item $U=T-\lambda\id$ es normal por (b) y $U(x)=0$. Por (a) aplicado a $U$, $\norm{U^*(x)}=\norm{U(x)}=0$. Como $U^*=T^*-\overline{\lambda}\id$, queda $T^*(x)=\overline{\lambda}x$. Aplicando esto a $T^*$ (que también es normal, con $(T^*)^*=T$) se obtiene el recíproco, así que los eigenvectores coinciden.
+  \item Por (a), $T(x)=0\iff\norm{T(x)}=0\iff\norm{T^*(x)}=0\iff T^*(x)=0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.03}
+\begin{enumerate}
+  \item Por AL09.02(c), $T^*(x_2)=\overline{\lambda_2}x_2$. Entonces
+  \[
+  \lambda_1\ip{x_1}{x_2}=\ip{T(x_1)}{x_2}=\ip{x_1}{T^*(x_2)}=\ip{x_1}{\overline{\lambda_2}x_2}=\lambda_2\ip{x_1}{x_2},
+  \]
+  así que $(\lambda_1-\lambda_2)\ip{x_1}{x_2}=0$ y, como $\lambda_1\neq\lambda_2$, $\ip{x_1}{x_2}=0$.
+  \item Sea $T=T^*$, $T(x)=\lambda x$ con $x\neq0$. Entonces
+  $\lambda\norm{x}^2=\ip{T(x)}{x}=\ip{x}{T(x)}=\ip{x}{\lambda x}=\overline{\lambda}\norm{x}^2$, y como $\norm{x}\neq0$, $\lambda=\overline{\lambda}\in\R$.
+  \item Considera $A$ como matriz en $\Mat[\C]{n}{n}$ y $L_A\colon\C^n\to\C^n$ con el producto interior estándar $\ip{x}{y}=y^*x$. Para $x,y\in\C^n$, $\ip{Ax}{y}=y^*Ax=(A^*y)^*x=\ip{x}{A^*y}$, así que $(L_A)^*=L_{A^*}$. Como $A$ es real y simétrica, $A^*=\overline{A}\transp=A\transp=A$, y $L_A$ es autoadjunto.
+  El polinomio característico $f(t)=\det(A-t\id)$ tiene grado $n$; por el teorema fundamental del álgebra, $f(t)=(-1)^n(t-\lambda_1)\cdots(t-\lambda_n)$ con $\lambda_j\in\C$. Cada $\lambda_j$ es eigenvalor de $L_A$, luego real por (b). Así, \textbf{$f$ se descompone en factores lineales con coeficientes reales}.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.04}
+\begin{enumerate}
+  \item Para $x,y\in V$, desarrollando $0=\ip{T(x+y)}{x+y}$ y usando $\ip{T(x)}{x}=\ip{T(y)}{y}=0$:
+  \[
+  \ip{T(x)}{y}+\ip{T(y)}{x}=0. \tag{1}
+  \]
+  Cambiando $y$ por $iy$: $\ip{T(x)}{iy}+\ip{T(iy)}{x}=-i\ip{T(x)}{y}+i\ip{T(y)}{x}=0$, es decir,
+  $-\ip{T(x)}{y}+\ip{T(y)}{x}=0$. Sumando con (1): $2\ip{T(y)}{x}=0$ para todas $x,y$. Tomando $x=T(y)$, $\norm{T(y)}^2=0$, así que $T=T_0$.
+  \item ($\Rightarrow$) $\ip{T(x)}{x}=\ip{x}{T(x)}=\overline{\ip{T(x)}{x}}$, luego es real.
+  ($\Leftarrow$) Para toda $x$: $\ip{T(x)}{x}=\overline{\ip{T(x)}{x}}=\overline{\ip{x}{T^*(x)}}=\ip{T^*(x)}{x}$. Por tanto $\ip{(T-T^*)(x)}{x}=0$ para toda $x$, y por (a), $T=T^*$.
+  \item ($\Rightarrow$) Es AL09.02(a). ($\Leftarrow$) Para toda $x$,
+  \[
+  \ip{(T^*T-TT^*)(x)}{x}=\ip{T(x)}{T(x)}-\ip{T^*(x)}{T^*(x)}=\norm{T(x)}^2-\norm{T^*(x)}^2=0,
+  \]
+  así que $T^*T-TT^*=T_0$ por (a).
+  \item $T(a,b)=(-b,a)$ (rotación de $90^\circ$): $\ip{T(a,b)}{(a,b)}=-ba+ab=0$ para todo $(a,b)$, pero $T\neq T_0$. El paso de (a) que falla es sustituir $y$ por $iy$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.05}
+\emph{Idea:} en una base adaptada a $W\oplus W^\perp$, la normalidad obliga a que el bloque que conecta $W^\perp$ con $W$ tenga traza de $CC^*$ nula.
+
+Sean $k=\dim W$, $n=\dim V$, $\beta_1=\{v_1,\dots,v_k\}$ base ortonormal de $W$ y $\beta_2=\{v_{k+1},\dots,v_n\}$ base ortonormal de $W^\perp$ (existen por Gram--Schmidt, y $V=W\oplus W^\perp$), de modo que $\beta=\beta_1\cup\beta_2$ es base ortonormal de $V$. Como $T(v_j)\in W=\gen(\beta_1)$ para $j\le k$,
+\[
+A=[T]_\beta=\begin{pmatrix}B&C\\0&D\end{pmatrix},\qquad [T^*]_\beta=A^*=\begin{pmatrix}B^*&0\\C^*&D^*\end{pmatrix},
+\]
+con $B$ de $k\times k$. Los bloques superiores izquierdos son
+\[
+(AA^*)_{\text{sup-izq}}=BB^*+CC^*,\qquad (A^*A)_{\text{sup-izq}}=B^*B .
+\]
+Como $T$ es normal y $\beta$ es ortonormal, $AA^*=A^*A$, luego $BB^*+CC^*=B^*B$. Tomando trazas y usando $\tr(BB^*)=\tr(B^*B)$:
+\[
+0=\tr(CC^*)=\sum_{i}\sum_j C_{ij}\overline{C_{ij}}=\sum_{i,j}\abs{C_{ij}}^2,
+\]
+así que $C=0$. Entonces:
+\begin{itemize}
+  \item $A=\begin{pmatrix}B&0\\0&D\end{pmatrix}$: para $j>k$, $T(v_j)\in\gen(\beta_2)=W^\perp$. \textbf{$W^\perp$ es $T$-invariante}.
+  \item $A^*=\begin{pmatrix}B^*&0\\0&D^*\end{pmatrix}=[T^*]_\beta$: para $j\le k$, $T^*(v_j)\in\gen(\beta_1)=W$. \textbf{$W$ es $T^*$-invariante}.
+  \item $[T_W]_{\beta_1}=B$ y, como $\beta_1$ es base ortonormal de $W$, $[(T_W)^*]_{\beta_1}=B^*$. Con $C=0$, la igualdad $AA^*=A^*A$ da $BB^*=B^*B$, así que \textbf{$T_W$ es normal}.
+\end{itemize}
+El argumento vale igual sobre $\R$ (ahí $M^*=M\transp$).
+\end{solucion}
+
+\begin{solucion}{AL09.06}
+\begin{enumerate}
+  \item \textbf{Falso.} Sea $T=L_A$ en $\R^2$ con $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Como $A\transp A=AA\transp=\id$, $T$ es normal. Pero su polinomio característico es $t^2+1$, sin raíces reales: $T$ no tiene eigenvectores y no puede haber base de eigenvectores.
+  \item \textbf{Verdadero.} Si $\{q_1,\dots,q_n\}$ es base ortonormal con $Aq_j=\lambda_jq_j$, la matriz $Q=(q_1\ \cdots\ q_n)$ cumple $Q\transp Q=\id$ y $AQ=QD$ con $D=\diag(\lambda_1,\dots,\lambda_n)$ real. Así $A=QDQ\transp$ y $A\transp=QD\transp Q\transp=QDQ\transp=A$.
+  \item \textbf{Falso.} $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ tiene los eigenvalores distintos $1$ y $2$, luego es diagonalizable sobre $\R$, pero no es simétrica.
+  \item \textbf{Verdadero.} Por el teorema espectral complejo (AL09.08) existe una base ortonormal $\{v_1,\dots,v_n\}$ con $T(v_j)=\lambda_jv_j$. Entonces $0=T^k(v_j)=\lambda_j^kv_j$, luego $\lambda_j=0$ y $T(v_j)=0$ para toda $j$. Como $T$ se anula en una base, $T=T_0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.07}
+\begin{enumerate}
+  \item \emph{Paso previo: $T^*$ tiene un eigenvector.} Sea $\beta_0$ base ortonormal y $A=[T]_{\beta_0}$, de modo que $[T^*]_{\beta_0}=A^*$. Si $f_A(t)=\det(A-t\id)=(-1)^n\prod_j(t-\lambda_j)$ con $\lambda_j\in\F$, entonces
+  \[
+  f_{A^*}(t)=\det\bigl((A-\overline{t}\id)^*\bigr)=\overline{\det(A-\overline{t}\id)}=\overline{f_A(\overline{t})}=(-1)^n\prod_j(t-\overline{\lambda_j}),
+  \]
+  que también se descompone sobre $\F$ (si $\F=\R$, $\overline{\lambda_j}=\lambda_j$). Así $T^*$ tiene un eigenvalor en $\F$ y un eigenvector.
+
+  \emph{Inducción sobre $n$.} Si $n=1$, cualquier vector unitario sirve. Supón el resultado para dimensión $n-1$. Sea $z$ un eigenvector unitario de $T^*$, $T^*(z)=\lambda z$, y $W=\{z\}^\perp$, de dimensión $n-1$.
+  $W$ es $T$-invariante: si $y\in W$,
+  \[
+  \ip{T(y)}{z}=\ip{y}{T^*(z)}=\ip{y}{\lambda z}=\overline{\lambda}\ip{y}{z}=0 .
+  \]
+  Como $W$ es $T$-invariante, el polinomio característico de $T_W$ divide al de $T$, así que también se descompone. Por hipótesis de inducción hay una base ortonormal $\gamma=\{v_1,\dots,v_{n-1}\}$ de $W$ con $[T_W]_\gamma$ triangular superior, es decir, $T(v_j)\in\gen\{v_1,\dots,v_j\}$ para $j\le n-1$.
+  Sea $\beta=\{v_1,\dots,v_{n-1},z\}$: es ortonormal, luego base de $V$. Sus primeras $n-1$ columnas de $[T]_\beta$ son las de $[T_W]_\gamma$ con un $0$ abajo, y la última columna es arbitraria. Así \textbf{$[T]_\beta$ es triangular superior}.
+  \item Sobre $\C$ todo polinomio se descompone. Aplica (a) a $L_A$ en $\C^n$ con el producto estándar: hay una base ortonormal $\beta$ con $[L_A]_\beta$ triangular superior. Si $Q$ es la matriz cuyas columnas son los vectores de $\beta$, entonces $Q^*Q=\id$ (columnas ortonormales), $Q^{-1}=Q^*$ y $Q^*AQ=Q^{-1}AQ=[L_A]_\beta$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.08}
+\begin{enumerate}
+  \item Para cualquier matriz, $(A^*A)_{kk}=\sum_i\abs{A_{ik}}^2$ (norma de la columna $k$) y $(AA^*)_{kk}=\sum_j\abs{A_{kj}}^2$ (norma del renglón $k$).
+  Probamos por inducción sobre $k$ que $A_{kj}=0$ para $j>k$. Supón que ya vale para los renglones $1,\dots,k-1$ (hipótesis vacía si $k=1$). En la columna $k$, las entradas $A_{ik}$ con $i<k$ son $0$ por la hipótesis y las de $i>k$ son $0$ por ser triangular superior. Entonces
+  \[
+  \abs{A_{kk}}^2=(A^*A)_{kk}=(AA^*)_{kk}=\abs{A_{kk}}^2+\sum_{j>k}\abs{A_{kj}}^2,
+  \]
+  así que $A_{kj}=0$ para $j>k$. Por tanto $A$ es diagonal.
+  \item ($\Rightarrow$) Por el lema de Schur (AL09.07) hay una base ortonormal $\beta$ con $A=[T]_\beta$ triangular superior. Como $\beta$ es ortonormal, $[T^*]_\beta=A^*$, y $TT^*=T^*T$ da $AA^*=A^*A$. Por (a), $A$ es diagonal, es decir, cada vector de $\beta$ es eigenvector de $T$.
+
+  ($\Leftarrow$) Si $\beta$ es base ortonormal de eigenvectores, $[T]_\beta=D$ es diagonal y $[T^*]_\beta=D^*=\overline{D}$ también. Las matrices diagonales conmutan, así que $[TT^*]_\beta=D\overline{D}=\overline{D}D=[T^*T]_\beta$ y $TT^*=T^*T$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.09}
+($\Rightarrow$) Sea $\beta_0$ una base ortonormal y $A=[T]_{\beta_0}$. Como $[T^*]_{\beta_0}=A\transp$ y $T=T^*$, $A$ es simétrica real. Por AL09.03(c) el polinomio característico de $A$, que es el de $T$, se descompone sobre $\R$. Por el lema de Schur (AL09.07) existe una base ortonormal $\beta$ con $U=[T]_\beta$ triangular superior. Además $U\transp=[T^*]_\beta=[T]_\beta=U$: $U$ es triangular superior y simétrica, luego diagonal. Así $\beta$ consta de eigenvectores de $T$.
+
+($\Leftarrow$) Si $\beta$ es base ortonormal de eigenvectores, $[T]_\beta=D$ es diagonal real y $[T^*]_\beta=D\transp=D=[T]_\beta$, luego $T^*=T$.
+\end{solucion}
+
+\begin{solucion}{AL09.10}
+\begin{enumerate}
+  \item $\det(A-t\id)=t^2-t-6=(t-3)(t+2)$.
+  $A-3\id=\begin{pmatrix}-1&2\\2&-4\end{pmatrix}$ da $E_3=\gen\{(2,1)\}$; $A+2\id=\begin{pmatrix}4&2\\2&1\end{pmatrix}$ da $E_{-2}=\gen\{(1,-2)\}$. Los vectores son ortogonales; normalizando,
+  \[
+  \boxed{Q=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix},\qquad D=\begin{pmatrix}3&0\\0&-2\end{pmatrix}.}
+  \]
+  \item $\det(B-t\id)=(2-t)(3-t)-(1+i)(1-i)=t^2-5t+4=(t-1)(t-4)$.
+  Para $t=1$: el renglón $(1,\ 1+i)$ de $B-\id$ da $x=-(1+i)y$, eigenvector $(1+i,-1)$ con norma $\sqrt{2+1}=\sqrt3$.
+  Para $t=4$: el renglón $(-2,\ 1+i)$ de $B-4\id$ da $2x=(1+i)y$, eigenvector $(1+i,2)$ con norma $\sqrt{2+4}=\sqrt6$.
+  Son ortogonales: $(1+i)\overline{(1+i)}+(-1)(2)=2-2=0$. Entonces
+  \[
+  \boxed{Q=\begin{pmatrix}\frac{1+i}{\sqrt3}&\frac{1+i}{\sqrt6}\\[2pt] -\frac1{\sqrt3}&\frac2{\sqrt6}\end{pmatrix},\qquad D=\begin{pmatrix}1&0\\0&4\end{pmatrix}.}
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.11}
+\begin{enumerate}
+  \item $A-7\id=\begin{pmatrix}-4&-2&4\\-2&-1&2\\4&2&-4\end{pmatrix}$ tiene todos sus renglones múltiplos de $(2,1,-2)$, así que tiene rango $1$ y $E_7=\{2x+y-2z=0\}$ tiene dimensión $2$. Como $\tr A=12=7+7+\lambda_3$, el tercer eigenvalor es $\lambda_3=-2$, y en efecto $A(2,1,-2)\transp=(-4,-2,4)\transp=-2(2,1,-2)\transp$; así $E_{-2}=\gen\{(2,1,-2)\}=E_7^\perp$.
+  En el plano $E_7$ hay dos vectores ortogonales con entradas enteras: $(1,2,2)$ y $(2,-2,1)$ (ambos cumplen $2x+y-2z=0$ y su producto punto es $2-4+2=0$). Todos tienen norma $3$:
+  \[
+  \boxed{Q=\frac13\begin{pmatrix}2&1&2\\1&2&-2\\-2&2&1\end{pmatrix},\qquad D=\diag(-2,7,7).}
+  \]
+  \item Con $u=\frac13(2,1,-2)\transp$, la proyección sobre $E_{-2}$ es $P_{-2}=uu\transp$, y la de $E_7=E_{-2}^\perp$ es $P_7=\id-P_{-2}$:
+  \[
+  P_{-2}=\frac19\begin{pmatrix}4&2&-4\\2&1&-2\\-4&-2&4\end{pmatrix},\qquad
+  P_7=\frac19\begin{pmatrix}5&-2&4\\-2&8&2\\4&2&5\end{pmatrix},\qquad
+  \boxed{A=7P_7-2P_{-2}.}
+  \]
+  (Se comprueba directamente que $7P_7-2P_{-2}=A$.)
+  \item Como $P_7^2=P_7$, $P_{-2}^2=P_{-2}$ y $P_7P_{-2}=P_{-2}P_7=0$, por inducción
+  \[
+  \boxed{A^m=7^mP_7+(-2)^mP_{-2}}\quad(m\ge1).
+  \]
+  $A$ es invertible porque $0$ no es eigenvalor, y $\bigl(\frac17P_7-\frac12P_{-2}\bigr)A=P_7+P_{-2}=\id$, así que
+  \[
+  A^{-1}=\frac17P_7-\frac12P_{-2}=\boxed{\frac1{14}\begin{pmatrix}-2&-2&4\\-2&1&2\\4&2&-2\end{pmatrix}}.
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.12}
+\begin{enumerate}
+  \item $C$ manda $e_1\mapsto e_2$, $e_2\mapsto e_3$, $e_3\mapsto e_1$; sus columnas $e_2,e_3,e_1$ son ortonormales, así que $C\transp C=\id$, y como es cuadrada también $CC\transp=\id$: $C$ es ortogonal y en particular normal. Si hubiera $Q$ ortogonal real con $Q\transp CQ=D$ diagonal (real), entonces $C=QDQ\transp$ sería simétrica (AL09.06(b)), pero $C_{21}=1\neq0=C_{12}$. Otra forma: $\det(C-t\id)=1-t^3$ tiene raíces no reales $\omega,\omega^2$.
+  \item $C(x_1,x_2,x_3)\transp=(x_3,x_1,x_2)\transp$. Para $\lambda\in\{1,\omega,\omega^2\}$ (así que $\lambda^3=1$), sea $v_\lambda=(1,\lambda^2,\lambda)\transp$:
+  $Cv_\lambda=(\lambda,1,\lambda^2)\transp=(\lambda,\lambda^3,\lambda^2)\transp=\lambda v_\lambda$.
+  Si $\lambda\neq\mu$, $\zeta=\lambda\overline{\mu}$ es una raíz cúbica de la unidad distinta de $1$ y
+  $\ip{v_\lambda}{v_\mu}=1+\zeta^2+\zeta=0$; además $\norm{v_\lambda}^2=3$. Por tanto
+  \[
+  \boxed{Q=\frac1{\sqrt3}\begin{pmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{pmatrix},\qquad Q^*CQ=\diag(1,\omega,\omega^2).}
+  \]
+  \item $C^2$ manda $e_1\mapsto e_3$, $e_2\mapsto e_1$, $e_3\mapsto e_2$, así que
+  \[
+  M=\begin{pmatrix}a&c&b\\b&a&c\\c&b&a\end{pmatrix}.
+  \]
+  Como $C^3=\id$, $C\transp=C^{-1}=C^2$, luego $M^*=M\transp=a\id+bC^2+cC^4=a\id+bC^2+cC$. Tanto $M$ como $M^*$ son polinomios en $C$, así que conmutan: $M$ es normal. Además $Mv_\lambda=(a+b\lambda+c\lambda^2)v_\lambda$, de modo que los eigenvalores son
+  \[
+  \boxed{a+b+c,\qquad a+b\omega+c\omega^2,\qquad a+b\omega^2+c\omega.}
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.13}
+\begin{enumerate}
+  \item Si $T(x)=\lambda x$ con $x\neq0$:
+  $\norm{x}^2=\ip{T^*T(x)}{x}=\ip{T(x)}{T(x)}=\abs{\lambda}^2\norm{x}^2$, luego $\abs{\lambda}=1$.
+  \item Sea $\beta$ base ortonormal y $A=[T]_\beta$; entonces $A^*A=[T^*T]_\beta=\id$. Como $\det(A^*)=\overline{\det A}$,
+  $1=\det(A^*)\det(A)=\abs{\det A}^2$, así que $\abs{\det T}=\abs{\det A}=1$.
+  \item $A$ unitaria cumple $AA^*=A^*A=\id$, luego es normal. Siendo triangular superior, es diagonal por AL09.08(a). Si $A=\diag(d_1,\dots,d_n)$, entonces $\id=A^*A=\diag(\abs{d_1}^2,\dots,\abs{d_n}^2)$ y $\abs{d_i}=1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.14}
+\textbf{(i)$\Rightarrow$(ii).} $\ip{T(x)}{T(y)}=\ip{x}{T^*T(y)}=\ip{x}{y}$.
+
+\textbf{(ii)$\Rightarrow$(iii).} Si $\beta=\{v_1,\dots,v_n\}$ es ortonormal, $\ip{T(v_i)}{T(v_j)}=\ip{v_i}{v_j}=\delta_{ij}$. Así $T(\beta)$ es un conjunto ortonormal de $n$ vectores; todo conjunto ortonormal es linealmente independiente, y $n=\dim V$, luego es base ortonormal.
+
+\textbf{(iii)$\Rightarrow$(iv).} $V$ tiene alguna base ortonormal (Gram--Schmidt).
+
+\textbf{(iv)$\Rightarrow$(v).} Sea $\beta=\{v_1,\dots,v_n\}$ como en (iv) y $x=\sum_ia_iv_i$. Por ortonormalidad de $\beta$ y de $T(\beta)$,
+\[
+\norm{x}^2=\sum_i\abs{a_i}^2=\Bigl\lVert\sum_ia_iT(v_i)\Bigr\rVert^2=\norm{T(x)}^2 .
+\]
+
+\textbf{(v)$\Rightarrow$(i).} Sea $U=\id-T^*T$, que es autoadjunto, y $\ip{U(x)}{x}=\norm{x}^2-\norm{T(x)}^2=0$ para toda $x$. Para $x,y\in V$,
+\[
+0=\ip{U(x+y)}{x+y}=\ip{U(x)}{y}+\ip{U(y)}{x}=\ip{U(x)}{y}+\ip{y}{U(x)}=2\operatorname{Re}\ip{U(x)}{y}.
+\]
+Con $y=U(x)$ se obtiene $\norm{U(x)}^2=0$, así que $U=T_0$ y $T^*T=\id$. En dimensión finita esto implica que $T$ es invertible con $T^{-1}=T^*$, luego también $TT^*=\id$.
+\end{solucion}
+
+\begin{solucion}{AL09.15}
+\begin{enumerate}
+  \item Usando $AA\transp=\id$, $\det A=1$ y $\det M\transp=\det M$:
+  \[
+  \det(A-\id)=\det\bigl(A(\id-A\transp)\bigr)=\det(\id-A\transp)=\det(\id-A)=(-1)^3\det(A-\id),
+  \]
+  luego $\det(A-\id)=0$ y $1$ es eigenvalor.
+  \item Sea $W=\{u\}^\perp$, de dimensión $2$. Si $w\in W$, por AL09.14(ii), $\ip{Aw}{u}=\ip{Aw}{Au}=\ip{w}{u}=0$: $W$ es $L_A$-invariante. Sea $\{w_1,w_2\}$ base ortonormal de $W$ y $\beta=\{u,w_1,w_2\}$. Como $Au=u$ y $A(W)\subseteq W$,
+  \[
+  [L_A]_\beta=\begin{pmatrix}1&0\\0&B\end{pmatrix},\qquad B=\begin{pmatrix}p&r\\s&t\end{pmatrix}.
+  \]
+  Si $Q$ tiene por columnas a $\beta$, $[L_A]_\beta=Q\transp AQ$ es ortogonal con determinante $\det A=1$; así $B$ es ortogonal con $\det B=1$. La columna $(p,s)$ es unitaria: $(p,s)=(\cos\theta,\sin\theta)$ para un único $\theta\in[0,2\pi)$. La columna $(r,t)$ es unitaria y ortogonal a ella, así que $(r,t)=\pm(-\sin\theta,\cos\theta)$, y $\det B=pt-rs=\pm(\cos^2\theta+\sin^2\theta)=\pm1$ obliga al signo $+$. Esto da la forma pedida. Como matrices semejantes tienen la misma traza, $\tr A=1+2\cos\theta$.
+  \item Las columnas de $3A$ son $(2,2,-1)$, $(-1,2,2)$, $(2,-1,2)$: cada una tiene norma $3$ y son ortogonales entre sí ($-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$), así que $A\transp A=\id$. Por cofactores,
+  $\det(3A)=2(4+2)+1(4-1)+2(4+2)=27$, luego $\det A=1$.
+  Eje: $(A-\id)x=0$ equivale a $-x-y+2z=0$ y $2x-y-z=0$, de donde $y=z$ y $x=z$. El eje es la recta
+  \[
+  \boxed{\gen\{(1,1,1)\}},\qquad u=\tfrac1{\sqrt3}(1,1,1).
+  \]
+  Ángulo: $\tr A=\frac{2+2+2}{3}=2=1+2\cos\theta$, así que $\cos\theta=\frac12$ y $\boxed{\theta=\pi/3}$.
+  (Con $w_1=\frac1{\sqrt2}(1,-1,0)$, $w_2=\frac1{\sqrt6}(1,1,-2)$ se obtiene exactamente el bloque de rotación con $\theta=\pi/3$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.16}
+\emph{Idea:} primero se ve que $f$ preserva normas y productos interiores; después se muestra que $f(x+y)-f(x)-f(y)$ y $f(cx)-cf(x)$ tienen norma $0$.
+
+\emph{Normas.} $\norm{f(x)}=\norm{f(x)-f(0)}=\norm{x-0}=\norm{x}$.
+
+\emph{Productos interiores.} Como el espacio es real,
+\[
+\norm{f(x)-f(y)}^2=\norm{f(x)}^2-2\ip{f(x)}{f(y)}+\norm{f(y)}^2,\qquad
+\norm{x-y}^2=\norm{x}^2-2\ip{x}{y}+\norm{y}^2 .
+\]
+Los lados izquierdos coinciden y también las normas, luego $\ip{f(x)}{f(y)}=\ip{x}{y}$ para todas $x,y$.
+
+\emph{Aditividad.} Sean $a=f(x+y)$, $b=f(x)$, $c=f(y)$. Entonces
+\[
+\norm{a-b-c}^2=\norm{a}^2+\norm{b}^2+\norm{c}^2-2\ip{a}{b}-2\ip{a}{c}+2\ip{b}{c}.
+\]
+Cada término es igual al que se obtiene sustituyendo $a,b,c$ por $x+y,x,y$, así que
+$\norm{a-b-c}^2=\norm{(x+y)-x-y}^2=0$, es decir, $f(x+y)=f(x)+f(y)$.
+
+\emph{Homogeneidad.} Para $c\in\R$,
+\begin{align*}
+\norm{f(cx)-cf(x)}^2&=\norm{f(cx)}^2-2c\ip{f(cx)}{f(x)}+c^2\norm{f(x)}^2\\
+&=\norm{cx}^2-2c\ip{cx}{x}+c^2\norm{x}^2=\norm{cx-cx}^2=0 .
+\end{align*}
+Así $f$ es lineal, y como preserva la norma, es un operador ortogonal por AL09.14 ((v)$\Rightarrow$(i)).
+\end{solucion}
+
+\begin{solucion}{AL09.17}
+\begin{enumerate}
+  \item $W^\perp$: $x+y=0$ y $x+z=0$, es decir, $W^\perp=\gen\{n\}$ con $n=(1,-1,-1)$ y $\norm{n}^2=3$. Todo $x$ se escribe $x=\bigl(x-\frac{\ip{x}{n}}{3}n\bigr)+\frac{\ip{x}{n}}{3}n$; el primer sumando es ortogonal a $n$, luego está en $(W^\perp)^\perp=W$. Así $T(x)=x-\frac{\ip{x}{n}}{3}n$ y
+  \[
+  P=\id-\frac13nn\transp=\boxed{\frac13\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}}.
+  \]
+  \item $P\transp=P$ es evidente. Como $n\transp n=3$,
+  $P^2=\id-\frac23nn\transp+\frac19n(n\transp n)n\transp=\id-\frac13nn\transp=P$.
+  \item $T(v)=Pv=\frac13(2+2+3,\ 1+4-3,\ 1-2+6)=\boxed{\left(\tfrac73,\tfrac23,\tfrac53\right)}$, que está en $W$ ($=\frac23(1,1,0)+\frac53(1,0,1)$). La distancia es
+  \[
+  \norm{v-T(v)}=\frac{\abs{\ip{v}{n}}}{\norm{n}}=\frac{\abs{1-2-3}}{\sqrt3}=\boxed{\frac{4\sqrt3}{3}}.
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.18}
+\begin{enumerate}
+  \item Para $x\in V$, $x=T(x)+(x-T(x))$ con $T(x)\in\Img(T)$ y $T(x-T(x))=T(x)-T^2(x)=0$. Si $y\in\Img(T)\cap\Nuc(T)$, $y=T(z)$ y $y=T(z)=T^2(z)=T(y)=0$. Luego $V=\Img(T)\oplus\Nuc(T)$. Si $y=T(z)$, $T(y)=T^2(z)=T(z)=y$.
+  \item ($\Leftarrow$) Sea $T=T^*$. Si $x\in\Nuc(T)$ e $y=T(z)\in\Img(T)$, entonces $\ip{x}{y}=\ip{x}{T(z)}=\ip{T(x)}{z}=0$. Así $\Nuc(T)\subseteq\Img(T)^\perp$, y ambos tienen dimensión $n-\rango(T)$; luego son iguales.
+
+  ($\Rightarrow$) Sean $x=x_1+x_2$, $y=y_1+y_2$ con $x_1,y_1\in\Img(T)$ y $x_2,y_2\in\Nuc(T)=\Img(T)^\perp$. Por (a), $T(x)=x_1$ y $T(y)=y_1$, y
+  \[
+  \ip{T(x)}{y}=\ip{x_1}{y_1+y_2}=\ip{x_1}{y_1}=\ip{x_1+x_2}{y_1}=\ip{x}{T(y)},
+  \]
+  así que $T^*=T$.
+  \item Con la descomposición de (a), $x_1\perp x_2$ y, por Pitágoras, $\norm{x}^2=\norm{x_1}^2+\norm{x_2}^2\ge\norm{x_1}^2=\norm{T(x)}^2$.
+  \item \emph{Idea:} si $y\in\Img(T)$ y $z\in\Nuc(T)$, entonces $T(y+cz)=y$, así que $y$ es el vector más corto de la recta $y+cz$; eso obliga a $y\perp z$.
+
+  Sean $y\in\Img(T)$, $z\in\Nuc(T)$ con $z\neq0$, y $c\in\F$. Por (a), $T(y+cz)=y$, luego $\norm{y}\le\norm{y+cz}$. Con $c=-\ip{y}{z}/\norm{z}^2$:
+  \[
+  \norm{y+cz}^2=\norm{y}^2+\overline{c}\ip{y}{z}+c\ip{z}{y}+\abs{c}^2\norm{z}^2=\norm{y}^2-\frac{\abs{\ip{y}{z}}^2}{\norm{z}^2}.
+  \]
+  Entonces $\norm{y}^2\le\norm{y}^2-\abs{\ip{y}{z}}^2/\norm{z}^2$, es decir, $\ip{y}{z}=0$. Así $\Nuc(T)\subseteq\Img(T)^\perp$, y por dimensiones (ambos miden $n-\rango T$) son iguales.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.19}
+\begin{enumerate}
+  \item Por el teorema espectral (AL09.08 si $\F=\C$; AL09.09 si $\F=\R$) hay una base ortonormal de eigenvectores, así que $V=W_1+\cdots+W_k$. Por AL09.03(a) (un autoadjunto es normal), $W_i\perp W_j$ si $i\neq j$. La suma es directa: si $x\in W_i\cap\sum_{j\neq i}W_j$, entonces $x\perp x$ y $x=0$. Además $\bigoplus_{j\neq i}W_j\subseteq W_i^\perp$ y
+  $\dim W_i^\perp=n-\dim W_i=\sum_{j\neq i}\dim W_j$, así que son iguales.
+  \item Escribe $x=x_1+\cdots+x_k$ con $x_j\in W_j$. Como $x-x_i\in\bigoplus_{j\neq i}W_j=W_i^\perp$, la proyección ortogonal sobre $W_i$ da $T_i(x)=x_i$. Entonces:
+  \begin{itemize}
+    \item $T_iT_j(x)=T_i(x_j)$, que es $x_j$ si $i=j$ y $0$ si $i\neq j$; es decir, $T_iT_j=\delta_{ij}T_i$.
+    \item $\sum_iT_i(x)=\sum_ix_i=x$, luego $\id=\sum_iT_i$.
+    \item $T(x)=\sum_iT(x_i)=\sum_i\lambda_ix_i=\sum_i\lambda_iT_i(x)$.
+  \end{itemize}
+  \item Por inducción, $T^m=\sum_i\lambda_i^mT_i$: vale para $m=0$ (es $\id=\sum T_i$) y
+  $T^{m+1}=\bigl(\sum_i\lambda_i^mT_i\bigr)\bigl(\sum_j\lambda_jT_j\bigr)=\sum_i\lambda_i^{m+1}T_i$ por (b). Por linealidad, $g(T)=\sum_ig(\lambda_i)T_i$.
+  Con los polinomios de Lagrange $g_j(t)=\prod_{i\neq j}\frac{t-\lambda_i}{\lambda_j-\lambda_i}$, que cumplen $g_j(\lambda_i)=\delta_{ij}$, se obtiene $g_j(T)=T_j$.
+  \item Cada $T_i$ es proyección ortogonal, luego $T_i^*=T_i$ (AL09.18(b)). Así
+  $T^*=\sum_i\overline{\lambda_i}\,T_i^*=\sum_i\overline{\lambda_i}\,T_i$.
+  Sea $h=\sum_j\overline{\lambda_j}\,g_j$; entonces $h(\lambda_i)=\overline{\lambda_i}$ y, por (c), $h(T)=\sum_i\overline{\lambda_i}T_i=T^*$.
+  Si $W$ es $T$-invariante, es invariante bajo toda potencia de $T$ y bajo sus combinaciones lineales, en particular bajo $h(T)=T^*$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.20}
+\begin{enumerate}
+  \item ($\Rightarrow$) Si $T(x)=\lambda x$ con $x\neq0$ ($\lambda\in\R$ por AL09.03(b)), entonces $\lambda\norm{x}^2=\ip{T(x)}{x}>0$, así que $\lambda>0$.
+
+  ($\Leftarrow$) Por el teorema espectral (AL09.08/AL09.09) hay una base ortonormal $\{v_1,\dots,v_n\}$ con $T(v_i)=\lambda_iv_i$, $\lambda_i>0$. Si $x=\sum_ia_iv_i\neq0$,
+  \[
+  \ip{T(x)}{x}=\Bigl\langle\sum_i\lambda_ia_iv_i,\sum_ja_jv_j\Bigr\rangle=\sum_i\lambda_i\abs{a_i}^2>0,
+  \]
+  porque algún $a_i\neq0$. El caso semidefinido es igual cambiando $>$ por $\ge$.
+  \item $(B^*B)^*=B^*B$, así que $L_{B^*B}$ es autoadjunto. Con los productos estándar de $\F^n$ y $\F^m$ y $(L_B)^*=L_{B^*}$:
+  \[
+  \ip{B^*Bx}{x}=\ip{Bx}{Bx}=\norm{Bx}^2\ge0 .
+  \]
+  Además $\ip{B^*Bx}{x}=0$ si y solo si $Bx=0$. Por tanto $B^*B$ es positiva definida $\iff$ $\Nuc(L_B)=\{0\}$ $\iff$ $\rango(B)=n$ (teorema de la dimensión).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.21}
+\begin{enumerate}
+  \item Por el teorema espectral hay una base ortonormal $\beta=\{v_1,\dots,v_n\}$ con $T(v_i)=\lambda_iv_i$, y $\lambda_i\ge0$ por AL09.20(a). Define $S$ en la base por $S(v_i)=\sqrt{\lambda_i}\,v_i$. Entonces $[S]_\beta=\diag(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n})$ es real diagonal, así que $[S^*]_\beta=[S]_\beta$ ($\beta$ ortonormal) y $S$ es autoadjunto con eigenvalores $\ge0$: es positivo semidefinido por AL09.20(a). Finalmente $S^2(v_i)=\lambda_iv_i=T(v_i)$ para toda $i$, luego $S^2=T$.
+  \item Sea $J$ la matriz de puros unos, así que $A=\id+J$. Como $J(1,1,1)\transp=3(1,1,1)\transp$ y $Jx=0$ si $x\perp(1,1,1)$, los eigenvalores de $A$ son $4$ (en $\gen\{(1,1,1)\}$) y $1$ (doble, en el plano $x+y+z=0$). La proyección sobre $E_4$ es $P_4=\frac13J$ y la de $E_1$ es $\id-P_4$. Así
+  $A=4P_4+1\cdot(\id-P_4)$ y
+  \[
+  S=2P_4+1\cdot(\id-P_4)=\id+\tfrac13J=\boxed{\frac13\begin{pmatrix}4&1&1\\1&4&1\\1&1&4\end{pmatrix}}.
+  \]
+  $S$ es simétrica con eigenvalores $2,1,1\ge0$. Comprobación: como $J^2=3J$, $S^2=\id+\frac23J+\frac19J^2=\id+J=A$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.22}
+\begin{enumerate}
+  \item \emph{Idea:} probar que cualquier raíz $S$ positiva semidefinida actúa como $\sqrt{\lambda}\,\id$ en cada eigenespacio $E_\lambda(T)$; eso la determina.
+
+  Sea $S$ positivo semidefinido con $S^2=T$. $S$ es autoadjunto, así que por el teorema espectral $V=\bigoplus_\mu E_\mu(S)$, donde $\mu$ recorre los eigenvalores distintos de $S$, todos $\ge0$. Si $x\in E_\mu(S)$, $T(x)=S^2(x)=\mu^2x$, luego $E_\mu(S)\subseteq E_{\mu^2}(T)$. Como los $\mu\ge0$ son distintos, los $\mu^2$ también, y la suma de eigenespacios de $T$ para eigenvalores distintos es directa. Entonces
+  \[
+  n=\sum_\mu\dim E_\mu(S)\le\sum_\mu\dim E_{\mu^2}(T)\le n .
+  \]
+  Hay igualdad en todo: $E_\mu(S)=E_{\mu^2}(T)$ para cada $\mu$, y los $E_{\mu^2}(T)$ ya llenan $V$, así que $T$ no tiene más eigenvalores que los $\mu^2$. En resumen, para cada eigenvalor $\lambda$ de $T$, $E_\lambda(T)=E_{\sqrt\lambda}(S)$: \textbf{$S$ actúa como $\sqrt\lambda\,\id$ en $E_\lambda(T)$}. Como $V=\bigoplus_\lambda E_\lambda(T)$, esto determina $S$ a partir de $T$. Aplicado a $S_1$ y $S_2$, da $S_1=S_2$.
+  \item \emph{Existencia.} Como $A$ es invertible, $\rango A=n$ y $A^*A$ es positiva definida (AL09.20(b)). Sea $P$ su raíz cuadrada positiva semidefinida (AL09.21(a)). Si $Px=0$, entonces $A^*Ax=P^2x=0$ y $x=0$; así $P$ no tiene eigenvalor $0$ y es positiva definida e invertible. Sea $U=AP^{-1}$. Como $P^*=P$ y $(P^{-1})^*=P^{-1}$,
+  \[
+  U^*U=P^{-1}A^*AP^{-1}=P^{-1}P^2P^{-1}=\id,
+  \]
+  y siendo cuadrada, $U$ es unitaria. Además $A=UP$.
+
+  \emph{Unicidad.} Si $A=UP$ con $U$ unitaria y $P$ positiva definida, entonces $A^*A=PU^*UP=P^2$. Así $P$ es una raíz positiva (semi)definida de $A^*A$, y por (a) es la única: $P=\sqrt{A^*A}$. Luego $U=AP^{-1}$ también queda determinada.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.23}
+\begin{enumerate}
+  \item Si $x=\sum_ia_iv_i$ e $y=\sum_jb_jv_j$, por bilinealidad
+  \[
+  H(x,y)=\sum_{i,j}a_ib_jH(v_i,v_j)=a\transp\,\psi_\beta(H)\,b=\coord{x}{\beta}\transp\,\psi_\beta(H)\,\coord{y}{\beta}.
+  \]
+  Si $\coord{x}{\beta}=Q\coord{x}{\gamma}$, entonces
+  $H(x,y)=\coord{x}{\gamma}\transp\bigl(Q\transp\psi_\beta(H)Q\bigr)\coord{y}{\gamma}$.
+  Si $\gamma=\{w_1,\dots,w_n\}$, $\coord{w_i}{\gamma}=e_i$, así que
+  $\psi_\gamma(H)_{ij}=H(w_i,w_j)=e_i\transp\bigl(Q\transp\psi_\beta(H)Q\bigr)e_j$, es decir, $\psi_\gamma(H)=Q\transp\psi_\beta(H)Q$.
+  \item Leyendo los coeficientes de $x_iy_j$:
+  \[
+  \psi_\varepsilon(H)=\begin{pmatrix}1&2&0\\2&0&-1\\0&-1&3\end{pmatrix},\qquad
+  Q=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}
+  \]
+  (las columnas de $Q$ son los vectores de $\gamma$, así que $\coord{x}{\varepsilon}=Q\coord{x}{\gamma}$). Multiplicando,
+  \[
+  \boxed{\psi_\gamma(H)=Q\transp\psi_\varepsilon(H)Q=\begin{pmatrix}1&3&3\\3&5&4\\3&4&6\end{pmatrix}}.
+  \]
+  Directamente, con $w_1=(1,0,0)$, $w_2=(1,1,0)$, $w_3=(1,1,1)$:
+  $H(w_1,w_1)=1$; $H(w_1,w_2)=1+2=3$; $H(w_1,w_3)=1+2=3$; $H(w_2,w_2)=1+2+2=5$;
+  $H(w_2,w_3)=1+2+2-1=4$; $H(w_3,w_3)=1+2+2-1-1+3=6$; y la matriz es simétrica porque $H$ lo es.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.24}
+\begin{enumerate}
+  \item $\boxed{A=\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}}$ (los términos cruzados $4xy$ se reparten como $2+2$).
+  \item Agrupando los términos con $x$ y luego con $y$:
+  \begin{align*}
+  q&=(x+2y+2z)^2-3y^2-4yz-3z^2\\
+   &=(x+2y+2z)^2-3\left(y+\tfrac23z\right)^2-\tfrac53z^2 .
+  \end{align*}
+  Con $u=x+2y+2z$, $v=y+\frac23z$, $w=z$ se tiene $q=u^2-3v^2-\frac53w^2$. Despejando, $z=w$, $y=v-\frac23w$, $x=u-2v-\frac23w$; es decir, $(x,y,z)\transp=P(u,v,w)\transp$ con
+  \[
+  \boxed{P=\begin{pmatrix}1&-2&-\frac23\\0&1&-\frac23\\0&0&1\end{pmatrix},\qquad P\transp AP=\diag\left(1,-3,-\tfrac53\right)}.
+  \]
+  (La igualdad $q(Pu)=u\transp(P\transp AP)u=u^2-3v^2-\frac53w^2$ para todo $u$ y la simetría de ambas matrices dan $P\transp AP=\diag(1,-3,-\frac53)$.)
+  \item $A=-\id+2J$ con $J$ la matriz de unos: eigenvalor $-1+6=5$ en $\gen\{(1,1,1)\}$ y $-1$ (doble) en el plano $x+y+z=0$. Una base ortonormal del plano es $\frac1{\sqrt2}(1,-1,0)$, $\frac1{\sqrt6}(1,1,-2)$. Así
+  \[
+  \boxed{Q=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt] \frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt] \frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad Q\transp AQ=\diag(5,-1,-1)}.
+  \]
+  \item Las dos diagonales tienen \textbf{un coeficiente positivo y dos negativos}, como predice la ley de inercia (AL09.25). El rango es $3$, el índice (número de positivos) es $1$ y la signatura (positivos menos negativos) es $1-2=-1$. La forma es \textbf{indefinida}: $q(1,-1,0)=1+1-4=-2<0$ y $q(1,1,1)=3+12=15>0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.25}
+\emph{Idea:} si una base tuviera más vectores ``positivos'' que la otra, un subespacio donde $H$ es positiva cortaría a uno donde es $\le0$.
+
+Sean $\beta=\{v_1,\dots,v_n\}$ y $\gamma=\{w_1,\dots,w_n\}$, reordenadas para que $H(v_i,v_i)>0$ exactamente para $i\le p$ y $H(w_i,w_i)>0$ exactamente para $i\le p'$. Como las matrices son diagonales, $H(v_i,v_j)=0=H(w_i,w_j)$ si $i\neq j$. Supón, por contradicción, que $p<p'$. Sean
+\[
+U=\gen\{w_1,\dots,w_{p'}\},\qquad X=\gen\{v_{p+1},\dots,v_n\}.
+\]
+Como $\dim U+\dim X=p'+(n-p)>n$, existe $x\neq0$ en $U\cap X$.
+\begin{itemize}
+  \item $x=\sum_{i\le p'}a_iw_i$ con algún $a_i\neq0$: $H(x,x)=\sum_{i\le p'}a_i^2H(w_i,w_i)>0$.
+  \item $x=\sum_{j>p}b_jv_j$: $H(x,x)=\sum_{j>p}b_j^2H(v_j,v_j)\le0$.
+\end{itemize}
+Contradicción. Por simetría tampoco $p'<p$, luego $p=p'$. Aplicando lo anterior a la forma $-H$ (con $\psi_\beta(-H)=-\psi_\beta(H)$ y $\psi_\gamma(-H)=-\psi_\gamma(H)$, también diagonales), los números de entradas negativas coinciden.
+\end{solucion}
+
+\begin{solucion}{AL09.26}
+\begin{enumerate}
+  \item ($\Rightarrow$) Para $x'\in\R^k$ distinto de cero, sea $x=(x',0)\in\R^n$; entonces ${x'}\transp A_kx'=x\transp Ax>0$. Así $A_k$ es simétrica y positiva definida, sus eigenvalores son positivos (AL09.20(a)), y como $A_k=QDQ\transp$ con $Q$ ortogonal, $\Delta_k=\det D>0$.
+
+  ($\Leftarrow$) Inducción sobre $n$. Si $n=1$, $x\transp Ax=a_{11}x^2>0$ para $x\neq0$. Sea $n\ge2$ y escribe
+  \[
+  A=\begin{pmatrix}A_{n-1}&b\\b\transp&c\end{pmatrix},\qquad
+  P=\begin{pmatrix}\id&-A_{n-1}^{-1}b\\0&1\end{pmatrix}.
+  \]
+  Los menores líderes de $A_{n-1}$ son $\Delta_1,\dots,\Delta_{n-1}>0$; por hipótesis de inducción $A_{n-1}$ es positiva definida y en particular invertible. Como $A_{n-1}^{-1}$ es simétrica,
+  \[
+  AP=\begin{pmatrix}A_{n-1}&0\\b\transp&d\end{pmatrix},\qquad
+  P\transp AP=\begin{pmatrix}A_{n-1}&0\\0&d\end{pmatrix},\qquad d=c-b\transp A_{n-1}^{-1}b .
+  \]
+  Como $\det P=1$, $\Delta_n=\det(P\transp AP)=\Delta_{n-1}d$, así que $d=\Delta_n/\Delta_{n-1}>0$. Si $x\neq0$, sea $y=P^{-1}x=(y',y_n)\neq0$:
+  \[
+  x\transp Ax=y\transp(P\transp AP)y={y'}\transp A_{n-1}y'+d\,y_n^2>0,
+  \]
+  porque ambos sumandos son $\ge0$ y alguno es positivo ($y'\neq0$ o $y_n\neq0$).
+  \item $A=\begin{pmatrix}1&a&0\\a&2&1\\0&1&1\end{pmatrix}$, con
+  \[
+  \Delta_1=1,\qquad \Delta_2=2-a^2,\qquad \Delta_3=1\cdot(2-1)-a\cdot(a-0)=1-a^2 .
+  \]
+  Las condiciones $a^2<2$ y $a^2<1$ dan $\boxed{-1<a<1}$.
+  Para $a=1$, $v=(1,-1,1)$ cumple $Av=0$, y en efecto $q(1,-1,1)=1+2+1-2-2=0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.27}
+\begin{enumerate}
+  \item La ecuación es $v\transp Av=36$ con $A=\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$. Como $\det(A-t\id)=t^2-13t+36=(t-4)(t-9)$, se tiene
+  $E_4=\gen\{(2,1)\}$ (de $x-2y=0$) y $E_9=\gen\{(-1,2)\}$ (de $-4x-2y=0$). Normalizando,
+  \[
+  \boxed{Q=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}},\qquad \det Q=\frac{4+1}{5}=1,
+  \]
+  y con $v=Qv'$ queda ${v'}\transp(Q\transp AQ)v'=36$, es decir,
+  \[
+  4x'^2+9y'^2=36\iff\boxed{\frac{x'^2}{9}+\frac{y'^2}{4}=1}.
+  \]
+  \item Es una \textbf{elipse} centrada en el origen (el cambio es una rotación, luego no altera la forma). Su semieje mayor mide $3$ y está en la dirección $\frac1{\sqrt5}(2,1)$; su semieje menor mide $2$ y está en la dirección $\frac1{\sqrt5}(-1,2)$. Comprobación: el punto $\frac3{\sqrt5}(2,1)$ cumple $5\cdot\frac{36}5-4\cdot\frac{18}5+8\cdot\frac95=36$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL09.28}
+La matriz es $A=\begin{pmatrix}1&a&a\\a&1&a\\a&a&1\end{pmatrix}=(1-a)\id+aJ$, con $J$ la matriz de unos. Por tanto $A(1,1,1)\transp=(1+2a)(1,1,1)\transp$ y $Ax=(1-a)x$ si $x+y+z=0$; es decir,
+\[
+\det(A-\lambda\id)=-(\lambda-(1+2a))(\lambda-(1-a))^2 .
+\]
+Sea $Q$ ortogonal con primera columna $\frac1{\sqrt3}(1,1,1)$ y las otras dos una base ortonormal del plano $x+y+z=0$. Con $(x,y,z)\transp=Q(x',y',z')\transp$ (un movimiento rígido, que no cambia la forma de la superficie) la ecuación queda
+\[
+(1+2a)\,x'^2+(1-a)\,(y'^2+z'^2)=1,\qquad x'=\frac{x+y+z}{\sqrt3}.
+\]
+Todos los casos son de revolución alrededor de la recta $\gen\{(1,1,1)\}$.
+\begin{itemize}
+  \item $a<-\frac12$: $1+2a<0<1-a$. Hay dos coeficientes positivos y uno negativo: \textbf{hiperboloide de una hoja}.
+  \item $a=-\frac12$: $\frac32(y'^2+z'^2)=1$, \textbf{cilindro circular} de radio $\sqrt{2/3}$ con eje $\gen\{(1,1,1)\}$. En coordenadas originales,
+  $x^2+y^2+z^2-\frac13(x+y+z)^2=\frac23$.
+  \item $-\frac12<a<1$: ambos coeficientes positivos: \textbf{elipsoide} de revolución (la esfera unitaria si $a=0$).
+  \item $a=1$: $3x'^2=1$, es decir, $(x+y+z)^2=1$: \textbf{par de planos paralelos} $x+y+z=1$ y $x+y+z=-1$.
+  \item $a>1$: $1+2a>0>1-a$. Hay un coeficiente positivo y dos negativos: \textbf{hiperboloide de dos hojas}.
+\end{itemize}
+\end{solucion}

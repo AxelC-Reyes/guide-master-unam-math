@@ -1,0 +1,215 @@
+% Mis respuestas: ED02 --- Ecuaciones lineales de primer orden
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED02_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED02_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED02 --- Ecuaciones lineales de primer orden}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Factor integrante y problemas de valor inicial}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.01}{1}
+Lleva cada ecuación a la forma estándar, calcula un factor integrante y encuentra la solución general en el intervalo indicado.
+\begin{enumerate}
+  \item $y' + 2y = 4x$, en $\R$.
+  \item $(x+1)\,y' - 2y = 2(x+1)^{4}$, en $(-1,\infty)$.
+  \item $y' + (\tan x)\,y = \sec x$, en $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.02}{1}
+Resuelve cada PVI, indica el intervalo más grande en el que el teorema de existencia y unicidad garantiza la solución y comprueba tu resultado sustituyendo en la ecuación.
+\begin{enumerate}
+  \item $(1 + x^{2})\,y' + 2xy = 2x$, \quad $y(0) = 3$. Calcula además $\lim_{x\to\infty} y(x)$.
+  \item $x\,y' - 3y = x^{4}$, \quad $y(1) = 2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.03}{2}
+Considera la ecuación $(x + y^{2})\,y' = 1$.
+\begin{enumerate}
+  \item Explica por qué no es lineal en $y$. Suponiendo que en una solución $y' \neq 0$, de modo que $x$ puede verse como función de $y$, demuestra que $x(y)$ satisface la ecuación lineal $\dv{x}{y} - x = y^{2}$ y encuentra su solución general.
+  \item Resuelve el PVI $(x + y^{2})\,y' = 1$, $y(-2) = 0$: da $y$ como función explícita de $x$ e indica su intervalo de definición.
+  \item Demuestra que la solución de (b) no se puede extender a un intervalo abierto que contenga a $x = -1$: calcula $x + y^{2}$ a lo largo de la solución y describe qué le pasa a $y'$ cuando $x \to -1^{-}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Variación de parámetros y estructura de las soluciones}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.04}{1}
+Considera $y' + y = 2\sin x$ en $\R$.
+\begin{enumerate}
+  \item Resuelve la ecuación homogénea asociada.
+  \item Por variación de parámetros, propón $y_p = k(x)\,e^{-x}$, obtén la ecuación para $k'(x)$ y calcula una solución particular. \emph{Sugerencia:} deriva $e^{x}(\sin x - \cos x)$.
+  \item Escribe la solución general y compárala con la que se obtiene con el factor integrante.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.05}{2}
+Sean $p, g$ continuas en un intervalo abierto $I$.
+\begin{enumerate}
+  \item Demuestra que si $y_p$ es una solución de $y' + p(x)y = g(x)$ en $I$, entonces $y$ es solución en $I$ si y solo si $y - y_p$ es solución de la homogénea $y' + p(x)y = 0$ en $I$.
+  \item Demuestra que toda solución de la homogénea en $I$ es de la forma $c\,e^{-P(x)}$, donde $P$ es una antiderivada de $p$ en $I$ y $c$ es constante. \emph{Sugerencia:} deriva $e^{P}y$.
+  \item Falso o verdadero, justifica. Sean $y_1, y_2$ soluciones de $y' + p(x)y = g(x)$ en $I$, con $g$ no idénticamente cero.
+  \begin{enumerate}
+    \item[(i)] $y_1 + y_2$ es solución de la misma ecuación.
+    \item[(ii)] $\frac{1}{2}(y_1 + y_2)$ es solución de la misma ecuación.
+  \end{enumerate}
+  \item Se sabe que $y_1 = x$ y $y_2 = x + e^{-x^{2}}$ son soluciones en $\R$ de una ecuación $y' + p(x)y = g(x)$ con $p, g$ continuas en $\R$. Determina $p$ y $g$ (demuestra que están determinadas por esos datos) y encuentra la solución con $y(0) = 5$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Existencia y unicidad; comportamiento para $x$ grande}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.06}{2}
+Considera la ecuación $(x - 1)\,y' + y = 2x$, cuyo coeficiente principal se anula en $x = 1$.
+\begin{enumerate}
+  \item Encuentra la solución general en cada uno de los intervalos $(-\infty,1)$ y $(1,\infty)$. Resuelve los PVI con $y(2) = 5$ y con $y(0) = -3$, e indica el intervalo de definición de cada solución.
+  \item Estudia el PVI con dato en el punto singular, $y(1) = y_0$, buscando soluciones derivables en un intervalo abierto que contenga a $1$. Demuestra que hay solución si y solo si $y_0 = 2$, y que en ese caso la solución es única y está definida en todo $\R$. ¿Contradice esto el teorema de existencia y unicidad?
+  \item Contrasta con $x\,y' - 2y = x^{3}$: encuentra su solución general en $\R$ y demuestra que el PVI con $y(0) = 0$ tiene infinitas soluciones definidas en $\R$, mientras que con $y(0) = 1$ no tiene ninguna.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.07}{3}
+\textbf{Existencia y unicidad para lineales.} Sean $p, g$ continuas en un intervalo abierto $I$, $x_0 \in I$, $y_0 \in \R$ y $P(x) = \int_{x_0}^{x}p(s)\dd s$.
+\begin{enumerate}
+  \item Demuestra que
+  \[
+  y(x) = e^{-P(x)}\left(y_0 + \int_{x_0}^{x}e^{P(s)}g(s)\dd s\right)
+  \]
+  está definida y es derivable en todo $I$, y que resuelve el PVI $y' + p(x)y = g(x)$, $y(x_0) = y_0$.
+  \item Demuestra que si $z$ es una solución del mismo PVI definida en un intervalo abierto $J \subset I$ con $x_0 \in J$, entonces $z = y$ en $J$. Concluye el teorema de existencia y unicidad para ecuaciones lineales de primer orden.
+  \item Para contrastar, verifica que $y = \frac{1}{1-x}$ resuelve $y' = y^{2}$, $y(0) = 1$, y que, aunque $f(x,y) = y^{2}$ es de clase $C^{\infty}$ en todo $\R^{2}$, esa solución no se extiende más allá de $x = 1$. Señala qué parte del argumento de (a) no tiene análogo para esta ecuación.
+  \item La solución del PVI $y' + 2xy = 1$, $y(0) = 0$ no se expresa con funciones elementales. Escríbela como una integral, justifica que está definida en todo $\R$ y demuestra que $0 < y(x) < x$ para todo $x > 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.08}{3}
+\textbf{Comportamiento cuando $x \to \infty$.}
+\begin{enumerate}
+  \item Sean $a > 0$ constante y $g$ continua en $[0,\infty)$ con $\lim_{x\to\infty} g(x) = L$. Demuestra que toda solución de $y' + ay = g(x)$ en $[0,\infty)$ cumple $\lim_{x\to\infty} y(x) = L/a$. Ilústralo resolviendo $y' + 3y = 6 + e^{-x}$.
+  \item Resuelve $y' - 2y = -4 + 2e^{-x}$ y demuestra que exactamente una de sus soluciones está acotada en $[0,\infty)$. Da el valor de esa solución en $x = 0$ y su límite cuando $x \to \infty$; describe qué hacen las demás.
+  \item Falso o verdadero, justifica: si $p$ es continua en $[0,\infty)$ y $p(x) > 0$ para todo $x \ge 0$, entonces toda solución de $y' + p(x)y = 0$ tiende a $0$ cuando $x \to \infty$. Después demuestra que la conclusión sí vale si además $\int_{0}^{x}p(s)\dd s \to \infty$ cuando $x \to \infty$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Modelos}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.09}{1}
+Una taza de café a $80\,^{\circ}\mathrm{C}$ se deja en un cuarto a temperatura constante de $20\,^{\circ}\mathrm{C}$; a los $10$ minutos está a $50\,^{\circ}\mathrm{C}$. Supón la ley de enfriamiento de Newton, $T'(t) = -k\,(T - 20)$ con $k > 0$ y $t$ en minutos.
+\begin{enumerate}
+  \item Resuelve la ecuación como lineal (factor integrante), usa los datos para hallar $k$ y escribe $T(t)$.
+  \item ¿En qué instante está el café a $35\,^{\circ}\mathrm{C}$? ¿Qué temperatura tiene a los $30$ minutos?
+  \item Calcula $\lim_{t\to\infty} T(t)$ e interprétalo.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.10}{2}
+\textbf{Mezclas.}
+\begin{enumerate}
+  \item Un tanque contiene $100$ L de salmuera con $10$ kg de sal disuelta. Entra salmuera con $\frac{1}{5}$ kg de sal por litro a razón de $5$ L/min y la mezcla, que se mantiene homogénea, sale a la misma razón. Plantea la ecuación para la cantidad de sal $A(t)$ (kg) al tiempo $t$ (min), resuélvela, calcula el límite cuando $t \to \infty$ y comprueba que coincide con lo que predice la concentración de entrada. ¿En qué instante hay $15$ kg de sal?
+  \item Otro tanque, con capacidad de $40$ L, contiene al inicio $20$ L de agua pura. Entra salmuera con $1$ kg/L a razón de $2$ L/min y sale mezcla homogénea a $1$ L/min. Plantea la ecuación (el volumen ya no es constante), resuélvela y calcula la cantidad y la concentración de sal en el momento en que el tanque se llena.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.11}{2}
+\textbf{Caída con resistencia lineal y circuito RL.}
+\begin{enumerate}
+  \item Un objeto de $2$ kg se suelta desde el reposo; además de su peso (usa $g = 10$ m/s$^{2}$) actúa una resistencia del aire de magnitud $4v$ newtons, con $v$ la velocidad hacia abajo en m/s. Plantea $m v' = mg - 4v$, resuelve con $v(0) = 0$, halla la velocidad terminal y el instante en que se alcanza la mitad de ella.
+  \item Con la misma ecuación y velocidad inicial arbitraria $v(0) = v_0 \in \R$, demuestra que $v(t) \to 5$ para todo $v_0$.
+  \item Un circuito RL tiene inductancia $L = 1$ H, resistencia $R = 1\ \Omega$ y fuerza electromotriz $E(t) = 2\sin t$ V, de modo que $i' + i = 2\sin t$. Resuelve con $i(0) = 0$ y escribe la parte periódica de la solución en la forma $A\sin(t - \varphi)$.
+  \item Demuestra que, sin importar $i(0)$, la corriente se acerca a esa misma función periódica (estado estacionario) cuando $t \to \infty$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED02.12}{2}
+\textbf{Capital con interés continuo y flujos continuos.} Un fondo paga interés compuesto continuo a tasa anual $r = 0{,}05 = \frac{1}{20}$. El saldo $A(t)$ (miles de pesos, $t$ en años) recibe un flujo continuo $d(t)$ (miles de pesos por año; positivo si son depósitos y negativo si son retiros), de modo que $A' = rA + d(t)$.
+\begin{enumerate}
+  \item Con retiros constantes de $10$ mil pesos al año ($d \equiv -10$) y saldo inicial $A_0$, resuelve la ecuación. Encuentra el saldo de equilibrio y describe qué pasa si $A_0$ es mayor, igual o menor que él. Con $A_0 = 100$, ¿cuándo se agota el fondo? Compáralo con los años que duraría sin interés. (Puedes usar $\ln 2 \approx 0{,}69$.)
+  \item Con depósitos constantes de $10$ mil pesos al año y $A_0 = 0$, ¿cuándo se llega a $400$ mil pesos? Compáralo con el tiempo sin interés. (Puedes usar $\ln 3 \approx 1{,}10$.)
+  \item Para $r > 0$ y $d$ continua en $[0,\infty)$ cualesquiera, demuestra que el saldo con $A(0) = A_0$ es
+  \[
+  A(t) = e^{rt}\left(A_0 + \int_{0}^{t}e^{-rs}d(s)\dd s\right),
+  \]
+  e interpreta $e^{-rs}d(s)$ como valor presente del flujo en el instante $s$.
+  \item Con $r = \frac{1}{20}$, $A_0 = 0$ y depósitos que crecen al mismo ritmo que el interés, $d(t) = 10\,e^{t/20}$, calcula $A(t)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED02.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

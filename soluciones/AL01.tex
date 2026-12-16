@@ -1,0 +1,431 @@
+\section*{Soluciones: AL01 --- Espacios vectoriales, subespacios, sumas directas y espacios cociente}
+
+\begin{solucion}{AL01.01}
+\begin{enumerate}
+  \item Por (VS4) existe $w$ con $z+w=0$. Usando (VS3), (VS2) y la hipótesis:
+  \[
+  x=x+0=x+(z+w)=(x+z)+w=(y+z)+w=y+(z+w)=y+0=y.
+  \]
+  \item Si $0$ y $0'$ cumplen (VS3), entonces $0=0+0'$ (porque $0'$ es neutro), $0+0'=0'+0$ por (VS1), y $0'+0=0'$ (porque $0$ es neutro); así $0=0'$.
+  Si $y$ y $y'$ cumplen $x+y=0=x+y'$, por (VS1) se tiene $y+x=y'+x$, y por la cancelación de (a), $y=y'$.
+  \item Por (VS8), $0x+0x=(0+0)x=0x=0+0x$ (la última igualdad por (VS3) y (VS1)). Cancelando $0x$ con (a): $0x=0$.
+  Análogamente, por (VS7), $a0+a0=a(0+0)=a0=0+a0$, y cancelando, $a0=0$.
+  \item $ax+(-a)x=(a+(-a))x=0x=0$ por (VS8) y (c), así que $(-a)x$ es un inverso aditivo de $ax$; por la unicidad de (b), $(-a)x=-(ax)$.
+  También $ax+a(-x)=a(x+(-x))=a0=0$ por (VS7) y (c), luego $a(-x)=-(ax)$.
+  Con $a=1$ y (VS5): $(-1)x=-(1x)=-x$.
+  \item Supón $ax=0$ y $a\neq0$. Entonces, por (VS5), (VS6) y (c),
+  $x=1x=(a^{-1}a)x=a^{-1}(ax)=a^{-1}0=0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.02}
+\begin{enumerate}
+  \item Las operaciones caen en $V$: si $x,y>0$ entonces $xy>0$ y $x^c=e^{c\ln x}>0$. Para $x,y,z\in V$ y $a,b,c,d\in\R$:
+  (VS1) $xy=yx$; (VS2) $(xy)z=x(yz)$;
+  (VS3) $1\in V$ y $x\oplus1=x$, así que \textbf{el vector cero es $1$};
+  (VS4) $1/x\in V$ y $x\oplus(1/x)=1$, así que \textbf{el inverso aditivo de $x$ es $1/x$};
+  (VS5) $1\odot x=x^1=x$;
+  (VS6) $(ab)\odot x=x^{ab}=(x^b)^a=a\odot(b\odot x)$;
+  (VS7) $c\odot(x\oplus y)=(xy)^c=x^cy^c=(c\odot x)\oplus(c\odot y)$;
+  (VS8) $(c+d)\odot x=x^{c+d}=x^cx^d=(c\odot x)\oplus(d\odot x)$.
+  Por lo tanto $V$ es espacio vectorial sobre $\R$. Además $0\odot x=x^0=1$, que es el vector cero, como debe ser por el Ejercicio AL01.01(c).
+  \item (VS1)--(VS4) se cumplen porque la suma es la usual. Para $x=(a_1,a_2)$, $y=(b_1,b_2)$:
+  (VS5) $1\odot x=(a_1,a_2)=x$;
+  (VS6) $(cd)\odot x=(cda_1,a_2)=c\odot(da_1,a_2)=c\odot(d\odot x)$;
+  (VS7) $c\odot(x+y)=(c(a_1+b_1),a_2+b_2)=(ca_1,a_2)+(cb_1,b_2)=c\odot x+c\odot y$.
+  (VS8) \textbf{falla}: $(1+1)\odot(0,1)=(0,1)$, mientras que $1\odot(0,1)+1\odot(0,1)=(0,2)$.
+  Así, $\R^2$ con estas operaciones \textbf{no} es espacio vectorial, y (VS8) es el único axioma que falla. (Coherente con esto, $0\odot(0,1)=(0,1)\neq(0,0)$, lo que contradice AL01.01(c).)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.03}
+\begin{enumerate}
+  \item $|\Z_3^4|=3^4=\mathbf{81}$; una matriz de $2\times3$ tiene $6$ entradas, así que $|\Mat[\Z_3]{2}{3}|=3^6=\mathbf{729}$; un polinomio $a_0+a_1x+a_2x^2$ queda determinado por $(a_0,a_1,a_2)$, así que $|P_2(\Z_3)|=3^3=\mathbf{27}$.
+  \item Buscamos $a,b,c\in\Z_3$ con $au+bv+cw=(1,0,2)$, es decir,
+  \[
+  a+c=1,\qquad a+b=0,\qquad b+c=2.
+  \]
+  Sumando las tres ecuaciones: $2(a+b+c)=3=0$ en $\Z_3$; como $2$ es invertible ($2\cdot2=1$), $a+b+c=0$. Entonces $c=(a+b+c)-(a+b)=0$, $a=(a+b+c)-(b+c)=-2=1$ y $b=(a+b+c)-(a+c)=-1=2$. Comprobación: $(1,1,0)+2(0,1,1)=(1,3,2)=(1,0,2)$. Así
+  \[
+  \boxed{(1,0,2)=u+2v+0w},
+  \]
+  y la combinación es única, porque cada paso anterior fue forzado (equivalentemente, el determinante de la matriz con columnas $u,v,w$ es $2\neq0$ en $\Z_3$).
+  \item Por (VS5), (VS8) y el Ejercicio AL01.01(c): $x+\cdots+x=1x+\cdots+1x=(1+\cdots+1)x=\bar p\,x=0x=0$, donde $1+\cdots+1$ tiene $p$ sumandos y vale $\bar p=0$ en $\Z_p$. Sobre $\Z_2$ esto dice $x+x=0$, y por la unicidad del inverso, $x=-x$.
+  \item Sea $W$ un subespacio de $\Z_2^2$. Si $W\neq\{0\}$ y $u\in W$ es no nulo, entonces $W\supseteq\{0,u\}=\gen\{u\}$ (los únicos escalares son $0$ y $1$), y $\{0,u\}$ es subespacio porque $u+u=0$. Si $W$ contiene dos vectores no nulos distintos $u,v$, contiene también $u+v$, que es no nulo (si $u+v=0$ entonces $v=-u=u$) y distinto de $u$ y de $v$; como $\Z_2^2$ tiene solo tres vectores no nulos, $W=\Z_2^2$. Los subespacios son exactamente cinco:
+  \[
+  \{0\},\quad \{(0,0),(1,0)\},\quad \{(0,0),(0,1)\},\quad \{(0,0),(1,1)\},\quad \Z_2^2.
+  \]
+  \item Como vectores de $P_2(\Z_2)$, $x^2+x$ tiene coeficientes $(0,1,1)\neq(0,0,0)$, así que es distinto de $0$. Pero como funciones, $0^2+0=0$ y $1^2+1=2=0$. Por eso, sobre un campo finito, $P_n(\F)$ no se identifica con el espacio de funciones polinomiales.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.04}
+\begin{enumerate}
+  \item Sea $v\in V$, $v\neq0$. La función $\F\to V$, $a\mapsto av$, es inyectiva: si $av=bv$, entonces $(a-b)v=0$ y, como $v\neq0$, AL01.01(e) da $a=b$. Luego $V$ contiene al conjunto infinito $\{av : a\in\F\}$.
+  \item Sea $\{v_1,\dots,v_n\}$ una base de $V$. Todo $v\in V$ se escribe como $a_1v_1+\cdots+a_nv_n$ (porque la base genera) de manera única (porque es linealmente independiente). Por lo tanto $(a_1,\dots,a_n)\mapsto\sum a_iv_i$ es una biyección $\Z_p^n\to V$ y $|V|=p^n$.
+  \item Si $V$ fuera un espacio sobre $\Z_2$ con $6$ elementos, el conjunto finito $V$ lo generaría, así que $V$ tendría una base finita, digamos de $n$ elementos, y por (b) $|V|=2^n\neq6$: contradicción. Si $V$ fuera un espacio sobre $\Q$ con $6$ elementos, sería $V\neq\{0\}$ y, por (a), infinito: contradicción.
+  \item Sea $L=\gen\{v\}$ con $v\neq0$. Por la inyectividad de (a), $L=\{av : a\in\Z_p\}$ tiene exactamente $p$ elementos, de los cuales $p-1$ son no nulos. Cada vector no nulo $v$ está en exactamente un subespacio de dimensión $1$: está en $\gen\{v\}$, y si $v\in\gen\{u\}$, entonces $v=au$ con $a\neq0$, así que $u=a^{-1}v$ y $\gen\{u\}=\gen\{v\}$. Así, los subespacios de dimensión $1$ reparten los $p^n-1$ vectores no nulos en bloques ajenos de $p-1$ elementos, y su número es
+  \[
+  \boxed{\frac{p^n-1}{p-1}}.
+  \]
+  Para $\Z_3^3$: $(27-1)/2=\mathbf{13}$. (Para $\Z_2^2$ salen $3$, como en AL01.03(d).)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.05}
+\emph{Idea:} primero se prueba que la estructura aditiva es un grupo (inversos y neutro por ambos lados) y luego se compara $(1+1)(x+y)$ desarrollado con (VS7) y con (VS8).
+\begin{enumerate}
+  \item Sea $x+y=0$. Por (VS4) existe $z$ con $y+z=0$. Usando solo (VS2) y (VS3):
+  \[
+  y+x=(y+x)+0=(y+x)+(y+z)=y+\bigl((x+y)+z\bigr)=y+(0+z)=(y+0)+z=y+z=0.
+  \]
+  Ahora, si $y$ es tal que $x+y=0$, lo anterior da $y+x=0$, y entonces
+  $0+x=(x+y)+x=x+(y+x)=x+0=x$.
+  \item Sea $z+x=z+y$ y sea $z'$ con $z+z'=0$; por (a), $z'+z=0$ y $0$ es neutro por la izquierda. Entonces
+  $x=0+x=(z'+z)+x=z'+(z+x)=z'+(z+y)=(z'+z)+y=0+y=y$.
+  Si $x+z=y+z$: $x=x+0=x+(z+z')=(x+z)+z'=(y+z)+z'=y+(z+z')=y+0=y$.
+  \item Por (VS8) y (VS5), $(1+1)(x+y)=1(x+y)+1(x+y)=(x+y)+(x+y)$. Por (VS7), luego (VS8) y (VS5), $(1+1)(x+y)=(1+1)x+(1+1)y=(x+x)+(y+y)$. Reagrupando con (VS2):
+  \[
+  x+\bigl((y+x)+y\bigr)=x+\bigl((x+y)+y\bigr).
+  \]
+  Cancelando $x$ por la izquierda: $(y+x)+y=(x+y)+y$; cancelando $y$ por la derecha: $y+x=x+y$. Esto es (VS1).
+  \item (VS1)--(VS4) son las propiedades de la suma usual de $\R^2$. (VS6): $(ab)\odot x=0=a\odot0=a\odot(b\odot x)$. (VS7): $c\odot(x+y)=0=0+0=c\odot x+c\odot y$. (VS8): $(a+b)\odot x=0=a\odot x+b\odot x$. Pero (VS5) falla: $1\odot(1,0)=(0,0)\neq(1,0)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.06}
+Usamos el criterio del Ejercicio AL01.07: basta ver que el conjunto es no vacío y cerrado bajo $cx+y$.
+\begin{enumerate}
+  \item \textbf{No.} $\diag(1,0)$ y $\diag(0,1)$ tienen determinante $0$, pero su suma es $\id$, con $\det\id=1$.
+  \item \textbf{Sí.} $\tr(0)=0$ y, por linealidad de la traza, $\tr(cA+B)=c\tr(A)+\tr(B)=0$.
+  \item \textbf{Sí.} El polinomio cero está en el conjunto, y si $p,q$ están, entonces $(cp+q)(2)=cp(2)+q(2)=0$ y $(cp+q)'(2)=cp'(2)+q'(2)=0$.
+  \item \textbf{Sí.} La función cero es $1$-periódica, y $(cf+g)(x+1)=cf(x+1)+g(x+1)=cf(x)+g(x)=(cf+g)(x)$.
+  \item \textbf{Sí.} La sucesión cero cumple la recurrencia, y si $(a_n)$ y $(b_n)$ la cumplen,
+  $ca_{n+2}+b_{n+2}=c(a_{n+1}+a_n)+(b_{n+1}+b_n)=(ca_{n+1}+b_{n+1})+(ca_n+b_n)$.
+  \item \textbf{No.} La sucesión cero tiene límite $0\neq1$, así que el conjunto no contiene al vector cero.
+  \item \textbf{No.} $(1,0)$ está en el conjunto, pero $(-1)(1,0)=(-1,0)$ no. (Es cerrado bajo sumas, pero no bajo escalares.)
+  \item \textbf{No.} $(1,0,0)$ y $(0,1,0)$ están en el conjunto, pero su suma $(1,1,0)$ tiene $x_1x_2=1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.07}
+\begin{enumerate}
+  \item Sea $0_W$ el cero de $W$. En $W$, $0_W+0_W=0_W$; en $V$, $0_W=0_W+0$. Así $0_W+0_W=0_W+0$ en $V$, y por cancelación (AL01.01(a)) $0_W=0$. Si $y\in W$ es el inverso de $x$ en $W$, entonces $x+y=0_W=0$, así que $y$ es un inverso de $x$ en $V$, y por unicidad $y=-x$.
+  \item ($\Rightarrow$) $W$ contiene a su cero, así que $W\neq\varnothing$. Como las operaciones de $V$ restringidas a $W$ son operaciones de $W$, para $x,y\in W$ y $c\in\F$ se tiene $cx\in W$ y luego $cx+y\in W$.
+
+  ($\Leftarrow$) Sea $x_0\in W$. Con $c=-1$ y $x=y=x_0$: $(-1)x_0+x_0=-x_0+x_0=0\in W$. Para $x,y\in W$: $x+y=1x+y\in W$. Para $x\in W$ y $c\in\F$: $cx=cx+0\in W$. Así, la suma y el producto por escalares de $V$ se restringen a $W$. Los axiomas (VS1), (VS2), (VS5)--(VS8) son identidades válidas para todos los elementos de $V$, luego para los de $W$. (VS3): $0\in W$ y $x+0=x$. (VS4): si $x\in W$, entonces $-x=(-1)x\in W$ (AL01.01(d)) y $x+(-x)=0$. Por lo tanto $W$ es espacio vectorial, es decir, subespacio.
+  \item $W=\varnothing$ cumple por vacuidad que $cx+y\in W$ para todos $x,y\in W$, pero no es subespacio, porque todo espacio vectorial contiene un vector cero.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.08}
+\begin{enumerate}
+  \item Sea $U=\bigcap_{i\in I}W_i$. Como $0\in W_i$ para todo $i$, $0\in U$ y $U\neq\varnothing$. Si $x,y\in U$ y $c\in\F$, para cada $i$ se tiene $x,y\in W_i$, luego $cx+y\in W_i$; por lo tanto $cx+y\in U$. Por AL01.07, $U$ es subespacio.
+  \item Sea $\mathcal S$ la familia de subespacios de $V$ que contienen a $S$ ($\mathcal S\neq\varnothing$ porque $V\in\mathcal S$), y sea $U=\bigcap\mathcal S$, que es subespacio por (a) y contiene a $S$.
+
+  $\gen(S)$ es subespacio: contiene a $0$, y si $x=\sum_i a_is_i$ y $y=\sum_j b_jt_j$ son combinaciones finitas de elementos de $S$, entonces $cx+y=\sum_i(ca_i)s_i+\sum_j b_jt_j$ también lo es. Además $S\subseteq\gen(S)$, pues $s=1s$. Así $\gen(S)\in\mathcal S$, y por lo tanto $U\subseteq\gen(S)$.
+
+  Recíprocamente, todo $W\in\mathcal S$ es cerrado bajo sumas y múltiplos escalares, así que (por inducción en el número de sumandos) contiene toda combinación lineal finita de elementos de $S$: $\gen(S)\subseteq W$. Como esto vale para todo $W\in\mathcal S$, $\gen(S)\subseteq U$. Luego $\gen(S)=U$.
+  \item Si $S\subseteq T$, entonces $\gen(T)$ es un subespacio que contiene a $T\supseteq S$, y por (b) contiene a $\gen(S)$. Si $S$ es subespacio, entonces $S\in\mathcal S$ y $\gen(S)=\bigcap\mathcal S\subseteq S\subseteq\gen(S)$, así que $\gen(S)=S$; si $\gen(S)=S$, entonces $S$ es subespacio porque $\gen(S)$ lo es. Finalmente, como $\gen(S)$ es subespacio, $\gen(\gen(S))=\gen(S)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.09}
+\begin{enumerate}
+  \item ($\Leftarrow$) Si $W_1\subseteq W_2$, entonces $W_1\cup W_2=W_2$, que es subespacio; análogo en el otro caso.
+
+  ($\Rightarrow$) Supón que $W_1\cup W_2$ es subespacio pero que $W_1\not\subseteq W_2$ y $W_2\not\subseteq W_1$. Toma $a\in W_1\setminus W_2$ y $b\in W_2\setminus W_1$. Entonces $a+b\in W_1\cup W_2$. Si $a+b\in W_1$, entonces $b=(a+b)-a\in W_1$, lo cual es falso; si $a+b\in W_2$, entonces $a=(a+b)-b\in W_2$, también falso. Contradicción.
+  \item Si $V=W_1\cup W_2$, la unión es subespacio y por (a), digamos, $W_1\subseteq W_2$; entonces $V=W_2$ y $W_2$ no es propio.
+  \item $U=U\cap(W_1\cup W_2)=(U\cap W_1)\cup(U\cap W_2)$ es unión de dos subespacios y es subespacio. Por (a), uno contiene al otro; si $U\cap W_1\subseteq U\cap W_2$, entonces $U=U\cap W_2$, es decir, $U\subseteq W_2$. El otro caso da $U\subseteq W_1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.10}
+\emph{Idea:} sobre una ``recta'' $\{y+ax : a\in\F\}$ que no toca a $W_1$, cada uno de los otros subespacios puede contener a lo más un punto.
+\begin{enumerate}
+  \item Inducción sobre $k$. Para $k=1$, un subespacio propio no es $V$. Sea $k\ge2$ y supón el resultado para $k-1$. Supón, por contradicción, que $V=W_1\cup\cdots\cup W_k$ con cada $W_i$ propio y $|\F|\ge k$.
+
+  Si $W_1\subseteq W_2\cup\cdots\cup W_k$, entonces $V=W_2\cup\cdots\cup W_k$ es unión de $k-1$ subespacios propios con $|\F|\ge k-1$, lo que contradice la hipótesis de inducción. Así, existe $x\in W_1$ con $x\notin W_j$ para $j=2,\dots,k$. Como $W_1\neq V$, existe $y\notin W_1$. Considera los vectores $y+ax$, $a\in\F$:
+  \begin{itemize}
+    \item Ninguno está en $W_1$: si $y+ax\in W_1$, entonces $y=(y+ax)-ax\in W_1$.
+    \item Para cada $j\ge2$, hay a lo más un $a$ con $y+ax\in W_j$: si $y+ax$ y $y+bx$ están en $W_j$ con $a\neq b$, entonces $(a-b)x\in W_j$ y $x=(a-b)^{-1}(a-b)x\in W_j$, lo cual es falso.
+  \end{itemize}
+  Por lo tanto, a lo más $k-1$ valores de $a$ cumplen $y+ax\in W_1\cup\cdots\cup W_k=V$. Como $|\F|\ge k$, algún $y+ax$ no está en $V$: absurdo.
+  \item Por AL01.03(d), $\Z_2^2=\{(0,0),(1,0)\}\cup\{(0,0),(0,1)\}\cup\{(0,0),(1,1)\}$: los tres conjuntos son subespacios propios (tienen $2$ elementos) y juntos cubren los $4$ vectores. Aquí $k=3>2=|\Z_2|$.
+  \item $U=(U\cap W_1)\cup\cdots\cup(U\cap W_k)$ y cada $U\cap W_i$ es subespacio de $U$. Si ninguno fuera igual a $U$, el espacio vectorial $U$ sería unión de $k$ subespacios propios, lo que contradice (a) (aplicado a $U$, con $\F$ infinito). Luego $U\cap W_i=U$ para algún $i$, es decir, $U\subseteq W_i$. (Basta $|\F|\ge k$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.11}
+\begin{enumerate}
+  \item $0=0+0\in W_1+W_2$. Si $x_1+y_1$ y $x_2+y_2$ están en $W_1+W_2$ y $c\in\F$, entonces
+  $c(x_1+y_1)+(x_2+y_2)=(cx_1+x_2)+(cy_1+y_2)\in W_1+W_2$. Además, $x=x+0\in W_1+W_2$ para $x\in W_1$, y $y=0+y\in W_1+W_2$ para $y\in W_2$.
+  \item Si $U$ es subespacio y $W_1,W_2\subseteq U$, entonces para $x\in W_1$ y $y\in W_2$ se tiene $x,y\in U$, luego $x+y\in U$. Así $W_1+W_2\subseteq U$. Por (a), $W_1+W_2$ es un subespacio que contiene a $W_1\cup W_2$, y por lo anterior está contenido en todo subespacio que contiene a $W_1\cup W_2$; por AL01.08(b), $W_1+W_2=\gen(W_1\cup W_2)$.
+  \item ($\Rightarrow$) $W_2\subseteq W_1+W_2=W_1$. ($\Leftarrow$) $W_1$ es un subespacio que contiene a $W_1$ y a $W_2$, así que por (b) $W_1+W_2\subseteq W_1$; y $W_1\subseteq W_1+W_2$ por (a).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.12}
+\begin{enumerate}
+  \item $(1,1,1,1)=(1,0,1,0)+(0,1,0,1)$, y $(1,0,1,0)$, $(0,1,0,1)$ son linealmente independientes (mira las dos primeras coordenadas). Luego $W_1=\{(a,b,a,b)\}$ con base $\{(1,0,1,0),(0,1,0,1)\}$ y $\dim W_1=2$.
+  En $W_2$: $x_4=x_2$ y $x_1=2x_3-x_2$. Con $x_2=s$, $x_3=t$: $(-s+2t,s,t,s)=s(-1,1,0,1)+t(2,0,1,0)$. Estos dos vectores son linealmente independientes (coordenadas $2$ y $3$), así que forman una base de $W_2$ y $\dim W_2=2$.
+  \item $(a,b,a,b)\in W_2$ si y solo si $a+b-2a=0$ y $b-b=0$, es decir, $a=b$. Así
+  \[
+  W_1\cap W_2=\gen\{(1,1,1,1)\},\qquad \dim(W_1\cap W_2)=1.
+  \]
+  \item Sea $U=\{x : x_2=x_4\}$, de dimensión $3$ (base $e_1,e_3,e_2+e_4$). Los cuatro generadores $(1,0,1,0)$, $(0,1,0,1)$, $(-1,1,0,1)$ y $(2,0,1,0)$ cumplen $x_2=x_4$, así que $W_1+W_2\subseteq U$. Además $(1,0,1,0)$, $(0,1,0,1)$ y $(2,0,1,0)$ son linealmente independientes: si $a(1,0,1,0)+b(0,1,0,1)+c(2,0,1,0)=0$, la segunda coordenada da $b=0$, y la primera y la tercera dan $a+2c=0$ y $a+c=0$, luego $a=c=0$. Así $\dim(W_1+W_2)\ge3=\dim U$, y
+  \[
+  \boxed{W_1+W_2=\{x\in\R^4 : x_2=x_4\},\quad \dim(W_1+W_2)=3=2+2-1.}
+  \]
+  \item No: $W_1\cap W_2\neq\{0\}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.13}
+\begin{enumerate}
+  \item ($\Rightarrow$) La existencia de la escritura es $W_1+W_2=V$. Si $w_1+w_2=w_1'+w_2'$, entonces $w_1-w_1'=w_2'-w_2\in W_1\cap W_2=\{0\}$, luego $w_1=w_1'$ y $w_2=w_2'$.
+
+  ($\Leftarrow$) La existencia da $W_1+W_2=V$. Si $x\in W_1\cap W_2$, entonces $x=x+0=0+x$ son dos escrituras (con $x\in W_1$, $0\in W_2$ y con $0\in W_1$, $x\in W_2$); por unicidad, $x=0$.
+  \item $L$ es suprayectiva si y solo si todo $v$ es de la forma $w_1+w_2$, es decir, $W_1+W_2=V$; y $L$ es inyectiva si y solo si esa escritura es única. Por (a), $L$ es biyectiva si y solo si $V=W_1\oplus W_2$.
+  \item ($\Rightarrow$) La lista genera: todo $v=w_1+w_2$, y $w_1$, $w_2$ son combinaciones de los $u_i$ y de los $v_j$, respectivamente. Es independiente: si $\sum_i a_iu_i+\sum_j b_jv_j=0$, entonces $x=\sum_i a_iu_i=-\sum_j b_jv_j\in W_1\cap W_2=\{0\}$; como cada base es linealmente independiente, todos los $a_i$ y $b_j$ son $0$.
+
+  ($\Leftarrow$) Como la lista genera $V$, $V=W_1+W_2$. Si $x\in W_1\cap W_2$, escribe $x=\sum_i a_iu_i=\sum_j b_jv_j$; entonces $\sum_i a_iu_i-\sum_j b_jv_j=0$, y por la independencia todos los coeficientes son $0$, así que $x=0$.
+
+  En ese caso la lista es una base de $V$ con $k+m$ elementos, así que $\dim V=k+m=\dim W_1+\dim W_2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.14}
+\begin{enumerate}
+  \item Sea $p=a_0+a_1x+a_2x^2+a_3x^3$. La condición $p(0)=0$ da $a_0=0$, y $p(1)=0$ da $a_1=-a_2-a_3$. Así $p=a_2(x^2-x)+a_3(x^3-x)$, y como $x^2-x$ y $x^3-x$ tienen grados distintos, son linealmente independientes: una base de $W_1$ es $\{x^2-x,\ x^3-x\}$ y $\dim W_1=2$.
+
+  Suma: dado $p\in V$, sea $q(x)=p(0)+\bigl(p(1)-p(0)\bigr)x\in W_2$. Entonces $r=p-q$ cumple $r(0)=p(0)-p(0)=0$ y $r(1)=p(1)-p(1)=0$, así que $r\in W_1$ y $p=r+q$. Intersección: si $a+bx\in W_1$, entonces $a=0$ y $a+b=0$, así que $a+bx=0$. Por lo tanto $V=W_1\oplus W_2$.
+  \item $p(0)=4$ y $p(1)=6$, así que $w_2=4+2x$ y $w_1=p-w_2=x^3+2x^2-3x$:
+  \[
+  \boxed{p=\underbrace{(x^3+2x^2-3x)}_{=\,x(x-1)(x+3)\,\in W_1}+\underbrace{(4+2x)}_{\in W_2}}.
+  \]
+  \item Intersección: si $a+bx^3\in W_1$, entonces $a=0$ y $a+b=0$, así que es $0$. Suma: dado $p$, $s=p(0)+\bigl(p(1)-p(0)\bigr)x^3\in W_3$ cumple $s(0)=p(0)$ y $s(1)=p(1)$, así que $p-s\in W_1$. Luego $V=W_1\oplus W_3$. Para nuestro $p$: $w_3=4+2x^3$ y
+  \[
+  \boxed{p=\underbrace{(-x^3+2x^2-x)}_{=\,-x(x-1)^2\,\in W_1}+\underbrace{(4+2x^3)}_{\in W_3}}.
+  \]
+  $w_1\neq w_1'$. Un subespacio puede tener varios complementos ($W_2\neq W_3$) y la componente de $p$ en $W_1$ depende del complemento elegido; no tiene sentido hablar de ``la componente en $W_1$'' sin fijar el complemento.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.15}
+(a)$\Rightarrow$(b). Supón $w_1+\cdots+w_k=0$ con $w_i\in W_i$. Para cada $j$, $w_j=-\sum_{i\neq j}w_i\in W_j\cap\sum_{i\neq j}W_i=\{0\}$, así que $w_j=0$.
+
+(b)$\Rightarrow$(c). La existencia es $V=\sum_iW_i$. Si $\sum_iw_i=\sum_iw_i'$ con $w_i,w_i'\in W_i$, entonces $\sum_i(w_i-w_i')=0$ con $w_i-w_i'\in W_i$, y por (b) $w_i=w_i'$ para todo $i$.
+
+(c)$\Rightarrow$(a). La existencia da $V=\sum_iW_i$. Sea $x\in W_j\cap\sum_{i\neq j}W_i$; escribe $x=\sum_{i\neq j}w_i$ con $w_i\in W_i$. Entonces $x$ tiene dos escrituras: una con $x$ en el lugar $j$ y $0$ en los demás lugares, y otra con $0$ en el lugar $j$ y $w_i$ en el lugar $i\neq j$. Por unicidad, las componentes $j$-ésimas coinciden: $x=0$.
+\end{solucion}
+
+\begin{solucion}{AL01.16}
+\begin{enumerate}
+  \item Sea $\beta_i$ una base de $W_i$, con $d_i=\dim W_i$ elementos, y sea $\beta$ la lista obtenida al concatenar $\beta_1,\dots,\beta_k$, con $N=\sum_id_i$ vectores. Como todo $v$ es $w_1+\cdots+w_k$ y cada $w_i$ es combinación de $\beta_i$, la lista $\beta$ genera $V$. Toda lista generadora contiene una base, así que $\dim V\le N$. Además, una lista generadora de $N$ vectores es base si y solo si es linealmente independiente, y si $N>\dim V$ es dependiente. Por lo tanto, $\dim V=N$ si y solo si $\beta$ es linealmente independiente. Resta ver que esto equivale a que la suma sea directa; usamos AL01.15(b).
+
+  Si $\beta$ es independiente y $w_1+\cdots+w_k=0$ con $w_i\in W_i$, escribe $w_i=\sum_j a_{ij}u_{ij}$ en la base $\beta_i=\{u_{i1},\dots,u_{id_i}\}$. Entonces $\sum_{i,j}a_{ij}u_{ij}=0$, así que todos los $a_{ij}=0$ y cada $w_i=0$: la suma es directa.
+
+  Si la suma es directa y $\sum_{i,j}a_{ij}u_{ij}=0$, sea $w_i=\sum_ja_{ij}u_{ij}\in W_i$. Entonces $\sum_iw_i=0$, luego $w_i=0$ para cada $i$ por AL01.15, y como $\beta_i$ es independiente, $a_{ij}=0$: $\beta$ es independiente.
+  \item Sea $\{u_1,\dots,u_k\}$ una base de $W$; extiéndela a una base $\{u_1,\dots,u_n\}$ de $V$ y sea $U=\gen\{u_{k+1},\dots,u_n\}$ (con $U=\{0\}$ si $k=n$). La lista $u_1,\dots,u_n$ es base de $V$, así que por AL01.13(c) $V=W\oplus U$.
+  \item Con la notación de (b), $1\le k<n$. Sea $U'=\gen\{u_{k+1}+u_1,\ u_{k+2},\dots,u_n\}$. La lista $u_1,\dots,u_k,\ u_{k+1}+u_1,\ u_{k+2},\dots,u_n$ genera $V$ (porque $u_{k+1}=(u_{k+1}+u_1)-u_1$) y tiene $n$ vectores, así que es base; por AL01.13(c), $V=W\oplus U'$. Además $U'\neq U$: si $u_{k+1}+u_1\in U$, entonces $u_1=(u_{k+1}+u_1)-u_{k+1}\in U\cap W=\{0\}$, lo cual es falso porque $u_1\neq0$.
+
+  En $\R^2$ con $W=\gen\{(1,0)\}$: un complemento $U$ tiene dimensión $2-1=1$, es decir, $U=\gen\{(a,b)\}$ con $(a,b)\neq0$, y $U\cap W=\{0\}$ si y solo si $(a,b)\notin W$, es decir, $b\neq0$; en ese caso $U=\gen\{(a/b,1)\}$. Recíprocamente, para cada $m\in\R$, $t(m,1)\in W$ implica $t=0$, así que $\gen\{(m,1)\}\cap W=\{0\}$ y, por (a), la suma es $\R^2$. Los complementos son exactamente
+  \[
+  \boxed{U_m=\gen\{(m,1)\},\quad m\in\R,}
+  \]
+  todos distintos entre sí: una infinidad de complementos.
+\end{enumerate}
+
+En (a), considera la lista concatenada de bases de los $W_i$, conservando las repeticiones. Genera $V$ y tiene $\sum\dim W_i$ entradas. La igualdad de dimensiones ocurre exactamente cuando esa lista es independiente: una relación en ella equivale a una suma $w_1+\cdots+w_k=0$ y, por tanto, a la condición de suma directa. En (c), si $(w_1,\ldots,w_k,u_1,\ldots,u_r)$ es una base adaptada con $k,r\ge1$, además de $U=\gen(u_1,\ldots,u_r)$ toma $U'=\gen(u_1+w_1,u_2,\ldots,u_r)$. Sustituir $u_1$ por $u_1+w_1$ conserva una base, así también es complemento. Son distintos: si $u_1+w_1\in U$, entonces $w_1\in U\cap W$, contradicción. En $\R^2$, todos los complementos de la recta horizontal son $\gen(a,1)$, $a\in\R$, pues cualquier vector que genere un complemento debe tener segunda coordenada no nula y puede normalizarse a uno.
+\end{solucion}
+
+\begin{solucion}{AL01.17}
+En los contraejemplos usamos, en $\R^2$, las rectas $L_1=\gen\{(1,0)\}$, $L_2=\gen\{(0,1)\}$ y $L_3=\gen\{(1,1)\}$; dos rectas distintas por el origen se intersectan en $\{0\}$ y suman $\R^2$.
+\begin{enumerate}
+  \item \textbf{Falsa.} $W_i=L_i$: las intersecciones por pares son $\{0\}$, pero $(1,0)+(0,1)+(-1,-1)=0$ con sumandos no nulos, así que la suma no es directa (AL01.15(b)). Equivalentemente, $W_3\cap(W_1+W_2)=W_3\neq\{0\}$.
+  \item \textbf{Falsa.} $V=W_1=W_3=\R^2$ y $W_2=\{0\}$: $W_1+W_2=\R^2=W_1+W_3$, pero $W_2\neq W_3$.
+  \item \textbf{Falsa.} $W_1=L_1$, $W_2=L_2$ y $W=L_3$: $W\cap W_1=W\cap W_2=\{0\}$, así que el lado derecho es $\{0\}\neq W$.
+  \item \textbf{Verdadera.} Por la fórmula de dimensión,
+  $\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)\ge\dim W_1+\dim W_2-\dim V>0$.
+  \item \textbf{Verdadera.} Como $W_3\cap W_1=\{0\}$, $\dim W_3+\dim W_1=\dim(W_3+W_1)\le\dim V=\dim W_1+\dim W_2$ (AL01.13(c)). Restando $\dim W_1$: $\dim W_3\le\dim W_2$.
+  \item \textbf{Falsa.} $W_i=L_i$: el lado izquierdo es $\dim\R^2=2$ y el derecho es $1+1+1-0-0-0+0=3$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.18}
+\begin{enumerate}
+  \item $U\cap W_1\subseteq U$ y $U\cap W_1\subseteq W_1\subseteq W_1+W_2$, luego $U\cap W_1\subseteq U\cap(W_1+W_2)$; análogamente para $U\cap W_2$. Como $U\cap(W_1+W_2)$ es un subespacio que contiene a ambos, contiene a su suma (AL01.11(b)).
+  Ejemplo estricto: $U=\gen\{(1,1)\}$, $W_1=\gen\{(1,0)\}$, $W_2=\gen\{(0,1)\}$. El lado izquierdo es $\{0\}+\{0\}=\{0\}$, y el derecho es $U\cap\R^2=U$.
+  \item ($\supseteq$) $W_1\subseteq U$ y $W_1\subseteq W_1+W_2$; $U\cap W_2\subseteq U$ y $U\cap W_2\subseteq W_1+W_2$. Así, ambos están en el subespacio $U\cap(W_1+W_2)$, que entonces contiene a su suma.
+
+  ($\subseteq$) Sea $x\in U\cap(W_1+W_2)$, $x=w_1+w_2$ con $w_i\in W_i$. Entonces $w_2=x-w_1\in U$, porque $x\in U$ y $w_1\in W_1\subseteq U$. Luego $w_2\in U\cap W_2$ y $x\in W_1+(U\cap W_2)$.
+  \item Por (b), $U=U\cap V=U\cap(W_1+W_2)=W_1+(U\cap W_2)$, y $W_1\cap(U\cap W_2)\subseteq W_1\cap W_2=\{0\}$. Así $U=W_1\oplus(U\cap W_2)$.
+  \item Aplica (b) con el subespacio $W_1+W_3$ en lugar de $U$ (contiene a $W_1$):
+  $(W_1+W_3)\cap(W_1+W_2)=W_1+\bigl((W_1+W_3)\cap W_2\bigr)$, que es la identidad pedida.
+  Ejemplo: $W_1=\gen\{(1,0)\}$, $W_2=\gen\{(0,1)\}$, $W_3=\gen\{(1,1)\}$. Entonces $W_1+W_2=W_1+W_3=\R^2$ y la intersección es $\R^2$, pero $W_2\cap W_3=\{0\}$ y $W_1+\{0\}=W_1\neq\R^2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.19}
+\begin{enumerate}
+  \item Sean $S=\tfrac12(A+A\transp)$ y $K=\tfrac12(A-A\transp)$. Como $(A\pm A\transp)\transp=A\transp\pm A$, $S$ es simétrica, $K$ es antisimétrica y $S+K=A$. Con $A\transp=\begin{pmatrix}1&0&6\\4&3&1\\-2&5&-1\end{pmatrix}$:
+  \[
+  \boxed{S=\begin{pmatrix}1&2&2\\2&3&3\\2&3&-1\end{pmatrix},\qquad K=\begin{pmatrix}0&2&-4\\-2&0&2\\4&-2&0\end{pmatrix}.}
+  \]
+  \item Sea $E_{ij}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás. Una matriz simétrica es $\sum_ia_{ii}E_{ii}+\sum_{i<j}a_{ij}(E_{ij}+E_{ji})$, y esas seis matrices son independientes porque ocupan posiciones distintas: una base es
+  $\{E_{11},E_{22},E_{33},\ E_{12}+E_{21},\ E_{13}+E_{31},\ E_{23}+E_{32}\}$, de \textbf{dimensión 6}.
+  Si $K\transp=-K$, la diagonal cumple $k_{ii}=-k_{ii}$, luego $k_{ii}=0$, y $k_{ji}=-k_{ij}$: una base es $\{E_{12}-E_{21},\ E_{13}-E_{31},\ E_{23}-E_{32}\}$, de \textbf{dimensión 3}.
+  \item En $\Z_3$, $2^{-1}=2$ (porque $2\cdot2=4=1$). Con $B\transp=\begin{pmatrix}1&0\\2&1\end{pmatrix}$:
+  \begin{align*}
+  S&=2(B+B\transp)=2\begin{pmatrix}2&2\\2&2\end{pmatrix}=\begin{pmatrix}1&1\\1&1\end{pmatrix},\\
+  K&=2(B-B\transp)=2\begin{pmatrix}0&2\\-2&0\end{pmatrix}=\begin{pmatrix}0&1\\2&0\end{pmatrix}.
+  \end{align*}
+  Comprobación: $S+K=\begin{pmatrix}1&2\\3&1\end{pmatrix}=\begin{pmatrix}1&2\\0&1\end{pmatrix}=B$ y $K\transp=\begin{pmatrix}0&2\\1&0\end{pmatrix}=-K$ en $\Z_3$. Así
+  \[
+  \boxed{B=\begin{pmatrix}1&1\\1&1\end{pmatrix}+\begin{pmatrix}0&1\\2&0\end{pmatrix}.}
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.20}
+Escribimos $2=1+1\neq0$, que es invertible en $\F$.
+\begin{enumerate}
+  \item $0\transp=0=-0$. Si $A,B\in W_1$ y $c\in\F$, $(cA+B)\transp=cA\transp+B\transp=cA+B$; si $A,B\in W_2$, $(cA+B)\transp=-cA-B=-(cA+B)$. Así, ambos son subespacios.
+  Suma: para toda $A$, $A=2^{-1}(A+A\transp)+2^{-1}(A-A\transp)$, con el primer sumando simétrico y el segundo antisimétrico. Intersección: si $A\transp=A$ y $A\transp=-A$, entonces $A=-A$, es decir, $2A=0$, y multiplicando por $2^{-1}$, $A=0$. Luego $\Mat{n}{n}=W_1\oplus W_2$.
+  \item Sea $\beta_1=\{E_{ii} : 1\le i\le n\}\cup\{E_{ij}+E_{ji} : i<j\}\subseteq W_1$. Si $A\in W_1$, $a_{ji}=a_{ij}$ y $A=\sum_ia_{ii}E_{ii}+\sum_{i<j}a_{ij}(E_{ij}+E_{ji})$, así que $\beta_1$ genera $W_1$. Si $\sum_ic_iE_{ii}+\sum_{i<j}c_{ij}(E_{ij}+E_{ji})=0$, la entrada $(i,i)$ es $c_i$ y la entrada $(i,j)$ con $i<j$ es $c_{ij}$, así que todos son $0$. Luego $\dim W_1=n+\binom n2=\dfrac{n(n+1)}2$.
+
+  Si $A\in W_2$, entonces $a_{ii}=-a_{ii}$, es decir, $2a_{ii}=0$ y $a_{ii}=0$ (aquí se usa que la característica no es $2$), y $a_{ji}=-a_{ij}$. Así $A=\sum_{i<j}a_{ij}(E_{ij}-E_{ji})$, y el mismo argumento de entradas muestra que $\{E_{ij}-E_{ji} : i<j\}$ es independiente. Luego $\dim W_2=\binom n2=\dfrac{n(n-1)}2$. (Coherente con (a): $\dim W_1+\dim W_2=n^2$.)
+  \item En $\Z_2$, $-1=1$, así que $A\transp=-A$ equivale a $A\transp=A$: $W_1=W_2$. Entonces $W_1\cap W_2=W_1\ni E_{11}\neq0$, y la suma no es directa para ningún $n\ge1$. (Para $n\ge2$ ni siquiera se tiene $W_1+W_2=\Mat[\Z_2]{n}{n}$, pues $E_{12}\notin W_1$.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.21}
+\begin{enumerate}
+  \item La función cero es par e impar. Si $f,g\in W_p$, $(cf+g)(-x)=cf(-x)+g(-x)=(cf+g)(x)$; si $f,g\in W_i$, $(cf+g)(-x)=-(cf+g)(x)$. Así, ambos son subespacios.
+  Suma: dada $f$, sean $f_p(x)=\tfrac12\bigl(f(x)+f(-x)\bigr)$ y $f_i(x)=\tfrac12\bigl(f(x)-f(-x)\bigr)$. Entonces $f_p(-x)=\tfrac12\bigl(f(-x)+f(x)\bigr)=f_p(x)$, $f_i(-x)=\tfrac12\bigl(f(-x)-f(x)\bigr)=-f_i(x)$ y $f=f_p+f_i$.
+  Intersección: si $f$ es par e impar, $f(x)=f(-x)=-f(x)$, así que $2f(x)=0$ y $f=0$. Luego $V=W_p\oplus W_i$.
+  \item Como $f(-x)=e^{-x}-x^3+x^2$,
+  \[
+  \boxed{f_p(x)=\cosh x+x^2,\qquad f_i(x)=\sinh x+x^3.}
+  \]
+  Como $x^2+x+1>0$ (discriminante $-3$), $g\in V$; $g(-x)=\dfrac1{x^2-x+1}$ y $(x^2+x+1)(x^2-x+1)=x^4+x^2+1$. Luego
+  \[
+  \boxed{g_p(x)=\frac{x^2+1}{x^4+x^2+1},\qquad g_i(x)=\frac{-x}{x^4+x^2+1}.}
+  \]
+  \item $E_n$ y $O_n$ son intersecciones de subespacios, luego subespacios, y $E_n\cap O_n\subseteq W_p\cap W_i=\{0\}$. Si $p=\sum_{k=0}^na_kx^k$, entonces $p(-x)=\sum_k(-1)^ka_kx^k$, así que $p_p=\sum_{k\text{ par}}a_kx^k$ y $p_i=\sum_{k\text{ impar}}a_kx^k$, ambos en $P_n(\R)$; por lo tanto $p=p_p+p_i$ con $p_p\in E_n$ y $p_i\in O_n$, y $P_n(\R)=E_n\oplus O_n$.
+  Si $p\in E_n$, por unicidad de la descomposición en $W_p\oplus W_i$ se tiene $p_i=0$, así que $p$ solo tiene potencias pares. Luego $E_n=\gen\{x^{2j} : 2j\le n\}$ y $O_n=\gen\{x^{2j+1} : 2j+1\le n\}$, con esas potencias linealmente independientes:
+  \[
+  \boxed{\dim E_n=\left\lfloor\tfrac n2\right\rfloor+1,\qquad \dim O_n=\left\lfloor\tfrac{n+1}2\right\rfloor.}
+  \]
+  (Suman $n+1$: si $n=2m$, $(m+1)+m$; si $n=2m+1$, $(m+1)+(m+1)$.)
+\end{enumerate}
+
+Para justificar la comparación de coeficientes de (c), un polinomio real no nulo de grado $d$ tiene a lo más $d$ raíces. Si $p(-x)-p(x)$ se anula para todo real, es el polinomio cero, luego todos sus coeficientes son cero. Sus coeficientes impares son $-2a_j$, de modo que una función polinómica par contiene sólo potencias pares. Análogamente, en el caso impar desaparecen las potencias pares. Las bases son $(1,x^2,\ldots,x^{2\lfloor n/2\rfloor})$ y $(x,x^3,\ldots)$ hasta grado $n$; sus dimensiones son $\lfloor n/2\rfloor+1$ y $\lceil n/2\rceil$, cuya suma es $n+1$.
+\end{solucion}
+
+\begin{solucion}{AL01.22}
+\emph{Idea:} $v=\tfrac12(v+Tv)+\tfrac12(v-Tv)$; para $T^3=\id$, promediar con las raíces cúbicas de la unidad.
+
+Primero, $V_\lambda$ es subespacio: $T(0)=0=\lambda0$ y, si $v,w\in V_\lambda$, $T(cv+w)=c\lambda v+\lambda w=\lambda(cv+w)$.
+\begin{enumerate}
+  \item Dado $v$, sean $v_+=2^{-1}(v+Tv)$ y $v_-=2^{-1}(v-Tv)$. Como $T^2v=v$: $Tv_+=2^{-1}(Tv+v)=v_+$ y $Tv_-=2^{-1}(Tv-v)=-v_-$. Así $v=v_++v_-\in V_1+V_{-1}$. Si $v\in V_1\cap V_{-1}$, entonces $v=Tv=-v$, así que $2v=0$ y $v=0$. Luego $V=V_1\oplus V_{-1}$.
+  \item En $V=\Mat{n}{n}$, $T(A)=A\transp$ es lineal y $T^2=\id$; $V_1$ son las simétricas y $V_{-1}$ las antisimétricas. En $V=\mathcal{F}(\R,\R)$, $(Tf)(x)=f(-x)$ es lineal y $T^2f=f$; $V_1=W_p$ y $V_{-1}=W_i$ (la característica de $\R$ es $0$).
+  \item En $\Z_2$, $-1=1$, así que $V_1=V_{-1}=\{(x,x)\}=\{(0,0),(1,1)\}$. Aunque $T^2=\id$, se tiene $V_1+V_{-1}=V_1\neq\Z_2^2$ y $V_1\cap V_{-1}\neq\{0\}$.
+  \item Recuerda que $\omega^3=1$, $\omega\neq1$ y $(\omega-1)(\omega^2+\omega+1)=\omega^3-1=0$, así que $1+\omega+\omega^2=0$; además $\omega^{-1}=\omega^2$ y $\omega^{-2}=\omega$. Para $k=0,1,2$ define
+  \[
+  P_k=\tfrac13\bigl(\id+\omega^{-k}T+\omega^{-2k}T^2\bigr).
+  \]
+  \emph{Imagen de $P_k$.} Usando $T^3=\id$: $TP_k=\tfrac13\bigl(\omega^{-2k}\id+T+\omega^{-k}T^2\bigr)$, y $\omega^kP_k=\tfrac13\bigl(\omega^k\id+T+\omega^{-k}T^2\bigr)$. Como $\omega^{-2k}=\omega^{k}\omega^{-3k}=\omega^k$, ambas coinciden: $P_k(v)\in V_{\omega^k}$ para todo $v$.
+
+  \emph{Suma.} $P_0+P_1+P_2=\tfrac13\bigl(3\id+(1+\omega^2+\omega)T+(1+\omega+\omega^2)T^2\bigr)=\id$. Así $v=P_0v+P_1v+P_2v\in V_1+V_\omega+V_{\omega^2}$.
+
+  \emph{Unicidad} (AL01.15(b)). Sea $v_0+v_1+v_2=0$ con $v_k\in V_{\omega^k}$. Aplicando $T$ y $T^2$ (y usando $\omega^4=\omega$):
+  \[
+  v_0+v_1+v_2=0,\qquad v_0+\omega v_1+\omega^2v_2=0,\qquad v_0+\omega^2v_1+\omega v_2=0.
+  \]
+  Sumando las tres: $3v_0+(1+\omega+\omega^2)(v_1+v_2)=3v_0=0$, así que $v_0=0$. Entonces $v_2=-v_1$ y la segunda ecuación da $(\omega-\omega^2)v_1=0$; como $\omega-\omega^2=\omega(1-\omega)\neq0$, $v_1=0$ y $v_2=0$. Por lo tanto $V=V_1\oplus V_\omega\oplus V_{\omega^2}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.23}
+\begin{enumerate}
+  \item $v=v+0\in v+W$. ($\Rightarrow$) Si $v+W=v'+W$, entonces $v\in v'+W$, es decir, $v=v'+w$ con $w\in W$, y $v-v'=w\in W$. ($\Leftarrow$) Sea $w_0=v-v'\in W$. Todo $v+w\in v+W$ es $v'+(w_0+w)\in v'+W$; así $v+W\subseteq v'+W$. Como $v'-v=-w_0\in W$, el mismo argumento da la otra contención.
+  \item Si $z\in(v+W)\cap(v'+W)$, entonces $z=v+w=v'+w'$ con $w,w'\in W$, así que $v-v'=w'-w\in W$ y, por (a), $v+W=v'+W$. Como todo $v$ está en $v+W$, las clases laterales cubren $V$ y, siendo iguales o ajenas, forman una partición.
+  \item ($\Rightarrow$) Un subespacio contiene al $0$: $0=v+w$ con $w\in W$, así que $v=-w\in W$. ($\Leftarrow$) Si $v\in W$, entonces $v-0\in W$ y por (a) $v+W=0+W=W$, que es subespacio.
+  \item $(3,1)+W=\{(3+t,\,1+2t) : t\in\R\}$ es la recta que pasa por $(3,1)$ con dirección $(1,2)$, es decir, $y=2x-5$; es paralela a $W$ y no pasa por el origen. Como $(3,1)-(1,-3)=(2,4)=2(1,2)\in W$, \textbf{sí}: $(3,1)+W=(1,-3)+W$ (en efecto, $(1,-3)$ cumple $y=2x-5$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.24}
+\begin{enumerate}
+  \item Por AL01.23(a), $v_1-v_1'\in W$ y $v_2-v_2'\in W$. Entonces $(v_1+v_2)-(v_1'+v_2')=(v_1-v_1')+(v_2-v_2')\in W$ y $av_1-av_1'=a(v_1-v_1')\in W$; de nuevo por AL01.23(a), $(v_1+v_2)+W=(v_1'+v_2')+W$ y $av_1+W=av_1'+W$.
+  \item Sean $x=v_1+W$, $y=v_2+W$, $z=v_3+W$ y $a,b\in\F$. Gracias a (a), podemos calcular con cualquier representante, y cada axioma se hereda de $V$:
+  \begin{itemize}
+    \item (VS1) $x+y=(v_1+v_2)+W=(v_2+v_1)+W=y+x$.
+    \item (VS2) $(x+y)+z=\bigl((v_1+v_2)+v_3\bigr)+W=\bigl(v_1+(v_2+v_3)\bigr)+W=x+(y+z)$.
+    \item (VS3) Con $0+W=W$: $x+W=(v_1+0)+W=x$. \textbf{El vector cero de $V/W$ es $W$.}
+    \item (VS4) $x+\bigl((-v_1)+W\bigr)=0+W=W$. \textbf{El inverso de $v+W$ es $(-v)+W$.}
+    \item (VS5) $1x=1v_1+W=x$.
+    \item (VS6) $(ab)x=(ab)v_1+W=a(bv_1)+W=a(bv_1+W)=a(bx)$.
+    \item (VS7) $a(x+y)=a(v_1+v_2)+W=(av_1+av_2)+W=(av_1+W)+(av_2+W)=ax+ay$.
+    \item (VS8) $(a+b)x=(av_1+bv_1)+W=(av_1+W)+(bv_1+W)=ax+bx$.
+  \end{itemize}
+  \item $\eta(cv+v')=(cv+v')+W=c(v+W)+(v'+W)=c\,\eta(v)+\eta(v')$, así que $\eta$ es lineal; es suprayectiva por la definición de $V/W$. Además $\Nuc(\eta)=\{v : v+W=0+W\}=\{v : v-0\in W\}=W$.
+  \item $V/W=\{W\}$ si y solo si $v+W=W$ para todo $v\in V$, si y solo si $v\in W$ para todo $v\in V$ (AL01.23(a)), si y solo si $W=V$.
+  Si $W\neq\{0\}$, toma $w\in W$ con $w\neq0$: $0+W=w+W$, pero la regla asignaría a esa misma clase los valores $0$ y $w$, que son distintos. No define una función.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.25}
+\begin{enumerate}
+  \item $(2,3,5)-(0,1,3)=(2,2,2)\in W$, así que \textbf{sí} son iguales. $(1,2,3)-(3,2,1)=(-2,0,2)$ no es múltiplo de $(1,1,1)$, así que \textbf{no} son iguales.
+  Genera: $(a,b,c)=(a-c)e_1+(b-c)e_2+c(1,1,1)$, luego $(a,b,c)+W=(a-c)(e_1+W)+(b-c)(e_2+W)$. Independencia: si $\alpha(e_1+W)+\beta(e_2+W)=W$, entonces $(\alpha,\beta,0)\in W$, es decir, $(\alpha,\beta,0)=t(1,1,1)$; la tercera coordenada da $t=0$, así que $\alpha=\beta=0$. Por lo tanto $\{e_1+W,e_2+W\}$ es base de $V/W$. Con $(3,-1,4)=-e_1-5e_2+4(1,1,1)$:
+  \[
+  \boxed{(3,-1,4)+W=-(e_1+W)-5(e_2+W).}
+  \]
+  \item $p+W=q+W\iff p-q\in W\iff(p-q)(1)=0$ y $(p-q)(-1)=0\iff p(1)=q(1)$ y $p(-1)=q(-1)$.
+  Independencia: si $\alpha(1+W)+\beta(x+W)=W$, entonces $\alpha+\beta x\in W$, es decir, $\alpha+\beta=0$ y $\alpha-\beta=0$, así que $\alpha=\beta=0$. Genera: dado $p$, sean $\alpha=\tfrac12\bigl(p(1)+p(-1)\bigr)$ y $\beta=\tfrac12\bigl(p(1)-p(-1)\bigr)$; $r=\alpha+\beta x$ cumple $r(1)=p(1)$ y $r(-1)=p(-1)$, así que $p+W=r+W=\alpha(1+W)+\beta(x+W)$. Luego $\{1+W,x+W\}$ es base y $\dim V/W=2$.
+  Para $p=x^3+2x^2$: $p(1)=3$ y $p(-1)=1$, así que $\alpha=2$ y $\beta=1$:
+  \[
+  \boxed{x^3+2x^2+W=2(1+W)+(x+W),}
+  \]
+  y en efecto $x^3+2x^2-x-2=(x-1)(x+1)(x+2)\in W$.
+  \item $W=\{(0,0,0),(1,1,0),(1,0,1),(0,1,1)\}$ y
+  $(1,0,0)+W=\{(1,0,0),(0,1,0),(0,0,1),(1,1,1)\}$.
+  Estas dos clases son ajenas y cubren los $8$ vectores de $\Z_2^3$, así que por AL01.23(b) no hay más: $V/W=\{W,\ (1,0,0)+W\}$ tiene \textbf{2 elementos}. Por AL01.04(b), un espacio sobre $\Z_2$ con $2=2^1$ elementos tiene \textbf{dimensión 1}, lo que coincide con $\dim V-\dim W=3-2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.26}
+\begin{enumerate}
+  \item \emph{Independencia.} Si $\sum_{i>k}a_i(u_i+W)=W$, entonces $\sum_{i>k}a_iu_i\in W$, así que $\sum_{i>k}a_iu_i=\sum_{i\le k}b_iu_i$ para ciertos $b_i$. Como $\{u_1,\dots,u_n\}$ es independiente, todos los $a_i$ (y los $b_i$) son $0$. En particular, las clases son distintas: si $u_i+W=u_j+W$ con $i\neq j$, la combinación $(u_i+W)-(u_j+W)=W$ tendría coeficientes no nulos.
+
+  \emph{Generación.} Si $v=\sum_{i=1}^na_iu_i$, entonces
+  $v+W=\sum_{i>k}a_i(u_i+W)+\bigl(\sum_{i\le k}a_iu_i+W\bigr)$, y el último sumando es $W$, porque $\sum_{i\le k}a_iu_i\in W$.
+
+  Así $\{u_{k+1}+W,\dots,u_n+W\}$ es base con $n-k$ elementos (vacía si $k=n$, cuando $V/W=\{W\}$), y $\dim(V/W)=n-k=\dim V-\dim W$.
+  \item Supón $\sum_ia_iv_i+\sum_jb_jw_j=0$. Aplicando $\eta$ (lineal, AL01.24(c)) y usando $\eta(w_j)=W$ (el cero de $V/W$), queda $\sum_ia_i(v_i+W)=W$; por hipótesis, todos los $a_i=0$. Entonces $\sum_jb_jw_j=0$ y, por la independencia de los $w_j$, todos los $b_j=0$.
+  \item $x,x^2,x^3,\dots$ están en $W$ y cualquier cantidad finita de ellos es independiente (un polinomio es cero si y solo si todos sus coeficientes lo son). Si $W$ tuviera dimensión finita $d$, los $d+1$ vectores $x,\dots,x^{d+1}$ serían independientes en $W$, lo cual es imposible. Así, $W$ no tiene dimensión finita.
+  Como $p+W=q+W\iff p-q\in W\iff p(0)=q(0)$, se tiene $p+W=p(0)\cdot1+W=p(0)(1+W)$, así que $\{1+W\}$ genera; y $1\notin W$ implica $1+W\neq W$, así que $\{1+W\}$ es independiente. Luego $\dim\bigl(P(\R)/W\bigr)=1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL01.27}
+\begin{enumerate}
+  \item $W=0+W\in U/W$. Si $u,u'\in U$ y $c\in\F$, entonces $c(u+W)+(u'+W)=(cu+u')+W\in U/W$. Por AL01.07, $U/W$ es subespacio de $V/W$.
+  Claramente $U\subseteq\eta^{-1}(U/W)$. Recíprocamente, si $\eta(v)=v+W\in U/W$, entonces $v+W=u+W$ para algún $u\in U$, así que $v-u\in W\subseteq U$ y $v=u+(v-u)\in U$. Luego $\eta^{-1}(U/W)=U$. (Aquí es esencial que $W\subseteq U$.)
+  \item Sea $Z$ un subespacio de $V/W$ y $U_Z=\eta^{-1}(Z)$.
+  \begin{itemize}
+    \item $U_Z$ es subespacio: $\eta(0)=W\in Z$, y si $v,v'\in U_Z$, entonces $\eta(cv+v')=c\,\eta(v)+\eta(v')\in Z$.
+    \item $W\subseteq U_Z$: para $w\in W$, $\eta(w)=W\in Z$.
+    \item $U_Z/W=Z$: si $v\in U_Z$, entonces $v+W\in Z$; y si $z\in Z$, como $\eta$ es suprayectiva, $z=v+W$ con $v\in V$, y ese $v$ está en $U_Z$, así que $z\in U_Z/W$.
+  \end{itemize}
+  Así, la regla $Z\mapsto U_Z$ lleva subespacios de $V/W$ a subespacios de $V$ que contienen a $W$, y cumple $U_Z/W=Z$. Por (a), $\eta^{-1}(U/W)=U$ para todo subespacio $U\supseteq W$. Ambas composiciones son la identidad, así que $U\mapsto U/W$ es biyectiva con inversa $Z\mapsto\eta^{-1}(Z)$.
+  Si $U_1\subseteq U_2$, es claro que $U_1/W\subseteq U_2/W$. Si $U_1/W\subseteq U_2/W$, entonces $U_1=\eta^{-1}(U_1/W)\subseteq\eta^{-1}(U_2/W)=U_2$.
+  \item \emph{Lineal:} $\varphi(cu+u')=(cu+u')+W=c(u+W)+(u'+W)=c\varphi(u)+\varphi(u')$.
+  \emph{Inyectiva:} si $\varphi(u)=\varphi(u')$, entonces $u-u'\in W\cap U=\{0\}$.
+  \emph{Suprayectiva:} dado $v+W$, escribe $v=w+u$ con $w\in W$ y $u\in U$; como $v-u=w\in W$, se tiene $v+W=u+W=\varphi(u)$.
+  \item Sea $U$ un complemento de $W$ y $\{u_1,\dots,u_m\}$ una base de $U$ ($U$ tiene dimensión finita por estar en $V$). Los $\varphi(u_i)$ son distintos, por la inyectividad; son independientes, porque $\sum a_i\varphi(u_i)=\varphi\bigl(\sum a_iu_i\bigr)=W$ implica $\sum a_iu_i=0$ (inyectividad y $\varphi(0)=W$) y luego $a_i=0$; y generan $V/W$, por la linealidad y la suprayectividad. Así $\dim U=m=\dim(V/W)=\dim V-\dim W$ por AL01.26(a), sin importar qué complemento se eligió.
+\end{enumerate}
+\end{solucion}

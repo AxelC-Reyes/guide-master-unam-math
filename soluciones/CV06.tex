@@ -1,0 +1,153 @@
+\section*{Soluciones: CV06 --- Integrales de línea y superficie; Green, Stokes y Gauss}
+
+\begin{solucion}{CV06.01}
+
+Parametriza $r(t)=(t,t)$, $0\le t\le1$. El integrando vale $2t$ y la rapidez $\sqrt2$. Así $\int_0^12t\sqrt2\dd t=\boxed{\sqrt2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.02}
+
+Con $r(t)=(t,2t)$ se tiene $F(r(t))=(2t,t)$ y $r'=(1,2)$. El producto es $4t$, cuya integral de cero a uno vale $\boxed2$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.03}
+
+$r(t)=(\cos t,\sin t)$, $0\le t\le2\pi$, y $F(r(t))=r'(t)$. El producto vale uno, por lo que la circulación es $\boxed{2\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.04}
+
+La divergencia es $F_{1x}+F_{2y}+F_{3z}=\boxed{x+y+z}$. Usando el orden de componentes del rotacional se obtiene $\boxed{\rot F=(-y,-z,-x)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.05}
+
+$\phi=x^2+xy+y^2$ satisface $\nabla\phi=F$. El teorema fundamental de integrales de línea da $\phi(1,1)-\phi(0,0)=\boxed3$, independiente de la trayectoria.
+
+\end{solucion}
+
+\begin{solucion}{CV06.06}
+
+$r_u=(1,0,1)$, $r_v=(0,1,1)$ y $r_u\times r_v=(-1,-1,1)$, de norma $\sqrt3$. El área es $\int_0^1\int_0^1\sqrt3\dd u\dd v=\boxed{\sqrt3}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.07}
+
+La normal unitaria es $(0,0,1)$ y el producto con $F$ vale uno. El flujo es el área del disco, $\boxed{4\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.08}
+
+En cada tramo, la cadena da $\frac{\dd}{\dd t}\phi(r(t))=\nabla\phi(r(t))\cdot r'(t)$. El teorema fundamental de una variable convierte la integral en diferencia de valores en sus extremos. Al sumar tramos, los valores intermedios se cancelan y queda $\phi(B)-\phi(A)$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.09}
+
+Reparametriza con $\widetilde r(t)=r(a+b-t)$. La derivada cambia de signo y conserva su norma. En la integral escalar, el factor de rapidez es el mismo y el cambio de límites conserva el valor. En la vectorial permanece el signo adicional de la velocidad, por lo que el valor se multiplica por $-1$.
+
+Para una curva $r\colon[a,b]\to\R^n$, la orientación inversa es $\widetilde r(t)=r(a+b-t)$ y $\widetilde r'(t)=-r'(a+b-t)$. En la integral escalar, sustituir $u=a+b-t$ da
+$\int_a^bf(\widetilde r(t))\norm{\widetilde r'(t)}\dd t=\int_b^af(r(u))\norm{r'(u)}(-\dd u)=\int_a^bf(r(u))\norm{r'(u)}\dd u$.
+En la integral vectorial, el signo adicional de $\widetilde r'$ no desaparece al tomar norma, porque no hay norma: queda $-\int_a^bF(r(u))\cdot r'(u)\dd u$. Esto distingue longitud ponderada de trabajo orientado.
+\end{solucion}
+
+\begin{solucion}{CV06.10}
+
+$Q_x-P_y=3x^2+3y^2$. Green aplica porque el campo es polinómico en todo el disco. En polares, la integral es $3\int_0^{2\pi}\int_0^1r^3\dd r\dd\theta=\boxed{3\pi/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.11}
+
+Para $P=-y/2,Q=x/2$, $Q_x-P_y=1$, por lo que Green da el área de la región interior. Parametriza la elipse como $(a\cos t,b\sin t)$, $0\le t\le2\pi$. Entonces $x y'-y x'=ab$, y el área es $\boxed{\pi ab}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.12}
+
+Al derivar, $Q_x=(y^2-x^2)/(x^2+y^2)^2=P_y$, así $Q_x-P_y=0$. Sobre el círculo unitario antihorario, $F(r)=r'$ y su integral vale $2\pi$. Un gradiente tiene integral cero en curvas cerradas; por tanto no existe potencial global en ese dominio.
+
+\end{solucion}
+
+\begin{solucion}{CV06.13}
+
+El campo no está definido en el origen, así no es $C^1$ en una vecindad del disco. Sí lo es en una vecindad del anillo. Su frontera positiva tiene círculo exterior antihorario e interior horario. Las circulaciones son $2\pi$ y $-2\pi$ y se cancelan, coincidiendo con la integral del rotacional cero.
+
+\end{solucion}
+
+\begin{solucion}{CV06.14}
+
+$\dive F=3$, así Gauss da $3(4\pi R^3/3)=\boxed{4\pi R^3}$. Directamente la normal exterior es $(x,y,z)/R$, luego $F\cdot n=R$ constante; multiplicar por el área $4\pi R^2$ da el mismo valor.
+
+\end{solucion}
+
+\begin{solucion}{CV06.15}
+
+La divergencia es $2(x+y+z)$. Su integral sobre el cubo es $2(1/2+1/2+1/2)=\boxed3$. El campo es $C^1$ en una vecindad y la frontera es regular por caras, por lo que Gauss aplica.
+
+\end{solucion}
+
+\begin{solucion}{CV06.16}
+
+$\rot F=(0,0,1)$. Elige como superficie el disco horizontal a altura tres, con normal hacia arriba, compatible con la orientación. Stokes da la integral de uno sobre el disco de radio dos: $\boxed{4\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.17}
+
+La parametrización como gráfica tiene vector de área ascendente $(2x,2y,1)\dd x\dd y$. El producto con $F$ es $1-x^2-y^2$. En polares el flujo es $2\pi\int_0^1(1-r^2)r\dd r=\boxed{\pi/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.18}
+
+Cada componente del primer rotacional es la diferencia entre dos derivadas mixtas de $f$, que coincide por Schwarz. En la divergencia del rotacional aparecen seis derivadas mixtas de las componentes de $F$; se cancelan por pares mediante la misma igualdad. Ambas identidades dependen de la regularidad que permite intercambiar esas derivadas.
+
+\end{solucion}
+
+\begin{solucion}{CV06.19}
+
+Por definición $\dive(fF)=\sum_i\partial_i(fF_i)$. La regla del producto da $\sum_i((\partial_i f)F_i+f\partial_iF_i)$. La primera suma es $\nabla f\cdot F$ y la segunda $f\dive F$.
+
+\end{solucion}
+
+\begin{solucion}{CV06.20}
+
+Fija $a\in U$. Primero existen caminos por tramos $C^1$ desde $a$ a cualquier punto: sea $E$ el conjunto de puntos alcanzables desde $a$ por poligonales dentro de $U$. Es no vacío. Cada punto de $U$ tiene una bola contenida en $U$; cualquier par de puntos de ella se une por un segmento. Esto hace $E$ abierto en $U$. También su complemento es abierto: si una bola alrededor de un punto no alcanzable contuviera un punto de $E$, añadir el segmento lo haría alcanzable. Como $U$ es conexo, $E=U$.
+
+Define $\phi(x)=\int_{\gamma_{a,x}}F\cdot\dd r$ usando una poligonal. Si eliges otra, concatenar la primera con la inversa de la segunda da una curva cerrada por tramos $C^1$ cuya integral es cero por hipótesis. Así $\phi$ está bien definida. Para $h$ pequeño, el segmento de $x$ a $x+he_i$ queda en una bola contenida en $U$, de modo que
+\[
+\phi(x+he_i)-\phi(x)=\int_0^hF_i(x+te_i)\dd t.
+\]
+Al dividir por $h$ y usar continuidad, el cociente tiende a $F_i(x)$. Las parciales de $\phi$ existen y son las componentes continuas de $F$; por ello $\phi\in C^1$ y $\nabla\phi=F$.
+\end{solucion}
+
+\begin{solucion}{CV06.21}
+
+Sobre $[a,b]\times[c,d]$, la integral de $Q_x$ es $\int_c^d(Q(b,y)-Q(a,y))\dd y$, las contribuciones verticales orientadas. La integral de $-P_y$ es $\int_a^b(P(x,c)-P(x,d))\dd x$, las contribuciones horizontales. Sumarlas produce exactamente el recorrido antihorario de los cuatro lados, probando la identidad.
+
+\end{solucion}
+
+\begin{solucion}{CV06.22}
+
+Con $r=\norm x$, $\sum_i\partial_i(x_ir^{-3})=3r^{-3}-3r^{-5}\sum_i x_i^2=0$. En la esfera de radio $R$, $F\cdot n=1/R^2$, así el flujo es $\boxed{4\pi}$. La bola contiene el origen, donde $F$ no está definido; falta la regularidad exigida por Gauss. En una capa esférica los flujos exterior e interior se cancelan.
+
+\end{solucion}
+
+\begin{solucion}{CV06.23}
+
+Stokes aplicado por separado da $\iint_{S_1}\rot F\cdot n\dd S=\oint_C F\cdot\dd r$ y la misma igualdad para $S_2$. Como el campo y la orientación de $C$ coinciden, los lados derechos son iguales. Esto justifica elegir la superficie más sencilla para un cálculo de circulación.
+
+\end{solucion}
+
+\begin{solucion}{CV06.24}
+
+$\dive F=z+z+2z=4z$, así Gauss da $\pi\int_0^24z\dd z=\boxed{8\pi}$. En la tapa, $F\cdot n=4$, dando $4\pi$; en la base es cero. En la pared, $n=(x,y,0)$ y $F\cdot n=z(x^2+y^2)=z$, con elemento $\dd\theta\dd z$, dando $\int_0^{2\pi}\int_0^2z\dd z\dd\theta=4\pi$. La suma es $8\pi$.
+
+\end{solucion}

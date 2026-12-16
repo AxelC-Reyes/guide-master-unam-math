@@ -1,0 +1,486 @@
+\section*{Soluciones: AL06 --- Eigenvalores, eigenvectores y diagonalización}
+
+\begin{solucion}{AL06.01}
+(a) Desarrollamos $\det(A-t\id)$ por el tercer renglón, cuyas entradas son $0$, $-1$ y $-t$:
+\begin{align*}
+f(t)&=\det\begin{pmatrix}1-t&-1&-1\\-2&1-t&0\\0&-1&-t\end{pmatrix}
+=(-1)(-1)^{3+2}\det\begin{pmatrix}1-t&-1\\-2&0\end{pmatrix}+(-t)\det\begin{pmatrix}1-t&-1\\-2&1-t\end{pmatrix}\\
+&=(0-2)-t\bigl((1-t)^2-2\bigr)=-t^3+2t^2+t-2=-(t-1)(t+1)(t-2).
+\end{align*}
+Los eigenvalores son $\boxed{-1,\ 1,\ 2}$.
+
+(b) $\lambda=-1$: $A+\id=\begin{pmatrix}2&-1&-1\\-2&2&0\\0&-1&1\end{pmatrix}$; el tercer renglón da $y=z$, el segundo $x=y$, y el primero se cumple. $E_{-1}=\gen\{(1,1,1)\}$.
+
+$\lambda=1$: $A-\id=\begin{pmatrix}0&-1&-1\\-2&0&0\\0&-1&-1\end{pmatrix}$ da $x=0$, $y=-z$. $E_1=\gen\{(0,-1,1)\}$.
+
+$\lambda=2$: $A-2\id=\begin{pmatrix}-1&-1&-1\\-2&-1&0\\0&-1&-2\end{pmatrix}$ da $y=-2z$ y $x=-y/2=z$. $E_2=\gen\{(1,-2,1)\}$.
+
+(c) $\tr(A)=1+1+0=2=(-1)+1+2$. Además $\det(A)=f(0)=-2$ y $(-1)(1)(2)=-2$.
+\end{solucion}
+
+\begin{solucion}{AL06.02}
+(a) Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, entonces $\det(A-t\id)=(a-t)(d-t)-bc=t^2-(a+d)t+(ad-bc)=t^2-\tr(A)\,t+\det(A)$.
+
+(b) Los eigenvalores reales de $A$ son las raíces reales de $f(t)=t^2-\tr(A)t+\det(A)$, que por la fórmula general son $\frac{\tr(A)\pm\sqrt{\Delta}}{2}$ cuando $\Delta\ge 0$. Si $\Delta>0$ hay dos raíces reales distintas. Si $\Delta=0$ hay una sola raíz (doble), y si $\Delta<0$ no hay raíces reales. Por tanto hay dos eigenvalores reales distintos si y solo si $\Delta>0$.
+
+(c) Si $\Delta<0$, $f$ no tiene raíces reales, así que no hay eigenvalores reales. En $\C$, $f$ tiene las raíces $\lambda=\frac{\tr(A)+i\sqrt{-\Delta}}{2}$ y $\overline\lambda$, que son distintas porque $\operatorname{Im}\lambda=\frac{\sqrt{-\Delta}}2\neq 0$. Como $f(t)=(t-\lambda)(t-\overline\lambda)=t^2-(\lambda+\overline\lambda)t+\lambda\overline\lambda$, al comparar coeficientes se obtiene $\tr(A)=\lambda+\overline\lambda=2\operatorname{Re}\lambda$ y $\det(A)=\lambda\overline\lambda=\abs{\lambda}^2$, que es $>0$ porque $\lambda\neq0$ (o bien porque $4\det(A)>\tr(A)^2\ge 0$).
+
+(d) Por ejemplo $A=\begin{pmatrix}2&-3\\3&2\end{pmatrix}$: $\tr(A)=4$ y $\det(A)=4+9=13$. Entonces $f(t)=t^2-4t+13$, $\Delta=16-52=-36$, y los eigenvalores son $\boxed{2\pm 3i}$.
+\end{solucion}
+
+\begin{solucion}{AL06.03}
+(a) Sea $B=A-t\id$, con $B_{ii}=a_{ii}-t$ y $B_{ij}=a_{ij}$ si $i\ne j$. Por la fórmula de Leibniz (equivalente al desarrollo por cofactores),
+\[
+f(t)=\sum_{\sigma\in S_n}\sgn(\sigma)\prod_{i=1}^n B_{i\sigma(i)}.
+\]
+Cada producto es un polinomio en $t$ de grado a lo más igual al número de puntos fijos de $\sigma$, porque solo los factores diagonales contienen a $t$. Si $\sigma\ne\id$, existe $i$ con $\sigma(i)=j\ne i$, y entonces $\sigma(j)\ne j$ (si no, $\sigma(i)=\sigma(j)$ con $i\neq j$). Así, $\sigma$ mueve al menos dos índices y su término tiene grado $\le n-2$. Por lo tanto
+\[
+f(t)=\prod_{i=1}^n(a_{ii}-t)+g(t),\qquad \deg g\le n-2 .
+\]
+Al desarrollar, $\prod_{i}(a_{ii}-t)=(-t)^n+\Bigl(\sum_i a_{ii}\Bigr)(-t)^{n-1}+(\text{grado}\le n-2)$. Entonces $f$ tiene grado $n$, coeficiente principal $(-1)^n$ y coeficiente de $t^{n-1}$ igual a $(-1)^{n-1}\tr(A)$. Finalmente, $f(0)=\det(A-0\cdot\id)=\det(A)$.
+
+(b) $\lambda\in F$ es eigenvalor $\iff$ $A-\lambda\id$ no es invertible $\iff$ $\det(A-\lambda\id)=0$ $\iff$ $f(\lambda)=0$. Un polinomio no nulo de grado $n$ sobre un campo tiene a lo más $n$ raíces, así que hay a lo más $n$ eigenvalores.
+
+(c) Desarrollando el producto,
+\[
+\prod_{i=1}^n(\lambda_i-t)=(-t)^n+\Bigl(\sum_i\lambda_i\Bigr)(-t)^{n-1}+\cdots+\prod_i\lambda_i .
+\]
+Al comparar con (a) el coeficiente de $t^{n-1}$ queda $(-1)^{n-1}\sum_i\lambda_i=(-1)^{n-1}\tr(A)$, y el término independiente queda $\prod_i\lambda_i=f(0)=\det(A)$.
+
+(d) $B-t\id=Q^{-1}AQ-tQ^{-1}\id Q=Q^{-1}(A-t\id)Q$. Como el determinante es multiplicativo,
+$\det(B-t\id)=\det(Q)^{-1}\det(A-t\id)\det(Q)=\det(A-t\id)$.
+
+El recíproco es \textbf{falso}: $\id_2$ y $N=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ tienen ambas polinomio característico $(1-t)^2$, pero la única matriz semejante a $\id_2$ es $Q^{-1}\id_2Q=\id_2\neq N$.
+\end{solucion}
+
+\begin{solucion}{AL06.04}
+(a) Desarrollando por el segundo renglón (que en ambas matrices tiene un único elemento no nulo):
+\begin{align*}
+\det(A-t\id)&=(2-t)\det\begin{pmatrix}-t&1\\-1&2-t\end{pmatrix}=(2-t)(t^2-2t+1)=(2-t)(t-1)^2,\\
+\det(B-t\id)&=(1-t)\det\begin{pmatrix}-t&-1\\2&3-t\end{pmatrix}=(1-t)(t^2-3t+2)=(2-t)(t-1)^2 .
+\end{align*}
+
+(b) En ambas, $\lambda=1$ tiene multiplicidad algebraica $2$ y $\lambda=2$ multiplicidad algebraica $1$.
+
+Para $A$: $A-\id=\begin{pmatrix}-1&1&1\\0&1&0\\-1&1&1\end{pmatrix}$ tiene rango $2$ (el renglón 3 es igual al 1, y los renglones 1 y 2 son l.i.), así que $\dim E_1(A)=1$, con $E_1(A)=\gen\{(1,0,1)\}$. Además $\dim E_2(A)=1$, con $E_2(A)=\gen\{(1,1,1)\}$.
+
+Para $B$: $B-\id=\begin{pmatrix}-1&0&-1\\0&0&0\\2&0&2\end{pmatrix}$ tiene rango $1$, así que $\dim E_1(B)=2$, con $E_1(B)=\gen\{(0,1,0),(-1,0,1)\}$. Además $E_2(B)=\gen\{(1,0,-2)\}$, de dimensión $1$.
+
+\medskip
+\begin{tabular}{lcc}
+\toprule
+ & $\lambda=1$ (alg., geom.) & $\lambda=2$ (alg., geom.)\\
+\midrule
+$A$ & $2,\ 1$ & $1,\ 1$\\
+$B$ & $2,\ 2$ & $1,\ 1$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+
+(c) $B$ es diagonalizable (las multiplicidades coinciden, AL06.09) y $A$ no lo es ($\dim E_1(A)=1<2$). Si fuera $A=QBQ^{-1}$ y $B=PDP^{-1}$ con $D$ diagonal, entonces $A=(QP)D(QP)^{-1}$ sería diagonalizable, lo cual es una contradicción. Por lo tanto $A$ y $B$ \textbf{no son semejantes}, aunque tienen el mismo polinomio característico.
+\end{solucion}
+
+\begin{solucion}{AL06.05}
+(a) Inducción sobre $k$. Para $k=1$, $v_1\ne 0$. Supón el resultado para $k-1$ y sea $a_1v_1+\cdots+a_kv_k=0$. Aplicando $T-\lambda_k\id$:
+\[
+\sum_{i=1}^{k-1}a_i(\lambda_i-\lambda_k)v_i=0 .
+\]
+Por hipótesis de inducción $a_i(\lambda_i-\lambda_k)=0$, y como $\lambda_i\ne\lambda_k$, $a_i=0$ para $i<k$. Queda $a_kv_k=0$ con $v_k\ne0$, así que $a_k=0$.
+
+(b) Supón que algún $w_i\ne 0$ y sea $S=\{i:w_i\neq 0\}\neq\varnothing$. Los $w_i$ con $i\in S$ son eigenvectores de eigenvalores distintos y $\sum_{i\in S}1\cdot w_i=0$ es una combinación lineal no trivial que se anula. Esto contradice (a).
+
+(c) Escribe $\beta_i=\{u_{i1},\dots,u_{ir_i}\}$ y supón $\sum_i\sum_j c_{ij}u_{ij}=0$. Sea $w_i=\sum_j c_{ij}u_{ij}\in E_{\lambda_i}$. Entonces $w_1+\cdots+w_k=0$ y por (b) cada $w_i=0$. Como $\beta_i$ es l.i., $c_{ij}=0$ para toda $j$. (Los $\beta_i$ son ajenos porque $E_{\lambda_i}\cap E_{\lambda_j}=\{0\}$ si $i\ne j$, por (b).)
+
+(d) Si $\lambda_1,\dots,\lambda_n$ son distintos y $v_i$ es un eigenvector de $\lambda_i$, por (a) $\{v_1,\dots,v_n\}$ es un conjunto l.i. de $n=\dim V$ vectores, es decir, una base de $V$ formada por eigenvectores. Por lo tanto $T$ es diagonalizable.
+\end{solucion}
+
+\begin{solucion}{AL06.06}
+Como $\lambda$ es eigenvalor, existe $v\neq0$ con $T(v)=\lambda v$, así que $E_\lambda\ne\{0\}$ y $\dim E_\lambda\ge1$.
+
+Sea $p=\dim E_\lambda$, sea $\{v_1,\dots,v_p\}$ una base de $E_\lambda$ y extiéndela a una base ordenada $\beta=\{v_1,\dots,v_n\}$ de $V$. Como $T(v_j)=\lambda v_j$ para $j\le p$, las primeras $p$ columnas de $[T]_\beta$ son $\lambda e_1,\dots,\lambda e_p$:
+\[
+[T]_\beta=\begin{pmatrix}\lambda\id_p & B\\ 0 & C\end{pmatrix},\qquad
+[T]_\beta-t\id_n=\begin{pmatrix}(\lambda-t)\id_p & B\\ 0 & C-t\id_{n-p}\end{pmatrix}.
+\]
+Desarrollando $p$ veces por la primera columna (que solo tiene la entrada $\lambda-t$ en la diagonal), obtenemos
+\[
+f(t)=(\lambda-t)^p\det(C-t\id_{n-p}).
+\]
+Entonces $(t-\lambda)^p$ divide a $f(t)$ y, por la definición de multiplicidad algebraica, $p\le m$.
+\end{solucion}
+
+\begin{solucion}{AL06.07}
+(a) Respecto a la base canónica, $[T]=\begin{pmatrix}1&0&2\\1&-1&1\\2&0&1\end{pmatrix}$. Desarrollando por la segunda columna:
+\[
+\det([T]-t\id)=(-1-t)\det\begin{pmatrix}1-t&2\\2&1-t\end{pmatrix}=(-1-t)\bigl((1-t)^2-4\bigr)=-(t+1)^2(t-3).
+\]
+Los eigenvalores son $-1$ (multiplicidad algebraica 2) y $3$.
+
+$\lambda=-1$: $[T]+\id=\begin{pmatrix}2&0&2\\1&0&1\\2&0&2\end{pmatrix}$, cuyo único renglón independiente da $a+c=0$. Así $E_{-1}=\gen\{(0,1,0),(1,0,-1)\}$ (dimensión 2).
+
+$\lambda=3$: $[T]-3\id=\begin{pmatrix}-2&0&2\\1&-4&1\\2&0&-2\end{pmatrix}$ da $a=c$ y $2a-4b=0$. Así $E_3=\gen\{(2,1,2)\}$.
+
+(b) Con $\beta=\{(0,1,0),(1,0,-1),(2,1,2)\}$ (l.i. por AL06.05(c)) se tiene
+$T(0,1,0)=(0,-1,0)$, $T(1,0,-1)=(-1,0,1)$ y $T(2,1,2)=(6,3,6)$. Por lo tanto
+\[
+\boxed{[T]_\beta=\diag(-1,-1,3)}.
+\]
+\end{solucion}
+
+\begin{solucion}{AL06.08}
+(a) Desarrollando por la primera columna:
+$\det(A_a-t\id)=(1-t)\det\begin{pmatrix}2-t&0\\1&a-t\end{pmatrix}=(1-t)(2-t)(a-t)$. Los eigenvalores son $1$, $2$ y $a$.
+
+(b) \emph{Caso $a\notin\{1,2\}$:} hay tres eigenvalores distintos y $A_a$ es diagonalizable (AL06.05(d)).
+
+\emph{Caso $a=1$:} el eigenvalor $1$ es doble. $A_1-\id=\begin{pmatrix}0&1&0\\0&1&0\\0&1&0\end{pmatrix}$ tiene rango 1, así que $\dim E_1=2$, igual a su multiplicidad algebraica. El eigenvalor $2$ es simple y $\dim E_2=1$. Por AL06.09, $A_1$ es diagonalizable.
+
+\emph{Caso $a=2$:} el eigenvalor $2$ es doble. $A_2-2\id=\begin{pmatrix}-1&2&0\\0&0&0\\0&1&0\end{pmatrix}$ tiene rango 2, así que $\dim E_2=1<2$ y $A_2$ \textbf{no} es diagonalizable.
+
+En resumen, $\boxed{A_a \text{ es diagonalizable} \iff a\neq 2}$.
+
+(c) Para $a=1$: $E_1=\{(x,y,z):y=0\}=\gen\{(1,0,0),(0,0,1)\}$. Para $E_2$, $A_1-2\id=\begin{pmatrix}-1&1&0\\0&0&0\\0&1&-1\end{pmatrix}$ da $x=y=z$, así que $E_2=\gen\{(1,1,1)\}$. Entonces
+\[
+Q=\begin{pmatrix}1&0&1\\0&0&1\\0&1&1\end{pmatrix},\qquad D=\diag(1,1,2),
+\]
+con $\det Q=-1\neq0$ y $Q^{-1}A_1Q=D$.
+\end{solucion}
+
+\begin{solucion}{AL06.09}
+($\Rightarrow$) Sea $\beta=\{v_1,\dots,v_n\}$ una base de eigenvectores, con $T(v_i)=d_iv_i$. Entonces $[T]_\beta=\diag(d_1,\dots,d_n)$ y
+$f(t)=\prod_{i=1}^n(d_i-t)$, que se descompone. Si $\lambda$ es un eigenvalor, por la factorización única en $F[t]$ su multiplicidad algebraica es $m_\lambda=\#\{i:d_i=\lambda\}$. Los $v_i$ con $d_i=\lambda$ son $m_\lambda$ vectores l.i. en $E_\lambda$, así que $\dim E_\lambda\ge m_\lambda$. Por AL06.06, $\dim E_\lambda=m_\lambda$.
+
+($\Leftarrow$) Por (i), $f(t)=(-1)^n\prod_{j=1}^k(t-\lambda_j)^{m_j}$ con $\lambda_1,\dots,\lambda_k$ distintos y $m_1+\cdots+m_k=n$. Las raíces de $f$ son exactamente los $\lambda_j$, así que estos son todos los eigenvalores. Sea $\beta_j$ una base de $E_{\lambda_j}$; por (ii), $\beta_j$ tiene $m_j$ elementos. Por AL06.05(c), $\beta=\beta_1\cup\cdots\cup\beta_k$ es l.i. y tiene $\sum_jm_j=n$ elementos, así que es una base de $V$ formada por eigenvectores. Por lo tanto $T$ es diagonalizable.
+
+\emph{Consecuencia.} Si $T$ es diagonalizable, por lo anterior $\sum_\lambda\dim E_\lambda=\sum_\lambda m_\lambda=\deg f=n$. Recíprocamente, si $\sum_\lambda\dim E_\lambda=n$, la unión de bases de los eigenespacios es l.i. (AL06.05(c)) y tiene $n$ elementos, así que es una base de eigenvectores.
+\end{solucion}
+
+\begin{solucion}{AL06.10}
+(a) Sea $\{w_1,\dots,w_{n-1}\}$ una base de $E_{\lambda_1}$ y sea $v\neq0$ en $E_{\lambda_2}$. Supón que $a_1w_1+\cdots+a_{n-1}w_{n-1}+bv=0$. Al aplicar $A-\lambda_1\id$ se anulan los $w_i$ y queda $b(\lambda_2-\lambda_1)v=0$. Como $\lambda_2\ne\lambda_1$ y $v\ne0$, $b=0$, y como los $w_i$ son l.i., todos los $a_i=0$. Así $\{w_1,\dots,w_{n-1},v\}$ es un conjunto l.i. de $n$ eigenvectores en $F^n$, es decir, una base de eigenvectores. Por lo tanto $A$ es diagonalizable.
+
+(b) Si $\mu\notin\{\lambda_1,\lambda_2\}$ fuera eigenvalor, la suma $E_{\lambda_1}+E_{\lambda_2}+E_\mu$ sería directa (AL06.05) y tendría dimensión $\ge (n-1)+1+1=n+1>n$, lo cual es imposible. Del mismo modo, $(n-1)+\dim E_{\lambda_2}\le n$ implica $\dim E_{\lambda_2}=1$. Con $Q=(w_1\ \cdots\ w_{n-1}\ v)$ se tiene $Q^{-1}AQ=\diag(\lambda_1,\dots,\lambda_1,\lambda_2)$, y por AL06.03(d)
+\[
+\det(A-t\id)=(\lambda_1-t)^{n-1}(\lambda_2-t),\qquad \boxed{\tr(A)=(n-1)\lambda_1+\lambda_2,\quad \det(A)=\lambda_1^{\,n-1}\lambda_2}.
+\]
+
+(c) $A=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix}$ tiene eigenvalores $1$ y $2$. Se tiene $E_1=\gen\{e_1\}$, y $A-2\id=\begin{pmatrix}-1&0&0\\0&0&1\\0&0&0\end{pmatrix}$ tiene rango 2, así que $E_2=\gen\{e_2\}$. Como $\dim E_1+\dim E_2=2<3$, $A$ no es diagonalizable (AL06.09).
+\end{solucion}
+
+\begin{solucion}{AL06.11}
+Para $\mu\in F$ escribe $E_\mu=\Nuc(T-\mu\id)$ (posiblemente $\{0\}$).
+
+(a) \emph{Idea:} $x=Tx+(x-Tx)$. Se tiene $T(Tx)=T^2x=Tx$, así que $Tx\in E_1$, y $T(x-Tx)=Tx-T^2x=0$, así que $x-Tx\in E_0$. Por lo tanto $V=E_0+E_1$. Además, $E_0\cap E_1=\{0\}$: si $Tx=0$ y $Tx=x$, entonces $x=0$. Así $V=E_0\oplus E_1$, y la unión de una base de $E_0$ con una de $E_1$ (alguna puede ser vacía) es una base de $V$ formada por eigenvectores. Por lo tanto $T$ es diagonalizable.
+
+(b) Como $2=1+1$ es invertible en $F$, $x=\tfrac12(x+Tx)+\tfrac12(x-Tx)$. Además $T(x+Tx)=Tx+x$ y $T(x-Tx)=Tx-x=-(x-Tx)$, así que $V=E_1+E_{-1}$. Como $1\neq-1$ en $F$, $E_1\cap E_{-1}=\{0\}$ (si $x=Tx=-x$, entonces $2x=0$ y $x=0$). Igual que en (a), $T$ es diagonalizable.
+
+(c) En $\Z_2$, $A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\id$. Su polinomio característico es $(1-t)^2$, así que su único eigenvalor es $1$, y $A-\id=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ tiene rango 1, de modo que $\dim E_1=1<2$. Por lo tanto $A$ no es diagonalizable.
+
+(d) Si $Tx=\lambda x$ con $x\ne0$, entonces $0=T^kx=\lambda^kx$, así que $\lambda^k=0$ y $\lambda=0$. Si $T$ fuera diagonalizable, existiría una base $\beta$ de eigenvectores, todos con eigenvalor $0$; entonces $[T]_\beta=0$ y $T=T_0$, lo que contradice la hipótesis.
+\end{solucion}
+
+\begin{solucion}{AL06.12}
+(a) Inducción sobre $n$. Para $n=2$: $\det\begin{pmatrix}t&a_0\\-1&t+a_1\end{pmatrix}=t^2+a_1t+a_0$. Sea $n\ge3$ y desarrolla $\det(t\id_n-C)$ por el primer renglón, cuyas únicas entradas no nulas son $t$ (posición $(1,1)$) y $a_0$ (posición $(1,n)$):
+\begin{itemize}
+  \item El menor $(1,1)$ es $t\id_{n-1}-C'$, donde $C'$ es la matriz compañera de $t^{n-1}+a_{n-1}t^{n-2}+\cdots+a_1$. Por inducción, su determinante es ese polinomio.
+  \item El menor $(1,n)$ se obtiene quitando el renglón 1 y la columna $n$. Es triangular superior de tamaño $n-1$, con $-1$ en la diagonal y $t$ arriba de ella, así que su determinante es $(-1)^{n-1}$.
+\end{itemize}
+Por lo tanto
+$\det(t\id_n-C)=t\,(t^{n-1}+a_{n-1}t^{n-2}+\cdots+a_1)+(-1)^{1+n}a_0(-1)^{n-1}=p(t)$.
+
+(b) La columna $j$ de $C$ es $e_{j+1}$ para $1\le j\le n-1$, así que la columna $j$ de $C-\lambda\id$ es $e_{j+1}-\lambda e_j$. Supón $\sum_{j=1}^{n-1}c_j(e_{j+1}-\lambda e_j)=0$. El coeficiente de $e_n$ es $c_{n-1}=0$, y el de $e_{j+1}$ (con $1\le j\le n-2$) es $c_j-\lambda c_{j+1}=0$. Hacia atrás se obtiene que todos los $c_j=0$. Así, las primeras $n-1$ columnas de $C-\lambda\id$ son l.i., y $\rango(C-\lambda\id)\ge n-1$. Por lo tanto $\dim E_\lambda=n-\rango(C-\lambda\id)\le1$, y si $\lambda$ es eigenvalor, $\dim E_\lambda=1$.
+
+(c) Por (a), $\det(C-t\id)=(-1)^np(t)$, así que los eigenvalores de $C$ son las raíces de $p$ en $F$.
+($\Rightarrow$) Si $C$ es diagonalizable, por AL06.09 $p$ se descompone y cada multiplicidad algebraica es igual a la geométrica, que por (b) vale $1$. Entonces $p$ tiene $n$ raíces distintas.
+($\Leftarrow$) Si $p$ tiene $n$ raíces distintas, $C$ tiene $n$ eigenvalores distintos y es diagonalizable (AL06.05(d)).
+
+(d) $t^3-3t+2=(t-1)^2(t+2)$ tiene solo dos raíces distintas. Por (c), su matriz compañera $\begin{pmatrix}0&0&-2\\1&0&3\\0&1&0\end{pmatrix}$ \textbf{no} es diagonalizable.
+\end{solucion}
+
+\begin{solucion}{AL06.13}
+(a) Cada $E_{\lambda_i}(A)$ tiene dimensión $\ge1$, y la suma de los $n$ eigenespacios es directa (AL06.05), así que su dimensión total es $\le n$. Por lo tanto $\dim E_{\lambda_i}(A)=1$ para toda $i$. Por AL06.03(b), $A$ no tiene otros eigenvalores. Si $Av=\lambda_iv$ con $v\ne0$, entonces
+\[
+A(Bv)=BAv=\lambda_i\,Bv,
+\]
+así que $Bv\in E_{\lambda_i}(A)=\gen\{v\}$. Es decir, $Bv=\mu v$ para algún $\mu\in F$ (quizá $\mu=0$), y $v$ es eigenvector de $B$.
+
+(b) Sea $v_i$ un eigenvector de $A$ para $\lambda_i$. Por AL06.05, $\{v_1,\dots,v_n\}$ es base, y por (a) $Bv_i=\mu_iv_i$. Con $Q=(v_1\ \cdots\ v_n)$ se tiene $AQ=Q\diag(\lambda_1,\dots,\lambda_n)$ y $BQ=Q\diag(\mu_1,\dots,\mu_n)$.
+
+(c) Como los $\lambda_i$ son distintos, el polinomio de interpolación de Lagrange
+\[
+g(t)=\sum_{i=1}^n\mu_i\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}\in P_{n-1}(F)
+\]
+cumple $g(\lambda_i)=\mu_i$. Por AL06.17(a), $g(A)v_i=g(\lambda_i)v_i=\mu_iv_i=Bv_i$ para toda $i$. Dos matrices que coinciden en una base son iguales, así que $B=g(A)$.
+
+(d) $A=\id_2$ y $B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ conmutan. El vector $e_2$ es eigenvector de $A$, pero $Be_2=(1,1)\transp$ no es múltiplo de $e_2$, así que (a) falla. $B$ no es diagonalizable ($\dim E_1(B)=1$), así que (b) también falla.
+\end{solucion}
+
+\begin{solucion}{AL06.14}
+(a) $\det(A-t\id)=(4-t)(1-t)+2=t^2-5t+6=(t-2)(t-3)$. Se tiene $A-2\id=\begin{pmatrix}2&-2\\1&-1\end{pmatrix}$, así que $E_2=\gen\{(1,1)\}$, y $A-3\id=\begin{pmatrix}1&-2\\1&-2\end{pmatrix}$, así que $E_3=\gen\{(2,1)\}$. Entonces
+\[
+Q=\begin{pmatrix}1&2\\1&1\end{pmatrix},\quad D=\diag(2,3),\quad Q^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}.
+\]
+
+(b) $A^m=QD^mQ^{-1}$:
+\[
+\boxed{A^m=\begin{pmatrix}2\cdot3^m-2^m & 2^{m+1}-2\cdot3^m\\ 3^m-2^m & 2^{m+1}-3^m\end{pmatrix}}
+\]
+Para $m=0$ da $\id$, y para $m=1$ da $A$.
+
+(c) Del resultado anterior, $\tr(A^m)=2\cdot 3^m-2^m+2^{m+1}-3^m=2^m+3^m$, y $\det(A^m)=\det(A)^m=6^m$. Como $A^m=Q\diag(2^m,3^m)Q^{-1}$, los eigenvalores de $A^m$ son $2^m$ y $3^m$, cuya suma es $2^m+3^m$ y cuyo producto es $6^m$, en concordancia con AL06.03(c).
+\end{solucion}
+
+\begin{solucion}{AL06.15}
+(a) Para $m=1$: $A=\begin{pmatrix}F_2&F_1\\F_1&F_0\end{pmatrix}$. Si la fórmula vale para $m$,
+\[
+A^{m+1}=A^mA=\begin{pmatrix}F_{m+1}&F_m\\F_m&F_{m-1}\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix}
+=\begin{pmatrix}F_{m+1}+F_m&F_{m+1}\\F_m+F_{m-1}&F_m\end{pmatrix}=\begin{pmatrix}F_{m+2}&F_{m+1}\\F_{m+1}&F_m\end{pmatrix}.
+\]
+
+(b) $\det(A-t\id)=t^2-t-1$, con raíces $\varphi$ y $\psi$, que cumplen $\varphi^2=\varphi+1$ y $\psi^2=\psi+1$. Como $A(\varphi,1)\transp=(\varphi+1,\varphi)\transp=\varphi(\varphi,1)\transp$, y análogamente para $\psi$,
+\[
+Q=\begin{pmatrix}\varphi&\psi\\1&1\end{pmatrix},\quad Q^{-1}=\frac1{\sqrt5}\begin{pmatrix}1&-\psi\\-1&\varphi\end{pmatrix},\quad Q^{-1}AQ=\diag(\varphi,\psi),
+\]
+donde $\det Q=\varphi-\psi=\sqrt5$.
+
+(c) $A^m=Q\diag(\varphi^m,\psi^m)Q^{-1}$. La entrada $(2,1)$ es el renglón $(\varphi^m,\ \psi^m)$ de $Q\diag(\varphi^m,\psi^m)$ por la columna $\frac1{\sqrt5}(1,-1)\transp$ de $Q^{-1}$, es decir, $\frac{\varphi^m-\psi^m}{\sqrt5}$. Por (a) esa entrada es $F_m$ (para $m\ge1$; para $m=0$ ambos lados valen $0$).
+
+(d) Tomando determinantes en (a): $F_{m+1}F_{m-1}-F_m^2=\det(A^m)=\det(A)^m=(-1)^m$.
+
+(e) Sea $r=\psi/\varphi$. Como $\abs{\psi}=\frac{\sqrt5-1}2<1<\varphi$, se tiene $\abs r<1$ y $r^m\to0$. Para $m\ge1$, $F_m=\varphi^m(1-r^m)/\sqrt5\ne0$, y
+\[
+\frac{F_{m+1}}{F_m}=\varphi\cdot\frac{1-r^{m+1}}{1-r^m}\xrightarrow[m\to\infty]{}\varphi .
+\]
+\end{solucion}
+
+\begin{solucion}{AL06.16}
+(a) $x_{m+1}=(a_{m+1},a_{m+2},a_{m+3})\transp$ y $a_{m+3}=-2a_m+a_{m+1}+2a_{m+2}$, así que
+\[
+A=\begin{pmatrix}0&1&0\\0&0&1\\-2&1&2\end{pmatrix}.
+\]
+
+(b) Desarrollando por el primer renglón:
+$\det(A-t\id)=-t\bigl(-t(2-t)-1\bigr)-(0+2)=-t^3+2t^2+t-2=-(t-1)(t+1)(t-2)$.
+Los eigenvalores son $1,-1,2$. Para cada raíz $\lambda$, el vector $(1,\lambda,\lambda^2)\transp$ cumple
+$A(1,\lambda,\lambda^2)\transp=(\lambda,\lambda^2,-2+\lambda+2\lambda^2)\transp=(\lambda,\lambda^2,\lambda^3)\transp$, porque $\lambda^3=2\lambda^2+\lambda-2$. Los eigenvectores son $(1,1,1)$, $(1,-1,1)$ y $(1,2,4)$. Como hay tres eigenvalores distintos, $A$ es diagonalizable.
+
+(c) Se busca $(3,2,6)=\alpha(1,1,1)+\beta(1,-1,1)+\gamma(1,2,4)$:
+$\alpha+\beta+\gamma=3$, $\alpha-\beta+2\gamma=2$, $\alpha+\beta+4\gamma=6$. Restando la primera ecuación de la tercera, $\gamma=1$; luego $\alpha+\beta=2$ y $\alpha-\beta=0$, así que $\alpha=\beta=1$. Por inducción $x_m=A^mx_0$, y entonces
+\[
+x_m=(1,1,1)\transp+(-1)^m(1,-1,1)\transp+2^m(1,2,4)\transp .
+\]
+Tomando la primera coordenada: $\boxed{a_m=1+(-1)^m+2^m}$. (Comprobación: $a_3=8=2\cdot6+2-2\cdot3$ y $a_4=18$.)
+\end{solucion}
+
+\begin{solucion}{AL06.17}
+(a) Por inducción, $A^jv=\lambda^jv$: vale para $j=0$, y $A^{j+1}v=A(\lambda^jv)=\lambda^{j+1}v$. Entonces $g(A)v=\sum_jc_jA^jv=\bigl(\sum_jc_j\lambda^j\bigr)v=g(\lambda)v$, con $v\neq0$.
+
+(b) Si $A$ es invertible y $\lambda=0$, entonces $Av=0$ con $v\ne0$, lo cual es imposible. Así $\lambda\ne0$. Aplicando $A^{-1}$ a $Av=\lambda v$ se obtiene $v=\lambda A^{-1}v$, es decir, $A^{-1}v=\lambda^{-1}v$.
+
+(c) $\det(A\transp-t\id)=\det\bigl((A-t\id)\transp\bigr)=\det(A-t\id)$. Para $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$: $A-\id=\begin{pmatrix}0&1\\0&1\end{pmatrix}$ da $E_1(A)=\gen\{(1,0)\}$, mientras que $A\transp-\id=\begin{pmatrix}0&0\\1&1\end{pmatrix}$ da $E_1(A\transp)=\gen\{(1,-1)\}$. Son distintos.
+
+(d) $B$ tiene tres eigenvalores distintos, así que $B=QDQ^{-1}$ con $D=\diag(1,-1,2)$. Para cualquier polinomio $g$, $g(B)=Q\,g(D)\,Q^{-1}$, así que $\det g(B)=g(1)g(-1)g(2)$ y $\tr g(B)=g(1)+g(-1)+g(2)$. Además $B^{-1}=QD^{-1}Q^{-1}$. Con $g(t)=t^2-3t+1$: $g(1)=-1$, $g(-1)=5$, $g(2)=-1$. Por lo tanto
+\begin{align*}
+\det(B^2-3B+\id)&=\boxed{5}, & \tr(B^{-1})&=1-1+\tfrac12=\boxed{\tfrac12},\\
+\det(B+2\id)&=3\cdot1\cdot4=\boxed{12}, & \tr(B^4)&=1+1+16=\boxed{18}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{AL06.18}
+(a) Sea $ABv=\lambda v$ con $v\ne0$ y sea $w=Bv$. Si $w=0$, entonces $\lambda v=A0=0$, lo cual es imposible; así $w\ne0$. Además $BAw=B(ABv)=\lambda Bv=\lambda w$, de modo que $\lambda$ es eigenvalor de $BA$. La función $\phi(x)=Bx$ es lineal y manda $E_\lambda(AB)$ en $E_\lambda(BA)$ (por la misma cuenta). Es inyectiva: si $Bx=0$ con $x\in E_\lambda(AB)$, entonces $\lambda x=ABx=0$ y $x=0$. Por lo tanto $\dim E_\lambda(AB)\le\dim E_\lambda(BA)$, e intercambiando los papeles de $A$ y $B$ se obtiene la igualdad.
+
+(b) $0$ es eigenvalor de $AB$ $\iff$ $\det(AB)=0$ $\iff$ $\det A\det B=0$ $\iff$ $\det(BA)=0$ $\iff$ $0$ es eigenvalor de $BA$. Junto con (a), $AB$ y $BA$ tienen los mismos eigenvalores.
+
+(c) $AB=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ y $BA=\begin{pmatrix}0&0\\0&0\end{pmatrix}$. La única matriz semejante a la matriz cero es la cero, así que $AB$ y $BA$ no son semejantes. (Además $\dim E_0(AB)=1$ y $\dim E_0(BA)=2$.)
+
+(d) $A=\begin{pmatrix}1&0\end{pmatrix}$ y $B=\begin{pmatrix}1\\0\end{pmatrix}$: $AB=(1)$ solo tiene el eigenvalor $1$, mientras que $BA=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ tiene el eigenvalor $0$ (con eigenvector $e_2$).
+\end{solucion}
+
+\begin{solucion}{AL06.19}
+Usaremos que, para bloques cuadrados $P$ y $S$, $\det\begin{pmatrix}P&0\\R&S\end{pmatrix}=\det\begin{pmatrix}P&R'\\0&S\end{pmatrix}=\det P\det S$.
+
+(a) Fija $t\in F$ y sea $M=\begin{pmatrix}\id_m&A\\B&t\id_n\end{pmatrix}$. Por un lado,
+\[
+\begin{pmatrix}\id_m&0\\-B&\id_n\end{pmatrix}M=\begin{pmatrix}\id_m&A\\0&t\id_n-BA\end{pmatrix},
+\]
+y como el primer factor tiene determinante $1$, $\det M=\det(t\id_n-BA)$. Por otro lado,
+\[
+\begin{pmatrix}t\id_m&-A\\0&\id_n\end{pmatrix}M=\begin{pmatrix}t\id_m-AB&tA-tA\\B&t\id_n\end{pmatrix}=\begin{pmatrix}t\id_m-AB&0\\B&t\id_n\end{pmatrix},
+\]
+y como el primer factor tiene determinante $t^m$, $t^m\det M=t^n\det(t\id_m-AB)$. Juntando ambas igualdades, $t^n\det(t\id_m-AB)=t^m\det(t\id_n-BA)$.
+
+(b) Si $m=n$, los polinomios $g(t)=\det(t\id_n-AB)$ y $h(t)=\det(t\id_n-BA)$ cumplen $t^n\bigl(g(t)-h(t)\bigr)=0$ para todo $t\in F$. Como $F$ es infinito, el polinomio $t^n(g-h)$ es el polinomio cero y, por lo tanto, $g=h$. Así $\det(AB-t\id)=(-1)^ng(t)=(-1)^nh(t)=\det(BA-t\id)$.
+
+(c) Aplica (a) con $m=1$, $A=v\transp\in\Mat{1}{n}$ y $B=u\in\Mat{n}{1}$, de modo que $AB=v\transp u$ (escalar) y $BA=uv\transp$:
+\[
+t^n\,(t-v\transp u)=t\,\det(t\id_n-uv\transp)\quad\text{para todo }t .
+\]
+Como polinomios (por el mismo argumento de (b)) podemos cancelar $t$ y obtener $\det(t\id_n-uv\transp)=t^{n-1}(t-v\transp u)$. Evaluando en $t=-1$:
+$(-1)^n\det(\id_n+uv\transp)=(-1)^{n-1}(-1-v\transp u)=(-1)^n(1+v\transp u)$, así que $\det(\id_n+uv\transp)=1+v\transp u$.
+
+(d) Si $m<n$, por (a) y el argumento de (b), $\det(t\id_n-BA)=t^{n-m}\det(t\id_m-AB)$ como polinomios. Evaluando en $t=0$ se obtiene $\det(-BA)=0$, así que $0$ es eigenvalor de $BA$. (También se ve directo: $\rango(BA)\le\rango(A)\le m<n$.)
+\end{solucion}
+
+\begin{solucion}{AL06.20}
+(a) $T(1)=1$, $T(x)=x+(x+1)=1+2x$ y $T(x^2)=x^2+2x(x+1)=2x+3x^2$. Por lo tanto
+$[T]_\beta=\begin{pmatrix}1&1&0\\0&2&2\\0&0&3\end{pmatrix}$.
+
+(b) La matriz es triangular, así que los eigenvalores son $1,2,3$.
+Para $\lambda=1$: $E_1=\gen\{1\}$.
+Para $\lambda=2$: $[T]_\beta-2\id=\begin{pmatrix}-1&1&0\\0&0&2\\0&0&1\end{pmatrix}$ da $c=0$ y $a=b$, es decir, el polinomio $1+x$.
+Para $\lambda=3$: $\begin{pmatrix}-2&1&0\\0&-1&2\\0&0&0\end{pmatrix}$ da $b=2c$ y $a=c$, es decir, $1+2x+x^2=(1+x)^2$.
+Comprobación: $T((1+x)^k)=(1+x)^k+(x+1)\,k(1+x)^{k-1}=(k+1)(1+x)^k$.
+
+(c) $\boxed{\gamma=\{1,\ 1+x,\ (1+x)^2\}}$ y $[T]_\gamma=\diag(1,2,3)$.
+\end{solucion}
+
+\begin{solucion}{AL06.21}
+(a) $D(1)=0$, así que $0$ es eigenvalor. Si $f'=\lambda f$ con $f\ne0$ de grado $k$ y $\lambda\ne0$, entonces $\lambda f$ tiene grado $k$ mientras que $f'$ es $0$ o tiene grado $k-1$, lo cual es una contradicción. Así $\lambda=0$, y $E_0=\{f:f'=0\}$ es el subespacio de las constantes, de dimensión $1$. La suma de las dimensiones de los eigenespacios es $1<n+1=\dim P_n(\R)$, así que $D$ no es diagonalizable (AL06.09).
+
+(b) Sea $S(f)=\lambda f$ con $f\ne0$ de grado $k$ y coeficiente principal $c\ne0$. Por el binomio, $f(x+1)$ tiene grado $k$ y el mismo coeficiente principal $c$. Entonces $\lambda c=c$ y $\lambda=1$. Además, $1$ es eigenvalor porque $S(1)=1$. Si $f(x+1)=f(x)$ para todo $x$, entonces $f(j)=f(0)$ para todo $j\in\N$, así que $f-f(0)$ tiene una infinidad de raíces y es el polinomio cero: $f$ es constante. Así $E_1$ es el subespacio de las constantes, de dimensión $1<n+1$, y $S$ no es diagonalizable.
+
+(c) $U(x^k)=x\cdot kx^{k-1}=kx^k$ para $0\le k\le n$. La base $\{1,x,\dots,x^n\}$ está formada por eigenvectores, así que $U$ es diagonalizable, con eigenvalores $0,1,\dots,n$.
+
+(d) $f(x)=e^{\lambda x}$ cumple $f\ne0$ y $f'=\lambda f$, así que $\lambda$ es eigenvalor. Si $f'=\lambda f$, entonces $\bigl(e^{-\lambda x}f(x)\bigr)'=e^{-\lambda x}\bigl(f'(x)-\lambda f(x)\bigr)=0$, y por el teorema del valor medio $e^{-\lambda x}f(x)=c$ es constante. Así $f=ce^{\lambda x}$, y $E_\lambda=\gen\{e^{\lambda x}\}$. (En dimensión infinita un operador puede tener una infinidad de eigenvalores.)
+\end{solucion}
+
+\begin{solucion}{AL06.22}
+(a) $T$ es lineal y $T^2=\id$. Si $T(A)=\lambda A$ con $A\ne0$, entonces $A=T^2(A)=\lambda^2A$, así que $\lambda^2=1$ y $\lambda=\pm1$. Ambos valores son eigenvalores: $\id_n$ es simétrica y no nula, y $E_{12}-E_{21}$ es antisimétrica y no nula (aquí se usa $n\ge2$). Por definición, $E_1=\{A:A\transp=A\}$ son las matrices simétricas y $E_{-1}=\{A:A\transp=-A\}$ las antisimétricas.
+
+(b) Como $2$ es invertible, $A=\tfrac12(A+A\transp)+\tfrac12(A-A\transp)$ con el primer sumando en $E_1$ y el segundo en $E_{-1}$. Así $\Mat{n}{n}=E_1\oplus E_{-1}$ (la suma es directa porque $1\ne-1$) y $T$ es diagonalizable.
+Una matriz simétrica está determinada por sus entradas $a_{ij}$ con $i\le j$, con base $\{E_{ii}\}\cup\{E_{ij}+E_{ji}:i<j\}$, así que $\dim E_1=\frac{n(n+1)}2$. Si $A$ es antisimétrica, $a_{ii}=-a_{ii}$ implica $2a_{ii}=0$ y $a_{ii}=0$; la base es $\{E_{ij}-E_{ji}:i<j\}$, así que $\dim E_{-1}=\frac{n(n-1)}2$.
+
+(c) En la base formada por las dos bases anteriores, $[T]=\diag(\id_a,-\id_b)$ con $a=\frac{n(n+1)}2$ y $b=\frac{n(n-1)}2$. Por lo tanto
+\[
+\boxed{\det(T-t\id)=(1-t)^{n(n+1)/2}(-1-t)^{n(n-1)/2},\qquad \tr(T)=a-b=n,\qquad \det(T)=(-1)^{n(n-1)/2}}.
+\]
+(Comprobación de la traza en la base $\{E_{ij}\}$: $T(E_{ij})=E_{ji}$, así que el coeficiente diagonal es $1$ exactamente cuando $i=j$, y hay $n$ de esos.)
+\end{solucion}
+
+\begin{solucion}{AL06.23}
+Sea $D=\diag(\lambda_1,\dots,\lambda_n)$, de modo que $A=QDQ^{-1}$.
+
+(a) La función $\Phi(X)=QXQ^{-1}$ es lineal e invertible en $\Mat{n}{n}$ (su inversa es $X\mapsto Q^{-1}XQ$), así que manda la base $\{E_{ij}\}$ en la base $\{X_{ij}\}$. Como $DE_{ij}=\lambda_iE_{ij}$ y $E_{ij}D=\lambda_jE_{ij}$,
+\[
+L(X_{ij})=QDQ^{-1}QE_{ij}Q^{-1}-QE_{ij}Q^{-1}QDQ^{-1}=Q(DE_{ij}-E_{ij}D)Q^{-1}=(\lambda_i-\lambda_j)X_{ij}.
+\]
+Es decir, $\{X_{ij}\}$ es una base de eigenvectores de $L$, y $L$ es diagonalizable.
+
+(b) En la base $\gamma=\{X_{ij}\}$, $[L]_\gamma$ es diagonal con entradas $\lambda_i-\lambda_j$. Así
+\[
+\det(L-t\id)=\prod_{i=1}^n\prod_{j=1}^n(\lambda_i-\lambda_j-t),\qquad \tr(L)=\sum_{i,j}(\lambda_i-\lambda_j)=n\sum_i\lambda_i-n\sum_j\lambda_j=0 .
+\]
+
+(c) $\mathcal C(A)=\Nuc(L)$, y la nulidad de la matriz diagonal $[L]_\gamma$ es el número de entradas diagonales nulas: $\dim\mathcal C(A)=\#\{(i,j):\lambda_i=\lambda_j\}$. Para cada eigenvalor $\mu$ sea $m_\mu=\#\{i:\lambda_i=\mu\}$, que es su multiplicidad algebraica y, por ser $A$ diagonalizable, también $\dim E_\mu$ (AL06.09). Contando por eigenvalor,
+\[
+\dim\mathcal C(A)=\sum_\mu m_\mu^2=\sum_\mu(\dim E_\mu)^2\ \ge\ \sum_\mu m_\mu=n,
+\]
+porque $m_\mu^2\ge m_\mu$ para enteros $m_\mu\ge1$. La igualdad se da si y solo si cada $m_\mu=1$, es decir, si y solo si $A$ tiene $n$ eigenvalores distintos.
+\end{solucion}
+
+\begin{solucion}{AL06.24}
+(a) Para $x\in F^n$, $Ax=u(v\transp x)=(v\transp x)\,u$ (porque $v\transp x$ es un escalar), así que $\Img(A)\subseteq\gen\{u\}$. Como $v\ne0$, alguna $v_k\neq0$ y $Ae_k=v_ku\ne0$. Por lo tanto $\Img(A)=\gen\{u\}$ y $\rango(A)=1$.
+Recíprocamente, si $\rango(M)=1$, entonces $\Img(M)=\gen\{u\}$ con $u\ne0$. Cada columna de $M$ está en la imagen, así que la columna $j$ es $v_ju$ para algún $v_j\in F$. Con $v=(v_1,\dots,v_n)\transp$ (no nulo, porque $M\ne0$) se tiene $M=uv\transp$.
+
+(b) $A^2=u(v\transp u)v\transp=(v\transp u)\,uv\transp=(v\transp u)A$. Además $\tr(A)=\sum_iu_iv_i=v\transp u$.
+
+(c) Por el teorema de la dimensión, $\dim E_0=\nulidad(A)=n-1\ge1$. Sea $\{w_1,\dots,w_{n-1}\}$ una base de $\Nuc(A)$, extendida con $w_n$ a una base $\beta$ de $F^n$. Las primeras $n-1$ columnas de $[L_A]_\beta$ son cero, así que
+\[
+[L_A]_\beta-t\id=\begin{pmatrix}-t\id_{n-1}&c\\0&a-t\end{pmatrix}
+\]
+para algún $c\in F^{n-1}$ y $a\in F$. Esta matriz es triangular, así que $\det(A-t\id)=(-t)^{n-1}(a-t)$. Como la traza no depende de la base, $a=\tr[L_A]_\beta=\tr(A)$. Así
+$\det(A-t\id)=(-t)^{n-1}(\tr A-t)=(-1)^nt^{n-1}(t-\tr A)$.
+
+(d) Si $\tr(A)\ne0$, por (b) y (c) $A$ tiene los dos eigenvalores distintos $0$ y $\tr(A)$ (con eigenvector $u$: $Au=(v\transp u)u$), y $\dim E_0=n-1$. Por AL06.10, $A$ es diagonalizable.
+Si $\tr(A)=0$, entonces $A^2=0$ y $A\ne0$, así que por AL06.11(d) $A$ no es diagonalizable.
+
+(e) $J=\mathbf 1\mathbf 1\transp$ con $\mathbf 1=(1,\dots,1)\transp$ y $\tr(J)=n\ne0$. Por (c) y (d), $J=Q\diag(0,\dots,0,n)Q^{-1}$, así que
+$a\id+bJ=Q\diag(a,\dots,a,a+nb)Q^{-1}$. Sus eigenvalores son $a$ (con multiplicidad $n-1$) y $a+nb$, y
+\[
+\det(a\id+bJ)=a^{n-1}(a+nb).
+\]
+La matriz de $4\times4$ con $3$ en la diagonal y $1$ fuera es $2\id+J$, así que su determinante es $2^3(2+4)=\boxed{48}$.
+\end{solucion}
+
+\begin{solucion}{AL06.25}
+(a) $\det(R_\theta-t\id)=(\cos\theta-t)^2+\sin^2\theta=t^2-2t\cos\theta+1$. Su discriminante es $4\cos^2\theta-4=-4\sin^2\theta$, que es $<0$ si $\sin\theta\ne0$, es decir, si $\theta\notin\pi\Z$. En ese caso no hay raíces reales. Geométricamente, una rotación por un ángulo que no es múltiplo de $\pi$ no manda ninguna recta por el origen en sí misma.
+
+(b) Las raíces son $\cos\theta\pm i\sin\theta=e^{\pm i\theta}$. Además
+\begin{align*}
+R_\theta\begin{pmatrix}1\\-i\end{pmatrix}&=\begin{pmatrix}\cos\theta+i\sin\theta\\ \sin\theta-i\cos\theta\end{pmatrix}=e^{i\theta}\begin{pmatrix}1\\-i\end{pmatrix},\\
+R_\theta\begin{pmatrix}1\\i\end{pmatrix}&=\begin{pmatrix}\cos\theta-i\sin\theta\\ \sin\theta+i\cos\theta\end{pmatrix}=e^{-i\theta}\begin{pmatrix}1\\i\end{pmatrix},
+\end{align*}
+porque $-ie^{i\theta}=\sin\theta-i\cos\theta$ e $ie^{-i\theta}=\sin\theta+i\cos\theta$.
+
+(c) $Q=\begin{pmatrix}1&1\\-i&i\end{pmatrix}$, con $\det Q=2i\ne0$, cumple $Q^{-1}R_\theta Q=\diag(e^{i\theta},e^{-i\theta})$ para \emph{todo} $\theta$ (con la misma $Q$). Entonces
+\[
+R_\theta^m=Q\diag(e^{im\theta},e^{-im\theta})Q^{-1}=R_{m\theta},
+\]
+aplicando la misma igualdad con el ángulo $m\theta$. Así, $R_\theta$ es diagonalizable sobre $\C$ pero, si $\theta\notin\pi\Z$, no sobre $\R$.
+\end{solucion}
+
+\begin{solucion}{AL06.26}
+(a) Conjugando entrada por entrada $Av=\lambda v$ y usando que $A$ es real: $A\overline v=\overline{Av}=\overline{\lambda v}=\overline\lambda\,\overline v$, con $\overline v\ne0$.
+
+(b) $f(t)=\det(A-t\id)$ es un polinomio real de grado $n$ impar con coeficiente principal $-1$. Entonces $f(t)\to-\infty$ cuando $t\to+\infty$ y $f(t)\to+\infty$ cuando $t\to-\infty$, y por el teorema del valor intermedio existe $\lambda\in\R$ con $f(\lambda)=0$. Como $A-\lambda\id\in\Mat[\R]{n}{n}$ no es invertible, existe $x\in\R^n$ no nulo con $Ax=\lambda x$.
+
+(c) Si $Av=\lambda v$ con $v\ne0$, entonces $-v=A^2v=\lambda^2v$, así que $\lambda^2=-1$ y $\lambda=\pm i$. En particular $A$ no tiene eigenvalores reales, no hay eigenvectores en $\R^n$ y $A$ no es diagonalizable sobre $\R$.
+
+\emph{Idea:} $x=\tfrac12(x-iAx)+\tfrac12(x+iAx)$. Para $x\in\C^n$,
+$A(x-iAx)=Ax-iA^2x=Ax+ix=i(x-iAx)$ y $A(x+iAx)=Ax+iA^2x=Ax-ix=-i(x+iAx)$.
+Así $\C^n=E_i+E_{-i}$, la suma es directa (AL06.05), y la unión de bases de $E_i$ y $E_{-i}$ es una base de eigenvectores: $A$ es diagonalizable sobre $\C$.
+
+Por (a), la conjugación manda $E_i$ en $E_{-i}$ y viceversa. Además preserva la independencia lineal: si $\sum_jc_j\overline{w_j}=0$, entonces $\sum_j\overline{c_j}w_j=0$. Así, si $\{w_1,\dots,w_k\}$ es base de $E_i$, $\{\overline{w_1},\dots,\overline{w_k}\}$ es l.i. en $E_{-i}$ y $\dim E_{-i}\ge\dim E_i$; por simetría hay igualdad. Por lo tanto $n=\dim E_i+\dim E_{-i}=2\dim E_i$ es par.
+
+(d) $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ($=R_{\pi/2}$) cumple $A^2=-\id$.
+
+En (c), la conjugación es una biyección antilineal entre $E_i$ y $E_{-i}$, por lo que ambas dimensiones complejas coinciden: una base se transforma en una base conjugando sus vectores y coeficientes. Como el mínimo divide a $(t-i)(t+i)$, el espacio complejo es $E_i\oplus E_{-i}$. Si $n\ge1$, al menos uno de esos espacios es no nulo; la igualdad de dimensiones obliga a que ambos lo sean. Así realmente aparecen los dos eigenvalores y $n=2\dim E_i$ es par.
+\end{solucion}
+
+\begin{solucion}{AL06.27}
+(a) Las entradas son $\ge0$ y las columnas de $4A$ suman $1+1+2=1+2+1=1+1+2=4$, así que $A$ es estocástica. Sea $M=4A$. Restando la columna 3 a la columna 1 y luego sumando el renglón 1 al renglón 3:
+\begin{align*}
+\det(M-s\id)&=\det\begin{pmatrix}-s&1&1\\0&2-s&1\\s&1&2-s\end{pmatrix}=\det\begin{pmatrix}-s&1&1\\0&2-s&1\\0&2&3-s\end{pmatrix}\\
+&=-s\bigl((2-s)(3-s)-2\bigr)=-s(s-1)(s-4).
+\end{align*}
+Los eigenvalores de $M$ son $0,1,4$, así que los de $A$ son $\boxed{1,\ \tfrac14,\ 0}$.
+
+(b) Resolviendo $(M-s\id)x=0$: para $s=4$, $x=(3,4,5)$; para $s=1$, $x=(0,-1,1)$; para $s=0$, $x=(-1,0,1)$. Entonces
+\[
+Q=\begin{pmatrix}3&0&-1\\4&-1&0\\5&1&1\end{pmatrix},\quad D=\diag\bigl(1,\tfrac14,0\bigr),\quad
+Q^{-1}=\frac1{12}\begin{pmatrix}1&1&1\\4&-8&4\\-9&3&3\end{pmatrix}.
+\]
+
+(c) Para $m\ge1$, $D^m=\diag(1,4^{-m},0)$ y $A^m=QD^mQ^{-1}$ es la suma de (columna 1 de $Q$)(renglón 1 de $Q^{-1}$) y $4^{-m}$(columna 2 de $Q$)(renglón 2 de $Q^{-1}$):
+\[
+A^m=\frac1{12}\begin{pmatrix}3&3&3\\4&4&4\\5&5&5\end{pmatrix}+\frac{4^{-m}}{3}\begin{pmatrix}0&0&0\\-1&2&-1\\1&-2&1\end{pmatrix}.
+\]
+Como $4^{-m}\to0$, $\boxed{L=\frac1{12}\begin{pmatrix}3&3&3\\4&4&4\\5&5&5\end{pmatrix}}$.
+
+(d) $L=\frac1{12}(3,4,5)\transp(1,1,1)$, así que $Lx=\frac1{12}(3,4,5)\transp(x_1+x_2+x_3)=\frac1{12}(3,4,5)\transp$. Como $A^mx\to Lx$ (cada entrada de $A^mx$ es combinación fija de entradas de $A^m$), queda el resultado. El vector $\frac1{12}(3,4,5)\transp$ es el único con $Ap=p$ y entradas que suman $1$.
+\end{solucion}
+
+\begin{solucion}{AL06.28}
+(a) $(A\transp\mathbf 1)_k=\sum_ja_{jk}=1$ (la columna $k$ de $A$ suma $1$), así que $A\transp\mathbf 1=\mathbf 1$. Entonces $1$ es eigenvalor de $A\transp$ y, como $A$ y $A\transp$ tienen el mismo polinomio característico (AL06.17(c)), también de $A$.
+
+(b) Sea $\lambda$ eigenvalor de $A$, y por lo tanto de $A\transp$: existe $w\in\C^n$ no nulo con $A\transp w=\lambda w$. Elige $k$ con $\abs{w_k}=\max_j\abs{w_j}>0$. Entonces
+\[
+\abs\lambda\,\abs{w_k}=\Bigl\lvert\sum_ja_{jk}w_j\Bigr\rvert\le\sum_ja_{jk}\abs{w_j}\le\abs{w_k}\sum_ja_{jk}=\abs{w_k},
+\]
+así que $\abs\lambda\le1$.
+
+(c) Sea $A\transp w=\lambda w$ con $w\neq0$ y $\abs\lambda=1$ (esto incluye el caso $\lambda=1$), y sea $k$ como en (b). Entonces las dos desigualdades de (b) son igualdades.
+De la segunda, $\sum_ja_{jk}(\abs{w_k}-\abs{w_j})=0$ con sumandos $\ge0$ y $a_{jk}>0$, así que $\abs{w_j}=\abs{w_k}$ para toda $j$; en particular todos los $w_j\neq0$.
+De la primera, $\abs{S}=\sum_j\abs{z_j}$ con $z_j=a_{jk}w_j$ y $S=\sum_jz_j\neq0$. Sea $\omega=S/\abs S$. Entonces $\sum_j\operatorname{Re}(\overline\omega z_j)=\operatorname{Re}(\overline\omega S)=\abs S=\sum_j\abs{z_j}$, y como $\operatorname{Re}(\overline\omega z_j)\le\abs{z_j}$, hay igualdad en cada término: $\overline\omega z_j=\abs{z_j}$, es decir, $w_j=\abs{w_j}\,\omega=\abs{w_k}\,\omega$. Por lo tanto $w=\abs{w_k}\,\omega\,\mathbf 1$ y $A\transp w=w$, así que $\lambda=1$.
+Con $\lambda=1$ esto demuestra también que $E_1(A\transp)=\gen\{\mathbf 1\}$ en $\C^n$. Como $\rango(A-\id)=\rango\bigl((A-\id)\transp\bigr)=\rango(A\transp-\id)$, se concluye que $\dim_\C E_1(A)=n-\rango(A\transp-\id)=\dim_\C E_1(A\transp)=1$.
+
+(d) Por AL06.09 (sobre $\C$), la multiplicidad algebraica de $1$ es $\dim E_1(A)=1$. Así $A=QDQ^{-1}$ con $Q\in\Mat[\C]{n}{n}$ y $D=\diag(1,\mu_2,\dots,\mu_n)$, donde $\mu_j\ne1$ y, por (b) y (c), $\abs{\mu_j}<1$. Cada entrada de $A^m=QD^mQ^{-1}$ es $\sum_rQ_{ir}\mu_r^m(Q^{-1})_{rj}$ (con $\mu_1=1$), y $\mu_r^m\to0$ para $r\ge2$. Por lo tanto
+\[
+A^m\longrightarrow L=Q\diag(1,0,\dots,0)Q^{-1}=q\,r\transp,
+\]
+donde $q$ es la primera columna de $Q$ (con $Aq=q$, $q\ne0$) y $r\transp$ es el primer renglón de $Q^{-1}$.
+Como las columnas de $A$ suman $1$, $\mathbf 1\transp A=\mathbf 1\transp$, así que $\mathbf 1\transp A^m=\mathbf 1\transp$ para toda $m$ y, en el límite, $\mathbf 1\transp L=\mathbf 1\transp$. Es decir, $(\mathbf 1\transp q)\,r\transp=\mathbf 1\transp$. En particular $\mathbf 1\transp q\neq0$ y $r\transp=\mathbf 1\transp/(\mathbf 1\transp q)$, de donde
+\[
+L=p\,\mathbf 1\transp,\qquad p=\frac{q}{\mathbf 1\transp q}.
+\]
+Se tiene $Ap=p$ y la suma de las entradas de $p$ es $1$. Es el único vector con esas propiedades: $E_1(A)=\gen\{q\}$, y $cq$ tiene suma de entradas $1$ solo si $c=1/(\mathbf 1\transp q)$.
+\end{solucion}

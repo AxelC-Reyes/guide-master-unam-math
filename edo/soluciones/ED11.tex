@@ -1,0 +1,400 @@
+\section*{Soluciones: ED11 --- Sistemas no lineales en el plano}
+
+\begin{solucion}{ED11.01}
+\textbf{(a)} La $x$-nulclina es $\{y - x = 0\}$, la recta $y = x$ (ahí el campo es vertical). La $y$-nulclina es $\{xy = 1\}$, la hipérbola $y = 1/x$ (ahí el campo es horizontal). Los equilibrios son las intersecciones: $y = x$ y $x^2 = 1$, es decir,
+\[
+\boxed{(1,1) \quad\text{y}\quad (-1,-1).}
+\]
+Signos: $x' > 0$ arriba de la recta $y = x$ (por ejemplo en $(0,1)$, $x' = 1$) y $x' < 0$ abajo; $y' > 0$ en las dos regiones ``exteriores'' a la hipérbola donde $xy > 1$ (por ejemplo $(2,2)$) y $y' < 0$ donde $xy < 1$ (por ejemplo el origen).
+
+\textbf{(b)} Con $F_1 = y - x$, $F_2 = xy - 1$: $\partial_xF_1 = -1$, $\partial_yF_1 = 1$, $\partial_xF_2 = y$, $\partial_yF_2 = x$, así que
+\[
+\Jac(x,y) = \begin{pmatrix} -1 & 1 \\ y & x \end{pmatrix},\qquad
+\Jac(1,1) = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix},\qquad
+\Jac(-1,-1) = \begin{pmatrix} -1 & 1 \\ -1 & -1 \end{pmatrix}.
+\]
+La linealización en $(x_0,y_0)$ es $\vect{U}' = \Jac(x_0,y_0)\vect{U}$ con $\vect{U} = (x - x_0, y - y_0)$.
+
+\textbf{(c)} En $(1,1)$: $T = \tr = 0$, $D = \det = -1 - 1 = -2 < 0$, luego es una \textbf{silla}. Polinomio característico $\lambda^2 - 2 = 0$, valores propios $\lambda = \pm\sqrt2$. Para $\lambda$ el vector propio cumple $-v_1 + v_2 = \lambda v_1$, o sea $v_2 = (1 + \lambda)v_1$:
+\[
+\lambda = \sqrt2:\ \vect{v} = (1,\,1 + \sqrt2)\ \text{(dirección inestable)},\qquad
+\lambda = -\sqrt2:\ \vect{v} = (1,\,1 - \sqrt2)\ \text{(dirección estable)}.
+\]
+En $(-1,-1)$: $T = -2$, $D = 1 + 1 = 2$, $T^2 - 4D = -4 < 0$: valores propios complejos $\lambda = \frac{-2 \pm \sqrt{-4}}{2} = -1 \pm i$, parte real negativa: \textbf{foco estable} (espiral atractora). Sentido de giro: en el punto $\vect{U} = (0,1)$ (arriba del equilibrio) el campo lineal es $\Jac(-1,-1)(0,1)\transp = (1,-1)$, que apunta a la derecha; arriba del centro moverse a la derecha es girar en \textbf{sentido horario}.
+
+\textbf{(d)} Los dos equilibrios son hiperbólicos (valores propios $\pm\sqrt2$ y $-1 \pm i$, ninguno con parte real cero). Por Hartman--Grobman, cerca de $(1,1)$ el sistema no lineal tiene una silla (dos órbitas que llegan, tangentes a $(1, 1-\sqrt2)$, y dos que salen, tangentes a $(1,1+\sqrt2)$), y cerca de $(-1,-1)$ tiene un foco asintóticamente estable que gira en sentido horario. El teorema no dice nada lejos de los equilibrios.
+\end{solucion}
+
+\begin{solucion}{ED11.02}
+\textbf{(a)} Si $(x,y)$ es equilibrio, combinando las ecuaciones,
+\[
+x\,y' - y\,x' = x\big(x + ay(x^2+y^2)\big) - y\big(-y + ax(x^2+y^2)\big) = x^2 + y^2 .
+\]
+En un equilibrio el lado izquierdo es $0$, luego $x^2 + y^2 = 0$: el \textbf{único equilibrio es el origen}, para todo $a$ (y el origen sí lo es).
+
+\textbf{(b)} Los términos $ax(x^2+y^2)$, $ay(x^2+y^2)$ son cúbicos, así que sus derivadas parciales se anulan en el origen:
+\[
+\Jac(0,0) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\qquad \lambda^2 + 1 = 0,\quad \lambda = \pm i .
+\]
+La linealización $u' = -v$, $v' = u$ es un \textbf{centro} (órbitas circulares, giro antihorario) para todo $a$. El equilibrio \emph{no} es hiperbólico (parte real cero), así que \textbf{Hartman--Grobman no se aplica}.
+
+\textbf{(c)} Con $x = r\cos\theta$, $y = r\sin\theta$ se tiene $r^2 = x^2 + y^2$ y $\tan\theta = y/x$, de donde $rr' = xx' + yy'$ y $r^2\theta' = xy' - yx'$. Calculamos:
+\[
+xx' + yy' = -xy + ax^2r^2 + xy + ay^2r^2 = ar^4 \ \Rightarrow\ r' = ar^3 \quad (r > 0),
+\]
+y por (a), $r^2\theta' = r^2$, así que $\theta' = 1$.
+
+\textbf{(d)} $r' = ar^3$ es separable: $r^{-3}\dd r = a\dd t$, $-\frac{1}{2r^2} = at - \frac{1}{2r_0^2}$, y despejando
+\[
+\boxed{r(t) = \frac{r_0}{\sqrt{1 - 2ar_0^2\,t}}}\qquad\text{mientras } 1 - 2ar_0^2t > 0.
+\]
+Comprobación: $r' = r_0\cdot ar_0^2(1 - 2ar_0^2t)^{-3/2} = ar^3$. Como $\theta = \theta_0 + t$, las órbitas giran en sentido antihorario con velocidad angular $1$.
+\begin{itemize}
+  \item $a < 0$: el denominador es $\sqrt{1 + 2\abs{a}r_0^2t}$, la solución existe para todo $t \ge 0$ y $r(t) \to 0$ monótonamente (como $1/\sqrt{t}$, lentamente). El origen es un \textbf{foco asintóticamente estable}.
+  \item $a = 0$: $r \equiv r_0$; el sistema es lineal y el origen es un \textbf{centro}.
+  \item $a > 0$: $r$ crece y $r(t) \to \infty$ cuando $t \to t^* = \frac{1}{2ar_0^2}$: el origen es un \textbf{foco inestable} y cada solución no trivial explota (sale a infinito en espiral) en tiempo finito $t^*$.
+\end{itemize}
+Tres comportamientos distintos con la misma linealización: el centro lineal no decide.
+
+\textbf{(e)} (i) \textbf{Falso.} Con $a = -1$ la jacobiana en el origen tiene valores propios $\pm i$, pero por (d) todas las soluciones tienden al origen: es un foco estable, no un centro (no hay órbitas cerradas alrededor de él, pues $r$ es estrictamente decreciente).
+
+(ii) \textbf{Verdadero.} Los valores propios $-1, -2$ tienen parte real distinta de cero, así que $p$ es hiperbólico y por Hartman--Grobman el sistema es, cerca de $p$, topológicamente equivalente a un nodo atractor; esa equivalencia manda órbitas en órbitas respetando el sentido del tiempo, así que las soluciones que empiezan cerca de $p$ permanecen cerca y tienden a $p$: $p$ es asintóticamente estable.
+\end{solucion}
+
+\begin{solucion}{ED11.03}
+\textbf{(a)} $x$-nulclinas ($x' = 0$): $x = 0$ y la recta $y = 2$. $y$-nulclinas ($y' = 0$): $y = 0$ y la recta $x = 3$. Equilibrios: $x = 0$ con $y' = -3y = 0$ da $(0,0)$; $y = 2$ con $x = 3$ da $(3,2)$. Así, $\boxed{(0,0),\ (3,2)}$.
+
+Signos en el cuadrante abierto: $x' > 0 \iff y < 2$ y $y' > 0 \iff x > 3$. Las cuatro regiones:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Región & $(x',y')$ & Movimiento \\
+\midrule
+$x > 3,\ y < 2$ & $(+,+)$ & derecha y arriba \\
+$x > 3,\ y > 2$ & $(-,+)$ & izquierda y arriba \\
+$x < 3,\ y > 2$ & $(-,-)$ & izquierda y abajo \\
+$x < 3,\ y < 2$ & $(+,-)$ & derecha y abajo \\
+\bottomrule
+\end{tabular}
+\end{center}
+Las órbitas giran alrededor de $(3,2)$ en sentido \textbf{antihorario}: muchas presas $\to$ crecen los depredadores $\to$ bajan las presas $\to$ bajan los depredadores $\to$ se recuperan las presas.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[-{Stealth}] (0,0) -- (6,0) node[right] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,4.3) node[above] {$y$};
+\draw[thick,NavyBlue] (0,2) -- (5.8,2) node[right,font=\small] {$x'=0$};
+\draw[thick,BrickRed] (3,0) -- (3,4.2) node[above,font=\small] {$y'=0$};
+\fill (3,2) circle (2pt) node[above right,font=\small] {$(3,2)$};
+\fill (0,0) circle (2pt);
+\draw[-{Stealth},thick] (4.4,0.9) -- (4.9,1.4);
+\draw[-{Stealth},thick] (4.9,3.0) -- (4.4,3.5);
+\draw[-{Stealth},thick] (1.6,3.5) -- (1.1,3.0);
+\draw[-{Stealth},thick] (1.1,1.4) -- (1.6,0.9);
+\draw[dashed] (3,2) ellipse (1.6 and 1.1);
+\end{tikzpicture}
+\end{center}
+Sobre los ejes: si $y = 0$, $x' = 4x$: sin depredadores las presas crecen exponencialmente ($x = x_0e^{4t}$). Si $x = 0$, $y' = -3y$: sin presas los depredadores se extinguen ($y = y_0e^{-3t}$). Ambos ejes son invariantes, así que una solución con $x_0, y_0 > 0$ se queda en el cuadrante abierto (no puede cruzar una órbita).
+
+\textbf{(b)} $\Jac(x,y) = \begin{pmatrix} 4 - 2y & -2x \\ y & x - 3 \end{pmatrix}$.
+\[
+\Jac(0,0) = \begin{pmatrix} 4 & 0 \\ 0 & -3 \end{pmatrix}:\ \text{valores } 4, -3,\ \textbf{silla}\ \text{(inestable en el eje $x$, estable en el eje $y$)}.
+\]
+\[
+\Jac(3,2) = \begin{pmatrix} 0 & -6 \\ 2 & 0 \end{pmatrix}:\ \lambda^2 + 12 = 0,\ \lambda = \pm 2\sqrt3\, i,\ \text{centro lineal}.
+\]
+En $(3,2)$ la linealización es un centro, caso \textbf{no concluyente}: el sistema no lineal podría tener ahí un centro o un foco. Hace falta otro argumento.
+
+\textbf{(c)} Para $x, y > 0$, con $H_x = 1 - \frac3x = \frac{x - 3}{x}$ y $H_y = 2 - \frac4y = \frac{2(y-2)}{y}$,
+\[
+\dv{}{t}H(x,y) = H_x\,x' + H_y\,y' = \frac{x-3}{x}\,x(4 - 2y) + \frac{2(y-2)}{y}\,y(x - 3) = (x-3)(4 - 2y) + 2(y-2)(x-3) = 0 .
+\]
+Así $H$ es constante sobre cada solución. Además $H(x,y) = h_1(x) + h_2(y)$ con $h_1(x) = x - 3\ln x$, $h_2(y) = 2y - 4\ln y$; $h_1'' = 3/x^2 > 0$ y $h_2'' = 4/y^2 > 0$, así que $H$ es estrictamente convexa en el cuadrante abierto, y su único punto crítico ($H_x = H_y = 0$) es $(3,2)$: ahí tiene un \textbf{mínimo global estricto} $H_0 = H(3,2)$. También $H \to \infty$ cuando $x \to 0^+$, $x \to \infty$, $y \to 0^+$ o $y \to \infty$.
+
+Por qué las órbitas son cerradas: sobre cada rayo que sale de $(3,2)$, la función $H$ restringida es estrictamente convexa, con mínimo en el origen del rayo, luego estrictamente creciente a lo largo del rayo, y tiende a $\infty$ al llegar al borde del cuadrante o al infinito. Entonces, para cada $c > H_0$, cada rayo corta la curva de nivel $\{H = c\}$ en exactamente un punto: esa curva de nivel es una \textbf{curva cerrada simple} que rodea a $(3,2)$. Una órbita que empieza en $\{H = c\}$ se queda en ella, no hay equilibrios sobre ella (el único equilibrio interior tiene $H = H_0 < c$) y la rapidez es positiva y acotada inferiormente sobre la curva (que es compacta); por lo tanto la órbita la recorre completa y regresa al punto inicial: es \textbf{periódica}. Las poblaciones oscilan sin amortiguarse ni crecer: $(3,2)$ es un centro del sistema no lineal.
+
+\textbf{(d)} En el cuadrante abierto $y > 0$, así que $(\ln y)' = y'/y = x - 3$. Integrando sobre un periodo y usando $y(T) = y(0)$:
+\[
+0 = \ln y(T) - \ln y(0) = \int_0^T (x(t) - 3)\dd t \ \Rightarrow\ \boxed{\frac1T\int_0^T x(t)\dd t = 3.}
+\]
+Igualmente $(\ln x)' = 4 - 2y$ da $0 = \int_0^T (4 - 2y)\dd t$, o sea $\frac1T\int_0^T y\dd t = 2$. Los promedios en un ciclo son las coordenadas del equilibrio, sin importar la amplitud de la oscilación.
+\end{solucion}
+
+\begin{solucion}{ED11.04}
+\textbf{(a)} $x$-nulclinas: $x = 0$ y la recta $x + 2y = 3$ (corta los ejes en $(3,0)$ y $(0,\frac32)$). $y$-nulclinas: $y = 0$ y la recta $x + y = 2$ (corta en $(2,0)$ y $(0,2)$). Equilibrios (una $x$-nulclina con una $y$-nulclina):
+\begin{itemize}
+  \item $x = 0,\ y = 0$: $(0,0)$; \quad $x = 0,\ x + y = 2$: $(0,2)$; \quad $x + 2y = 3,\ y = 0$: $(3,0)$;
+  \item $x + 2y = 3,\ x + y = 2$: restando, $y = 1$ y $x = 1$: $(1,1)$.
+\end{itemize}
+\[
+\boxed{(0,0),\ (3,0),\ (0,2),\ (1,1).}
+\]
+
+\textbf{(b)} $\Jac(x,y) = \begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}$.
+\begin{itemize}
+  \item $\Jac(0,0) = \begin{pmatrix} 3 & 0 \\ 0 & 2\end{pmatrix}$: valores $3, 2 > 0$, \textbf{nodo inestable} (repulsor).
+  \item $\Jac(3,0) = \begin{pmatrix} -3 & -6 \\ 0 & -1\end{pmatrix}$: triangular, valores $-3, -1$, \textbf{nodo estable}; vectores propios $(1,0)$ para $-3$ y $(3,-1)$ para $-1$.
+  \item $\Jac(0,2) = \begin{pmatrix} -1 & 0 \\ -2 & -2\end{pmatrix}$: valores $-1, -2$, \textbf{nodo estable}; vectores $(1,-2)$ para $-1$ y $(0,1)$ para $-2$.
+  \item $\Jac(1,1) = \begin{pmatrix} -1 & -2 \\ -1 & -1\end{pmatrix}$: $\det = 1 - 2 = -1 < 0$, \textbf{silla}. $(\lambda + 1)^2 - 2 = 0$, $\lambda = -1 \pm \sqrt2$. De la primera fila, $(-1-\lambda)v_1 = 2v_2$:
+  \[
+  \lambda = -1 - \sqrt2 < 0:\ (-1-\lambda) = \sqrt2,\ \vect{v} = (\sqrt2, 1);\qquad
+  \lambda = -1 + \sqrt2 > 0:\ \vect{v} = (\sqrt2, -1).
+  \]
+  La \textbf{dirección estable} es $(\sqrt2,1)$, de pendiente positiva $1/\sqrt2$; la inestable, $(\sqrt2,-1)$, apunta hacia $(3,0)$ y $(0,2)$.
+\end{itemize}
+Todos son hiperbólicos, así que por Hartman--Grobman el sistema no lineal tiene el mismo tipo cerca de cada uno.
+
+\textbf{(c)} Los ejes son invariantes. Sobre $y = 0$: $x' = x(3 - x)$, logística con capacidad $3$: $x \to 3$ si $x_0 > 0$. Sobre $x = 0$: $y' = y(2 - y)$, $y \to 2$ si $y_0 > 0$. Las nulclinas dividen el cuadrante abierto en cuatro regiones: debajo de ambas rectas $(x',y') = (+,+)$; arriba de ambas $(-,-)$; entre ellas, cerca del eje $x$ (debajo de $x+2y=3$, arriba de $x+y=2$) $(+,-)$; entre ellas cerca del eje $y$ $(-,+)$. Las dos regiones ``entre las rectas'' empujan hacia $(3,0)$ y hacia $(0,2)$, respectivamente.
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+\draw[-{Stealth}] (0,0) -- (3.8,0) node[right] {$x$};
+\draw[-{Stealth}] (0,0) -- (0,2.7) node[above] {$y$};
+\draw[thick,NavyBlue] (3,0) -- (0,1.5);
+\node[NavyBlue,font=\scriptsize] at (3.25,0.35) {$x'=0$};
+\draw[thick,BrickRed] (2,0) -- (0,2);
+\node[BrickRed,font=\scriptsize] at (0.55,2.2) {$y'=0$};
+\draw[very thick,dashed] plot[smooth] coordinates {(0,0) (0.18,0.31) (0.52,0.63) (0.83,0.87) (1,1) (1.25,1.17) (1.77,1.5) (2.26,1.79) (3.0,2.2)};
+\node[font=\scriptsize] at (3.2,2.45) {separatriz};
+\foreach \p in {(0,0),(3,0),(0,2),(1,1)} \fill \p circle (1.4pt);
+\node[below,font=\scriptsize] at (3,0) {$(3,0)$};
+\node[left,font=\scriptsize] at (0,2) {$(0,2)$};
+\node[right,font=\scriptsize] at (1.1,0.8) {$(1,1)$};
+\draw[-{Stealth},thick] (1.75,0.45) -- (2.2,0.3);
+\draw[-{Stealth},thick] (0.35,1.45) -- (0.2,1.8);
+\draw[-{Stealth},thick] (0.45,0.2) -- (0.75,0.35);
+\draw[-{Stealth},thick] (2.2,2.3) -- (1.9,2.05);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(d)} El único equilibrio de coexistencia, $(1,1)$, es una silla, luego inestable: \textbf{no hay coexistencia estable} (exclusión competitiva). Las dos órbitas que llegan a la silla forman su variedad estable, tangente a $(\sqrt2,1)$ en $(1,1)$; una rama viene del repulsor $(0,0)$ y la otra de infinito. Esa curva (separatriz) parte el cuadrante en dos cuencas: las condiciones iniciales por debajo de ella (relativamente más de la especie $x$) van al nodo $(3,0)$ y sobrevive solo $x$; las de arriba van a $(0,2)$ y sobrevive solo $y$. Qué especie gana depende de la condición inicial, no solo de los parámetros; solo las condiciones exactamente sobre la separatriz tienden a $(1,1)$.
+\end{solucion}
+
+\begin{solucion}{ED11.05}
+\textbf{(a)} $S' = -2SI = 0$ exige $S = 0$ o $I = 0$; si $S = 0$, entonces $I' = -I = 0$ también da $I = 0$. Así, $I' = S' = 0$ equivale a $I = 0$. Los equilibrios son \textbf{todos los puntos $(s,0)$}, $0 \le s \le 1$: una recta de equilibrios (sin infectados no pasa nada). Jacobiana:
+\[
+\Jac(S,I) = \begin{pmatrix} -2I & -2S \\ 2I & 2S - 1\end{pmatrix},\qquad \Jac(s,0) = \begin{pmatrix} 0 & -2s \\ 0 & 2s - 1\end{pmatrix},
+\]
+con valores propios $0$ y $2s - 1$. Siempre hay un valor propio nulo, así que \textbf{ningún equilibrio es hiperbólico} y Hartman--Grobman no se aplica (era de esperarse: los equilibrios no están aislados).
+
+Invariancia: $(S + I)' = -2SI + 2SI - I = -I \le 0$, así que $S + I$ no crece y una solución que empieza con $S + I \le 1$ sigue cumpliéndolo. Los ejes son invariantes ($I = 0$ es una recta de equilibrios; si $S = 0$, $S' = 0$), así que $S, I$ no cambian de signo. El triángulo es positivamente invariante.
+
+\textbf{(b)} Nulclinas: $S' = 0$ en $S = 0$ o $I = 0$; $I' = 0$ en $I = 0$ o en la recta vertical $S = \frac12$. Con $S, I > 0$: $S' < 0$ siempre (los susceptibles solo bajan) e $I' = I(2S - 1)$ es positivo si $S > \frac12$ y negativo si $S < \frac12$. En $t = 0$, con $I(0) > 0$, $I'(0) = I(0)(2S(0) - 1) > 0 \iff S(0) > \frac12$. Este es el umbral: hay brote si $\mathcal{R} = \beta S(0)/\gamma = 2S(0) > 1$.
+
+\textbf{(c)} Donde $S' \ne 0$ (con $S, I > 0$),
+\[
+\dv{I}{S} = \frac{I(2S - 1)}{-2SI} = -1 + \frac{1}{2S},
+\]
+separable (de hecho ya integrable): $I = -S + \frac12\ln S + C$. Directamente: si $C(t) = I + S - \frac12\ln S$, entonces
+\[
+C' = I' + S' - \frac{S'}{2S} = (2SI - I) - 2SI + \frac{2SI}{2S} = -I + I = 0 .
+\]
+Así $\boxed{I + S - \tfrac12\ln S}$ es constante sobre cada solución.
+
+\textbf{(d)} Con $S_0 \in (\frac12, 1)$, $I_0 = 1 - S_0 > 0$. $S$ decrece; mientras $S > \frac12$, $I$ crece, así que $I \ge I_0$ y $S' = -2SI \le -2\cdot\frac12\cdot I_0 = -I_0$; esto no puede durar para siempre (haría $S$ negativo), así que existe $t_1$ con $S(t_1) = \frac12$. Antes de $t_1$, $I$ crece y después decrece (porque $S$ sigue bajando), así que el máximo de $I$ ocurre cuando $S = \frac12$. Por (c):
+\[
+I_{\max} + \tfrac12 - \tfrac12\ln\tfrac12 = I_0 + S_0 - \tfrac12\ln S_0 = 1 - \tfrac12\ln S_0,
+\]
+\[
+\boxed{I_{\max} = \frac12 - \frac12\ln(2S_0)} .
+\]
+Cuando $S_0 \to 1^-$, $I_{\max} \to \frac{1 - \ln 2}{2} \approx \frac{1 - 0.69}{2} \approx 0.15$: en el pico, cerca del 15 por ciento de la población está infectada al mismo tiempo.
+\end{solucion}
+
+\begin{solucion}{ED11.06}
+\textbf{(a)} $\partial_x(y + x^2) + \partial_y(-x - 2xy) = 2x - 2x = 0$ en todo $\R^2$, así que (ver ED11.07(d)) el sistema es hamiltoniano. Buscamos $H$: de $H_y = y + x^2$ se sigue $H = \frac{y^2}{2} + x^2y + g(x)$; entonces $-H_x = -2xy - g'(x)$ debe ser $-x - 2xy$, así que $g'(x) = x$ y $g = \frac{x^2}{2}$ (constante $0$ para $H(0,0) = 0$):
+\[
+\boxed{H(x,y) = \frac{x^2 + y^2}{2} + x^2y .}
+\]
+
+\textbf{(b)} $y + x^2 = 0$ y $-x(1 + 2y) = 0$. Si $x = 0$, $y = 0$. Si $y = -\frac12$, $x^2 = \frac12$, $x = \pm\frac{1}{\sqrt2}$. Equilibrios: $(0,0)$ y $\left(\pm\frac{1}{\sqrt2}, -\frac12\right)$.
+\[
+\Jac(x,y) = \begin{pmatrix} 2x & 1 \\ -1 - 2y & -2x \end{pmatrix}\quad(\text{traza } 0, \text{ como en todo hamiltoniano}).
+\]
+\begin{itemize}
+  \item $\Jac(0,0) = \begin{pmatrix} 0 & 1 \\ -1 & 0\end{pmatrix}$: $\lambda = \pm i$, \textbf{centro lineal} (no concluyente por sí solo).
+  \item $\Jac\left(\pm\frac{1}{\sqrt2},-\frac12\right) = \begin{pmatrix} \pm\sqrt2 & 1 \\ 0 & \mp\sqrt2\end{pmatrix}$: triangular, $\lambda = \pm\sqrt2$, \textbf{sillas} (hiperbólicas; Hartman--Grobman aplica).
+\end{itemize}
+En las sillas, $H = \frac14 + \frac18 - \frac12\cdot\frac12 = \boxed{\tfrac18}$.
+
+\textbf{(c)} $H - \left(\frac{x^2}{4} + \frac{y^2}{2}\right) = \frac{x^2}{4} + x^2y = x^2\left(y + \frac14\right) \ge 0$ si $y \ge -\frac14$. En particular, en el disco $r = \sqrt{x^2+y^2} \le \frac14$ se tiene $H \ge \frac{x^2 + y^2}{4} > 0$ salvo en el origen, y sobre la circunferencia $r = \frac14$, $H \ge \frac{1}{64}$: el origen es un mínimo local estricto de $H$.
+
+Argumento del centro: en polares $H = \frac{r^2}{2} + r^3\cos^2\theta\sin\theta$ y $\pd{H}{r} = r\,(1 + 3r\cos^2\theta\sin\theta) > 0$ para $0 < r < \frac13$. Sea $0 < c < \frac{1}{64}$. En cada rayo $\theta$ fijo, $r \mapsto H$ crece estrictamente de $0$ (en $r = 0$) a por lo menos $\frac{1}{64}$ (en $r = \frac14$), así que hay exactamente un $r = \rho(\theta) \in (0,\frac14)$ con $H = c$, y $\rho$ es continua (función implícita, $\partial_rH \ne 0$). La componente de $\{H = c\}$ dentro del disco es la curva cerrada simple $r = \rho(\theta)$, que rodea al origen. Una solución que empieza en ella se queda en ella ($H$ se conserva y no puede salir del disco, porque en su borde $H \ge \frac{1}{64} > c$); en la curva no hay equilibrios, así que la solución la recorre completa y es periódica. Todas las órbitas cercanas al origen son cerradas: el origen es un \textbf{centro} del sistema no lineal.
+\end{solucion}
+
+\begin{solucion}{ED11.07}
+\textbf{(a)} Por la regla de la cadena, sobre una solución,
+\[
+\dv{}{t}H(x(t),y(t)) = H_x\,x' + H_y\,y' = H_x H_y + H_y(-H_x) = 0 ,
+\]
+y una función con derivada nula en un intervalo es constante.
+
+\textbf{(b)} \emph{Idea:} si $p$ atrajera a todo un disco, $H$ sería constante en ese disco, el campo se anularía ahí y todos sus puntos serían equilibrios.
+
+Supón que $p$ es asintóticamente estable: existe $\delta > 0$ tal que si $\norm{q - p} < \delta$, la solución $\vect{Y}(t;q)$ existe para $t \ge 0$ y $\vect{Y}(t;q) \to p$. Por (a) y la continuidad de $H$,
+\[
+H(q) = H(\vect{Y}(t;q)) \xrightarrow[t\to\infty]{} H(p),\qquad\text{luego } H(q) = H(p)\ \text{para todo } q \in B_\delta(p).
+\]
+Entonces $H$ es constante en el disco abierto $B_\delta(p)$, así que $H_x = H_y = 0$ ahí, es decir, $F = (H_y, -H_x) = 0$ en todo $B_\delta(p)$. Toma $q \in B_\delta(p)$ con $q \ne p$: $q$ es un equilibrio, así que $\vect{Y}(t;q) = q$ para todo $t$ y $\vect{Y}(t;q) \to q \ne p$. Contradicción. Ningún equilibrio es asintóticamente estable (y, cambiando $t$ por $-t$, que da otro hamiltoniano con $-H$, tampoco hay repulsores).
+
+\textbf{(c)} $\Jac = \begin{pmatrix} H_{yx} & H_{yy} \\ -H_{xx} & -H_{xy}\end{pmatrix}$, con traza $H_{yx} - H_{xy} = 0$ porque $H$ es $C^2$ (Schwarz). El polinomio característico es $\lambda^2 - (\tr)\lambda + \det = \lambda^2 + D$, con raíces $\lambda = \pm\sqrt{-D}$. Si $D > 0$ son $\pm i\sqrt{D}$ (parte real cero, no hiperbólico); si $D = 0$, $\lambda = 0$ (no hiperbólico); si $D < 0$, son $\pm\sqrt{-D}$ reales de signo opuesto: silla. Por tanto un equilibrio hiperbólico de un sistema hamiltoniano es necesariamente una \textbf{silla}.
+
+\textbf{(d)} Como $F_1$ es $C^1$, se puede derivar bajo el signo integral (integrando continuo con derivada parcial continua en un intervalo compacto). Por el teorema fundamental del cálculo,
+\[
+\pd{H}{y}(x,y) = F_1(x,y) .
+\]
+Para $H_x$, derivando bajo la integral y usando la hipótesis $\partial_xF_1 = -\partial_yF_2$:
+\begin{align*}
+\pd{H}{x}(x,y) &= \int_0^y \pd{F_1}{x}(x,s)\dd s - F_2(x,0) = -\int_0^y \pd{F_2}{y}(x,s)\dd s - F_2(x,0)\\
+&= -\big(F_2(x,y) - F_2(x,0)\big) - F_2(x,0) = -F_2(x,y).
+\end{align*}
+Las dos parciales de $H$ son $F_1$ y $-F_2$, funciones $C^1$, así que $H$ es de clase $C^2$ y el sistema $x' = F_1$, $y' = F_2$ es el hamiltoniano de $H$. (Se usó que el dominio es todo $\R^2$, o al menos que contiene los segmentos de integración; en un dominio con agujeros el resultado puede fallar.)
+\end{solucion}
+
+\begin{solucion}{ED11.08}
+\textbf{(a)} De $x' = 0$: $x = -2y^2$. De $y' = y(x - y^2) = 0$: $y = 0$ o $x = y^2$. Si $y = 0$, $x = 0$. Si $x = y^2$, entonces $y^2 = -2y^2$, $y = 0$ y $x = 0$. El \textbf{único equilibrio es el origen}.
+
+\textbf{(b)} $\Jac(x,y) = \begin{pmatrix} -1 & -4y \\ y & x - 3y^2\end{pmatrix}$, $\Jac(0,0) = \begin{pmatrix} -1 & 0 \\ 0 & 0\end{pmatrix}$, con valores propios $-1$ y $0$. Hay un valor propio nulo: el equilibrio no es hiperbólico y \textbf{Hartman--Grobman no dice nada}.
+
+\textbf{(c)} Para $V = Ax^2 + By^2$,
+\[
+\dot V = 2Ax(-x - 2y^2) + 2By(xy - y^3) = -2Ax^2 + (2B - 4A)\,xy^2 - 2By^4 .
+\]
+El término cruzado $xy^2$ cambia de signo con $x$, así que hay que anularlo: $B = 2A$. Con $A = 1$, $B = 2$:
+\[
+\boxed{V = x^2 + 2y^2,\qquad \dot V = -2x^2 - 4y^4 < 0\ \text{ si } (x,y) \ne (0,0).}
+\]
+$V$ es positiva fuera del origen y $V(0,0) = 0$, así que por el teorema de Lyapunov (ED11.09(b)) el origen es \textbf{asintóticamente estable}.
+
+\textbf{(d)} Sobre una solución, $V(x(t),y(t))$ es no creciente, así que la solución se queda en la elipse compacta $E = \{V \le V_0\}$, $V_0 = V(x(0),y(0))$; una solución acotada no puede explotar, así que existe para todo $t \ge 0$. Sea $L = \lim_{t\to\infty}V(t) \ge 0$ (límite de una función no creciente acotada inferiormente). Si $L > 0$, la solución vive en el compacto $K = \{L \le V \le V_0\}$, que no contiene al origen; ahí $\dot V$ es continua y negativa, así que $\dot V \le -m$ para alguna $m > 0$ y $V(t) \le V_0 - mt \to -\infty$, contradicción. Luego $L = 0$ y, como $V \ge x^2 + y^2$, $x^2 + y^2 \to 0$: \textbf{toda solución tiende al origen} (estabilidad asintótica global).
+
+\textbf{(e)} El sistema lineal $x' = -x$, $y' = 0$ tiene como equilibrios toda la recta $x = 0$: cada $(0,c)$ es equilibrio, así que el origen es estable pero no asintóticamente estable para la linealización. La atracción en la dirección $y$ la producen los términos no lineales, que la linealización borra; por ejemplo, sobre la curva $x = -2y^2$ (la $x$-nulclina) queda $y' = -2y^3 - y^3 = -3y^3$, que empuja $y$ hacia $0$.
+\end{solucion}
+
+\begin{solucion}{ED11.09}
+\textbf{(a)} Sea $\eps > 0$; achicándolo podemos suponer que el disco cerrado $\overline{B}_\eps(p) \subset U$ (lo que valga para un $\eps$ menor vale para uno mayor). La circunferencia $C_\eps = \{q : \norm{q - p} = \eps\}$ es compacta y $V$ es continua y positiva ahí, así que
+\[
+m = \min_{C_\eps} V > 0 .
+\]
+Como $V$ es continua y $V(p) = 0$, existe $0 < \delta < \eps$ con $V(q) < m$ si $\norm{q - p} < \delta$. Sea $q$ así y $\vect{Y}(t) = \vect{Y}(t;q)$. Mientras $\vect{Y}(t) \in U$, $\dv{}{t}V(\vect{Y}(t)) = \dot V(\vect{Y}(t)) \le 0$, así que $V(\vect{Y}(t)) \le V(q) < m$. Si la solución saliera de $B_\eps(p)$, por continuidad habría un primer instante $t_1 > 0$ con $\norm{\vect{Y}(t_1) - p} = \eps$; en $[0,t_1]$ la solución está en $\overline{B}_\eps(p) \subset U$, luego $V(\vect{Y}(t_1)) < m$, contra $V(\vect{Y}(t_1)) \ge m$. Por tanto $\vect{Y}(t) \in B_\eps(p)$ mientras exista; al quedarse en un compacto, la solución no explota y existe para todo $t \ge 0$ (teorema de prolongación). Esto es la estabilidad.
+
+\textbf{(b)} Fija $\eps$ y $\delta$ como en (a) y $q \in B_\delta(p)$. La función $t \mapsto V(\vect{Y}(t))$ es decreciente y acotada inferiormente por $0$, así que tiene límite $L \ge 0$.
+
+\emph{$L = 0$.} Si $L > 0$, por continuidad hay $\delta' > 0$ con $V < L$ en $B_{\delta'}(p)$, y como $V(\vect{Y}(t)) \ge L$, la solución nunca entra a $B_{\delta'}(p)$: vive en el anillo compacto $A = \{\delta' \le \norm{z - p} \le \eps\}$. Ahí $\dot V$ es continua y negativa (pues $p \notin A$), así que $\dot V \le -\mu$ en $A$ con $\mu > 0$, y
+\[
+V(\vect{Y}(t)) = V(q) + \int_0^t \dot V(\vect{Y}(s))\dd s \le V(q) - \mu t \xrightarrow[t\to\infty]{} -\infty,
+\]
+contradicción con $V \ge 0$.
+
+\emph{$\vect{Y}(t) \to p$.} Si no, existen $\eta > 0$ y $t_n \to \infty$ con $\norm{\vect{Y}(t_n) - p} \ge \eta$. Los $\vect{Y}(t_n)$ están en el compacto $\overline{B}_\eps(p)$, así que una subsucesión converge a un $z$ con $\norm{z - p} \ge \eta$. Por continuidad $V(z) = \lim V(\vect{Y}(t_{n_k})) = L = 0$, lo que contradice $V > 0$ fuera de $p$. Por tanto $p$ es estable y atrae a todo $B_\delta(p)$: \textbf{asintóticamente estable}.
+
+\textbf{(c)} El único cero de $V$ en $U = (-\pi,\pi)\times\R$ es el origen: $V = 0$ exige $y = 0$ y $\cos x = 1$, y en $(-\pi,\pi)$ eso es $x = 0$. Fuera del origen $V > 0$. Además
+\[
+\dot V = (\sin x)\,y + y\,(-\sin x - y) = \boxed{-y^2 \le 0} .
+\]
+Por (a), el origen es \textbf{estable}. Pero $\dot V = 0$ en todo el segmento $y = 0$, $x \in (-\pi,\pi)$, no solo en el origen, así que (b) \textbf{no se aplica} con esta $V$ (físicamente: la energía no disminuye en los instantes en que el péndulo está en reposo momentáneo). Por linealización: $\Jac(x,y) = \begin{pmatrix} 0 & 1 \\ -\cos x & -1\end{pmatrix}$, $\Jac(0,0) = \begin{pmatrix} 0 & 1 \\ -1 & -1\end{pmatrix}$, $\lambda^2 + \lambda + 1 = 0$, $\lambda = \frac{-1 \pm i\sqrt3}{2}$: parte real negativa, foco estable hiperbólico. Por Hartman--Grobman el origen \textbf{sí es asintóticamente estable}; solo faltaba una mejor función de Lyapunov.
+\end{solucion}
+
+\begin{solucion}{ED11.10}
+\textbf{(a)} Por la regla de la cadena, con $\vect{Y}' = -\nabla G(\vect{Y})$,
+\[
+\dv{}{t}G(\vect{Y}(t)) = \nabla G(\vect{Y}(t))\cdot\vect{Y}'(t) = -\nabla G\cdot\nabla G = -\norm{\nabla G(\vect{Y}(t))}^2 \le 0 .
+\]
+Si la solución no es constante, $\vect{Y}(t)$ nunca es un equilibrio (por unicidad, una solución que toca un equilibrio es constante), así que $\nabla G(\vect{Y}(t)) \ne 0$ para todo $t$ y la derivada es negativa: $G$ decrece estrictamente.
+
+\textbf{(b)} Supón que $\vect{Y}$ es periódica no constante, con periodo $T > 0$. Entonces $\vect{Y}(T) = \vect{Y}(0)$ y por (a),
+\[
+0 = G(\vect{Y}(T)) - G(\vect{Y}(0)) = -\int_0^T \norm{\nabla G(\vect{Y}(t))}^2\dd t .
+\]
+El integrando es continuo y $\ge 0$, así que es idénticamente cero en $[0,T]$: $\vect{Y}'(t) = -\nabla G(\vect{Y}(t)) = 0$ y $\vect{Y}$ es constante. Contradicción. No hay órbitas periódicas no constantes.
+
+\textbf{(c)} $F = (-G_x, -G_y)$ tiene jacobiana $\Jac = -\begin{pmatrix} G_{xx} & G_{xy} \\ G_{yx} & G_{yy}\end{pmatrix} = -\operatorname{Hess}G$, simétrica porque $G_{xy} = G_{yx}$ ($G$ es $C^2$). Una matriz real simétrica tiene valores propios reales (su discriminante es $(G_{xx} - G_{yy})^2 + 4G_{xy}^2 \ge 0$). Focos y centros requieren valores propios complejos no reales, así que no aparecen: los equilibrios de la linealización son nodos (incluidas estrellas), sillas o degenerados.
+
+\textbf{(d)} $G_x = x(x^2 - 1) - (y - x) = x^3 - y$ y $G_y = y - x$, así que el sistema es
+\[
+\boxed{x' = y - x^3,\qquad y' = x - y.}
+\]
+Equilibrios: $y = x$ y $x = x^3$, así que $(0,0)$, $(1,1)$, $(-1,-1)$. $\Jac = \begin{pmatrix} -3x^2 & 1 \\ 1 & -1\end{pmatrix}$ (simétrica).
+\begin{itemize}
+  \item $\Jac(0,0) = \begin{pmatrix} 0 & 1 \\ 1 & -1\end{pmatrix}$: $\det = -1 < 0$, \textbf{silla}, $\lambda = \frac{-1\pm\sqrt5}{2}$. Es un punto silla de $G$, con $G(0,0) = \frac14$.
+  \item $\Jac(\pm1,\pm1) = \begin{pmatrix} -3 & 1 \\ 1 & -1\end{pmatrix}$: $T = -4$, $D = 2$, $T^2 - 4D = 8 > 0$, $\lambda = -2 \pm \sqrt2 < 0$: \textbf{nodos estables}. Son los mínimos globales de $G$, pues $G \ge 0$ y $G(\pm1,\pm1) = 0$.
+\end{itemize}
+Los mínimos (estrictos) de $G$ atraen, los puntos silla de $G$ son sillas del flujo; las soluciones ``bajan'' por la gráfica de $G$ perpendicularmente a sus curvas de nivel.
+
+\textbf{(e)} (i) \textbf{Falso.} Si fuera $(y,-x) = -\nabla G$, entonces $G_x = -y$ y $G_y = x$, y por Schwarz $G_{xy} = -1$ y $G_{yx} = 1$, imposible. Otra forma: sus órbitas son circunferencias, órbitas periódicas no constantes, que un sistema gradiente no tiene por (b).
+
+(ii) \textbf{Verdadero.} $\partial_y(2x + y) = 1 = \partial_x(x - 4y)$ y $G = -x^2 - xy + 2y^2$ cumple $-G_x = 2x + y$, $-G_y = x - 4y$.
+\end{solucion}
+
+\begin{solucion}{ED11.11}
+\textbf{(a)} Equilibrios: $y = 0$ y $x^2 = \mu$. Con $\Jac = \begin{pmatrix} -2x & 0 \\ 0 & -1\end{pmatrix}$:
+\begin{itemize}
+  \item $\mu < 0$: \textbf{no hay equilibrios} ($x' \le \mu < 0$: todo se va a la izquierda).
+  \item $\mu = 0$: un equilibrio $(0,0)$ con valores $0, -1$, no hiperbólico (silla-nodo: atrae por la derecha, $x' = -x^2 \le 0$, y repele por la izquierda).
+  \item $\mu > 0$: $(\sqrt\mu,0)$ con valores $-2\sqrt\mu, -1$: \textbf{nodo estable}; $(-\sqrt\mu,0)$ con valores $2\sqrt\mu, -1$: \textbf{silla}.
+\end{itemize}
+Al pasar $\mu$ por $0$ aparecen de la nada una silla y un nodo: bifurcación silla-nodo.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (-2.2,0) -- (3.2,0) node[right] {$\mu$};
+\draw[-{Stealth}] (0,-1.9) -- (0,1.9) node[above] {$x$};
+\draw[very thick,domain=0:1.7,samples=40] plot ({\x*\x},{\x}) node[right,font=\scriptsize] {nodo estable};
+\draw[very thick,dashed,domain=0:1.7,samples=40] plot ({\x*\x},{-\x}) node[right,font=\scriptsize] {silla};
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b)} Con $r^2 = x^2 + y^2$: $xx' + yy' = \mu x^2 - xy - x^2r^2 + xy + \mu y^2 - y^2r^2 = \mu r^2 - r^4$, y como $rr' = xx' + yy'$, $\boxed{r' = r(\mu - r^2)}$. Además $xy' - yx' = x^2 + \mu xy - xyr^2 + y^2 - \mu xy + xyr^2 = r^2$, así que $\boxed{\theta' = 1}$.
+
+Linealización: $\Jac(0,0) = \begin{pmatrix} \mu & -1 \\ 1 & \mu\end{pmatrix}$, $(\lambda - \mu)^2 + 1 = 0$, $\boxed{\lambda = \mu \pm i}$.
+\begin{itemize}
+  \item $\mu < 0$: foco estable (hiperbólico). Más aún, $r' = r(\mu - r^2) < 0$ para todo $r > 0$: todas las órbitas giran en espiral hacia el origen.
+  \item $\mu > 0$: foco inestable. Para $0 < r < \sqrt\mu$, $r' > 0$; para $r > \sqrt\mu$, $r' < 0$.
+\end{itemize}
+Para $\mu > 0$, $x = \sqrt\mu\cos(t + \theta_0)$, $y = \sqrt\mu\sin(t + \theta_0)$ es solución: $x' = -\sqrt\mu\sin(t+\theta_0) = -y$, y $\mu x - y - x\mu = -y$ \checkmark; análogo para $y$. Su órbita es la circunferencia $x^2 + y^2 = \mu$, recorrida con $\theta' = 1$: \textbf{periodo $2\pi$}.
+
+Con $\rho = r^2$: $\rho' = 2rr' = 2r^2(\mu - r^2) = 2\rho(\mu - \rho)$, una logística. Su solución con $\rho(0) = \rho_0 > 0$ es
+\[
+\rho(t) = \frac{\mu\rho_0}{\rho_0 + (\mu - \rho_0)e^{-2\mu t}} \xrightarrow[t\to\infty]{} \mu ,
+\]
+así que toda órbita distinta del origen tiende en espiral a la circunferencia $r = \sqrt\mu$, desde dentro y desde fuera: es un \textbf{ciclo límite estable}.
+
+\textbf{(c)} Con $\mu = 0$, $\lambda = \pm i$ (centro lineal, no concluyente), pero $r' = -r^3 < 0$: $\rho' = -2\rho^2$, $\rho(t) = \frac{\rho_0}{1 + 2\rho_0t} \to 0$. El origen es un \textbf{foco asintóticamente estable} (débil: $r \sim 1/\sqrt{2t}$, no exponencial), no un centro. Es un valor de bifurcación porque el plano fase cambia cualitativamente al cruzarlo: para $\mu \le 0$ todo va al origen y no hay órbitas periódicas; para $\mu > 0$ el origen repele y nace un ciclo límite de radio $\sqrt\mu$. En la linealización se ve como el par $\mu \pm i$ cruzando el eje imaginario con velocidad $\dv{}{\mu}\operatorname{Re}\lambda = 1 \ne 0$: bifurcación de Hopf (supercrítica).
+\end{solucion}
+
+\begin{solucion}{ED11.12}
+\textbf{(a)} Supón que existe una órbita periódica no constante $\Gamma \subset D$, dada por $(x(t),y(t))$, $0 \le t \le T$. Una órbita periódica no constante es una curva cerrada simple (las órbitas no se autointersectan salvo al cerrar el ciclo), de clase $C^1$. Por el teorema de la curva de Jordan encierra una región acotada $\Omega$, y como $D$ es simplemente conexo, $\Omega \subset D$. Aplicamos Green a $P = -BF_2$, $Q = BF_1$ (de clase $C^1$ en $D$), con $\Gamma$ orientada positivamente (si el flujo recorre $\Gamma$ al revés solo cambia un signo):
+\[
+\iint_\Omega \left(\pd{(BF_1)}{x} + \pd{(BF_2)}{y}\right)\dd A = \oint_\Gamma \big(-BF_2\dd x + BF_1\dd y\big)
+= \pm\int_0^T B\,\big(-F_2\,x'(t) + F_1\,y'(t)\big)\dd t .
+\]
+Sobre la órbita $x' = F_1$, $y' = F_2$, así que el integrando de la derecha es $B(-F_2F_1 + F_1F_2) = 0$ y la integral de línea vale $0$. Pero el integrando de la izquierda es continuo y $> 0$ en el abierto no vacío $\Omega$, así que la integral doble es positiva. Contradicción: no hay órbitas periódicas no constantes en $D$. El caso $\dive(BF) < 0$ es idéntico.
+
+\textbf{(b)} $D = \{x > 0, y > 0\}$ es convexo, luego simplemente conexo, y $B = \frac{1}{xy}$ es $C^1$ ahí. Con $BF_1 = \frac{3 - x - 2y}{y}$ y $BF_2 = \frac{2 - x - y}{x}$:
+\[
+\dive(BF) = \pd{}{x}\left(\frac{3 - x - 2y}{y}\right) + \pd{}{y}\left(\frac{2 - x - y}{x}\right) = -\frac1y - \frac1x < 0 \quad\text{en } D .
+\]
+Por (a), el modelo de competencia no tiene órbitas periódicas en el cuadrante abierto (las poblaciones no oscilan periódicamente).
+
+\textbf{(c)} \emph{Equilibrios.} De $x' = 0$, $y = x - x^3$. Sustituyendo en $y' = 0$: $x + x - x^3 - (x - x^3)^3 = 0$, es decir $x\,g(x^2) = 0$ con $g(u) = 2 - u - u(1 - u)^3$. Veamos que $g(u) > 0$ para $u \ge 0$: si $0 \le u \le 1$, $u(1-u)^3 \le u(1-u) \le \frac14$ y $u \le 1$, así que $g \ge 2 - 1 - \frac14 > 0$; si $1 < u \le 2$, $g = (2 - u) + u(u - 1)^3$ con ambos sumandos $\ge 0$ y el segundo $> 0$; si $u > 2$, $u(u-1)^3 > u > u - 2$, así que $g > 0$. Entonces $x = 0$, $y = 0$: el \textbf{único equilibrio es el origen}. $\Jac(0,0) = \begin{pmatrix} 1 & -1 \\ 1 & 1\end{pmatrix}$, $\lambda = 1 \pm i$: \textbf{foco inestable}.
+
+\emph{Radio.} $rr' = xx' + yy' = x^2 - xy - x^4 + xy + y^2 - y^4 = r^2 - (x^4 + y^4)$. Como $r^4 = (x^2 + y^2)^2 = x^4 + y^4 + 2x^2y^2 \ge x^4 + y^4$ y $2(x^4 + y^4) - r^4 = (x^2 - y^2)^2 \ge 0$,
+\[
+\frac{r^4}{2} \le x^4 + y^4 \le r^4,\qquad\text{luego}\qquad r^2 - r^4 \le rr' \le r^2 - \frac{r^4}{2}.
+\]
+\emph{Región atrapante.} En $r = \frac12$: $rr' \ge \frac14 - \frac{1}{16} = \frac{3}{16} > 0$, el campo apunta hacia afuera del disco pequeño, es decir, hacia dentro de $K$. En $r = 2$: $rr' \le 4 - 8 = -4 < 0$, el campo apunta hacia dentro. Por tanto ninguna solución que empieza en $K = \{\frac12 \le r \le 2\}$ puede cruzar sus bordes hacia afuera: $K$ es positivamente invariante. $K$ es cerrado y acotado y no contiene equilibrios (el origen no está en $K$). Por el teorema de Poincaré--Bendixson, \textbf{$K$ contiene una órbita periódica}.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\fill[NavyBlue!10,even odd rule] (0,0) circle (2) (0,0) circle (0.5);
+\draw (0,0) circle (2) (0,0) circle (0.5);
+\draw[thick,ForestGreen!70!black] (0,0) circle (1.1);
+\fill (0,0) circle (1.5pt);
+\foreach \a in {0,60,...,300} {
+  \draw[-{Stealth},thick] ({2.45*cos(\a)},{2.45*sin(\a)}) -- ({2.05*cos(\a)},{2.05*sin(\a)});
+}
+\foreach \a in {30,150,270} \draw[-{Stealth},thick] ({0.2*cos(\a)},{0.2*sin(\a)}) -- ({0.8*cos(\a)},{0.8*sin(\a)});
+\node[font=\scriptsize] at (2.3,-1.9) {$r = 2$};
+\node[font=\scriptsize,ForestGreen!70!black] at (1.35,0.9) {ciclo};
+\end{tikzpicture}
+\end{center}
+
+\textbf{(d)} Con $B \equiv 1$, $\dive F = \partial_x(x - y - x^3) + \partial_y(x + y - y^3) = (1 - 3x^2) + (1 - 3y^2) = 2 - 3(x^2 + y^2)$, positiva en el disco abierto $D = \{x^2 + y^2 < \frac23\}$, que es simplemente conexo. Por (a) no hay órbitas periódicas no constantes contenidas en $D$. Así, la órbita periódica de (c) debe alcanzar puntos con $x^2 + y^2 \ge \frac23$: está en el anillo $K$ pero no dentro del disco de radio $\sqrt{2/3}$.
+\end{solucion}

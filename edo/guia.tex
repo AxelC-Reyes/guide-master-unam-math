@@ -1,0 +1,62 @@
+% Generado por herramientas/armar.py. No editar a mano: edita capitulos/ y vuelve a correr el script.
+\documentclass[11pt]{article}
+\input{preambulo.tex}
+\input{edicion.tex}
+
+\usepackage{multicol}
+\newcommand{\bit}[2]{\makebox[4.8em][l]{\texttt{\footnotesize #1}}\makebox[2.8em][l]{\scriptsize\dificultad{#2}}%
+  \makebox[1.6em]{$\square$}\makebox[1.6em]{$\square$}\makebox[1.6em]{$\square$}\par}
+\newcommand{\bitcap}[1]{\par\medskip{\bfseries\small #1}\par\smallskip}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Ecuaciones diferenciales\par}
+\vspace{0.6cm}
+{\Large Guía de aprendizaje con ejercicios\par}
+{\large Basada en el curso \emph{Ecuaciones Diferenciales I} de blog.nekomath.com\par}
+\vspace{1.2cm}
+{\Large\color{NavyBlue} Primer orden \quad$\cdot$\quad Orden superior \quad$\cdot$\quad Sistemas \quad$\cdot$\quad Teoría cualitativa\par}
+\vspace{1.5cm}
+\begin{tabular}{rl}
+Capítulos & 12 \\
+Simulacros de examen & 2 \\
+Ejercicios en total & 151 \\
+Nivel $\bigstar$ / $\bigstar\bigstar$ / $\bigstar\bigstar\bigstar$ & 48 / 78 / 25 \\
+\end{tabular}
+\vfill
+{\large Edición del 24 de septiembre de 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\input{orientacion.tex}
+\clearpage
+\tableofcontents
+\clearpage
+\part{Ecuaciones de primer orden}
+\input{capitulos/ED01.tex}
+\input{capitulos/ED02.tex}
+\input{capitulos/ED03.tex}
+\input{capitulos/ED04.tex}
+\clearpage
+\part{Ecuaciones lineales de orden superior}
+\input{capitulos/ED05.tex}
+\input{capitulos/ED06.tex}
+\input{capitulos/ED07.tex}
+\input{capitulos/ED08.tex}
+\clearpage
+\part{Sistemas y teoría cualitativa}
+\input{capitulos/ED09.tex}
+\input{capitulos/ED10.tex}
+\input{capitulos/ED11.tex}
+\clearpage
+\part{Ampliación: hacia las ecuaciones en derivadas parciales}
+\input{capitulos/ED12.tex}
+\clearpage
+\part{Simulacros}
+\input{capitulos/SED.tex}
+\input{bitacora.tex}
+\end{document}

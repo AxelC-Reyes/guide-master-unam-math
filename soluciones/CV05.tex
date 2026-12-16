@@ -1,0 +1,149 @@
+\section*{Soluciones: CV05 --- Integrales múltiples y cambio de variable}
+
+\begin{solucion}{CV05.01}
+
+La integral interior es $2x+2$. Integrar desde cero hasta uno da $\boxed3$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.02}
+
+En un orden: $0\le x\le2$, $0\le y\le2-x$; en el otro se intercambian $x,y$. El área es $\int_0^2(2-x)\dd x=\boxed2$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.03}
+
+En polares el integrando es $r^2$ y el elemento de área aporta otro $r$. Por tanto $\int_0^{2\pi}\int_0^1r^3\dd r\dd\theta=\boxed{\pi/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.04}
+
+La proyección es $0\le x\le1$, $0\le y\le1-x$. El volumen es $\int_0^1\int_0^{1-x}(1-x-y)\dd y\dd x=\frac12\int_0^1(1-x)^2\dd x=\boxed{1/6}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.05}
+
+Fubini separa el producto porque el dominio es un producto de intervalos y el integrando es continuo. El valor es $(\int_0^1t\dd t)^3=\boxed{1/8}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.06}
+
+Con $x=2u,y=3v$, la región se vuelve el disco unitario y el jacobiano absoluto vale seis. Así el área es $6\iint_{u^2+v^2\le1}1\dd u\dd v=\boxed{6\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.07}
+
+La reflexión $(x,y)\mapsto(-x,y)$ conserva la región y el elemento de área, pero cambia el integrando de signo. La integral es igual a su negativo y por tanto vale $\boxed0$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.08}
+
+La región $0\le x\le y\le1$ se describe como $0\le y\le1$, $0\le x\le y$. Así la integral es $\int_0^1y e^{y^2}\dd y=\boxed{(e-1)/2}$. La continuidad permite aplicar Fubini.
+
+\end{solucion}
+
+\begin{solucion}{CV05.09}
+
+La integral es $\int_0^1x(x^2-x^4)/2\dd x=\frac12(1/4-1/6)=\boxed{1/24}$. En orden inverso, $0\le y\le1$ y $y\le x\le\sqrt y$, de modo que puede escribirse $\int_0^1\int_y^{\sqrt y}xy\dd x\dd y$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.10}
+
+La inversa es $x=(u+v)/2,y=(u-v)/2$ y su jacobiano absoluto $1/2$. El dominio nuevo es $[0,2]^2$. El área es $4/2=\boxed2$ y la integral es $\frac12\int_0^2\int_0^2u\dd v\dd u=\boxed2$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.11}
+
+La proyección es el disco de radio dos. En cilíndricas,
+$V=\int_0^{2\pi}\int_0^2\int_0^{4-r^2}r\dd z\dd r\dd\theta=2\pi\int_0^2(4-r^2)r\dd r=\boxed{8\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.12}
+
+$0\le\rho\le R$, $0\le\varphi\le\pi$, $0\le\theta\le2\pi$. Integrar el elemento de volumen da $(R^3/3)(2)(2\pi)=\boxed{4\pi R^3/3}$. Las singularidades de las coordenadas en eje y origen son de volumen cero y no alteran la integral.
+
+\end{solucion}
+
+\begin{solucion}{CV05.13}
+
+El cambio lineal $(x,y,z)=(au,bv,cw)$ transforma la bola unitaria en el elipsoide y tiene jacobiano $abc$. Por tanto $\boxed{V=4\pi abc/3}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.14}
+
+En esféricas, estar sobre el cono equivale a $\cos\varphi\ge\sin\varphi$, es decir $0\le\varphi\le\pi/4$. Así $V=\int_0^{2\pi}\int_0^{\pi/4}\int_0^1\rho^2\sin\varphi\dd\rho\dd\varphi\dd\theta=\boxed{\frac{2\pi}{3}(1-1/\sqrt2)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.15}
+
+La masa es $\iint(x+y)=1$. El momento para $\bar x$ es $\iint x(x+y)=1/3+1/4=7/12$, y por simetría el de $\bar y$ es igual. Así $\boxed{M=1,\ (\bar x,\bar y)=(7/12,7/12)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.16}
+
+Cada elemento aporta distancia al eje al cuadrado por masa: $I=\iint \rho_0(x^2+y^2)\dd A$. En polares, $I=2\pi\rho_0\int_0^Rr^3\dd r=\boxed{\pi\rho_0R^4/2}$. Como $M=\pi\rho_0R^2$, también $I=MR^2/2$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.17}
+
+Fubini permite integrar primero respecto a $y$; $g(x)$ es constante en esa integración. Queda $\int_a^bg(x)(\int_c^dh(y)\dd y)\dd x$. El factor entre paréntesis es constante respecto a $x$, dando el producto de ambas integrales de una variable.
+
+\end{solucion}
+
+\begin{solucion}{CV05.18}
+
+El determinante con signo incorpora orientación, mientras áreas y volúmenes son magnitudes no negativas. El intercambio de coordenadas tiene determinante $-1$ pero preserva áreas. Por ejemplo transforma el cuadrado unitario en sí mismo, cuya área sigue siendo uno; usar el signo daría incorrectamente $-1$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.19}
+
+Si $f(p)>0$ en un punto, la continuidad da una vecindad relativa en que $f\ge f(p)/2$. Esa vecindad contiene un subrectángulo de área positiva, incluso si $p$ está en la frontera. La integral sobre él es positiva y sobre el resto no negativa, contradicción.
+
+\end{solucion}
+
+\begin{solucion}{CV05.20}
+
+La integral $I$ es positiva y finita por comparación con $e^{-|x|}$ fuera de $[-1,1]$. Fubini para el integrando no negativo da $I^2=\iint_{\R^2}e^{-(x^2+y^2)}\dd A$. Integra primero en discos crecientes con polares y toma límite: $I^2=2\pi\int_0^\infty e^{-r^2}r\dd r=\pi$. Por positividad $\boxed{I=\sqrt\pi}$.
+
+La integral unidimensional $I=\int_{-\infty}^{\infty}e^{-x^2}\dd x$ existe por comparación de colas. En el cuadrado $[-R,R]^2$, Fubini para funciones continuas da integral $I_R^2$, donde $I_R=\int_{-R}^Re^{-x^2}\dd x$. El disco de radio $R$ queda dentro del cuadrado, que queda dentro del disco de radio $\sqrt2R$. Al integrar la función no negativa $e^{-(x^2+y^2)}$ y usar polares, resulta
+$\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2})$.
+Ambas cotas tienden a $\pi$, luego $I^2=\pi$. Como $I>0$, $I=\sqrt\pi$. El argumento con dominios acotados evita suponer Fubini impropio antes de justificarlo.
+\end{solucion}
+
+\begin{solucion}{CV05.21}
+
+Integra en anillos $\eps\le r\le1$: $2\pi\int_\eps^1r^{1-p}\dd r$. Al tomar $\eps\downarrow0$, converge exactamente si $1-p>-1$, es decir $\boxed{p<2}$, con valor $2\pi/(2-p)$. Para $p=2$ diverge logarítmicamente y para $p>2$ como potencia.
+
+\end{solucion}
+
+\begin{solucion}{CV05.22}
+
+Para $x>0$, integrar respecto a $y$ da $[y/(x^2+y^2)]_0^1=1/(1+x^2)$; el iterado vale $\pi/4$. Para $y>0$, integrar respecto a $x$ da $[-x/(x^2+y^2)]_0^1=-1/(1+y^2)$; el otro vale $-\pi/4$. No hay integrabilidad absoluta: en polares $|f|\dd A=|\cos2\theta|\dd r\dd\theta/r$, con divergencia cerca de cero en cualquier sector donde el coseno esté separado de cero. Fubini para integrables absolutos no se aplica.
+
+\end{solucion}
+
+\begin{solucion}{CV05.23}
+
+Para $z\in[-R,R]$, tanto $x$ como $y$ recorren $[-\sqrt{R^2-z^2},\sqrt{R^2-z^2}]$. La sección es un cuadrado de área $4(R^2-z^2)$. Integrar en $z$ da $\boxed{V=16R^3/3}$.
+
+\end{solucion}
+
+\begin{solucion}{CV05.24}
+
+Para $|z|\le h/2$, la sección restante es una arandela con área $\pi(R^2-z^2-a^2)=\pi(h^2/4-z^2)$. Fuera de ese intervalo no queda material. Así $V=\pi\int_{-h/2}^{h/2}(h^2/4-z^2)\dd z=\boxed{\pi h^3/6}$, que depende sólo de $h$.
+
+\end{solucion}

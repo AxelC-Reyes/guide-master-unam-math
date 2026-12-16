@@ -1,0 +1,162 @@
+\section*{Soluciones: CV04 --- Función inversa e implícita}
+
+\begin{solucion}{CV04.01}
+
+De $u=x+y,v=x-y$ resulta $\boxed{F^{-1}(u,v)=((u+v)/2,(u-v)/2)}$. Su matriz es $\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, exactamente la inversa de $DF=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.02}
+
+$DF=\diag(2x,1)$, con determinante $2x$. Se aplica exactamente donde $x\ne0$. Cerca de esos puntos la rama inversa es $(\pm\sqrt u,v)$, con signo fijo. En puntos con $x=0$, cualquier vecindad contiene $(h,y)$ y $(-h,y)$ con la misma imagen, así no hay inyectividad local.
+
+\end{solucion}
+
+\begin{solucion}{CV04.03}
+
+$H_y=2y=4\ne0$ en el punto, así hay rama diferenciable local. La derivada es $y'=-H_x/H_y=-x/y$, dando $\boxed{y'(1)=-1/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.04}
+
+$H_y=x+2y=3\ne0$. La primera derivación da $y'=-(2x+y)/(x+2y)=-1$. La segunda da $2+2y'+2(y')^2+(x+2y)y''=0$. En el punto resulta $\boxed{y''=-2/3}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.05}
+
+La imagen es $(1,1)$ y $DF(1,0)=\begin{pmatrix}1&1\\2&1\end{pmatrix}$ tiene determinante $-1$. Por tanto $\boxed{D(F^{-1})(1,1)=\begin{pmatrix}-1&1\\2&-1\end{pmatrix}}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.06}
+
+$H_z=2z=4\ne0$ y la rama es $z=\sqrt{9-x^2-y^2}$. Sus derivadas son $z_x=-x/z$, $z_y=-y/z$, de modo que $\boxed{z_x=-1/2,z_y=-1}$ en el punto.
+
+\end{solucion}
+
+\begin{solucion}{CV04.07}
+
+La matriz es $\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}$ y su determinante es $\boxed r$. Es no nulo para $r\ne0$; para coordenadas polares ordinarias se toma $r>0$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.08}
+
+Si $F$ es $C^1$ en un abierto y $DF(a)$ invertible, hay abiertos $V\ni a,W\ni F(a)$ tales que $F\colon V\to W$ es biyectiva y su inversa es $C^1$. Derivar $F^{-1}\circ F=\id$ en $a$ da $D(F^{-1})(F(a))DF(a)=I$. Multiplicar por $DF(a)^{-1}$ demuestra la fórmula.
+
+\end{solucion}
+
+\begin{solucion}{CV04.09}
+
+El jacobiano es $e^x\begin{pmatrix}\cos y&-\sin y\\\sin y&\cos y\end{pmatrix}$, de determinante $e^{2x}>0$. Hay inversa local en cada punto. Sin embargo $F(x,y+2\pi)=F(x,y)$, de modo que no es globalmente inyectiva.
+
+\end{solucion}
+
+\begin{solucion}{CV04.10}
+
+Es continua, estrictamente creciente y cubre $\R$, así su inversa es $g(y)=\sqrt[3]y$, continua. En cero el cociente $g(h)/h=|h|^{-2/3}$ no tiene límite finito. También $f'(0)=0$, por lo que no cumple la hipótesis del teorema de la inversa diferenciable.
+
+\end{solucion}
+
+\begin{solucion}{CV04.11}
+
+Para $x$ fijo, $y\mapsto y^3+y-x$ es estrictamente creciente, con límites de signos opuestos en los infinitos: existe un único cero. Además $H_y=3y^2+1>0$ en todo punto. El teorema implícito proporciona soluciones locales $C^1$ que coinciden por unicidad, formando una global. Su derivada es $\boxed{\phi'(x)=1/(3\phi(x)^2+1)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.12}
+
+Al sustituir $v=x-u$ se obtiene $u^2-u+x-y=0$. Sea $d=\sqrt{1-4x+4y}$, positivo cerca de $(1,1)$. Las raíces son $(1\pm d)/2$; la rama que pasa por $u=1$ usa el signo positivo:
+\[
+ u(x,y)=\frac{1+d}{2},\qquad v(x,y)=x-\frac{1+d}{2}.
+\]
+Ambas ecuaciones se verifican al sustituir. La otra raíz pasa por $u=0$, así que no es la rama cercana a $(u,v)=(1,0)$. Derivando $d_x=-2/d$, $d_y=2/d$, resulta
+\[
+D(u,v)=\begin{pmatrix}-1/d&1/d\\1+1/d&-1/d\end{pmatrix},\qquad \det D(u,v)=-1/d.
+\]
+En $(1,1)$, $d=1$, la matriz es $\begin{pmatrix}-1&1\\2&-1\end{pmatrix}$ y su determinante $-1$. La matriz del sistema respecto a $(u,v)$ tiene determinante $1-2u=-1$ en el punto inicial; el teorema implícito también asegura existencia y unicidad local.
+\end{solucion}
+
+\begin{solucion}{CV04.13}
+
+En $(1,0,1)$, $H_z=-2\ne0$, así existe rama local $z=\sqrt{x^2+y^2}$. En el origen $H_z=0$, y el teorema no se aplica. Las dos ramas $z=\pm\sqrt{x^2+y^2}$ pasan por el origen y no son diferenciables allí; además no hay una única solución $z$ en una vecindad del origen.
+
+\end{solucion}
+
+\begin{solucion}{CV04.14}
+
+Si $\gamma(0)=x$ y $H(\gamma(t))=c$, derivar en cero da $DH(x)\gamma'(0)=0$. Por tanto la velocidad está en el núcleo. Cuando $DH$ tiene rango completo, el teorema implícito describe localmente el nivel y garantiza que ese núcleo es todo su espacio tangente.
+
+\end{solucion}
+
+\begin{solucion}{CV04.15}
+
+Los normales son $(2,2,-2)$ y $(1,1,1)$, independientes. Su producto cruz es $(4,-4,0)$. La tangente es $\boxed{(x,y,z)=(1,1,-1)+t(1,-1,0)}$. El rango dos de los normales justifica que la intersección es una curva regular local.
+
+\end{solucion}
+
+\begin{solucion}{CV04.16}
+
+De $u=x,v=y+x^2$ se obtiene $x=u,y=v-u^2$. La inversa $\boxed{(u,v)\mapsto(u,v-u^2)}$ es polinómica, al igual que $F$, y ambas composiciones son identidad. Su jacobiano tiene determinante uno, consistente con la invertibilidad local.
+
+\end{solucion}
+
+\begin{solucion}{CV04.17}
+
+En $(0,\infty)\times(-\pi,\pi)$, cada punto tiene un radio positivo y un argumento único. La imagen es el plano sin el semieje real no positivo: $\R^2\setminus\{(x,0):x\le0\}$. El jacobiano es no nulo y la biyección tiene inversa $C^1$ por las inversas locales, que coinciden por unicidad.
+
+\end{solucion}
+
+\begin{solucion}{CV04.18}
+
+$H(0,0)=0$, $H_y(0,0)=1\ne0$ y $H_x(0,0)=0$, por lo que $\phi'(0)=0$. Además $H(x,0)=0$ para todo $x$. La unicidad local del teorema implica que la rama es $\boxed{\phi(x)=0}$ cerca de cero.
+
+\end{solucion}
+
+\begin{solucion}{CV04.19}
+
+Si $G=F^{-1}$ es $C^1$, la cadena en $G\circ F=\id$ da $DG(F(x))DF(x)=I$. Para matrices cuadradas esto implica que $DF(x)$ es invertible, con inversa $DG(F(x))$. Así el determinante no puede anularse.
+
+\end{solucion}
+
+\begin{solucion}{CV04.20}
+
+Define $G\colon U\to\R^{n+m}$ por $G(x,y)=(x,H(x,y))$. Es $C^1$ y
+$DG(a,b)=\begin{pmatrix}I_n&0\\D_xH(a,b)&D_yH(a,b)\end{pmatrix}$,
+cuyo determinante es $\det D_yH(a,b)\ne0$. Por el teorema de la inversa existen vecindades donde $G$ tiene inversa $C^1$. Encoge la vecindad de $(a,0)$ para que contenga un producto $A\times B$ con $0\in B$. La primera coordenada de $G$ es $x$, así su inversa tiene forma $(x,z)\mapsto(x,K(x,z))$. Define $g(x)=K(x,0)$ para $x\in A$. Entonces $G(x,g(x))=(x,0)$, por lo que $H(x,g(x))=0$ y $g(a)=b$. Si otro $y$ cercano cumple $H(x,y)=0$, la inyectividad local de $G$ obliga a $y=g(x)$; esto da unicidad de la rama. Finalmente, al derivar $H(x,g(x))=0$ se obtiene
+$D_xH+D_yH\,Dg=0$ y $\boxed{Dg=-(D_yH)^{-1}D_xH}$
+en la vecindad, donde el bloque sigue siendo invertible por continuidad.
+\end{solucion}
+
+\begin{solucion}{CV04.21}
+
+Desde $x_0$, define $x_{n+1}=Tx_n$. Iterar la contracción da $d(x_{n+1},x_n)\le q^nd(x_1,x_0)$; sumando, $d(x_m,x_n)\le q^nd(x_1,x_0)/(1-q)$ para $m>n$. Es de Cauchy y converge a $x$. La contracción implica continuidad, así $Tx=\lim Tx_n=\lim x_{n+1}=x$. Si $Ty=y$, $d(x,y)\le qd(x,y)$ obliga a $x=y$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.22}
+
+$T([0,1])\subset[0,1/2]\subset[0,1]$ y $|T'|\le1/2$. El intervalo cerrado es completo, así hay un único punto fijo $r$. Con $x_0=0,x_1=1/2$, la cota geométrica de colas da $\boxed{|x_n-r|\le(1/2)^n}$.
+
+\end{solucion}
+
+\begin{solucion}{CV04.23}
+
+Manda $(0,1)$ en sí mismo y tiene constante de contracción $1/2$. Un punto fijo debería satisfacer $x=x/2$, es decir $x=0$, que no pertenece al dominio. Las iteraciones convergen a cero fuera del espacio. El intervalo abierto no es completo, por lo que falta una hipótesis de Banach.
+
+\end{solucion}
+
+\begin{solucion}{CV04.24}
+
+En el orden de variables $(\rho,\theta,\varphi)$, las columnas de la derivada son
+\[
+DF=\begin{pmatrix}
+\sin\varphi\cos\theta&-\rho\sin\varphi\sin\theta&\rho\cos\varphi\cos\theta\\
+\sin\varphi\sin\theta&\rho\sin\varphi\cos\theta&\rho\cos\varphi\sin\theta\\
+\cos\varphi&0&-\rho\sin\varphi
+\end{pmatrix}.
+\]
+Su determinante es $\boxed{-\rho^2\sin\varphi}$. Así, en el dominio completo $\R^3$, es invertible exactamente cuando $\rho\ne0$ y $\sin\varphi\ne0$. En el dominio geométrico usual $\rho>0$, $0<\varphi<\pi$, el valor absoluto es $\rho^2\sin\varphi$. En $\rho=0$ todos los ángulos representan el origen; cuando $\varphi\in\pi\Z$, variar $\theta$ no cambia el punto sobre el eje vertical. El determinante detecta esas pérdidas locales de información. La periodicidad angular sigue impidiendo inyectividad global si no se restringen los ángulos.
+\end{solucion}

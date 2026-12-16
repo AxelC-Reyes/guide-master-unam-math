@@ -1,0 +1,228 @@
+% Mis respuestas: ED05 --- Ecuaciones lineales de orden superior: teoría y coeficientes constantes
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED05_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED05_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED05 --- Ecuaciones lineales de orden superior: teoría y coeficientes constantes}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{El operador $L$, superposición y el problema de valor inicial}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.01}{1}
+Sea $L$ el operador $L[y] = y'' - 3y' + 2y$, definido para funciones dos veces derivables en $\R$.
+\begin{enumerate}
+  \item Calcula $L[e^{x}]$, $L[e^{2x}]$, $L[e^{3x}]$ y $L[xe^{x}]$.
+  \item Sin resolver ninguna ecuación diferencial, usa el inciso anterior y la linealidad de $L$ para encontrar una solución particular de $y'' - 3y' + 2y = 4e^{3x} + 5e^{x}$.
+  \item Sea $y_p$ la solución que encontraste. Demuestra que $y_p + c_1e^{x} + c_2e^{2x}$ es solución de la misma ecuación para cualesquiera constantes $c_1, c_2$. Después explica por qué la suma de dos soluciones de $L[y] = 4e^{3x} + 5e^{x}$ \emph{no} es solución de esa ecuación, mientras que su diferencia sí es solución de $L[y] = 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.02}{1}
+\begin{enumerate}
+  \item Para cada problema de valor inicial indica el intervalo abierto más grande $I$ en el que el teorema de existencia y unicidad para ecuaciones lineales garantiza una única solución. No resuelvas las ecuaciones.
+  \begin{enumerate}
+    \item[(i)] $(x-2)\,y'' + \sqrt{x}\,y' + 3y = \dfrac{1}{x-5}$, \quad $y(3) = 1$, $y'(3) = 0$.
+    \item[(ii)] La misma ecuación, ahora con $y(1) = 1$, $y'(1) = 0$.
+    \item[(iii)] $x\,y''' - (\cos x)\,y' + x^{2}y = \ln(4 - x)$, \quad $y(-1) = 0$, $y'(-1) = 1$, $y''(-1) = 2$.
+  \end{enumerate}
+  \item Falso o verdadero, justifica: como los coeficientes de $y'' + y = 0$ son constantes, continuos en todo $\R$, y el coeficiente principal nunca se anula, el problema $y'' + y = 0$, $y(0) = 0$, $y(\pi) = 0$ tiene exactamente una solución.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.03}{2}
+Sean $p, q$ continuas en un intervalo abierto $I$ y $L[y] = y'' + p(x)y' + q(x)y$.
+\begin{enumerate}
+  \item Demuestra que si $y$ es solución de $L[y] = 0$ en $I$ y existe $x_0 \in I$ con $y(x_0) = 0$ y $y'(x_0) = 0$, entonces $y(x) = 0$ para todo $x \in I$.
+  \item Concluye que si $y$ es una solución no trivial (no idénticamente cero) y $y(x_1) = 0$ con $x_1 \in I$, entonces $y'(x_1) \neq 0$: los ceros de una solución no trivial son simples (la gráfica cruza el eje $x$, no lo toca tangencialmente).
+  \item Demuestra que una solución no trivial tiene a lo más una cantidad finita de ceros en cualquier subintervalo cerrado y acotado $[a,b] \subset I$. \emph{Sugerencia:} si tuviera infinitos ceros en $[a,b]$, una sucesión de ellos tendría una subsucesión convergente a algún $x^{*} \in [a,b]$ (Bolzano--Weierstrass); usa el teorema de Rolle y la continuidad de $y$ y de $y'$.
+  \item Verifica los incisos (b) y (c) directamente con las soluciones de $y'' + y = 0$ en $I = \R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Wronskiano, conjuntos fundamentales, fórmula de Abel y reducción de orden}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.04}{1}
+\begin{enumerate}
+  \item Verifica que $y_1 = x$ y $y_2 = x\ln x$ son soluciones de $x^{2}y'' - xy' + y = 0$ en $(0,\infty)$, calcula $\Wr(y_1,y_2)$, concluye que forman un conjunto fundamental en $(0,\infty)$ y escribe la solución general. Después resuelve el PVI $y(1) = 2$, $y'(1) = 5$.
+  \item Verifica que $1$, $\cos 2x$ y $\sin 2x$ son soluciones de $y''' + 4y' = 0$ en $\R$, calcula su Wronskiano y escribe la solución general.
+  \item Calcula $\Wr(\sin^{2}x, \cos^{2}x, \cos 2x)$ en $\R$. ¿Ese cálculo, por sí solo, te permite concluir que las tres funciones son linealmente dependientes? Decide si lo son exhibiendo una relación lineal o demostrando que no existe.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.05}{2}
+Sean $f_1(x) = x^{2}$ y $f_2(x) = x\abs{x}$ en $I = (-1,1)$.
+\begin{enumerate}
+  \item Demuestra que $f_2$ es derivable en todo $I$ (incluido $x = 0$) y calcula $f_2'$.
+  \item Demuestra que $\Wr(f_1,f_2)(x) = 0$ para todo $x \in I$ y que, sin embargo, $f_1$ y $f_2$ son linealmente independientes en $I$.
+  \item ¿Contradice el inciso anterior al teorema "dos soluciones de $y'' + p(x)y' + q(x)y = 0$, con $p, q$ continuas en $I$, son linealmente independientes en $I$ si y solo si su Wronskiano no se anula en $I$"? Demuestra que $f_1$ no puede ser solución en $I$ de ninguna ecuación de esa forma con $p, q$ continuas en $I$.
+  \item Falso o verdadero, justifica: si $f_1, f_2$ son derivables en un intervalo $I$ y $\Wr(f_1,f_2)(x_0) \neq 0$ para algún $x_0 \in I$, entonces $f_1$ y $f_2$ son linealmente independientes en $I$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.06}{2}
+Sean $p, q$ continuas en un intervalo abierto $I$, $x_0 \in I$, y $y_1, y_2$ soluciones de $y'' + p(x)y' + q(x)y = 0$ en $I$. Escribe $W(x) = \Wr(y_1,y_2)(x)$.
+\begin{enumerate}
+  \item Demuestra que $W'(x) = -p(x)W(x)$ en $I$ y deduce la fórmula de Abel
+  \[
+  W(x) = W(x_0)\,\exp\!\left(-\int_{x_0}^{x} p(s)\dd s\right), \qquad x \in I.
+  \]
+  \item Concluye que $W$ es idénticamente cero en $I$ o bien no se anula en ningún punto de $I$.
+  \item Sean $y_1, y_2$ las soluciones de $(1 - x^{2})y'' - 2xy' + 2y = 0$ en $(-1,1)$ que cumplen $y_1(0) = 1$, $y_1'(0) = 0$ y $y_2(0) = 0$, $y_2'(0) = 1$ (existen por el TEU). Sin resolver la ecuación, calcula $\Wr(y_1,y_2)(x)$ para $x \in (-1,1)$.
+  \item Falso o verdadero, justifica: si $y_1, y_2$ son soluciones de $y'' + p(x)y' + q(x)y = 0$ en $I$ ($p, q$ continuas) y existe $x_1 \in I$ con $y_1(x_1) = y_2(x_1) = 0$, entonces $y_1$ y $y_2$ son linealmente dependientes en $I$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.07}{2}
+Sea $y_1$ una solución de $y'' + p(x)y' + q(x)y = 0$ en un intervalo abierto $I$, con $p, q$ continuas y $y_1(x) \neq 0$ para todo $x \in I$.
+\begin{enumerate}
+  \item Sustituye $y = u(x)\,y_1(x)$ en la ecuación y demuestra que $w = u'$ satisface la ecuación de primer orden $y_1w' + (2y_1' + p\,y_1)w = 0$. Resuélvela y deduce que
+  \[
+  y_2(x) = y_1(x)\int \frac{e^{-\int p(x)\dd x}}{y_1(x)^{2}}\dd x
+  \]
+  es solución de la ecuación original y que $\{y_1, y_2\}$ es un conjunto fundamental en $I$.
+  \item Obtén la misma fórmula desde la fórmula de Abel: calcula $(y_2/y_1)'$ en términos de $\Wr(y_1,y_2)$ para cualquier solución $y_2$.
+  \item Aplica la fórmula a $x\,y'' - (x+1)\,y' + y = 0$ en $(0,\infty)$ con $y_1 = e^{x}$ y obtén una segunda solución polinomial. Escribe la solución general y comprueba que $\Wr(y_1,y_2)$ coincide con lo que predice la fórmula de Abel.
+  \item Aplica la fórmula a $y'' - 2ky' + k^{2}y = 0$, con $k \in \R$ fijo y $y_1 = e^{kx}$, para justificar la segunda solución del caso de raíz doble.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.08}{3}
+Sean $a_0, \dots, a_n$ continuas en un intervalo abierto $I$ con $a_n(x) \neq 0$ para todo $x \in I$, sea $L[y] = a_ny^{(n)} + \dots + a_1y' + a_0y$ y sea $S$ el conjunto de las soluciones de $L[y] = 0$ en $I$ (funciones de clase $C^{n}$ en $I$). Fija $x_0 \in I$.
+\begin{enumerate}
+  \item Demuestra que $S$ es un subespacio vectorial del espacio de funciones $C^{n}(I)$.
+  \item Define $T : S \to \R^{n}$ por $T(y) = \big(y(x_0), y'(x_0), \dots, y^{(n-1)}(x_0)\big)$. Demuestra que $T$ es lineal, inyectiva y suprayectiva, y concluye que $\dim S = n$.
+  \item Deduce tres cosas: existe un conjunto fundamental de soluciones en $I$; $n$ soluciones $y_1, \dots, y_n$ forman un conjunto fundamental si y solo si $\Wr(y_1,\dots,y_n)(x_0) \neq 0$ (y entonces el Wronskiano no se anula en ningún punto de $I$); y cualesquiera $n+1$ soluciones son linealmente dependientes en $I$.
+  \item La hipótesis $a_n \neq 0$ es esencial. Sea $f(x) = x^{3}$ para $x > 0$ y $f(x) = 0$ para $x \le 0$. Demuestra que $x^{2}$, $x^{3}$ y $f$ son tres soluciones de clase $C^{2}$ de $x^{2}y'' - 4xy' + 6y = 0$ en $I = \R$, linealmente independientes en $\R$, y señala qué paso del inciso (b) falla para esta ecuación.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Coeficientes constantes: la ecuación auxiliar}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.09}{1}
+Encuentra la solución general en $\R$ de cada ecuación; en el último inciso resuelve el PVI.
+\begin{enumerate}
+  \item $y'' + 2y' - 8y = 0$.
+  \item $4y'' + 12y' + 9y = 0$.
+  \item $y'' - 6y' + 25y = 0$.
+  \item $y'' + 4y' + 13y = 0$, \quad $y(0) = 1$, $y'(0) = -5$. Calcula además $\lim_{x \to \infty} y(x)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.10}{2}
+\begin{enumerate}
+  \item Resuelve $y''' - 3y'' + 3y' - y = 0$.
+  \item Resuelve $y^{(4)} + 8y'' + 16y = 0$.
+  \item Resuelve $y''' + y'' - 2y = 0$.
+  \item Resuelve el PVI $y''' - 2y'' - y' + 2y = 0$, \quad $y(0) = 1$, $y'(0) = 0$, $y''(0) = 4$.
+  \item Escribe una ecuación lineal homogénea con coeficientes constantes reales, del menor orden posible, que tenga entre sus soluciones a $x^{2}e^{-x}$ y a $\sin 2x$. Da su solución general y justifica por qué no puede tener orden menor.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.11}{2}
+Una cuenta de inversión paga interés compuesto continuo a tasa anual $r > 0$ y recibe depósitos continuos: en el instante $t \ge 0$ (años) entra dinero a razón de $D(t) = D_0e^{gt}$ pesos por año, con $D_0 > 0$ y $g \ge 0$ (los depósitos crecen a tasa $g$; con $g = 0$ son constantes). El saldo $K(t)$ satisface
+\[
+K'(t) = rK(t) + D(t), \qquad K(0) = K_0 \ge 0.
+\]
+\begin{enumerate}
+  \item Deriva la ecuación y elimina $D$ para demostrar que $K$ satisface $K'' - (r+g)K' + rgK = 0$. Explica por qué, al pasar a segundo orden, hace falta imponer la condición adicional $K'(0) = rK_0 + D_0$.
+  \item Con $g \neq r$, resuelve la ecuación de segundo orden con las dos condiciones y obtén
+  \[
+  K(t) = K_0e^{rt} + D_0\,\frac{e^{gt} - e^{rt}}{g - r}.
+  \]
+  \item Con $g = r$, resuelve y obtén $K(t) = (K_0 + D_0t)\,e^{rt}$.
+  \item Verifica que la fórmula de (b) tiende a la de (c) cuando $g \to r$ con $t$ fijo, y comprueba por sustitución que ambas resuelven la ecuación original de primer orden.
+  \item Con $K_0 = 0$ y $r = g = 0.05$, expresa el saldo a los $20$ años en términos de $D_0$ y del número $e$, y compáralo con lo que habría sin interés ($r = 0$, mismos depósitos).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED05.12}{3}
+Sea $P(k) = a_nk^{n} + \dots + a_1k + a_0$ un polinomio con coeficientes reales, $a_n \neq 0$, y sea $P(D) = a_nD^{n} + \dots + a_1D + a_0$ el operador asociado, de modo que la ecuación $P(D)y = 0$ tiene ecuación auxiliar $P(k) = 0$. Para $k \in \C$ fijo, $P(D + k)$ denota el operador que se obtiene al desarrollar $P(t + k)$ como polinomio en $t$ y sustituir $t = D$.
+\begin{enumerate}
+  \item Demuestra que para toda $f$ suficientemente derivable, $D[e^{kx}f] = e^{kx}(D + k)[f]$; por inducción, $D^{j}[e^{kx}f] = e^{kx}(D + k)^{j}[f]$, y por lo tanto $P(D)[e^{kx}f] = e^{kx}\,P(D + k)[f]$ (fórmula de traslación exponencial).
+  \item Usa el desarrollo de Taylor de un polinomio, $P(t + k) = \sum_{j=0}^{n}\frac{P^{(j)}(k)}{j!}\,t^{j}$, para demostrar que, para $m \ge 0$ entero,
+  \[
+  P(D)\big[x^{m}e^{kx}\big] = e^{kx}\sum_{j=0}^{m}\binom{m}{j}P^{(j)}(k)\,x^{m-j},
+  \]
+  y concluye que $x^{m}e^{kx}$ es solución de $P(D)y = 0$ si y solo si $P(k) = P'(k) = \dots = P^{(m)}(k) = 0$, es decir, si y solo si $k$ es raíz de $P$ de multiplicidad al menos $m + 1$.
+  \item Concluye que si $k$ es una raíz real de multiplicidad exactamente $m$, entonces $e^{kx}, xe^{kx}, \dots, x^{m-1}e^{kx}$ son soluciones y $x^{m}e^{kx}$ no lo es. Demuestra que esas $m$ funciones son linealmente independientes en $\R$.
+  \item Demuestra que si $y = u + iv$ (con $u, v$ reales) es solución de $P(D)y = 0$, entonces $u$ y $v$ son soluciones, y explica cómo se obtienen las $2m$ soluciones reales asociadas a un par de raíces complejas conjugadas $\alpha \pm i\beta$ de multiplicidad $m$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED05.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

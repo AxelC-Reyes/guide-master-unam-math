@@ -1,0 +1,155 @@
+\section*{Soluciones: CV03 --- Taylor, extremos y multiplicadores de Lagrange}
+
+\begin{solucion}{CV03.01}
+
+El gradiente se anula en $(1,-1)$. Completando cuadrados, $f=(x-1)^2+2(y+1)^2-3$, luego ese punto es el mínimo global único, de valor $\boxed{-3}$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.02}
+
+Para $f$ hay valores positivos sobre el eje $x$ y negativos sobre el eje $y$: silla. Para $g$, todos los valores no nulos son positivos: mínimo global estricto. Para $h$ son negativos: máximo global estricto.
+
+\end{solucion}
+
+\begin{solucion}{CV03.03}
+
+El valor es uno, el gradiente $(1,1)$ y la hessiana tiene todas sus entradas iguales a uno. Así $\boxed{P_2=1+x+y+(x^2+2xy+y^2)/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.04}
+
+Cauchy--Schwarz da $|x+2y|\le\sqrt5\sqrt{x^2+y^2}=5$. Igualdad en $(1,2)$ y $(-1,-2)$, respectivamente. Los extremos son $\boxed{5,-5}$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.05}
+
+$x^2+y^2=((x+y)^2+(x-y)^2)/2=18+(x-y)^2/2\ge18$. Igualdad cuando $x=y=3$. Por tanto el mínimo global es $\boxed{18}$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.06}
+
+El mínimo es cero en $(0,0)$. En el rectángulo $x^2\le4,y^2\le4$, con igualdad simultánea sólo en $(2,-2)$. El máximo es $\boxed8$ en ese punto.
+
+\end{solucion}
+
+\begin{solucion}{CV03.07}
+
+$\nabla f=(3x^2-3,2y)$ se anula en $(\pm1,0)$. La hessiana es $\diag(6x,2)$. En $(1,0)$ es definida positiva: mínimo local estricto de valor $-2$. En $(-1,0)$ es indefinida: punto silla de valor $2$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.08}
+
+Sea $a$ un extremo local interior de $f\colon U\subset\R^n\to\R$, diferenciable en $a$. El carácter interior permite escoger $\delta>0$ con $B(a,\delta)\subset U$ y, reduciéndolo si hace falta, con la desigualdad de extremo local en esa bola. Para cada vector coordenado $e_j$, define $g_j(t)=f(a+te_j)$ para $|t|<\delta$. Esta función tiene un extremo local en $t=0$. Por diferenciabilidad de $f$, es derivable allí y $g_j'(0)=Df(a)e_j=\partial_jf(a)$. Fermat en una variable da $g_j'(0)=0$. Como esto vale para $j=1,\ldots,n$, todas las componentes se anulan y $\boxed{\nabla f(a)=0}$.
+\end{solucion}
+
+\begin{solucion}{CV03.09}
+
+Para $h$ pequeño, define $g(t)=f(a+th)$, $0\le t\le1$. Por la cadena, $g'(t)=\nabla f(a+th)\cdot h$ y $g''(t)=h^\mathsf T H_f(a+th)h$. El teorema fundamental aplicado dos veces da
+\[
+g(1)=g(0)+g'(0)+\int_0^1(1-t)g''(t)\dd t.
+\]
+Separando $H_f(a)$ dentro de la integral y usando $\int_0^1(1-t)\dd t=1/2$, queda la fórmula pedida más
+\[
+R(h)=\int_0^1(1-t)h^\mathsf T[H_f(a+th)-H_f(a)]h\dd t.
+\]
+La continuidad de la hessiana en $a$ implica que $\sup_{0\le t\le1}\norm{H_f(a+th)-H_f(a)}\to0$ cuando $h\to0$: todo el segmento está en la bola de radio $\norm h$. Por tanto $|R(h)|\le\frac12\norm h^2\sup_t\norm{H_f(a+th)-H_f(a)}=o(\norm h^2)$, justificando el residuo y todas las hipótesis usadas.
+\end{solucion}
+
+\begin{solucion}{CV03.10}
+
+Como $H=H_f(a)$ es simétrica y definida positiva, la función continua $v\mapsto v^\mathsf T Hv$ alcanza un mínimo $m>0$ sobre la esfera compacta $\norm v=1$. Al reescalar se obtiene $h^\mathsf T Hh\ge m\norm h^2$. Taylor de CV03.09, junto con $\nabla f(a)=0$, da $f(a+h)-f(a)=\frac12h^\mathsf T Hh+R(h)$, donde $R(h)=o(\norm h^2)$. Elige $\delta>0$ tal que la bola esté en $U$ y $|R(h)|\le(m/4)\norm h^2$ si $\norm h<\delta$. Entonces para $0<\norm h<\delta$,
+$\boxed{f(a+h)-f(a)\ge(m/4)\norm h^2>0}$.
+Ésta es exactamente la definición de mínimo local estricto. La continuidad de la hessiana es la que permite controlar uniformemente el residuo.
+\end{solucion}
+
+\begin{solucion}{CV03.11}
+
+Por indefinición hay vectores unitarios $u,v$ con $u^\mathsf T H_f(a)u>0$ y $v^\mathsf T H_f(a)v<0$. Taylor y la condición crítica dan
+$[f(a+tu)-f(a)]/t^2=\frac12u^\mathsf T H_f(a)u+o(1)$,
+y análogamente en la dirección $v$. Para $t\ne0$ suficientemente pequeño, el primer cociente es positivo y el segundo negativo. Como $t^2>0$, los incrementos de $f$ tienen esos signos. El abierto $U$ contiene los segmentos cortos en ambas direcciones, así se obtienen valores mayores y menores que $f(a)$ en cualquier vecindad de $a$. No hay máximo ni mínimo local: es un punto de silla.
+\end{solucion}
+
+\begin{solucion}{CV03.12}
+
+Las tres hessianas son cero en el origen. Sin embargo la primera tiene mínimo estricto, la segunda silla por los ejes y la tercera máximo estricto. Así una hessiana nula no determina el tipo de punto crítico.
+
+\end{solucion}
+
+\begin{solucion}{CV03.13}
+
+$2|xy|\le x^2+y^2\le2$, por lo que $-1\le xy\le1$. El máximo $1$ ocurre en $(1,1),(-1,-1)$, y el mínimo $-1$ en $(1,-1),(-1,1)$. La igualdad exige $|x|=|y|$ y estar en la circunferencia.
+
+\end{solucion}
+
+\begin{solucion}{CV03.14}
+
+El conjunto factible es compacto; en su frontera $xyz=0$. En el interior Lagrange da $yz=xz=xy$, por lo que $x=y=z=1$. Allí el valor es uno, positivo, y es el único candidato interior. Por tanto el máximo global es $\boxed1$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.15}
+
+Con semilados $x,y,z>0$, maximiza $8xyz$ bajo la restricción. Lagrange para $\log(xyz)$ da $x^2/a^2=y^2/b^2=z^2/c^2=1/3$. La frontera tiene volumen cero y la región es compacta. El máximo es $\boxed{8abc/(3\sqrt3)}$, con semilados $a/\sqrt3,b/\sqrt3,c/\sqrt3$.
+
+\end{solucion}
+
+\begin{solucion}{CV03.16}
+
+Minimiza $x^2+y^2+z^2$: $2(x,y,z)=\lambda(1,2,2)$ y la restricción dan $(x,y,z)=(1,2,2)$. Para todo punto factible, Cauchy--Schwarz da $9\le3\norm{(x,y,z)}$, así la distancia mínima global es $\boxed3$ y se alcanza en ese punto.
+
+\end{solucion}
+
+\begin{solucion}{CV03.17}
+
+El conjunto es un círculo en un plano. Como $z^2\le1$, los extremos son $\boxed{z=1,-1}$ en $(0,0,1),(0,0,-1)$. Los gradientes de las restricciones son $(2x,2y,2z)$ y $(1,1,0)$: sobre el círculo nunca son dependientes, pues dependencia junto con $x+y=0$ obligaría a $x=y=z=0$, imposible.
+
+\end{solucion}
+
+\begin{solucion}{CV03.18}
+
+La convexidad sobre el segmento de $a$ a $x$ da, al tomar cocientes y límite en el extremo $a$, $f(x)\ge f(a)+\nabla f(a)\cdot(x-a)$. Si $\nabla f(a)=0$, queda $f(x)\ge f(a)$ para todo $x$ del dominio.
+
+\end{solucion}
+
+\begin{solucion}{CV03.19}
+
+$\nabla F=2A\transp(Ax-b)$ y $H_F=2A\transp A$ es semidefinida positiva. Si $x_0$ satisface las ecuaciones normales, expandir da $F(x_0+h)=F(x_0)+\norm{Ah}^2$, pues el término cruzado es cero. Son mínimos globales, y todos son $x_0+\Nuc A$. Son únicos exactamente si $A$ tiene columnas independientes.
+
+Para la existencia, proyecta $b$ sobre el subespacio finito dimensional $\Img A$ y elige $x_0$ con $Ax_0=P_{\Img A}b$. Entonces $b-Ax_0$ es ortogonal a toda columna de $A$, de modo que $A^\mathsf T(Ax_0-b)=0$: existe al menos un punto crítico. Para cualquier $h$, al expandir el cuadrado el término cruzado es $2\ip{Ax_0-b}{Ah}=2\ip{A^\mathsf T(Ax_0-b)}{h}=0$. Así la diferencia de objetivos es exactamente $\norm{Ah}^2\ge0$. Hay igualdad sólo cuando $h\in\Nuc A$, lo que caracteriza todos los mínimos y prueba el criterio de unicidad.
+\end{solucion}
+
+\begin{solucion}{CV03.20}
+
+Si $\nabla g(a)\ne0$, el teorema de la función implícita da una superficie local cuyo espacio tangente es $\Nuc Dg(a)$. En un extremo restringido, la derivada de $f$ sobre toda curva factible es cero, así $\nabla f(a)$ es ortogonal a ese espacio tangente. Su complemento ortogonal es la recta generada por $\nabla g(a)$, luego $\nabla f(a)=\lambda\nabla g(a)$.
+
+Supón explícitamente $f,g\in C^1$ en un abierto alrededor de $a$, $g(a)=c$ y $\nabla g(a)\ne0$. La parametrización local de la superficie de nivel, dada por el teorema implícito, realiza cada vector $v\in\Nuc Dg(a)$ como velocidad de alguna curva factible $\gamma$ con $\gamma(0)=a$. En un extremo restringido, la función de una variable $f(\gamma(t))$ tiene derivada cero en $t=0$, así $\nabla f(a)\cdot v=0$ para todo vector tangente. El núcleo de $Dg(a)$ es el hiperplano perpendicular al vector no nulo $\nabla g(a)$; su complemento ortogonal es su recta generada, probando la existencia del multiplicador.
+\end{solucion}
+
+\begin{solucion}{CV03.21}
+
+Minimiza $f(x,y)=x$ sujeto a $g(x,y)=x^2+y^2=0$. El único punto factible es el origen y es a la vez máximo y mínimo restringido. Allí $\nabla f=(1,0)$ pero $\nabla g=0$, por lo que no existe $\lambda$ con $\nabla f=\lambda\nabla g$. La regularidad es indispensable.
+
+\end{solucion}
+
+\begin{solucion}{CV03.22}
+
+Sobre el eje $x$, $f(x,0)=x^4-x^6>0$ para $0<|x|<1$; sobre el eje $y$, $f(0,y)=y^2>0$. Pero sobre la parábola $y=x^2$, $f=-x^6<0$. Hay ambos signos arbitrariamente cerca: el origen es silla, pese al comportamiento positivo en los ejes.
+
+\end{solucion}
+
+\begin{solucion}{CV03.23}
+
+Si $a\ne b$ fueran críticos, define $\phi(t)=f(a+t(b-a))$. Su segunda derivada es $(b-a)\transp H_f(a+t(b-a))(b-a)>0$, por lo que $\phi'$ es estrictamente creciente. Pero $\phi'(0)=\nabla f(a)\cdot(b-a)=0$ y $\phi'(1)=0$, contradicción.
+
+\end{solucion}
+
+\begin{solucion}{CV03.24}
+
+Lagrange da $(1,0)=\lambda(2x,2y)$, luego $(x,y)=(\pm1,0)$ y $\lambda=1/(2x)$. Las direcciones tangentes son $(0,v)$. La hessiana de $f-\lambda g$ es $-2\lambda I$: negativa sobre tangentes en $(1,0)$ y positiva en $(-1,0)$. Son máximo y mínimo restringidos; directamente $-1\le x\le1$ confirma que son globales.
+
+\end{solucion}

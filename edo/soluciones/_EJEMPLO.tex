@@ -1,0 +1,41 @@
+\section*{Soluciones: ED00 --- Capítulo de ejemplo (formato)}
+
+\begin{solucion}{ED00.01}
+Para $x \neq 0$ la ecuación es lineal en forma estándar: $y' + \frac{2}{x}y = 4x$, con $p(x) = 2/x$ y $g(x) = 4x$ continuas en $(0,\infty)$ y en $(-\infty,0)$. Como $x_0 = 1 > 0$, el intervalo garantizado es $\boxed{(0,\infty)}$.
+
+Factor integrante: $\mu(x) = e^{\int 2/x\dd x} = e^{2\ln x} = x^2$ (en $x>0$). Multiplicando, $(x^2 y)' = 4x^3$, así que $x^2 y = x^4 + c$ y $y = x^2 + c/x^2$. Con $y(1) = 2$: $1 + c = 2$, $c = 1$.
+\[
+\boxed{y(x) = x^2 + \frac{1}{x^2}, \qquad x > 0.}
+\]
+Comprobación: $xy' + 2y = x(2x - 2/x^3) + 2x^2 + 2/x^2 = 4x^2$.
+\end{solucion}
+
+\begin{solucion}{ED00.02}
+\emph{Idea:} la diferencia $w = y_1 - y_2$ resuelve la ecuación homogénea con dato cero, y el factor integrante convierte eso en una derivada nula.
+
+Sea $w = y_1 - y_2$. Restando las ecuaciones, $w' + p(x)w = 0$ en $I$ y $w(x_0) = 0$. Sea $P(x) = \int_{x_0}^{x} p(s)\dd s$, bien definida y derivable en $I$ porque $p$ es continua, con $P' = p$. Entonces
+\[
+\left(e^{P(x)} w(x)\right)' = e^{P(x)}\left(w'(x) + p(x)w(x)\right) = 0 \quad \text{en } I,
+\]
+así que $e^{P(x)}w(x)$ es constante en el intervalo $I$ (una función con derivada cero en un intervalo es constante). Evaluando en $x_0$: $e^{P(x_0)}w(x_0) = 1\cdot 0 = 0$. Como $e^{P(x)} > 0$, $w(x) = 0$ para todo $x \in I$, es decir, $y_1 = y_2$ en $I$. Nota que se usó que $I$ es un intervalo: en un dominio no conexo la conclusión falla.
+\end{solucion}
+
+\begin{solucion}{ED00.03}
+$f(y) = y(y-1)(3-y)$ se anula en $y = 0, 1, 3$. Signo de $f$ en cada intervalo, evaluando en un punto de prueba:
+$f(-1) = (-1)(-2)(4) = 8 > 0$; $f(\tfrac12) = \tfrac12\cdot(-\tfrac12)\cdot\tfrac52 = -\tfrac58 < 0$; $f(2) = 2\cdot 1\cdot 1 = 2 > 0$; $f(4) = 4\cdot 3\cdot(-1) = -12 < 0$.
+
+Línea fase: las soluciones crecen en $(-\infty,0)$ y en $(1,3)$, y decrecen en $(0,1)$ y en $(3,\infty)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth}] (-0.5,0) -- (4.5,0) node[right] {$y$};
+\foreach \p/\n in {0/0,1/1,3/3} {\fill (\p,0) circle (2pt) node[below=3pt] {$\n$};}
+\draw[-{Stealth},thick] (-0.45,0.25) -- (-0.1,0.25);
+\draw[-{Stealth},thick] (0.9,0.25) -- (0.2,0.25);
+\draw[-{Stealth},thick] (1.2,0.25) -- (2.8,0.25);
+\draw[-{Stealth},thick] (4.4,0.25) -- (3.2,0.25);
+\end{tikzpicture}
+\end{center}
+Clasificación: $y = 0$ es \textbf{atractor} ($f$ pasa de $+$ a $-$), $y = 1$ es \textbf{repulsor} ($f$ pasa de $-$ a $+$) y $y = 3$ es \textbf{atractor}.
+
+Para $y(0) = 2 \in (1,3)$: la solución es creciente (ahí $f>0$) y no puede cruzar la solución de equilibrio $y = 3$, porque $f$ es polinomial, luego localmente Lipschitz, y dos soluciones distintas no se tocan (unicidad). Al estar acotada, existe para todo $x \ge 0$. Una función creciente y acotada tiene límite $L \in (2,3]$; si fuera $L < 3$, entonces $y'(x) = f(y(x)) \to f(L) > 0$, y una función cuya derivada se mantiene por encima de una constante positiva no está acotada: contradicción. Por tanto $\boxed{\lim_{x\to\infty} y(x) = 3}$.
+\end{solucion}

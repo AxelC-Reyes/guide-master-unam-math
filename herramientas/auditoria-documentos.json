@@ -1,0 +1,47 @@
+{
+  "capitulos": 24,
+  "simulacros": 10,
+  "ejercicios": 676,
+  "por_archivo": {
+    "AL01": 27,
+    "AL02": 28,
+    "AL03": 31,
+    "AL04": 28,
+    "AL05": 28,
+    "AL06": 28,
+    "AL07": 28,
+    "AL08": 28,
+    "AL09": 28,
+    "AL10": 24,
+    "CA01": 24,
+    "CA02": 26,
+    "CA03": 24,
+    "CA04": 24,
+    "CA05": 26,
+    "CA06": 26,
+    "CA07": 26,
+    "CA08": 28,
+    "CV01": 24,
+    "CV02": 24,
+    "CV03": 24,
+    "CV04": 24,
+    "CV05": 24,
+    "CV06": 24,
+    "SAL": 25,
+    "SCA": 25
+  },
+  "plantillas": 34,
+  "pdf": {
+    "guia": {
+      "paginas": 141,
+      "bytes": 611503,
+      "ids_presentes": 676
+    },
+    "soluciones": {
+      "paginas": 168,
+      "bytes": 1016999,
+      "ids_presentes": 676
+    }
+  },
+  "problemas": []
+}

@@ -1,0 +1,231 @@
+% Mis respuestas: ED11 --- Sistemas no lineales en el plano
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED11_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED11_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED11 --- Sistemas no lineales en el plano}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Linealización y el teorema de Hartman--Grobman}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.01}{1}
+Considera el sistema $x' = y - x$, $y' = xy - 1$.
+\begin{enumerate}
+  \item Traza las nulclinas y encuentra todos los equilibrios.
+  \item Calcula la matriz jacobiana $\Jac(x,y)$ y la linealización en cada equilibrio.
+  \item Clasifica cada equilibrio de la linealización (tipo y estabilidad). Para la silla da las direcciones de los vectores propios; para el foco indica si gira en sentido horario o antihorario.
+  \item Explica qué te permite concluir el teorema de Hartman--Grobman sobre el sistema no lineal cerca de cada equilibrio.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.02}{2}
+Sea $a \in \R$ y considera
+\[
+x' = -y + a\,x(x^2 + y^2), \qquad y' = x + a\,y(x^2 + y^2).
+\]
+\begin{enumerate}
+  \item Demuestra que el origen es el único equilibrio, para todo $a$.
+  \item Calcula la linealización en el origen y clasifícala. ¿Se puede aplicar el teorema de Hartman--Grobman?
+  \item Pasa a coordenadas polares y demuestra que $r' = ar^3$ y $\theta' = 1$.
+  \item Resuelve $r' = ar^3$ con $r(0) = r_0 > 0$ y describe el plano fase del sistema no lineal en los casos $a < 0$, $a = 0$ y $a > 0$. ¿Qué ocurre con las soluciones cuando $a > 0$?
+  \item Falso o verdadero, justifica: (i) si $\Jac(p)$ tiene valores propios $\pm i$ en un equilibrio $p$, entonces $p$ es un centro del sistema no lineal; (ii) si $\Jac(p)$ tiene valores propios $-1$ y $-2$, entonces $p$ es asintóticamente estable para el sistema no lineal.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Nulclinas y modelos de poblaciones}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.03}{1}
+En un lago, $x(t)$ y $y(t)$ son las poblaciones (en cientos) de una presa y de su depredador, y
+\[
+x' = x(4 - 2y), \qquad y' = y(x - 3), \qquad x, y \ge 0.
+\]
+\begin{enumerate}
+  \item Traza las nulclinas en el primer cuadrante, encuentra los equilibrios e indica el sentido del campo en cada región del cuadrante abierto. Interpreta la dinámica sobre cada eje.
+  \item Linealiza en cada equilibrio y clasifica. ¿La linealización decide el tipo del equilibrio con $x, y > 0$?
+  \item Sea $H(x,y) = x - 3\ln x + 2y - 4\ln y$ para $x, y > 0$. Verifica que $H$ es constante sobre cada solución del cuadrante abierto y que tiene un mínimo global estricto en el equilibrio interior. Usa esto para explicar por qué las órbitas del cuadrante abierto (salvo el equilibrio) son curvas cerradas: las poblaciones oscilan periódicamente.
+  \item Si una solución tiene periodo $T$, demuestra que el promedio de las presas en un periodo es $\frac{1}{T}\int_0^T x(t)\dd t = 3$ y el de los depredadores es $2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.04}{2}
+Dos especies compiten por el mismo recurso:
+\[
+x' = x(3 - x - 2y), \qquad y' = y(2 - x - y), \qquad x, y \ge 0.
+\]
+\begin{enumerate}
+  \item Dibuja las nulclinas en el primer cuadrante y encuentra los cuatro equilibrios.
+  \item Clasifica cada equilibrio por linealización. En la silla, calcula los vectores propios e indica cuál es la dirección estable.
+  \item Describe la dinámica sobre los ejes y bosqueja el plano fase del primer cuadrante.
+  \item Interpreta: ¿pueden coexistir las dos especies a largo plazo? ¿De qué depende cuál sobrevive? Explica el papel de la variedad estable de la silla.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.05}{1}
+En una epidemia, $S(t)$ e $I(t)$ son las fracciones de población susceptible e infectada (los recuperados son $1 - S - I$ y quedan inmunes). Con tasa de contagio $\beta = 2$ y de recuperación $\gamma = 1$ (por semana),
+\[
+S' = -2SI, \qquad I' = 2SI - I, \qquad S, I \ge 0,\quad S + I \le 1.
+\]
+\begin{enumerate}
+  \item Encuentra los equilibrios y la jacobiana en ellos. ¿Por qué no sirve el teorema de Hartman--Grobman? Demuestra que el triángulo $\{S, I \ge 0,\ S + I \le 1\}$ es positivamente invariante calculando $(S + I)'$.
+  \item Traza las nulclinas y demuestra que, si $I(0) > 0$, la infección crece al principio si y solo si $S(0) > \tfrac12$ (umbral epidémico).
+  \item Con $I > 0$, obtén $\dv{I}{S}$ y demuestra que $I + S - \tfrac12\ln S$ es constante sobre cada solución.
+  \item Si $S(0) = S_0 > \tfrac12$ e $I(0) = 1 - S_0$, calcula el máximo de $I(t)$ en términos de $S_0$ y su límite cuando $S_0 \to 1^{-}$ (casi toda la población susceptible al inicio).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Hamiltonianos, funciones de Lyapunov y sistemas gradiente}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.06}{1}
+Considera $x' = y + x^2$, $y' = -x - 2xy$.
+\begin{enumerate}
+  \item Verifica que $\partial_x(y + x^2) + \partial_y(-x - 2xy) = 0$ y encuentra $H$ con $x' = \pd{H}{y}$, $y' = -\pd{H}{x}$ y $H(0,0) = 0$.
+  \item Encuentra los equilibrios, linealiza en cada uno y clasifica. Calcula $H$ en los equilibrios distintos del origen.
+  \item La linealización en el origen es un centro. Demuestra que $H(x,y) \ge \frac{x^2}{4} + \frac{y^2}{2}$ si $y \ge -\frac14$ y usa esto para explicar por qué el origen sí es un centro del sistema no lineal.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.07}{2}
+Sea $H : \R^2 \to \R$ de clase $C^2$ y considera el sistema hamiltoniano $x' = \pd{H}{y}(x,y)$, $y' = -\pd{H}{x}(x,y)$.
+\begin{enumerate}
+  \item Demuestra que $H(x(t),y(t))$ es constante para toda solución.
+  \item Demuestra que ningún equilibrio es asintóticamente estable.
+  \item Demuestra que en cada equilibrio la jacobiana tiene traza cero y concluye que un equilibrio hiperbólico es necesariamente una silla.
+  \item Recíproco en el plano: sea $F = (F_1,F_2)$ de clase $C^1$ en $\R^2$ con $\pd{F_1}{x} + \pd{F_2}{y} = 0$ en todo $\R^2$. Demuestra que
+  \[
+  H(x,y) = \int_0^y F_1(x,s)\dd s - \int_0^x F_2(s,0)\dd s
+  \]
+  es de clase $C^2$ y cumple $\pd{H}{y} = F_1$, $\pd{H}{x} = -F_2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.08}{2}
+Considera $x' = -x - 2y^2$, $y' = xy - y^3$.
+\begin{enumerate}
+  \item Demuestra que el origen es el único equilibrio.
+  \item Calcula la linealización en el origen. ¿Qué dice el teorema de Hartman--Grobman?
+  \item Busca $A, B > 0$ tales que $V = Ax^2 + By^2$ tenga derivada orbital $\dot V$ negativa fuera del origen, y concluye que el origen es asintóticamente estable.
+  \item Demuestra que toda solución está definida para todo $t \ge 0$ y tiende al origen.
+  \item Explica por qué la conclusión de (c) no se puede leer en el sistema lineal $x' = -x$, $y' = 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.09}{3}
+Sea $F : \R^2 \to \R^2$ de clase $C^1$ con un equilibrio $p$, sea $U$ un abierto que contiene a $p$ y sea $V : U \to \R$ de clase $C^1$ con $V(p) = 0$ y $V(q) > 0$ para $q \in U \setminus \{p\}$. Escribe $\dot V(q) = \nabla V(q) \cdot F(q)$ y $\vect{Y}(t;q)$ para la solución con $\vect{Y}(0) = q$.
+\begin{enumerate}
+  \item Demuestra que si $\dot V \le 0$ en $U$, entonces $p$ es estable: para cada $\eps > 0$ hay $\delta > 0$ tal que $\norm{q - p} < \delta$ implica que $\vect{Y}(t;q)$ existe y cumple $\norm{\vect{Y}(t;q) - p} < \eps$ para todo $t \ge 0$.
+  \item Demuestra que si además $\dot V < 0$ en $U \setminus \{p\}$, entonces $p$ es asintóticamente estable.
+  \item Aplicación: para el péndulo amortiguado $x' = y$, $y' = -\sin x - y$, con $U = (-\pi,\pi) \times \R$ y $V = \frac{y^2}{2} + 1 - \cos x$, calcula $\dot V$ y concluye qué parte del teorema se aplica. Después decide si el origen es asintóticamente estable usando la linealización.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.10}{2}
+Sea $G : \R^2 \to \R$ de clase $C^2$ y considera el sistema gradiente $\vect{Y}' = -\nabla G(\vect{Y})$.
+\begin{enumerate}
+  \item Demuestra que $\dv{}{t}G(\vect{Y}(t)) = -\norm{\nabla G(\vect{Y}(t))}^2$, así que $G$ decrece estrictamente sobre toda solución no constante.
+  \item Demuestra que el sistema no tiene órbitas periódicas no constantes.
+  \item Demuestra que la jacobiana en cualquier punto es simétrica y concluye que ningún equilibrio es foco ni centro de la linealización.
+  \item Para $G(x,y) = \frac14(x^2 - 1)^2 + \frac12(y - x)^2$ escribe el sistema, encuentra y clasifica los equilibrios y relaciónalos con los mínimos y puntos silla de $G$.
+  \item Falso o verdadero, justifica: (i) $x' = y$, $y' = -x$ es un sistema gradiente; (ii) $x' = 2x + y$, $y' = x - 4y$ es un sistema gradiente.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Bifurcaciones, Bendixson--Dulac y Poincaré--Bendixson}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.11}{2}
+\begin{enumerate}
+  \item (Silla-nodo) Para $x' = \mu - x^2$, $y' = -y$, con $\mu \in \R$, encuentra los equilibrios según el signo de $\mu$, clasifícalos y dibuja el diagrama de bifurcación en el plano $(\mu, x)$.
+  \item (Hopf) Para
+  \[
+  x' = \mu x - y - x(x^2 + y^2), \qquad y' = x + \mu y - y(x^2 + y^2),
+  \]
+  demuestra que en polares $r' = r(\mu - r^2)$, $\theta' = 1$; calcula los valores propios de la linealización en el origen; y describe el plano fase para $\mu < 0$ y para $\mu > 0$. Para $\mu > 0$ demuestra que la circunferencia $x^2 + y^2 = \mu$ es una órbita periódica, encuentra su periodo y verifica que $\rho = r^2$ satisface $\rho' = 2\rho(\mu - \rho)$ para concluir que es un ciclo límite estable.
+  \item En $\mu = 0$ la linealización es un centro. ¿Qué hace realmente el sistema no lineal? Explica por qué $\mu = 0$ es un valor de bifurcación.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED11.12}{3}
+\begin{enumerate}
+  \item (Bendixson--Dulac) Sea $D \subset \R^2$ abierto y simplemente conexo, $F = (F_1,F_2)$ y $B : D \to \R$ de clase $C^1$, y supón que $\dive(BF) = \pd{(BF_1)}{x} + \pd{(BF_2)}{y} > 0$ en todo $D$. Demuestra con el teorema de Green que $x' = F_1$, $y' = F_2$ no tiene órbitas periódicas no constantes contenidas en $D$ (lo mismo vale si $\dive(BF) < 0$ en $D$).
+  \item Usa $B = \frac{1}{xy}$ para demostrar que el modelo de competencia del ejercicio ED11.04 no tiene órbitas periódicas en el cuadrante abierto $x, y > 0$.
+  \item (Poincaré--Bendixson) Para $x' = x - y - x^3$, $y' = x + y - y^3$: demuestra que el único equilibrio es el origen y clasifícalo; demuestra que $rr' = r^2 - (x^4 + y^4)$ y que $\frac{r^4}{2} \le x^4 + y^4 \le r^4$; deduce que el anillo $K = \{\frac12 \le r \le 2\}$ es positivamente invariante y concluye que hay una órbita periódica en $K$.
+  \item Demuestra que esa órbita periódica no puede estar contenida en el disco $x^2 + y^2 < \frac23$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED11.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

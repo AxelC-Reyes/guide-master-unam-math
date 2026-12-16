@@ -1,0 +1,485 @@
+% Mis respuestas: AL02 --- Combinaciones lineales, independencia lineal, bases y dimensión
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/AL02.tex
+% 3. Para revisión:   revisa respuestas/AL02.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: AL02 --- Combinaciones lineales, independencia lineal, bases y dimensión}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Subespacio generado y sistemas de generadores}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.01}{1}
+Sea $V$ un espacio vectorial sobre un campo $F$. Para $S\subseteq V$ no vacío, $\gen(S)$ es el conjunto de todas las combinaciones lineales $a_1s_1+\dots+a_ks_k$ con $k\ge 1$, $a_i\in F$ y $s_i\in S$; por convención $\gen(\emptyset)=\{0\}$.
+\begin{enumerate}
+  \item Demuestra que $\gen(S)$ es un subespacio de $V$ que contiene a $S$.
+  \item Demuestra que si $W$ es un subespacio de $V$ con $S\subseteq W$, entonces $\gen(S)\subseteq W$. Concluye que $\gen(S)$ es la intersección de todos los subespacios de $V$ que contienen a $S$.
+  \item Demuestra que si $S\subseteq T\subseteq V$, entonces $\gen(S)\subseteq\gen(T)$, y que $\gen(\gen(S))=\gen(S)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.02}{1}
+En $\R^3$ considera $v_1=(1,2,-1)$, $v_2=(2,1,1)$, $v_3=(0,3,-3)$ y $S=\{v_1,v_2,v_3\}$.
+\begin{enumerate}
+  \item Demuestra que $(4,5,-1)\in\gen(S)$ y escríbelo de dos maneras distintas como combinación lineal de $v_1,v_2,v_3$.
+  \item Encuentra una ecuación $ax+by+cz=0$ cuyo conjunto solución sea exactamente $\gen(S)$.
+  \item Decide si $(1,1,1)\in\gen(S)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.03}{2}
+Sea $V$ un espacio vectorial sobre $F$ y sean $S,S_1,S_2\subseteq V$.
+\begin{enumerate}
+  \item Demuestra que $\gen(S_1\cup S_2)=\gen(S_1)+\gen(S_2)$.
+  \item Demuestra que $\gen(S_1\cap S_2)\subseteq\gen(S_1)\cap\gen(S_2)$ y da un ejemplo en $\R^2$ en el que la contención sea estricta.
+  \item Sea $v\in S$. Demuestra que $\gen(S\setminus\{v\})=\gen(S)$ si y solo si $v\in\gen(S\setminus\{v\})$.
+  \item Supón que $S$ genera $V$ y que $T\subseteq V$ es tal que todo elemento de $S$ es combinación lineal de elementos de $T$. Demuestra que $T$ genera $V$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Dependencia e independencia lineal}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.04}{1}
+Para cada $t\in\R$ considera los vectores de $\R^3$
+\[
+v_1=(1,1,t),\qquad v_2=(1,t,1),\qquad v_3=(t,1,1).
+\]
+\begin{enumerate}
+  \item Determina los valores de $t$ para los que $v_1,v_2,v_3$ son linealmente independientes, es decir, $av_1+bv_2+cv_3=0$ implica $a=b=c=0$.
+  \item Para cada valor de $t$ en que sean linealmente dependientes, exhibe una combinación lineal no trivial igual a cero y calcula $\dim\gen\{v_1,v_2,v_3\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.05}{1}
+Sea $V$ un espacio vectorial sobre $F$.
+\begin{enumerate}
+  \item Sea $S\subseteq V$ linealmente independiente y $v\in V\setminus S$. Demuestra que $S\cup\{v\}$ es linealmente independiente si y solo si $v\notin\gen(S)$.
+  \item Sean $v_1,\dots,v_k\in V$ con $v_1\neq 0$. Demuestra que $v_1,\dots,v_k$ son linealmente dependientes si y solo si existe $j\in\{2,\dots,k\}$ tal que $v_j\in\gen\{v_1,\dots,v_{j-1}\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.06}{2}
+Sea $V$ un espacio vectorial sobre $F$.
+\begin{enumerate}
+  \item Sean $u,v,w\in V$ linealmente independientes. Demuestra que $u+v,\ v+w,\ w+u$ son linealmente independientes si $1+1\neq 0$ en $F$, y que son linealmente dependientes si $1+1=0$ (por ejemplo, $F=\Z_2$).
+  \item Sean $v_1,\dots,v_n\in V$ linealmente independientes, $A=(a_{ij})\in\Mat{n}{n}$ y $w_j=\sum_{i=1}^n a_{ij}v_i$ para $j=1,\dots,n$. Demuestra que $w_1,\dots,w_n$ son linealmente independientes si y solo si las columnas de $A$ son linealmente independientes en $F^n$.
+  \item Sean $v_1,v_2,v_3$ vectores linealmente independientes de un espacio vectorial real. Determina los $k\in\R$ para los que $v_1+kv_2,\ v_2+kv_3,\ v_3+kv_1$ son linealmente independientes.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.07}{2}
+Sea $V$ un espacio vectorial sobre $F$. Decide si cada afirmación es falsa o verdadera; demuestra las verdaderas y da un contraejemplo explícito de las falsas.
+\begin{enumerate}
+  \item Si $v_1,v_2,v_3\in V$ son linealmente dependientes, entonces $v_3\in\gen\{v_1,v_2\}$.
+  \item Si $u,v,w\in V$ son tales que cada par de ellos es linealmente independiente, entonces $u,v,w$ son linealmente independientes.
+  \item Si $S_1,S_2\subseteq V$ son linealmente independientes y $S_1\cap S_2=\emptyset$, entonces $S_1\cup S_2$ es linealmente independiente.
+  \item Si $S_1,S_2\subseteq V$ son linealmente independientes y $\gen(S_1)\cap\gen(S_2)=\{0\}$, entonces $S_1\cup S_2$ es linealmente independiente.
+  \item Si $S\subseteq V$ es linealmente dependiente, entonces todo elemento de $S$ es combinación lineal de los demás elementos de $S$.
+  \item Si $v_1,\dots,v_n\in V$ son linealmente independientes y $w\in V$ es tal que $v_1+w,\dots,v_n+w$ son linealmente dependientes, entonces $w\in\gen\{v_1,\dots,v_n\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Bases, dimensión y el lema de reemplazo}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.08}{1}
+\begin{enumerate}
+  \item Extiende $\{u_1,u_2\}$, con $u_1=(1,1,0,0)$ y $u_2=(0,1,1,0)$, a una base de $\R^4$ añadiendo vectores de la base canónica.
+  \item Sea $G=\{(1,2,1),\,(2,4,2),\,(1,0,1),\,(0,1,0),\,(1,1,1)\}\subseteq\R^3$. Encuentra un subconjunto de $G$ que sea base de $\gen(G)$, calcula $\dim\gen(G)$ y describe $\gen(G)$ mediante una ecuación lineal.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.09}{2}
+\textbf{Lema de reemplazo.} Sea $V$ un espacio vectorial sobre $F$ generado por un conjunto $G$ con exactamente $n$ elementos, y sea $L\subseteq V$ linealmente independiente con exactamente $m$ elementos.
+\begin{enumerate}
+  \item Demuestra que $m\le n$ y que existe $H\subseteq G$ con exactamente $n-m$ elementos tal que $L\cup H$ genera $V$. (Sugerencia: inducción sobre $m$.)
+  \item Supón además que $V$ tiene una base con $n$ elementos. Deduce de (a) que todo subconjunto linealmente independiente $L$ de $V$ está contenido en una base de $V$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.10}{2}
+Sea $V$ un espacio vectorial sobre $F$ que tiene una base finita $\beta$ con $n$ elementos. Puedes usar el ejercicio AL02.09.
+\begin{enumerate}
+  \item Demuestra que todo subconjunto linealmente independiente de $V$ es finito con a lo más $n$ elementos, y que todo subconjunto que genera $V$ tiene al menos $n$ elementos. Concluye que toda base de $V$ tiene exactamente $n$ elementos.
+  \item Demuestra que todo subconjunto finito $G$ que genera $V$ contiene una base de $V$. Deduce que un generador de $V$ con $n$ elementos es base, y que un subconjunto linealmente independiente con $n$ elementos es base.
+  \item Sea $W$ un subespacio de $V$. Demuestra que $W$ tiene una base finita, que $\dim W\le n$ y que $\dim W=n$ implica $W=V$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.11}{3}
+Sea $F$ un campo finito con $q$ elementos y sean $1\le k\le n$ enteros.
+\begin{enumerate}
+  \item Demuestra que un espacio vectorial de dimensión $k$ sobre $F$ tiene exactamente $q^k$ elementos.
+  \item Demuestra que el número de sucesiones $(v_1,\dots,v_k)$ de vectores linealmente independientes de $F^n$ es $(q^n-1)(q^n-q)\cdots(q^n-q^{k-1})$.
+  \item Demuestra que el número de subespacios de dimensión $k$ de $F^n$ es
+  \[
+  \frac{(q^n-1)(q^n-q)\cdots(q^n-q^{k-1})}{(q^k-1)(q^k-q)\cdots(q^k-q^{k-1})}.
+  \]
+  \item Calcula el número de bases ordenadas de $(\Z_3)^2$ y el número de subespacios de dimensión $2$ de $(\Z_2)^4$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Subespacios de $F^n$ dados por ecuaciones}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.12}{1}
+Sea
+\[
+W=\left\{(x_1,\dots,x_5)\in\R^5:\
+\begin{aligned}
+x_1+x_2-x_3+2x_5&=0\\
+x_2+x_3-x_4+x_5&=0\\
+x_1+2x_2-x_4+3x_5&=0
+\end{aligned}\right\}.
+\]
+\begin{enumerate}
+  \item Encuentra una base de $W$ y calcula $\dim W$.
+  \item Verifica que $(1,1,2,3,0)\in W$ y calcula sus coordenadas respecto a la base que encontraste.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.13}{2}
+En este ejercicio los vectores de $F^n$ se escriben como columnas.
+\begin{enumerate}
+  \item Sea $W$ un subespacio de $F^n$ con $\dim W=k<n$. Demuestra que existe una matriz $B\in\Mat{(n-k)}{n}$ con filas linealmente independientes tal que $W=\{x\in F^n: Bx=0\}$. (Sugerencia: extiende una base de $W$ a una base de $F^n$ y usa coordenadas.)
+  \item Encuentra dos ecuaciones lineales homogéneas cuyo conjunto solución sea $W=\gen\{(1,0,1,1),(0,1,1,-1)\}\subseteq\R^4$.
+  \item Sea $A\in\Mat{m}{n}$ y $U=\{x\in F^n: Ax=0\}$. Demuestra, sin usar el teorema de la dimensión para transformaciones lineales, que $\dim U\ge n-m$. (Sugerencia: cada ecuación reduce la dimensión en a lo más uno.)
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.13}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Bases de espacios de matrices y de polinomios}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.14}{1}
+Denota por $E_{ij}\in\Mat{m}{n}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás. Da una base y la dimensión de cada espacio, justificando que tu conjunto es linealmente independiente y genera.
+\begin{enumerate}
+  \item $\Mat{m}{n}$ y $P_n(F)$.
+  \item $\mathcal S_n=\{A\in\Mat{n}{n}: A\transp=A\}$ (matrices simétricas).
+  \item $\mathcal A_n=\{A\in\Mat{n}{n}: A\transp=-A\}$ (antisimétricas), suponiendo $1+1\neq 0$ en $F$.
+  \item Las matrices triangulares superiores de $n\times n$.
+  \item $\{A\in\Mat{n}{n}: \tr A=0\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.14}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.15}{2}
+Sea $a\in\R$ y $n\ge 1$.
+\begin{enumerate}
+  \item Demuestra que $\beta_a=\{1,\ x-a,\ (x-a)^2,\dots,(x-a)^n\}$ es base de $P_n(\R)$ y que las coordenadas de $p\in P_n(\R)$ respecto a $\beta_a$ son $p(a),\ p'(a),\ \frac{p''(a)}{2!},\dots,\frac{p^{(n)}(a)}{n!}$.
+  \item Sea $W=\{p\in P_4(\R): p(1)=p'(1)=0\}$. Demuestra que $W$ es subespacio de $P_4(\R)$, encuentra una base de $W$ y calcula $\dim W$.
+  \item Sea $U=\{p\in P_2(\R): \int_0^1 p(x)\dd x=0\}$. Encuentra una base de $U$ y extiéndela a una base de $P_2(\R)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.15}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.16}{2}
+\begin{enumerate}
+  \item Sean $p_0,p_1,\dots,p_n\in P_n(F)$ tales que $p_k$ tiene grado exactamente $k$ para cada $k$. Demuestra que $\{p_0,\dots,p_n\}$ es base de $P_n(F)$.
+  \item Falso o verdadero: existe una base de $P_3(\R)$ formada únicamente por polinomios de grado $3$. Justifica.
+  \item Sean $p_0,\dots,p_n\in P_n(F)$ y $c\in F$ tales que $p_k(c)=0$ para todo $k$. Demuestra que $\{p_0,\dots,p_n\}$ no es base de $P_n(F)$.
+  \item Demuestra que los polinomios de Bernstein $b_k(x)=x^k(1-x)^{n-k}$, $k=0,1,\dots,n$, forman una base de $P_n(\R)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.16}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Polinomios de interpolación de Lagrange}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.17}{1}
+Considera los nodos $c_0=-1$, $c_1=0$, $c_2=2$ en $\R$.
+\begin{enumerate}
+  \item Calcula los polinomios de Lagrange $f_0,f_1,f_2\in P_2(\R)$ asociados a estos nodos.
+  \item Encuentra el único $p\in P_2(\R)$ tal que $p(-1)=4$, $p(0)=1$ y $p(2)=7$.
+  \item Calcula las coordenadas de $x^2$ y de $1$ respecto a la base $\{f_0,f_1,f_2\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.17}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.18}{2}
+Sean $c_0,c_1,\dots,c_n\in F$ distintos y, para $i=0,\dots,n$,
+\[
+f_i(x)=\prod_{\substack{j=0\\ j\neq i}}^{n}\frac{x-c_j}{c_i-c_j}.
+\]
+\begin{enumerate}
+  \item Demuestra que $f_i(c_k)=\delta_{ik}$ y que $\{f_0,\dots,f_n\}$ es base de $P_n(F)$.
+  \item Demuestra que $p=\sum_{i=0}^n p(c_i)f_i$ para todo $p\in P_n(F)$.
+  \item Demuestra que para cualesquiera $b_0,\dots,b_n\in F$ existe un único $p\in P_n(F)$ con $p(c_i)=b_i$ para todo $i$.
+  \item Deduce que si $p\in P_n(F)$ se anula en $n+1$ elementos distintos de $F$, entonces $p=0$, y que $f_0+f_1+\dots+f_n=1$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.18}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.19}{3}
+Sean $n\ge 1$, $c_0,\dots,c_n\in F$ distintos, $f_0,\dots,f_n$ los polinomios de Lagrange del ejercicio AL02.18 y $d_i=\prod_{j\neq i}(c_i-c_j)$.
+\begin{enumerate}
+  \item Demuestra que $\sum_{i=0}^n c_i^k f_i(x)=x^k$ para $0\le k\le n$, y deduce que
+  \[
+  \sum_{i=0}^n\frac{c_i^k}{d_i}=\begin{cases}0,&0\le k\le n-1,\\ 1,&k=n.\end{cases}
+  \]
+  \item Demuestra que $\sum_{i=0}^n c_i^{n+1}f_i(x)=x^{n+1}-\prod_{j=0}^n(x-c_j)$.
+  \item Deduce que $\sum_{i=0}^n\dfrac{c_i^{n+1}}{d_i}=c_0+c_1+\dots+c_n$.
+  \item Calcula, sin hacer la suma término a término, $\displaystyle\sum_{i=0}^{3}\frac{i^4+5i^2}{\prod_{j\in\{0,1,2,3\},\,j\neq i}(i-j)}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.19}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Independencia lineal de funciones}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.20}{1}
+En el espacio $\mathcal F(\R,\R)$ de funciones de $\R$ en $\R$, decide si las funciones dadas son linealmente independientes o dependientes; en el segundo caso da una combinación lineal no trivial igual a cero.
+\begin{enumerate}
+  \item $\sin x,\ \cos x$.
+  \item $1,\ \sin^2 x,\ \cos^2 x$.
+  \item $\sin x,\ \cos x,\ \sin(x+\pi/3)$.
+  \item $e^{x},\ e^{2x},\ e^{3x}$.
+  \item $f(x)=x$ y $g(x)=\abs{x}$; y después las mismas dos funciones restringidas a $[0,1]$, como elementos de $\mathcal F([0,1],\R)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.20}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.21}{2}
+Sea $I\subseteq\R$ un intervalo abierto y sean $f_1,\dots,f_n:I\to\R$ funciones $n-1$ veces derivables. Su wronskiano es $W(x)=\det\bigl(f_j^{(i-1)}(x)\bigr)_{i,j=1}^n$.
+\begin{enumerate}
+  \item Demuestra que si existe $x_0\in I$ con $W(x_0)\neq 0$, entonces $f_1,\dots,f_n$ son linealmente independientes en $\mathcal F(I,\R)$.
+  \item Demuestra que el recíproco es falso: $f(x)=x^3$ y $g(x)=\abs{x}^3$ son derivables en $\R$, su wronskiano es idénticamente cero y son linealmente independientes.
+  \item Usa (a) para demostrar que $1,\ \sin x,\ \cos x$ son linealmente independientes.
+  \item Usa (a) y el determinante de Vandermonde para demostrar que si $a_1,\dots,a_n\in\R$ son distintos, entonces $e^{a_1x},\dots,e^{a_nx}$ son linealmente independientes.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.21}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.22}{3}
+Sean $a_1,\dots,a_n\in\R$ distintos.
+\begin{enumerate}
+  \item Demuestra que si $p_1,\dots,p_n$ son polinomios con coeficientes reales tales que $\sum_{i=1}^n p_i(x)e^{a_ix}=0$ para todo $x\in\R$, entonces $p_1=\dots=p_n=0$. (Sugerencia: inducción sobre $n$; divide entre $e^{a_nx}$ y deriva.)
+  \item Deduce que $\{x^ke^{ax}: k\in\{0,1,2,\dots\},\ a\in\R\}$ es un subconjunto linealmente independiente de $C^\infty(\R)$ y que $C^\infty(\R)$ no es de dimensión finita.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.22}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Suma, intersección y espacio cociente}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.23}{2}
+\begin{enumerate}
+  \item En $\R^4$ sean $W_1=\gen\{(1,1,0,0),(0,1,1,0),(1,0,-1,0)\}$ y
+  $W_2=\{x\in\R^4: x_1+x_2+x_3+x_4=0,\ x_2=x_4\}$.
+  Calcula bases y dimensiones de $W_1$, $W_2$, $W_1\cap W_2$ y $W_1+W_2$, verifica la fórmula de la dimensión de la suma y describe $W_1+W_2$ con una ecuación.
+  \item En $\Mat[\R]{3}{3}$ sean $W=\{A: A\transp=A,\ \tr A=0\}$ y $U$ el subespacio de matrices triangulares superiores. Calcula $\dim W$, $\dim U$, $\dim(W\cap U)$ y $\dim(W+U)$. ¿Es $\Mat[\R]{3}{3}=W\oplus U$?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.23}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.24}{2}
+Sea $V$ un espacio vectorial sobre $F$ y sean $W_1,W_2$ subespacios de dimensión finita.
+\begin{enumerate}
+  \item Demuestra que $W_1+W_2$ es de dimensión finita y que $\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)$.
+  \item Supón $\dim V=n$. Demuestra que si $\dim W_1+\dim W_2>n$, entonces $W_1\cap W_2\neq\{0\}$.
+  \item Supón $1+1\neq 0$ en $F$. Usa (a) y el ejercicio AL02.14 para demostrar que $\Mat{n}{n}=\mathcal S_n\oplus\mathcal A_n$.
+  \item Sean $W_1,W_2$ subespacios de $\R^7$ con $\dim W_1=4$ y $\dim W_2=5$. Determina todos los valores posibles de $\dim(W_1\cap W_2)$ y muestra que cada uno se alcanza.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.24}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.25}{2}
+Sea $V$ un espacio vectorial de dimensión finita sobre $F$ y $W$ un subespacio. Considera el espacio cociente $V/W=\{v+W: v\in V\}$ con las operaciones $(u+W)+(v+W)=(u+v)+W$ y $a(v+W)=av+W$; recuerda que $u+W=v+W$ si y solo si $u-v\in W$.
+\begin{enumerate}
+  \item Sean $v_1,\dots,v_r\in V$. Demuestra que $v_1+W,\dots,v_r+W$ son linealmente independientes en $V/W$ si y solo si $v_1,\dots,v_r$ son linealmente independientes y $\gen\{v_1,\dots,v_r\}\cap W=\{0\}$.
+  \item Sea $\{w_1,\dots,w_k\}$ una base de $W$ y $\{w_1,\dots,w_k,v_1,\dots,v_r\}$ una base de $V$ que la extiende. Demuestra que $\{v_1+W,\dots,v_r+W\}$ es base de $V/W$ con $r$ elementos distintos. Concluye que $\dim(V/W)=\dim V-\dim W$.
+  \item Sea $V=P_3(\R)$ y $W=\{p\in V: p(1)=p(-1)=0\}$. Calcula $\dim W$ y $\dim(V/W)$, da una base de $V/W$ y decide si $x^3+W=x+W$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.25}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.26}{3}
+Sea $V$ un espacio vectorial de dimensión finita y sean $W_1,W_2,W_3$ subespacios de $V$.
+\begin{enumerate}
+  \item Muestra con tres rectas en $\R^2$ que la ``fórmula de inclusión-exclusión''
+  \[
+  \dim(W_1+W_2+W_3)=\sum_{i}\dim W_i-\sum_{i<j}\dim(W_i\cap W_j)+\dim(W_1\cap W_2\cap W_3)
+  \]
+  es falsa en general.
+  \item Demuestra que $(W_1\cap W_3)+(W_2\cap W_3)\subseteq(W_1+W_2)\cap W_3$, y que se da la igualdad si $W_1\subseteq W_3$.
+  \item Demuestra que siempre
+  \[
+  \dim(W_1+W_2+W_3)\le\sum_{i}\dim W_i-\sum_{i<j}\dim(W_i\cap W_j)+\dim(W_1\cap W_2\cap W_3),
+  \]
+  con igualdad si $W_1\subseteq W_3$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.26}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Espacios de dimensión infinita}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.27}{2}
+Un espacio vectorial es de dimensión finita si tiene una base finita (por AL02.10(b), si y solo si lo genera un conjunto finito).
+\begin{enumerate}
+  \item Demuestra que $V$ no es de dimensión finita si y solo si para cada $n\in\N$ existe un subconjunto linealmente independiente de $V$ con $n$ elementos.
+  \item Demuestra directamente que ningún conjunto finito genera $P(F)$, el espacio de todos los polinomios con coeficientes en $F$.
+  \item Sea $F^{\N}$ el espacio de sucesiones $(a_n)_{n\in\N}$ en $F$ y sea $e_k$ la sucesión con $1$ en el lugar $k$ y $0$ en los demás. Demuestra que $\{e_k: k\in\N\}$ es linealmente independiente pero no genera $F^{\N}$.
+  \item Demuestra que $\{f\in C([0,1]): f(0)=0\}$ no es de dimensión finita.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.27}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL02.28}{3}
+Considera $\R$ como espacio vectorial sobre $\Q$.
+\begin{enumerate}
+  \item Demuestra que $\{\log p: p \text{ primo}\}$ es linealmente independiente sobre $\Q$ ($\log$ es el logaritmo natural).
+  \item Deduce que $\R$ no es de dimensión finita sobre $\Q$, y da una segunda demostración usando que $\Q$ es numerable y $\R$ no.
+  \item Demuestra que $\{1,\sqrt2,\sqrt3,\sqrt6\}$ es linealmente independiente sobre $\Q$. Puedes usar que $\sqrt2$, $\sqrt3$ y $\sqrt6$ son irracionales.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL02.28}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

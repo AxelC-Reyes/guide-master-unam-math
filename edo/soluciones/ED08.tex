@@ -1,0 +1,420 @@
+\section*{Soluciones: ED08 --- Transformada de Laplace}
+
+\begin{solucion}{ED08.01}
+En todos los incisos se calcula $\int_0^b e^{-st}f(t)\dd t$ con $b$ finito y después se toma $b \to \infty$.
+
+\textbf{(a)} Para $s > 0$:
+\[
+\int_0^b e^{-st}\dd t = \left[-\frac{e^{-st}}{s}\right]_0^b = \frac{1 - e^{-sb}}{s} \xrightarrow[b\to\infty]{} \frac1s,
+\]
+porque $e^{-sb} \to 0$ cuando $s > 0$. Así $\boxed{\Lap\{1\} = 1/s,\ s>0.}$
+
+\textbf{(b)} El integrando es $e^{-st}e^{at} = e^{-(s-a)t}$. Si $s > a$, el cálculo de (a) con $s-a > 0$ en lugar de $s$ da
+\[
+\int_0^b e^{-(s-a)t}\dd t = \frac{1 - e^{-(s-a)b}}{s-a} \longrightarrow \frac{1}{s-a}.
+\]
+Si $s \le a$, entonces $-(s-a)t \ge 0$ y el integrando cumple $e^{-(s-a)t} \ge 1$ para $t \ge 0$; así $\int_0^b e^{-(s-a)t}\dd t \ge b \to \infty$ y la integral diverge. Conclusión: $\boxed{\Lap\{e^{at}\} = \frac{1}{s-a}\ \text{exactamente para } s > a.}$
+
+\textbf{(c)} Sea $n \ge 1$ y $s > 0$. Por partes con $u = t^n$, $\dd v = e^{-st}\dd t$ ($\dd u = nt^{n-1}\dd t$, $v = -e^{-st}/s$):
+\[
+\int_0^b t^ne^{-st}\dd t = \left[-\frac{t^ne^{-st}}{s}\right]_0^b + \frac{n}{s}\int_0^b t^{n-1}e^{-st}\dd t
+= -\frac{b^ne^{-sb}}{s} + \frac{n}{s}\int_0^b t^{n-1}e^{-st}\dd t.
+\]
+El término de frontera en $0$ vale $0$ porque $n \ge 1$, y $b^ne^{-sb} \to 0$ (la exponencial le gana a cualquier potencia; por ejemplo, $n$ veces L'Hôpital). Tomando $b \to \infty$, si $\Lap\{t^{n-1}\}$ existe también existe $\Lap\{t^n\}$ y
+\[
+\Lap\{t^n\}(s) = \frac{n}{s}\Lap\{t^{n-1}\}(s).
+\]
+Inducción: para $n = 0$, $\Lap\{t^0\} = \Lap\{1\} = 1/s = 0!/s^{1}$ por (a). Si $\Lap\{t^{n-1}\} = (n-1)!/s^{n}$, entonces $\Lap\{t^n\} = \frac{n}{s}\cdot\frac{(n-1)!}{s^n} = \frac{n!}{s^{n+1}}$. Por tanto $\boxed{\Lap\{t^n\} = \frac{n!}{s^{n+1}},\ s > 0.}$
+
+\textbf{(d)} $\cosh at = \frac12(e^{at} + e^{-at})$ y $\sinh at = \frac12(e^{at} - e^{-at})$. Por (b), $\Lap\{e^{at}\}$ existe para $s > a$ y $\Lap\{e^{-at}\}$ para $s > -a$; ambas existen si $s > \abs{a}$. Por linealidad, para $s > \abs{a}$:
+\[
+\Lap\{\cosh at\} = \frac12\left(\frac{1}{s-a} + \frac{1}{s+a}\right) = \boxed{\frac{s}{s^2 - a^2}}, \qquad
+\Lap\{\sinh at\} = \frac12\left(\frac{1}{s-a} - \frac{1}{s+a}\right) = \boxed{\frac{a}{s^2 - a^2}}.
+\]
+(Si $a = 0$ se recuperan $\Lap\{1\} = 1/s$ y $\Lap\{0\} = 0$.)
+
+\textbf{(e)} Con $k = -(s - ib) \ne 0$:
+\[
+\int_0^b e^{-(s-ib)t}\dd t = \frac{1 - e^{-(s-ib)b}}{s - ib}.
+\]
+Como $\abs{e^{-(s-ib)b}} = e^{-sb}\abs{e^{ibb}} = e^{-sb} \to 0$ para $s > 0$, el límite es
+\[
+\int_0^\infty e^{-st}e^{ibt}\dd t = \frac{1}{s-ib} = \frac{s + ib}{(s-ib)(s+ib)} = \frac{s}{s^2+b^2} + i\,\frac{b}{s^2+b^2}.
+\]
+Por otro lado $e^{-st}e^{ibt} = e^{-st}\cos bt + i\,e^{-st}\sin bt$, y la integral de una función compleja es la integral de su parte real más $i$ por la de su parte imaginaria (ambas convergen porque están acotadas por $e^{-st}$). Igualando partes real e imaginaria, para $s > 0$:
+\[
+\boxed{\Lap\{\cos bt\} = \frac{s}{s^2+b^2}, \qquad \Lap\{\sin bt\} = \frac{b}{s^2+b^2}.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED08.02}
+\textbf{(a)} Por definición, para $s - a > c$ la integral que define $F(s-a)$ converge, y
+\[
+\Lap\{e^{at}f(t)\}(s) = \int_0^\infty e^{-st}e^{at}f(t)\dd t = \int_0^\infty e^{-(s-a)t}f(t)\dd t = F(s-a).
+\]
+La condición $s - a > c$ es $s > c + a$. Es decir: multiplicar por $e^{at}$ en $t$ equivale a trasladar $a$ unidades a la derecha en $s$.
+
+\textbf{(b)}
+\begin{enumerate}
+  \item[(i)] $\Lap\{t^2\} = 2/s^3$; trasladando con $a = 3$: $\boxed{\Lap\{t^2e^{3t}\} = \frac{2}{(s-3)^3}},\ s > 3$.
+  \item[(ii)] $\Lap\{\sin 3t\} = 3/(s^2+9)$; con $a = -2$ se cambia $s$ por $s + 2$: $\boxed{\Lap\{e^{-2t}\sin 3t\} = \frac{3}{(s+2)^2 + 9}},\ s > -2$.
+  \item[(iii)] $\Lap\{\cosh 2t\} = s/(s^2-4)$ para $s > 2$; con $a = 1$:
+  \[
+  \Lap\{e^t\cosh 2t\} = \frac{s-1}{(s-1)^2 - 4} = \boxed{\frac{s-1}{(s-3)(s+1)}},\quad s > 3.
+  \]
+  (Otra vía: $e^t\cosh 2t = \frac12(e^{3t} + e^{-t})$, cuya transformada es $\frac12\big(\frac{1}{s-3} + \frac{1}{s+1}\big)$, lo mismo.)
+  \item[(iv)] $(1 + e^{-t})^2 = 1 + 2e^{-t} + e^{-2t}$, así que $\boxed{\Lap\{(1+e^{-t})^2\} = \frac1s + \frac{2}{s+1} + \frac{1}{s+2}},\ s > 0$.
+  \item[(v)] $\sin^2 t = \frac12(1 - \cos 2t)$, de modo que, para $s > 0$,
+  \[
+  \Lap\{\sin^2 t\} = \frac{1}{2s} - \frac{s}{2(s^2+4)} = \frac{(s^2+4) - s^2}{2s(s^2+4)} = \boxed{\frac{2}{s(s^2+4)}}.
+  \]
+\end{enumerate}
+
+\textbf{(c)} $s^2 + 4s + 13 = (s+2)^2 + 9$. Como $\frac{1}{(s+2)^2 + 9} = \frac13\cdot\frac{3}{(s+2)^2 + 3^2}$ es la traslación con $a = -2$ de $\frac13\Lap\{\sin 3t\}$,
+\[
+\boxed{\Lap^{-1}\left\{\frac{1}{s^2 + 4s + 13}\right\} = \tfrac13 e^{-2t}\sin 3t.}
+\]
+$s^2 + 2s + 5 = (s+1)^2 + 4$; hay que escribir el numerador en términos de $s + 1$: $s = (s+1) - 1$. Entonces
+\[
+\frac{s}{(s+1)^2 + 4} = \frac{s+1}{(s+1)^2 + 4} - \frac12\cdot\frac{2}{(s+1)^2 + 4},
+\qquad
+\boxed{\Lap^{-1}\left\{\frac{s}{s^2 + 2s + 5}\right\} = e^{-t}\Big(\cos 2t - \tfrac12\sin 2t\Big).}
+\]
+\end{solucion}
+
+\begin{solucion}{ED08.03}
+\textbf{(a) Falso.} Sea $s \in \R$ cualquiera y $s_+ = \max(s,0)$. Para $t \ge s_+$ se tiene $t^2 - st = t(t - s) \ge 0$, así que $e^{-st}e^{t^2} = e^{t^2 - st} \ge 1$. Entonces, para $b > s_+$,
+\[
+\int_0^b e^{t^2 - st}\dd t \ge \int_{s_+}^{b} 1\dd t = b - s_+ \xrightarrow[b\to\infty]{} \infty,
+\]
+y la integral diverge para \emph{todo} $s$. La razón de fondo: $e^{t^2}$ no es de orden exponencial, ya que $e^{t^2}/e^{ct} = e^{t(t-c)} \to \infty$ para todo $c$.
+
+\textbf{(b) Verdadero.} Sea $g(t) = \int_0^t f(\tau)\dd\tau$. Como $f$ es continua por tramos, $g$ es continua en $[0,\infty)$, $g(0) = 0$ y $g'(t) = f(t)$ en todo punto de continuidad de $f$ (teorema fundamental del cálculo). Además $g$ es de orden exponencial $c$:
+\[
+\abs{g(t)} \le \int_0^t Me^{c\tau}\dd\tau = \frac{M}{c}\big(e^{ct} - 1\big) \le \frac{M}{c}e^{ct}.
+\]
+Sea $s > c$ y $b > 0$. Integramos por partes en cada subintervalo de $[0,b]$ donde $f$ es continua ($u = g$, $\dd v = e^{-st}\dd t$); como $g$ es continua, los términos de frontera intermedios se cancelan y queda
+\[
+\int_0^b e^{-st}g(t)\dd t = \left[-\frac{e^{-st}g(t)}{s}\right]_0^b + \frac1s\int_0^b e^{-st}f(t)\dd t
+= -\frac{e^{-sb}g(b)}{s} + \frac1s\int_0^b e^{-st}f(t)\dd t.
+\]
+(Aquí $s > c > 0$, así que dividir entre $s$ es válido.) El primer término está acotado por $\frac{M}{cs}e^{-(s-c)b} \to 0$, y la última integral tiende a $F(s)$. Por tanto
+\[
+\boxed{\Lap\left\{\int_0^t f(\tau)\dd\tau\right\}(s) = \frac{F(s)}{s}, \qquad s > c.}
+\]
+
+\textbf{(c) Falso.} Sea $f(t) = 1$ y $g(t) = 1$ para $t \ne 1$, $g(1) = 0$. Ambas son continuas por tramos y acotadas (orden exponencial $0$). Para $s > 0$ y $b > 1$, las integrales $\int_0^b e^{-st}f$ y $\int_0^b e^{-st}g$ coinciden, porque los integrandos solo difieren en un punto y cambiar el valor en un punto no altera una integral de Riemann. Luego $\Lap\{f\} = \Lap\{g\} = 1/s$ para todo $s > 0$, pero $f(1) = 1 \neq 0 = g(1)$. Lo correcto (teorema de Lerch) es que $f$ y $g$ coinciden en todo punto donde ambas son continuas.
+
+\textbf{(d) Falso.} Sea $f = g = 1$. Entonces $\Lap\{f g\} = \Lap\{1\} = \frac1s$, mientras que $\Lap\{f\}\Lap\{g\} = \frac{1}{s^2}$, y $\frac1s \ne \frac1{s^2}$ para $s \ne 1$ (por ejemplo, $s = 2$ da $\frac12 \ne \frac14$). El producto de transformadas corresponde a la \emph{convolución}: $\frac1{s^2} = \Lap\{t\} = \Lap\{1 * 1\}$ (ejercicio ED08.11).
+\end{solucion}
+
+\begin{solucion}{ED08.04}
+\textbf{(a)} Sea $s > c$. En $[0,T_0]$: $f$ es continua por tramos en un intervalo cerrado y acotado, luego es acotada, $\abs{f(t)} \le K$, e integrable; así $\int_0^{T_0} e^{-st}f(t)\dd t$ es una integral de Riemann ordinaria. En $[T_0,\infty)$: para $b > T_0$,
+\[
+\int_{T_0}^b \abs{e^{-st}f(t)}\dd t \le M\int_{T_0}^b e^{-(s-c)t}\dd t = M\,\frac{e^{-(s-c)T_0} - e^{-(s-c)b}}{s-c} \le \frac{M e^{-(s-c)T_0}}{s-c}.
+\]
+La función $b \mapsto \int_{T_0}^b \abs{e^{-st}f}$ es creciente y acotada, luego tiene límite: la integral converge absolutamente, y una integral impropia absolutamente convergente converge. Sumando los dos pedazos, $\int_0^\infty e^{-st}f(t)\dd t$ converge (absolutamente) para todo $s > c$. \hfill$\blacksquare$
+
+\textbf{(b)} Para $s > \max(c,0)$, con las cotas de (a):
+\[
+\abs{F(s)} \le \int_0^{T_0} Ke^{-st}\dd t + \int_{T_0}^\infty Me^{-(s-c)t}\dd t
+= \frac{K\big(1 - e^{-sT_0}\big)}{s} + \frac{Me^{-(s-c)T_0}}{s-c}
+\le \frac{K}{s} + \frac{M}{s-c}.
+\]
+Ambos sumandos tienden a $0$ cuando $s \to \infty$, luego $F(s) \to 0$. \hfill$\blacksquare$
+
+En la tabla: $\frac1s$, $\frac{n!}{s^{n+1}}$, $\frac{1}{s-a}$, $\frac{b}{s^2+b^2}$, $\frac{s}{s^2+b^2}$, $\frac{a}{s^2-a^2}$, $\frac{s}{s^2-a^2}$ son cocientes de polinomios con el grado del denominador mayor que el del numerador, así que todas tienden a $0$.
+
+\textbf{(c)} $G_1(s) = 1 \to 1$ y $G_2(s) = \frac{s}{s+1} = \frac{1}{1 + 1/s} \to 1$ cuando $s\to\infty$. Si alguna fuera $\Lap\{f\}$ con $f$ continua por tramos y de orden exponencial, por (b) tendería a $0$: contradicción. En este capítulo, $1 = \Lap\{\delta(t)\}$: la delta de Dirac no es una función, y por eso escapa al teorema. De igual modo $\frac{s}{s+1} = 1 - \frac{1}{s+1} = \Lap\{\delta(t) - e^{-t}\}$.
+\end{solucion}
+
+\begin{solucion}{ED08.05}
+En cada caso se descompone en fracciones parciales y se invierte término a término con la tabla (la inversa es lineal).
+
+\textbf{(a)} $s^2 + 2s - 3 = (s-1)(s+3)$. Escribimos $\frac{s+7}{(s-1)(s+3)} = \frac{A}{s-1} + \frac{B}{s+3}$. Tapando (multiplicar por cada factor y evaluar en su raíz): $A = \frac{1+7}{1+3} = 2$, $B = \frac{-3+7}{-3-1} = -1$. Así
+\[
+\frac{s+7}{s^2+2s-3} = \frac{2}{s-1} - \frac{1}{s+3}, \qquad \boxed{\Lap^{-1} = 2e^{t} - e^{-3t}.}
+\]
+
+\textbf{(b)} $\frac{4}{s(s+2)^2} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{(s+2)^2}$. Tapando: $A = \frac{4}{(0+2)^2} = 1$ y $C = \frac{4}{-2} = -2$. Comparando el coeficiente de $s^2$ en $4 = A(s+2)^2 + Bs(s+2) + Cs$: $0 = A + B$, luego $B = -1$. Con $\Lap\{te^{-2t}\} = \frac{1}{(s+2)^2}$ (traslación de $\Lap\{t\} = 1/s^2$):
+\[
+\frac{4}{s(s+2)^2} = \frac1s - \frac{1}{s+2} - \frac{2}{(s+2)^2}, \qquad \boxed{\Lap^{-1} = 1 - e^{-2t} - 2te^{-2t}.}
+\]
+
+\textbf{(c)} $\frac{5}{(s-1)(s^2+4)} = \frac{A}{s-1} + \frac{Bs + C}{s^2+4}$ (el factor $s^2+4$ es irreducible, por eso su numerador es lineal). Tapando $s = 1$: $A = \frac{5}{5} = 1$. Entonces $5 = (s^2+4) + (Bs+C)(s-1)$; coeficiente de $s^2$: $0 = 1 + B$, $B = -1$; término constante: $5 = 4 - C$, $C = -1$. Así
+\[
+\frac{5}{(s-1)(s^2+4)} = \frac{1}{s-1} - \frac{s}{s^2+4} - \frac12\cdot\frac{2}{s^2+4}, \qquad \boxed{\Lap^{-1} = e^{t} - \cos 2t - \tfrac12\sin 2t.}
+\]
+
+\textbf{(d)} $s^4 - 1 = (s^2 - 1)(s^2 + 1)$, y como $(s^2+1) - (s^2-1) = 2$,
+\[
+\frac{1}{s^4-1} = \frac12\left(\frac{1}{s^2-1} - \frac{1}{s^2+1}\right), \qquad \boxed{\Lap^{-1} = \tfrac12\big(\sinh t - \sin t\big).}
+\]
+Comprobación rápida en (d): $\frac12(\sinh t - \sin t)$ vale $0$ en $t = 0$ y su desarrollo empieza en $\frac12\big(\frac{t^3}{6} + \frac{t^3}{6}\big) = \frac{t^3}{6}$, coherente con $\frac{1}{s^4} \approx \frac{1}{s^4-1}$ para $s$ grande ($\Lap\{t^3/6\} = 1/s^4$).
+\end{solucion}
+
+\begin{solucion}{ED08.06}
+Método: se aplica $\Lap$ a ambos lados usando $\Lap\{y'\} = sY - y(0)$ y $\Lap\{y''\} = s^2Y - sy(0) - y'(0)$ (ED08.07), se despeja $Y(s)$ y se invierte. Es válido porque la solución del PVI (que existe y es única en $\R$ por el TEU lineal, coeficientes constantes y término forzante continuo) es de orden exponencial cuando el forzante lo es.
+
+\textbf{(a)} $sY - 3 + 2Y = \frac{1}{s+1}$, así que
+\[
+Y = \frac{3}{s+2} + \frac{1}{(s+1)(s+2)} = \frac{3}{s+2} + \frac{1}{s+1} - \frac{1}{s+2} = \frac{1}{s+1} + \frac{2}{s+2},
+\qquad \boxed{y(t) = e^{-t} + 2e^{-2t}.}
+\]
+Comprobación: $y' + 2y = -e^{-t} - 4e^{-2t} + 2e^{-t} + 4e^{-2t} = e^{-t}$ y $y(0) = 3$.
+
+\textbf{(b)} $s^2Y - s + 4Y = \frac{8}{s^2}$, de donde $Y = \frac{s}{s^2+4} + \frac{8}{s^2(s^2+4)}$. Como $\frac{1}{s^2} - \frac{1}{s^2+4} = \frac{4}{s^2(s^2+4)}$, se tiene $\frac{8}{s^2(s^2+4)} = \frac{2}{s^2} - \frac{2}{s^2+4}$. Entonces
+\[
+Y = \frac{s}{s^2+4} + \frac{2}{s^2} - \frac{2}{s^2+4}, \qquad \boxed{y(t) = \cos 2t + 2t - \sin 2t.}
+\]
+Comprobación: $y'' = -4\cos 2t + 4\sin 2t$, así $y'' + 4y = 8t$; $y(0) = 1$; $y'(0) = -2\sin 0 + 2 - 2\cos 0 = 0$.
+
+\textbf{(c)} $(s^2 + 2s + 1)Y = \frac{4}{s+1}$ (condiciones nulas), luego $Y = \frac{4}{(s+1)^3}$. Como $\Lap\{t^2\} = \frac{2}{s^3}$, trasladando: $\Lap\{t^2e^{-t}\} = \frac{2}{(s+1)^3}$, y
+\[
+\boxed{y(t) = 2t^2e^{-t}.}
+\]
+Observa que aquí hay resonancia ($-1$ es raíz doble de la ecuación auxiliar y el forzante es $e^{-t}$); Laplace la maneja sin la regla de modificación. Comprobación: $y' = (4t - 2t^2)e^{-t}$, $y'' = (4 - 8t + 2t^2)e^{-t}$ y $y'' + 2y' + y = (4 - 8t + 2t^2 + 8t - 4t^2 + 2t^2)e^{-t} = 4e^{-t}$; $y(0) = y'(0) = 0$.
+\end{solucion}
+
+\begin{solucion}{ED08.07}
+\textbf{(a)} Sea $s > c$ y $b > 0$. Sean $0 = t_0 < t_1 < \dots < t_k = b$ tales que $f'$ es continua en cada $(t_{j-1}, t_j)$ con límites laterales finitos. En cada subintervalo, $f$ es derivable con derivada continua y se puede integrar por partes ($u = e^{-st}$, $\dd v = f'\dd t$):
+\[
+\int_{t_{j-1}}^{t_j} e^{-st}f'(t)\dd t = \Big[e^{-st}f(t)\Big]_{t_{j-1}}^{t_j} + s\int_{t_{j-1}}^{t_j} e^{-st}f(t)\dd t.
+\]
+Al sumar sobre $j$, los términos de frontera forman una suma telescópica: como $f$ es \emph{continua}, el valor en $t_j$ que aparece con signo $+$ en el subintervalo $j$ es el mismo que aparece con signo $-$ en el $j+1$. Queda
+\[
+\int_0^b e^{-st}f'(t)\dd t = e^{-sb}f(b) - f(0) + s\int_0^b e^{-st}f(t)\dd t.
+\]
+Como $\abs{e^{-sb}f(b)} \le Me^{-(s-c)b} \to 0$ y la última integral tiende a $F(s)$ (existe por ED08.04), al tomar $b\to\infty$:
+$\boxed{\Lap\{f'\}(s) = sF(s) - f(0)}$ para $s > c$. \hfill$\blacksquare$
+
+\textbf{(b)} Aplicamos (a) a $f'$ en lugar de $f$ (es continua, de orden exponencial $c$, y su derivada $f''$ es continua por tramos): $\Lap\{f''\} = s\Lap\{f'\} - f'(0)$. Sustituyendo (a):
+\[
+\Lap\{f''\} = s\big(sF(s) - f(0)\big) - f'(0) = \boxed{s^2F(s) - sf(0) - f'(0),}\qquad s > c.
+\]
+
+\textbf{(c)} $f = \sin bt$ es de clase $C^\infty$ y $\abs{f}, \abs{f'}, \abs{f''} \le \max(1,b,b^2)$, orden exponencial $0$; vale (b) para $s > 0$. Con $f(0) = 0$, $f'(0) = b$ y $f'' = -b^2f$:
+\[
+-b^2F = s^2F - b \ \Longrightarrow\ (s^2 + b^2)F = b \ \Longrightarrow\ \boxed{\Lap\{\sin bt\} = \frac{b}{s^2+b^2}.}
+\]
+Para $g = \cos bt$: $g(0) = 1$, $g'(0) = 0$, así $-b^2G = s^2G - s$ y $\boxed{\Lap\{\cos bt\} = \frac{s}{s^2+b^2}}$, ambas para $s > 0$.
+
+\textbf{(d)} $f(t) = u(t-1)$ es constante ($0$) en $[0,1)$ y constante ($1$) en $(1,\infty)$, así que $f'(t) = 0$ para todo $t \ne 1$ y $\Lap\{f'\} = \int_0^\infty e^{-st}\cdot 0\dd t = 0$ (el valor en un punto no importa). En cambio
+\[
+F(s) = \int_1^\infty e^{-st}\dd t = \frac{e^{-s}}{s}, \qquad sF(s) - f(0) = e^{-s} - 0 = e^{-s} \neq 0.
+\]
+La falla está exactamente en la suma telescópica de (a): en $t_1 = 1$ los términos $e^{-s}f(1^-) = 0$ y $e^{-s}f(1^+) = e^{-s}$ no se cancelan. En general, un salto $J$ en $t = a$ añade $-e^{-as}J$ a la fórmula; eso es lo que la delta de Dirac “registra” (formalmente $f' = \delta(t-1)$ y $\Lap\{\delta(t-1)\} = e^{-s}$).
+\end{solucion}
+
+\begin{solucion}{ED08.08}
+\textbf{(a)} Como $u(t-a) = 0$ para $t < a$ y $1$ para $t \ge a$,
+\[
+\Lap\{u(t-a)f(t-a)\}(s) = \int_a^\infty e^{-st}f(t-a)\dd t \overset{\tau = t-a}{=} \int_0^\infty e^{-s(\tau+a)}f(\tau)\dd\tau = e^{-as}F(s),
+\]
+para $s > c$ (el cambio de variable en la integral impropia es válido porque $\tau = t - a$ es una traslación y los límites $b \to \infty$ se corresponden). \hfill$\blacksquare$
+
+\textbf{(b)} $g$ “es $t$” y en $t = 2$ se apaga $t$ y se enciende $2$: $g(t) = t + u(t-2)\,(2 - t) = t - u(t-2)(t-2)$. Por (a) con $f(t) = t$:
+\[
+\boxed{\Lap\{g\} = \frac{1}{s^2} - \frac{e^{-2s}}{s^2} = \frac{1 - e^{-2s}}{s^2}.}
+\]
+Comprobación: para $t < 2$, $g = t$; para $t \ge 2$, $g = t - (t-2) = 2$.
+
+\textbf{(c)} Transformando, con $\Lap\{u(t-T)\} = e^{-Ts}/s$:
+\[
+sA(s) - A_0 = rA(s) + D\,\frac{1 - e^{-Ts}}{s}
+\ \Longrightarrow\
+A(s) = \frac{A_0}{s-r} + D\,\frac{1 - e^{-Ts}}{s(s-r)}.
+\]
+Fracciones parciales: $\frac{1}{s(s-r)} = \frac1r\left(\frac{1}{s-r} - \frac1s\right)$, cuya inversa es $h(t) = \frac{e^{rt} - 1}{r}$. Con (a) para el término con $e^{-Ts}$:
+\[
+A(t) = A_0e^{rt} + D\,h(t) - D\,u(t-T)\,h(t-T).
+\]
+Por tramos:
+\[
+\boxed{A(t) = \begin{cases} A_0e^{rt} + \dfrac{D}{r}\big(e^{rt} - 1\big), & 0 \le t < T,\\[2mm]
+A_0e^{rt} + \dfrac{D}{r}\big(e^{rt} - e^{r(t-T)}\big), & t \ge T. \end{cases}}
+\]
+Para $t \ge T$, factorizando $e^{r(t-T)}$:
+\[
+A_0e^{rt} + \frac{D}{r}\big(e^{rt} - e^{r(t-T)}\big) = e^{r(t-T)}\left(A_0e^{rT} + \frac{D}{r}\big(e^{rT} - 1\big)\right) = A(T)\,e^{r(t-T)},
+\]
+donde $A(T)$ es el valor del primer tramo en $t = T$ (el segundo tramo en $t = T$ da lo mismo, así que $A$ es continua). Comprobación: en $[0,T)$, $A' = rA_0e^{rt} + De^{rt} = rA + D$; en $(T,\infty)$, $A' = rA$.
+
+Interpretación: mientras hay depósitos el saldo crece por interés y por aportaciones; al suspenderlos, el saldo acumulado $A(T)$ sigue creciendo solo por interés compuesto. La derivada $A'$ salta de $rA(T) + D$ a $rA(T)$ en $t = T$ ($A$ es continua pero no derivable ahí), reflejo del forzante discontinuo.
+
+\textbf{(d)} Transformando con condiciones nulas: $(s^2 + 4)Y = 8\,\frac{1 - e^{-\pi s}}{s}$, así
+\[
+Y(s) = (1 - e^{-\pi s})\,\frac{8}{s(s^2+4)}, \qquad \frac{8}{s(s^2+4)} = \frac{2}{s} - \frac{2s}{s^2+4}
+\]
+(tapando $s = 0$: $A = 8/4 = 2$; coeficiente de $s^2$: $0 = 2 + B$). Con $q(t) = 2 - 2\cos 2t = \Lap^{-1}\left\{\frac{8}{s(s^2+4)}\right\}$ y (a):
+\[
+y(t) = q(t) - u(t-\pi)\,q(t-\pi).
+\]
+Para $t \ge \pi$: $q(t) - q(t-\pi) = 2 - 2\cos 2t - 2 + 2\cos(2t - 2\pi) = 0$ porque $\cos$ tiene periodo $2\pi$. Así
+\[
+\boxed{y(t) = \begin{cases} 2 - 2\cos 2t, & 0 \le t < \pi,\\ 0, & t \ge \pi.\end{cases}}
+\]
+Por qué: $y(\pi) = 2 - 2\cos 2\pi = 0$ y $y'(\pi) = 4\sin 2\pi = 0$. Justo cuando la fuerza se apaga, la masa está en la posición de equilibrio \emph{y} con velocidad cero; a partir de ahí resuelve $y'' + 4y = 0$ con datos nulos, cuya única solución es $0$ (TEU). La fuerza duró exactamente un periodo natural ($2\pi/2 = \pi$) del oscilador.
+\end{solucion}
+
+\begin{solucion}{ED08.09}
+\textbf{(a)} Con $y(0) = 1$, $y'(0) = 0$ y $\Lap\{\delta(t-\pi)\} = e^{-\pi s}$:
+\[
+s^2Y - s + 2(sY - 1) + 2Y = e^{-\pi s}
+\ \Longrightarrow\
+Y(s) = \frac{s+2}{s^2+2s+2} + \frac{e^{-\pi s}}{s^2+2s+2}.
+\]
+Completando el cuadrado, $s^2 + 2s + 2 = (s+1)^2 + 1$ y $s + 2 = (s+1) + 1$:
+\[
+\frac{s+2}{(s+1)^2+1} = \frac{s+1}{(s+1)^2+1} + \frac{1}{(s+1)^2+1} = \Lap\{e^{-t}\cos t + e^{-t}\sin t\}.
+\]
+Además $\frac{1}{(s+1)^2+1} = \Lap\{e^{-t}\sin t\}$, y por la traslación en $t$, $\frac{e^{-\pi s}}{(s+1)^2+1}$ es la transformada de $u(t-\pi)e^{-(t-\pi)}\sin(t-\pi) = -u(t-\pi)e^{\pi - t}\sin t$ (usando $\sin(t - \pi) = -\sin t$). Por tanto
+\[
+\boxed{y(t) = \begin{cases} e^{-t}(\cos t + \sin t), & 0 \le t < \pi,\\ e^{-t}(\cos t + \sin t) - e^{\pi - t}\sin t, & t \ge \pi. \end{cases}}
+\]
+
+\textbf{(b)} Sea $y_1 = e^{-t}(\cos t + \sin t)$. Entonces $y_1' = e^{-t}(-\sin t + \cos t - \cos t - \sin t) = -2e^{-t}\sin t$ y $y_1'' = 2e^{-t}\sin t - 2e^{-t}\cos t$, así
+\[
+y_1'' + 2y_1' + 2y_1 = e^{-t}\big(2\sin t - 2\cos t - 4\sin t + 2\cos t + 2\sin t\big) = 0,
+\]
+con $y_1(0) = 1$, $y_1'(0) = 0$. Para $w = e^{\pi - t}\sin t = e^{\pi}\,e^{-t}\sin t$: $e^{-t}\sin t$ es solución de la homogénea (raíces $-1 \pm i$ de $k^2 + 2k + 2$), así que en $(\pi,\infty)$, $y = y_1 - w$ también lo es.
+
+Continuidad: $w(\pi) = e^{0}\sin\pi = 0$, luego $y(\pi^+) = y_1(\pi) = y(\pi^-)$. Salto de la derivada: $w' = e^{\pi - t}(\cos t - \sin t)$, $w'(\pi) = 1\cdot(-1 - 0) = -1$, así que
+\[
+y'(\pi^+) - y'(\pi^-) = -w'(\pi) = \boxed{1.}
+\]
+Interpretación: un golpe instantáneo de impulso unitario (fuerza integrada en el tiempo igual a $1$) no mueve la masa en el instante del golpe, pero cambia su velocidad en $1$ unidad (masa $1$). Después el oscilador amortiguado evoluciona libremente desde la nueva velocidad.
+
+\textbf{(c)} $\Lap\{f_\eps\} = \frac{1}{\eps}\cdot\frac{e^{-s} - e^{-(1+\eps)s}}{s} = e^{-s}\,\frac{1 - e^{-\eps s}}{\eps s}$. Con condiciones nulas, $(s^2 + 1)Y_\eps = \Lap\{f_\eps\}$, luego
+\[
+Y_\eps(s) = \frac{1}{\eps}\big(e^{-s} - e^{-(1+\eps)s}\big)\,\frac{1}{s(s^2+1)}, \qquad \frac{1}{s(s^2+1)} = \frac1s - \frac{s}{s^2+1} = \Lap\{1 - \cos t\}.
+\]
+Con la traslación en $t$ y $p(t) = 1 - \cos t$:
+\[
+y_\eps(t) = \frac{1}{\eps}\Big(u(t-1)\,p(t-1) - u(t-1-\eps)\,p(t-1-\eps)\Big)
+= \begin{cases} 0, & 0 \le t < 1,\\[1mm] \dfrac{1 - \cos(t-1)}{\eps}, & 1 \le t < 1+\eps,\\[2mm] \dfrac{\cos(t-1-\eps) - \cos(t-1)}{\eps}, & t \ge 1+\eps. \end{cases}
+\]
+Límite puntual. Si $t < 1$, $y_\eps(t) = 0$ para todo $\eps$. Si $t = 1$, $y_\eps(1) = 0$. Si $t > 1$, para todo $\eps < t - 1$ estamos en el tercer tramo, y
+\[
+\lim_{\eps\to0^+}\frac{\cos(t-1-\eps) - \cos(t-1)}{\eps} = -\frac{\dd}{\dd x}\cos x\Big|_{x = t-1} = \sin(t-1)
+\]
+(es el cociente incremental de $\cos$ en $x = t-1$ con paso $-\eps$). Así $\boxed{y_\eps(t) \to u(t-1)\sin(t-1)}$ para todo $t \ge 0$. Para la transformada, con $x = \eps s \to 0$: $\frac{1 - e^{-x}}{x} \to 1$ (L'Hôpital o $e^{-x} = 1 - x + O(x^2)$), luego $\Lap\{f_\eps\}(s) \to e^{-s} = \Lap\{\delta(t-1)\}$ para cada $s > 0$.
+
+Finalmente, para $y'' + y = \delta(t-1)$ con datos nulos, $(s^2+1)Y = e^{-s}$, $Y = e^{-s}\frac{1}{s^2+1}$ y $y = u(t-1)\sin(t-1)$: el mismo límite. Esto justifica usar $\Lap\{\delta(t-a)\} = e^{-as}$ como modelo de un pulso muy corto e intenso de área $1$.
+\end{solucion}
+
+\begin{solucion}{ED08.10}
+En los tres casos la integral es una convolución: $\int_0^t k(t-\tau)y(\tau)\dd\tau = (k*y)(t)$, así que su transformada es $K(s)Y(s)$ (teorema de convolución, ED08.11). Se despeja $Y$ algebraicamente.
+
+\textbf{(a)} Aquí $k(t) = t$, $K = 1/s^2$:
+\[
+Y = \frac{1}{s^2} + \frac{Y}{s^2} \ \Longrightarrow\ Y\,\frac{s^2 - 1}{s^2} = \frac{1}{s^2} \ \Longrightarrow\ Y = \frac{1}{s^2 - 1}, \qquad \boxed{y(t) = \sinh t.}
+\]
+Verificación: por partes con $u = t - \tau$, $\dd v = \sinh\tau\dd\tau$,
+\[
+\int_0^t (t-\tau)\sinh\tau\dd\tau = \Big[(t-\tau)\cosh\tau\Big]_0^t + \int_0^t\cosh\tau\dd\tau = -t + \sinh t,
+\]
+y $t + (\sinh t - t) = \sinh t$. \checkmark
+
+Equivalencia con el PVI. Si $y$ es continua y cumple la ecuación, escribimos $y(t) = t + t\int_0^t y(\tau)\dd\tau - \int_0^t \tau y(\tau)\dd\tau$. El lado derecho es derivable (teorema fundamental, $y$ continua), luego $y$ lo es y
+\[
+y'(t) = 1 + \int_0^t y(\tau)\dd\tau + t\,y(t) - t\,y(t) = 1 + \int_0^t y(\tau)\dd\tau.
+\]
+De nuevo el lado derecho es derivable, así que $y'' = y$. Además $y(0) = 0 + 0 = 0$ y $y'(0) = 1 + 0 = 1$. Ese PVI tiene solución única $\sinh t$ (TEU), así que la ecuación integral también tiene solución continua única, sin necesidad de suponer orden exponencial.
+
+\textbf{(b)} $k(t) = e^{-t}$, $K = \frac{1}{s+1}$:
+\[
+Y = \frac1s + \frac{Y}{s+1} \ \Longrightarrow\ Y\,\frac{s}{s+1} = \frac1s \ \Longrightarrow\ Y = \frac{s+1}{s^2} = \frac1s + \frac{1}{s^2}, \qquad \boxed{y(t) = 1 + t.}
+\]
+Verificación: $\int_0^t e^{-(t-\tau)}(1 + \tau)\dd\tau = e^{-t}\int_0^t (1+\tau)e^{\tau}\dd\tau = e^{-t}\Big[\tau e^{\tau}\Big]_0^t = t$ (pues $\big(\tau e^\tau\big)' = (1 + \tau)e^\tau$), y $1 + t = y$. \checkmark
+
+\textbf{(c)} Con $\Lap\{y'\} = sY - y(0) = sY$ y $\Lap\left\{\int_0^t y\right\} = Y/s$ (ED08.03(b), o $1 * y$):
+\[
+sY = \frac1s - \frac{Y}{s} \ \Longrightarrow\ Y\,\frac{s^2 + 1}{s} = \frac1s \ \Longrightarrow\ Y = \frac{1}{s^2+1}, \qquad \boxed{y(t) = \sin t.}
+\]
+Verificación: $1 - \int_0^t\sin\tau\dd\tau = 1 - (1 - \cos t) = \cos t = y'(t)$ y $y(0) = 0$. \checkmark (Derivando la ecuación, $y'' = -y$ con $y(0) = 0$, $y'(0) = 1$, cuya única solución es $\sin t$.)
+\end{solucion}
+
+\begin{solucion}{ED08.11}
+\textbf{(a)} \emph{Conmutatividad.} Con $\sigma = t - \tau$ ($\dd\tau = -\dd\sigma$; $\tau = 0 \mapsto \sigma = t$, $\tau = t \mapsto \sigma = 0$):
+\[
+(f*g)(t) = \int_0^t f(\tau)g(t-\tau)\dd\tau = \int_0^t f(t-\sigma)g(\sigma)\dd\sigma = (g*f)(t).
+\]
+\emph{Teorema de convolución.} Sea $s > c$. Escribimos $f*g$ con la convención $g(t - \tau) = 0$ si $\tau > t$ (es decir, $\int_0^t f(\tau)g(t-\tau)\dd\tau = \int_0^\infty f(\tau)g(t-\tau)u(t-\tau)\dd\tau$). Entonces
+\[
+\Lap\{f*g\}(s) = \int_0^\infty e^{-st}\int_0^t f(\tau)g(t-\tau)\dd\tau\dd t = \int_0^\infty f(\tau)\left(\int_\tau^\infty e^{-st}g(t-\tau)\dd t\right)\dd\tau,
+\]
+intercambiando el orden de integración en la región $\{0 \le \tau \le t\}$ (justificado porque la integral doble de los valores absolutos está acotada por $M^2\int_0^\infty\!\int_0^t e^{-st}e^{c\tau}e^{c(t-\tau)}\dd\tau\dd t = M^2\int_0^\infty te^{-(s-c)t}\dd t = \frac{M^2}{(s-c)^2} < \infty$). En la integral interior, $\sigma = t - \tau$:
+\[
+\int_\tau^\infty e^{-st}g(t-\tau)\dd t = \int_0^\infty e^{-s(\sigma + \tau)}g(\sigma)\dd\sigma = e^{-s\tau}G(s).
+\]
+Por tanto $\Lap\{f*g\}(s) = G(s)\int_0^\infty e^{-s\tau}f(\tau)\dd\tau = \boxed{F(s)G(s).}$ \hfill$\blacksquare$
+
+\emph{Ejemplo.} $t * e^{-t} = \int_0^t \tau e^{-(t-\tau)}\dd\tau = e^{-t}\int_0^t \tau e^{\tau}\dd\tau = e^{-t}\big[(\tau - 1)e^{\tau}\big]_0^t = e^{-t}\big((t-1)e^t + 1\big) = \boxed{t - 1 + e^{-t}.}$
+Por el teorema, $\Lap\{t * e^{-t}\} = \frac{1}{s^2}\cdot\frac{1}{s+1}$, y en fracciones parciales $\frac{1}{s^2(s+1)} = \frac{1}{s^2} - \frac1s + \frac{1}{s+1}$ (tapando: coeficiente de $1/s^2$ es $1$, de $1/(s+1)$ es $1$; el de $1/s$ sale de $0 = B + C$ en $s^2$, $B = -1$), cuya inversa es $t - 1 + e^{-t}$. Coinciden.
+
+\textbf{(b)} Con $\sin\tau\sin(t-\tau) = \frac12\big(\cos(2\tau - t) - \cos t\big)$:
+\[
+\sin t * \sin t = \frac12\int_0^t\cos(2\tau - t)\dd\tau - \frac{t\cos t}{2} = \frac12\Big[\frac{\sin(2\tau - t)}{2}\Big]_0^t - \frac{t\cos t}{2} = \frac{\sin t}{2} - \frac{t\cos t}{2}.
+\]
+Por el teorema, $\Lap\{\sin t * \sin t\} = \frac{1}{(s^2+1)^2}$, así
+\[
+\boxed{\Lap^{-1}\left\{\frac{1}{(s^2+1)^2}\right\} = \frac{\sin t - t\cos t}{2}.}
+\]
+Comprobación. Derivando $H(s) = \int_0^\infty e^{-st}h(t)\dd t$ bajo el signo integral, $H'(s) = \int_0^\infty(-t)e^{-st}h(t)\dd t$, es decir $\Lap\{th(t)\} = -H'(s)$. Con $h = \cos t$, $H = \frac{s}{s^2+1}$:
+\[
+\Lap\{t\cos t\} = -\frac{(s^2+1) - 2s^2}{(s^2+1)^2} = \frac{s^2 - 1}{(s^2+1)^2}.
+\]
+Entonces $\Lap\left\{\frac{\sin t - t\cos t}{2}\right\} = \frac12\left(\frac{s^2+1}{(s^2+1)^2} - \frac{s^2-1}{(s^2+1)^2}\right) = \frac{1}{(s^2+1)^2}$. \checkmark
+
+\textbf{(c)} Transformando con datos nulos, $(s^2 + 1)Y = G(s)$, es decir $Y = \frac{1}{s^2+1}\,G(s) = \Lap\{\sin t\}\,\Lap\{g\}$. Por el teorema de convolución, $Y = \Lap\{\sin t * g\}$, y por unicidad de la inversa (las dos funciones son continuas),
+\[
+y(t) = (\sin * g)(t) = \int_0^t \sin(t-\tau)\,g(\tau)\dd\tau.
+\]
+(Para $g$ continua también se verifica directo: por la regla de Leibniz, $y' = \sin(0)g(t) + \int_0^t\cos(t-\tau)g(\tau)\dd\tau$, $y'' = \cos(0)g(t) - \int_0^t\sin(t-\tau)g(\tau)\dd\tau = g - y$, y $y(0) = y'(0) = 0$.)
+
+Con $g = \cos t$, usando $\sin(t-\tau)\cos\tau = \frac12\big(\sin t + \sin(t - 2\tau)\big)$:
+\[
+y(t) = \frac{t\sin t}{2} + \frac12\Big[\frac{\cos(t - 2\tau)}{2}\Big]_0^t = \frac{t\sin t}{2} + \frac14\big(\cos(-t) - \cos t\big) = \boxed{\frac{t\sin t}{2}.}
+\]
+La amplitud crece linealmente: es la resonancia, porque la frecuencia del forzante coincide con la natural. (Por Laplace: $Y = \frac{s}{(s^2+1)^2} = -\frac12\frac{\dd}{\dd s}\frac{1}{s^2+1}$, y $\Lap\{t\sin t\} = \frac{2s}{(s^2+1)^2}$ por la fórmula de (b).)
+
+Con $g = u(t-1)$: si $t < 1$, $g(\tau) = 0$ en $[0,t]$ y $y = 0$; si $t \ge 1$,
+\[
+y(t) = \int_1^t\sin(t-\tau)\dd\tau = \Big[\cos(t-\tau)\Big]_{1}^{t} = 1 - \cos(t-1).
+\]
+Así $\boxed{y(t) = u(t-1)\big(1 - \cos(t-1)\big)}$, que coincide con $\Lap^{-1}\left\{\frac{e^{-s}}{s(s^2+1)}\right\}$ (ver ED08.09(c)).
+\end{solucion}
+
+\begin{solucion}{ED08.12}
+Se transforma cada ecuación con $\Lap\{x'\} = sX - x(0)$, $\Lap\{y'\} = sY - y(0)$, lo que da un sistema \emph{algebraico} lineal en $X, Y$; se resuelve (sustitución o Cramer) y se invierte.
+
+\textbf{(a)} $sX - 2 = X + 4Y$ y $sY = X + Y$. De la segunda, $X = (s-1)Y$; en la primera, $(s-1)X = 2 + 4Y$ da $(s-1)^2Y - 4Y = 2$, y como $(s-1)^2 - 4 = (s-3)(s+1)$,
+\[
+Y = \frac{2}{(s-3)(s+1)} = \frac12\left(\frac{1}{s-3} - \frac{1}{s+1}\right), \qquad
+X = \frac{2(s-1)}{(s-3)(s+1)} = \frac{1}{s-3} + \frac{1}{s+1}
+\]
+(tapando: en $X$, $s = 3$ da $\frac{2\cdot 2}{4} = 1$ y $s = -1$ da $\frac{2(-2)}{-4} = 1$). Por tanto
+\[
+\boxed{x(t) = e^{3t} + e^{-t}, \qquad y(t) = \tfrac12\big(e^{3t} - e^{-t}\big).}
+\]
+Comprobación: $x + 4y = e^{3t} + e^{-t} + 2e^{3t} - 2e^{-t} = 3e^{3t} - e^{-t} = x'$; $x + y = \frac32e^{3t} + \frac12e^{-t} = y'$; $x(0) = 2$, $y(0) = 0$.
+
+\textbf{(b)} $sX - 1 = Y + \frac1s$ y $sY = -X$. Sustituyendo $X = -sY$: $-s^2Y - 1 = Y + \frac1s$, así $(s^2 + 1)Y = -\frac{s+1}{s}$ y
+\[
+Y = -\frac{s+1}{s(s^2+1)} = -\frac1s + \frac{s - 1}{s^2+1}, \qquad X = -sY = \frac{s+1}{s^2+1}
+\]
+(tapando $s = 0$ en $Y$: $-1$; luego $-(s+1) = -(s^2+1) + (Bs + C)s$ da $B = 1$, $C = -1$). Por tanto
+\[
+\boxed{x(t) = \cos t + \sin t, \qquad y(t) = \cos t - \sin t - 1.}
+\]
+Comprobación: $x' = -\sin t + \cos t = y + 1$; $y' = -\sin t - \cos t = -x$; $x(0) = 1$, $y(0) = 0$.
+
+\textbf{(c)} Transformando componente a componente, $s\vect{Y}(s) - \vect{Y}_0 = A\vect{Y}(s)$, es decir $(sI - A)\vect{Y}(s) = \vect{Y}_0$. Para $s$ distinto de los valores propios de $A$, $\det(sI - A) \ne 0$ y $sI - A$ es invertible, así que $\vect{Y}(s) = (sI - A)^{-1}\vect{Y}_0$. Si $A = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$,
+\[
+(sI - A)^{-1} = \frac{1}{\det(sI - A)}\begin{pmatrix} s - d & b\\ c & s - a\end{pmatrix},
+\]
+cuyas entradas son polinomios de grado $\le 1$ divididos entre $\det(sI - A) = s^2 - (\tr A)s + \det A$; al multiplicar por el vector constante $\vect{Y}_0$ se conserva esa forma. \hfill$\blacksquare$
+
+En (a), $A = \begin{pmatrix}1 & 4\\ 1 & 1\end{pmatrix}$ y $\det(sI - A) = (s-1)^2 - 4 = (s-3)(s+1)$: exactamente el denominador que apareció, y sus raíces $3, -1$ son los valores propios de $A$ y los exponentes de $x, y$. En (b), $A = \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}$, $\det(sI - A) = s^2 + 1$, con raíces $\pm i$ (de ahí $\cos t, \sin t$); el factor adicional $s$ viene del término forzante constante $\vect{G} = (1, 0)$, cuya transformada es $(1/s, 0)$, y produce la parte constante $-1$ de $y$.
+\end{solucion}

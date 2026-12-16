@@ -1,0 +1,160 @@
+\capitulo{ED12}{Puente a las ecuaciones en derivadas parciales}
+
+\begin{dominar}
+\begin{itemize}
+  \item \emph{Nota:} este capítulo es material fuera del curso ED1 de blog.nekomath.com; se eligió por su relación con Finanzas Matemáticas (la ecuación de Black--Scholes es una ecuación del calor disfrazada). Referencias: Strauss, \emph{Partial Differential Equations}, caps.~1--5; Wilmott, Howison y Dewynne, \emph{The Mathematics of Financial Derivatives}, caps.~3--5.
+  \item Notación: $u_x = \pd{u}{x}$, $u_{xx} = \frac{\partial^2 u}{\partial x^2}$, $u_{xy} = \frac{\partial^2 u}{\partial x\,\partial y}$. La ecuación lineal de segundo orden $Au_{xx} + 2Bu_{xy} + Cu_{yy} + (\text{términos de orden} \le 1) = 0$ es \textbf{hiperbólica} en los puntos donde $B^2 - AC > 0$, \textbf{parabólica} donde $B^2 - AC = 0$ (y $A,B,C$ no todos nulos) y \textbf{elíptica} donde $B^2 - AC < 0$. Modelos: onda $u_{tt} = c^2u_{xx}$ (hiperbólica), calor $u_t = ku_{xx}$ (parabólica), Laplace $u_{xx} + u_{yy} = 0$ (elíptica).
+  \item Separación de variables: se buscan soluciones $u = X(x)T(t)$; la EDP se parte en dos EDO ligadas por una constante $-\lambda$, y las condiciones de frontera homogéneas pasan a $X$. Con superposición (la EDP y las condiciones son lineales y homogéneas) se suman las soluciones producto.
+  \item Problema de valores propios en $[0,L]$, $X'' + \lambda X = 0$. Dirichlet $X(0) = X(L) = 0$: $\lambda_n = (n\pi/L)^2$, $X_n = \sin(n\pi x/L)$, $n \ge 1$, y todo valor propio es positivo. Neumann $X'(0) = X'(L) = 0$: $\lambda_0 = 0$ con $X_0 = 1$ y $\lambda_n = (n\pi/L)^2$, $X_n = \cos(n\pi x/L)$. Funciones propias de valores propios distintos son ortogonales: $\int_0^L X_mX_n\dd x = 0$.
+  \item Series de senos y de cosenos de $f$ en $[0,L]$: $f \sim \sum_{n\ge1} b_n\sin\frac{n\pi x}{L}$ con $b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\dd x$; $f \sim \frac{a_0}{2} + \sum_{n\ge1} a_n\cos\frac{n\pi x}{L}$ con $a_n = \frac{2}{L}\int_0^L f(x)\cos\frac{n\pi x}{L}\dd x$ ($n \ge 0$).
+  \item Convergencia (Dirichlet): si $f$ y $f'$ son continuas por tramos en $[0,L]$, la serie de senos (cosenos) converge en cada $x$ al promedio $\frac12\big(\tilde f(x^+) + \tilde f(x^-)\big)$ de la extensión impar (par) $2L$-periódica $\tilde f$; si $\sum\abs{b_n} < \infty$, la convergencia es uniforme (criterio M de Weierstrass).
+  \item Calor en una barra, $u_t = ku_{xx}$, $0<x<L$, $u(x,0) = f(x)$. Dirichlet homogéneo: $u = \sum b_n e^{-k(n\pi/L)^2t}\sin\frac{n\pi x}{L}$ con $b_n$ los coeficientes de senos de $f$. Neumann homogéneo (barra aislada): $u = \frac{a_0}{2} + \sum a_n e^{-k(n\pi/L)^2t}\cos\frac{n\pi x}{L}$. Extremos a temperaturas fijas $T_1, T_2$: se resta la temperatura estacionaria $v(x) = T_1 + (T_2 - T_1)x/L$.
+  \item Principio del máximo (débil) para el calor: si $u$ es continua en $[0,L]\times[0,T]$ y resuelve $u_t = ku_{xx}$ en $(0,L)\times(0,T]$, su máximo y su mínimo en el rectángulo se alcanzan en la frontera parabólica $\{t = 0\} \cup \{x = 0\} \cup \{x = L\}$. Energía: con extremos a temperatura cero, $\frac{\mathrm{d}}{\mathrm{d}t}\int_0^L u^2\dd x = -2k\int_0^L u_x^2\dd x \le 0$; de ahí la unicidad.
+  \item Onda en la recta: $u_{tt} = c^2u_{xx}$, $u(x,0) = f(x)$, $u_t(x,0) = g(x)$ tiene la solución de d'Alembert $u = \frac12\big(f(x+ct) + f(x-ct)\big) + \frac{1}{2c}\int_{x-ct}^{x+ct} g(s)\dd s$. Cuerda de extremos fijos en $[0,L]$: $u = \sum\big(A_n\cos\frac{n\pi ct}{L} + B_n\sin\frac{n\pi ct}{L}\big)\sin\frac{n\pi x}{L}$.
+  \item Núcleo del calor en la recta: $\Phi(x,t) = \frac{1}{\sqrt{4\pi kt}}\,e^{-x^2/(4kt)}$ ($t>0$) resuelve $\Phi_t = k\Phi_{xx}$, tiene integral $1$, y $u(x,t) = \int_{-\infty}^{\infty}\Phi(x-y,t)f(y)\dd y$ resuelve el problema de valor inicial en $\R$. Normal estándar: $N(z) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{z}e^{-s^2/2}\dd s$, $N'(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$.
+  \item Black--Scholes: $V_t + \frac12\sigma^2S^2V_{SS} + rSV_S - rV = 0$, $S>0$, $t<T$, con condición \emph{terminal} $V(S,T) = $ pago (call: $(S-K)^+$; put: $(K-S)^+$). Con $S = Ke^{x}$, $t = T - 2\tau/\sigma^2$, $V = Kv$, $k = 2r/\sigma^2$ y $v = e^{-\frac{k-1}{2}x - \frac{(k+1)^2}{4}\tau}u$, se obtiene $u_\tau = u_{xx}$ con dato inicial. Call: $C = SN(d_1) - Ke^{-r(T-t)}N(d_2)$, $d_{1,2} = \frac{\ln(S/K) + (r \pm \sigma^2/2)(T-t)}{\sigma\sqrt{T-t}}$.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Clasificación y series de Fourier}
+
+\begin{ejercicio}{ED12.01}{1}
+\begin{enumerate}
+  \item Clasifica cada ecuación (hiperbólica, parabólica o elíptica); si el tipo depende del punto, di en qué región del plano es de cada tipo.
+  \begin{enumerate}
+    \item[(i)] $u_{xx} + 4u_{xy} + 3u_{yy} = 0$.
+    \item[(ii)] $u_{xx} - 2u_{xy} + u_{yy} = 0$.
+    \item[(iii)] $2u_{xx} + 2u_{xy} + u_{yy} + u_x - u = 0$.
+    \item[(iv)] $u_{xx} + x\,u_{yy} = 0$.
+    \item[(v)] La ecuación de Black--Scholes $V_t + \frac12\sigma^2S^2V_{SS} + rSV_S - rV = 0$ en la región $S>0$, con variables independientes $(S,t)$ y constantes $\sigma>0$, $r \ge 0$.
+  \end{enumerate}
+  \item Demuestra que para cualesquiera $F, G \in C^2(\R)$, la función $u(x,y) = F(3x - y) + G(x - y)$ resuelve (i).
+  \item Demuestra que para cualesquiera $F, G \in C^2(\R)$, la función $u(x,y) = F(x + y) + x\,G(x + y)$ resuelve (ii).
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.02}{1}
+Trabaja en el intervalo $[0,\pi]$.
+\begin{enumerate}
+  \item Calcula la serie de senos de $f(x) = x$ y la serie de cosenos de $f(x) = x$.
+  \item Calcula la serie de senos de $f(x) = 1$ y la de $f(x) = x(\pi - x)$.
+  \item Usa el teorema de Dirichlet para decir a qué valor converge la serie de senos de $f(x) = x$ en $x = \pi$, y por qué no es $\pi$.
+  \item Evalúa la serie de senos de $f(x) = x$ en $x = \pi/2$ y deduce $1 - \frac13 + \frac15 - \frac17 + \dots = \frac{\pi}{4}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.03}{2}
+Sea $L > 0$. Un número $\lambda \in \R$ es valor propio de un problema de frontera si este tiene una solución $X \not\equiv 0$ de clase $C^2$ en $[0,L]$.
+\begin{enumerate}
+  \item Para $X'' + \lambda X = 0$, $X(0) = X(L) = 0$ (Dirichlet), multiplica por $X$ e integra por partes para demostrar que todo valor propio cumple $\lambda > 0$. Con eso, encuentra todos los valores propios y sus funciones propias.
+  \item Para $X'' + \lambda X = 0$, $X'(0) = X'(L) = 0$ (Neumann), demuestra que todo valor propio cumple $\lambda \ge 0$, que $\lambda = 0$ sí es valor propio, y encuentra todos los valores propios y funciones propias.
+  \item Encuentra los valores propios y las funciones propias de $X'' + \lambda X = 0$, $X(0) = 0$, $X'(L) = 0$.
+  \item Sean $X, Y$ funciones propias de uno de los tres problemas anteriores con valores propios $\lambda \neq \mu$. Demuestra que $\int_0^L X(x)Y(x)\dd x = 0$ sin usar las fórmulas explícitas. \emph{Sugerencia:} calcula $(XY' - X'Y)'$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.04}{2}
+\begin{enumerate}
+  \item Demuestra que para enteros $n, m \ge 1$, $\displaystyle\int_0^L \sin\frac{n\pi x}{L}\,\sin\frac{m\pi x}{L}\dd x = \begin{cases} L/2, & n = m,\\ 0, & n \neq m.\end{cases}$ Suponiendo que $f(x) = \sum_{n\ge1} b_n\sin\frac{n\pi x}{L}$ con convergencia uniforme en $[0,L]$, deduce la fórmula de $b_n$ e indica dónde usaste la uniformidad.
+\end{enumerate}
+Falso o verdadero, justifica (con contraejemplo explícito si es falso):
+\begin{enumerate}[resume]
+  \item Para todos los enteros $n, m \ge 1$, $\sin nx$ y $\cos mx$ son ortogonales en $[0,\pi]$, es decir, $\int_0^\pi \sin nx\cos mx\dd x = 0$.
+  \item La serie de senos de $f(x) = x$ en $[0,\pi]$ converge uniformemente en $[0,\pi]$.
+  \item La serie de cosenos de $f(x) = x$ en $[0,\pi]$ converge uniformemente en $[0,\pi]$ y su suma es $x$ en cada punto de $[0,\pi]$.
+  \item Evaluando la serie de cosenos de $x$ en $x = 0$ se obtiene $\sum_{j\ge0}\frac{1}{(2j+1)^2} = \frac{\pi^2}{8}$, y de ahí $\sum_{n\ge1}\frac{1}{n^2} = \frac{\pi^2}{6}$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Calor, onda y Laplace en dominios acotados}
+
+\begin{ejercicio}{ED12.05}{1}
+Resuelve $u_t = 2u_{xx}$ para $0 < x < \pi$, $t > 0$, con $u(0,t) = u(\pi,t) = 0$ y dato inicial $u(x,0) = f(x)$:
+\begin{enumerate}
+  \item $f(x) = 3\sin 2x - \sin 5x$.
+  \item $f(x) = x(\pi - x)$ (usa ED12.02).
+  \item Para la solución de (b), demuestra que para todo $t \ge 0$ y $x \in [0,\pi]$,
+  \[
+  \abs{u(x,t) - \frac{8}{\pi}e^{-2t}\sin x} \le \left(\pi - \frac{8}{\pi}\right)e^{-18t},
+  \]
+  usando $\sum_{j\ge0}\frac{1}{(2j+1)^2} = \frac{\pi^2}{8}$. Interpreta: para $t$ moderado, la barra tiene casi exactamente el perfil $\sin x$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.06}{2}
+Una barra de longitud $\pi$ con difusividad $k = 1$ está inicialmente a temperatura uniforme $2$.
+\begin{enumerate}
+  \item En $t = 0$ el extremo $x = 0$ se mantiene a $2$ y el extremo $x = \pi$ se pone y mantiene a $5$: $u_t = u_{xx}$, $u(0,t) = 2$, $u(\pi,t) = 5$, $u(x,0) = 2$. Encuentra la temperatura estacionaria $v(x)$, plantea el problema para $w = u - v$ y resuélvelo. Calcula $\lim_{t\to\infty}u(x,t)$.
+  \item Ahora otra barra aislada en ambos extremos: $u_t = u_{xx}$, $u_x(0,t) = u_x(\pi,t) = 0$, $u(x,0) = x$. Resuelve por separación de variables (usa ED12.02) y calcula $\lim_{t\to\infty}u(x,t)$.
+  \item Demuestra que para toda solución $u$ del problema de Neumann de (b) (suave hasta la frontera para $t > 0$ y continua en $t = 0$) la cantidad de calor $Q(t) = \int_0^\pi u(x,t)\dd x$ es constante, y explica por qué eso predice el límite de (b) sin calcular la serie.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.07}{2}
+Sea $k > 0$ y sea $u$ continua en $[0,L]\times[0,T]$, con $u_t, u_x, u_{xx}$ continuas en $[0,L]\times(0,T]$, que resuelve $u_t = ku_{xx}$ en $(0,L)\times(0,T]$.
+\begin{enumerate}
+  \item Si $u(0,t) = u(L,t) = 0$ para $t\in[0,T]$, demuestra que $E(t) = \int_0^L u(x,t)^2\dd x$ cumple $E'(t) = -2k\int_0^L u_x^2\dd x \le 0$ para $0 < t \le T$. Deduce que el problema $u_t = ku_{xx} + F(x,t)$, $u(0,t) = g(t)$, $u(L,t) = h(t)$, $u(x,0) = f(x)$ tiene a lo más una solución (con la regularidad anterior).
+  \item Usa el principio del máximo débil (enunciado en ``dominar'') para demostrar: si $u_1, u_2$ resuelven $u_t = ku_{xx}$ con los mismos valores en $x = 0$ y $x = L$, y datos iniciales $f_1, f_2$, entonces $\max_{[0,L]\times[0,T]}\abs{u_1 - u_2} \le \max_{[0,L]}\abs{f_1 - f_2}$. Interpreta como estabilidad.
+  \item Falso o verdadero, justifica: si $u$ resuelve el problema con $u(0,t) = u(L,t) = 0$ en $[0,L]\times[0,\infty)$, entonces $M(t) = \max_{x\in[0,L]}u(x,t)$ es no creciente.
+  \item Falso o verdadero, justifica: bajo las mismas hipótesis que en (c), $Q(t) = \int_0^L u(x,t)\dd x$ es no creciente.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.08}{2}
+\begin{enumerate}
+  \item Sea $c > 0$ y $u \in C^2(\R^2)$ con $u_{tt} = c^2u_{xx}$. Con el cambio $\xi = x + ct$, $\eta = x - ct$ demuestra que $u_{\xi\eta} = 0$, y concluye que $u = F(x + ct) + G(x - ct)$ para ciertas $F, G \in C^2(\R)$. Imponiendo $u(x,0) = f(x)$, $u_t(x,0) = g(x)$, deduce la fórmula de d'Alembert.
+  \item Recíprocamente, demuestra que si $f\in C^2(\R)$ y $g \in C^1(\R)$ la fórmula de d'Alembert da una solución de clase $C^2$ con esos datos.
+  \item Con $c = 1$, $f(x) = \sin x$, $g(x) = \cos x$, calcula $u$ y simplifícala.
+  \item Resuelve la cuerda fija $u_{tt} = 4u_{xx}$, $0<x<\pi$, $u(0,t) = u(\pi,t) = 0$, $u(x,0) = \sin 3x$, $u_t(x,0) = 6\sin 2x$.
+  \item Para la cuerda de (d), comprueba que la energía $\mathcal{E}(t) = \frac12\int_0^\pi\big(u_t^2 + 4u_x^2\big)\dd x$ es constante y calcula su valor.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.09}{2}
+Considera la ecuación de Laplace $u_{xx} + u_{yy} = 0$ en el cuadrado $Q = (0,\pi)\times(0,\pi)$.
+\begin{enumerate}
+  \item Con $u(0,y) = u(\pi,y) = 0$ y $u(x,0) = 0$, busca soluciones $u = X(x)Y(y)$ no nulas y demuestra que, salvo múltiplos, son $\sin(nx)\sinh(ny)$, $n \ge 1$.
+  \item Resuelve el problema con esas tres condiciones y $u(x,\pi) = \sin 2x$. Comprueba que $\abs{u} \le 1$ en $Q$, como predice el principio del máximo para funciones armónicas.
+  \item Resuelve el problema con esas tres condiciones y $u(x,\pi) = x(\pi - x)$ (serie).
+  \item Resuelve $u_{xx} + u_{yy} = 0$ en $Q$ con $u(0,y) = 0$, $u(\pi,y) = \sin y$, $u(x,0) = 0$, $u(x,\pi) = \sin 2x$, usando superposición.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{La recta y la ecuación de Black--Scholes}
+
+\begin{ejercicio}{ED12.10}{3}
+Sea $k > 0$ y $\Phi(x,t) = \dfrac{1}{\sqrt{4\pi kt}}\,e^{-x^2/(4kt)}$ para $x \in \R$, $t > 0$.
+\begin{enumerate}
+  \item Verifica que $\Phi_t = k\Phi_{xx}$ y que $\int_{-\infty}^{\infty}\Phi(x,t)\dd x = 1$ para todo $t > 0$ (usa $\int_{-\infty}^\infty e^{-s^2}\dd s = \sqrt{\pi}$).
+  \item Para $u(x,t) = \int_{-\infty}^\infty\Phi(x - y,t)f(y)\dd y$ calcula $u$ en forma cerrada cuando $f(y) = \cos y$, cuando $f(y) = y^2$ y cuando $f(y) = 1$ para $y > 0$, $f(y) = 0$ para $y \le 0$ (en este último escribe $u$ con la función $N$), y verifica directamente que cada una resuelve $u_t = ku_{xx}$.
+  \item Sea $f$ continua y acotada en $\R$. Demuestra que para cada $x \in \R$, $\lim_{t\to0^+}u(x,t) = f(x)$.
+  \item Falso o verdadero, justifica: si $f$ es continua, $f \ge 0$, $f$ se anula fuera de $[-1,1]$ y $f \not\equiv 0$, entonces $u(x,t) > 0$ para todo $x\in\R$ y todo $t > 0$. Contrasta con la ecuación de onda.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.11}{1}
+Sean $\sigma > 0$, $r > 0$, $K > 0$ y $T$ constantes. Considera la ecuación de Black--Scholes
+\[
+V_t + \tfrac12\sigma^2S^2V_{SS} + rSV_S - rV = 0, \qquad S > 0,\ t < T.
+\]
+\begin{enumerate}
+  \item Verifica que $V = S$ y $V = Ke^{-r(T-t)}$ son soluciones. ¿Qué pago en $t = T$ tiene cada una? Deduce el valor de un contrato \emph{forward} con pago $S - K$ en $T$.
+  \item Encuentra todos los $\alpha \in \R$ tales que $V = S^\alpha$ es solución.
+  \item Supón que $C$ resuelve la ecuación con $C(S,T) = (S-K)^+$. Demuestra que $P = C - S + Ke^{-r(T-t)}$ resuelve la ecuación con $P(S,T) = (K - S)^+$ (paridad put-call).
+  \item Falso o verdadero, justifica: si $u$ resuelve $u_t = u_{xx}$ en $\R\times\R$, entonces $w(x,t) = u(x,-t)$ también resuelve $w_t = w_{xx}$. Después escribe la ecuación de Black--Scholes en la variable $\theta = T - t$ (tiempo que falta al vencimiento) y explica, con el signo del término $V_{SS}$, por qué el dato natural se impone en $t = T$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED12.12}{3}
+Sean $\sigma, r, K > 0$, $T$ fijos y $k = 2r/\sigma^2$.
+\begin{enumerate}
+  \item Con $S = Ke^{x}$, $t = T - \dfrac{2\tau}{\sigma^2}$ y $V(S,t) = K\,v(x,\tau)$, demuestra que $V$ resuelve Black--Scholes en $S>0$, $t<T$ si y solo si $v$ resuelve
+  \[
+  v_\tau = v_{xx} + (k-1)v_x - kv, \qquad x\in\R,\ \tau > 0,
+  \]
+  y que la condición $V(S,T) = (S-K)^+$ se vuelve $v(x,0) = (e^x - 1)^+$.
+  \item Con $v = e^{\alpha x + \beta\tau}u(x,\tau)$ encuentra las constantes $\alpha, \beta$ que convierten la ecuación de (a) en $u_\tau = u_{xx}$, y escribe el dato inicial $u(x,0)$.
+  \item Sea $C(S,t) = SN(d_1) - Ke^{-r(T-t)}N(d_2)$ con $d_1, d_2$ como en ``dominar'' y $t < T$. Demuestra que $\lim_{t\to T^-}C(S,t) = (S-K)^+$ para cada $S > 0$ (incluido $S = K$).
+  \item Demuestra la identidad $S\,N'(d_1) = Ke^{-r(T-t)}N'(d_2)$, deduce que $C_S = N(d_1)$, calcula $C_{SS}$ y $C_t$, y comprueba que $C$ resuelve la ecuación de Black--Scholes.
+\end{enumerate}
+\end{ejercicio}

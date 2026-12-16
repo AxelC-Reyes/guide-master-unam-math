@@ -1,0 +1,190 @@
+\section*{Soluciones: SCA1 --- Simulacro 1 de Cálculo}
+
+\begin{solucion}{SCA1.1}
+
+$a_n-2=(\sin n-2)/(2n+1)$, así $|a_n-2|\le3/(2n+1)\to0$. El límite es $\boxed2$. Acotación no implica convergencia: $(-1)^n$ está acotada pero tiene subsucesiones con límites $1$ y $-1$.
+
+\end{solucion}
+
+\begin{solucion}{SCA1.2}
+
+$g(x)=f(x)-x^2$ es continua, $g(0)<0$ y $g(2)>0$. Por el teorema del valor intermedio hay un cero en el intervalo abierto; allí $f(c)=c^2$.
+
+\end{solucion}
+
+\begin{solucion}{SCA1.3}
+
+Las pendientes son $2$ y $-2$. El ángulo agudo satisface $\tan\theta=|(-2-2)/(1+2(-2))|=4/3$. Por tanto $\boxed{\theta=\arctan(4/3)}$. Se usan las tangentes porque ambas curvas son diferenciables y regulares en el punto.
+
+\end{solucion}
+
+\begin{solucion}{SCA1.4}
+
+Las intersecciones cumplen $x^2=2x$, dando $x=0,2$. Entre ellas $2x\ge x^2$. La recta queda sobre la parábola entre $(0,0)$ y $(2,4)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=5.5cm,height=3.8cm,axis lines=left,xmin=0,xmax=2.2,ymin=0,ymax=4.5,xlabel={$x$},ylabel={$y$}]
+\addplot[domain=0:2,samples=40,NavyBlue]{2*x};
+\addplot[domain=0:2,samples=40,ForestGreen]{x^2};
+\end{axis}
+\end{tikzpicture}
+\end{center} El área es $\int_0^2(2x-x^2)\dd x=[x^2-x^3/3]_0^2=\boxed{4/3}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA1.5}
+
+Si cada lado perpendicular mide $x$, el lado paralelo mide $24-2x$, con $0<x<12$. El área es $A=24x-2x^2=72-2(x-6)^2$. El máximo global es $\boxed{72}$ con dimensiones $\boxed{6\text{ y }12}$.
+
+\end{solucion}
+
+\section*{Soluciones: SCA2 --- Simulacro 2 de Cálculo}
+
+\begin{solucion}{SCA2.1}
+
+La función $\sqrt{6+x}$ es creciente. Por inducción $1\le a_n\le3$ y $a_{n+1}\ge a_n$, comenzando con $a_2>1$. Converge por monotonía y acotación. El límite $L\ge1$ satisface $L^2=6+L$, cuyas raíces son $3,-2$; así $\boxed{L=3}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA2.2}
+
+La primera converge por Leibniz porque $1/n\downarrow0$, pero su serie absoluta es armónica y diverge: convergencia condicional. En la segunda el cociente de términos es $(n+1)/(3n)\to1/3<1$, así converge absolutamente.
+
+\end{solucion}
+
+\begin{solucion}{SCA2.3}
+
+El integrando es continuo en todo real. La regla de extremos variables da $\boxed{F'(x)=\frac{2x}{1+(1+x^2)^4}+\frac1{1+(1-x)^4}}$. En cero vale $\boxed{1/2}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA2.4}
+
+Por semejanza, el radio del agua es $r=h/2$. Su volumen es $V=\pi r^2h/3=\pi h^3/12$. Derivar da $V'=\pi h^2h'/4$. Con $h=2,V'=2\pi$ resulta $\boxed{h'=2}$ unidades de longitud por segundo.
+
+\end{solucion}
+
+\begin{solucion}{SCA2.5}
+
+La función alcanza máximo y mínimo. Si es constante, todo punto interior sirve; si no, la igualdad de valores extremos obliga a que al menos un extremo absoluto se alcance en el interior, donde su derivada es cero. Para $|x|$, la derivabilidad falla en cero; sus derivadas en los demás puntos son $\pm1$, así no hay un cero de la derivada.
+
+\end{solucion}
+
+\section*{Soluciones: SCA3 --- Simulacro 3 de Cálculo}
+
+\begin{solucion}{SCA3.1}
+
+El logaritmo es $C^4$ cerca de cero y Taylor da $\log(1+x)=x-x^2/2+x^3/3+O(x^4)$. Al restar y dividir queda $1/3+O(x)$, luego el límite es $\boxed{1/3}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA3.2}
+
+El límite vale cero para $x<1$ y uno en $x=1$. No es uniforme: para cada $n$, el supremo de la diferencia respecto al límite sobre $x<1$ es uno. En $[0,1/2]$, el error respecto a cero está acotado por $2^{-n}\to0$, así la convergencia es uniforme allí.
+
+\end{solucion}
+
+\begin{solucion}{SCA3.3}
+
+$f\ge0$ y vale cero sólo en el origen, así éste da el mínimo. Además $f\le4(x^2+y^2)\le4$. Hay igualdad exactamente si $x=0$ y $y^2=1$, de modo que el máximo es $\boxed4$ en $(0,\pm1)$.
+
+\end{solucion}
+
+\begin{solucion}{SCA3.4}
+
+La región es $0\le y\le x\le1$. En orden inverso queda $\int_0^1\int_0^x\cos(x^2)\dd y\dd x=\int_0^1x\cos(x^2)\dd x=\boxed{\frac{\sin 1}{2}}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA3.5}
+
+$|f(x,y)|\le|y|\to0$ prueba continuidad. Ambas parciales en cero son cero, así la derivada candidata es nula. Pero sobre $(t,t)$ el cociente $|f(t,t)|/\norm{(t,t)}=1/(2\sqrt2)$ no tiende a cero. Por ello no es diferenciable.
+
+\end{solucion}
+
+\section*{Soluciones: SCA4 --- Simulacro 4 de Cálculo}
+
+\begin{solucion}{SCA4.1}
+
+Si $L<0$, con $\eps=-L/2$ la convergencia obligaría a que los términos suficientemente avanzados fueran menores que $L/2<0$, contradicción. La versión estricta es falsa: $a_n=1/n>0$ converge a $L=0$.
+
+\end{solucion}
+
+\begin{solucion}{SCA4.2}
+
+Si fuera positiva en un punto, la continuidad daría un subintervalo de longitud positiva con una cota inferior positiva, contradiciendo integral cero. Sin continuidad es falso: la función que vale uno en $1/2$ y cero en los demás puntos es Riemann integrable con integral cero, pero no idénticamente cero.
+
+Si $f(c)=\eta>0$, la continuidad con tolerancia $\eta/2$ da una vecindad relativa donde $f(x)>\eta/2$. Incluso si $c=0$ o $1$, hay un subintervalo cerrado de longitud $\ell>0$ dentro de esa vecindad. La monotonía y aditividad de la integral dan $\int_0^1f\ge\eta\ell/2>0$, contradicción. Para el contraejemplo, rodea $1/2$ con un intervalo de longitud menor que cualquier $\eps>0$ y añade sus extremos a una partición: la suma inferior es cero y la superior menor que $\eps$. Así la función es Riemann integrable con integral cero pese a valer uno en ese punto.
+\end{solucion}
+
+\begin{solucion}{SCA4.3}
+
+En polares $1\le r\le2$, $0\le\theta\le2\pi$. La integral es $\int_0^{2\pi}\int_1^2r^3\dd r\dd\theta=2\pi(16-1)/4=\boxed{15\pi/2}$.
+
+\end{solucion}
+
+\begin{solucion}{SCA4.4}
+
+Refleja la punta del poste de altura seis debajo del suelo. La mínima trayectoria quebrada se vuelve el segmento entre $(0,4)$ y $(15,-6)$, de longitud $\boxed{\sqrt{15^2+10^2}=5\sqrt{13}}$. Corta el suelo en $x=15\cdot4/(4+6)=\boxed6$ desde el primer poste; allí la desigualdad triangular alcanza igualdad.
+
+Sea $X=(x,0)$ con $0\le x\le15$. Reflejar $(15,6)$ en $(15,-6)$ conserva $|X-(15,6)|$. Por la desigualdad triangular, la suma de longitudes es al menos la distancia entre $(0,4)$ y $(15,-6)$, que vale $5\sqrt{13}$. Para demostrar que esa cota se alcanza dentro del dominio, parametriza el segmento como $(15s,4-10s)$; cruza el suelo en $s=2/5$, luego $x=6\in[0,15]$. Allí ambos tramos son partes del mismo segmento reflejado, así hay igualdad. Eso prueba un mínimo global y no sólo un candidato crítico.
+\end{solucion}
+
+\begin{solucion}{SCA4.5}
+
+$H=x^2+xy+y^2-7$ es $C^1$, se anula en $(1,2)$ y $H_y=x+2y=5\ne0$. El teorema implícito da la rama única local. Su derivada es $-H_x/H_y=-(2x+y)/(x+2y)$, dando $\boxed{y'(1)=-4/5}$.
+
+\end{solucion}
+
+\section*{Soluciones: SCA5 --- Simulacro 5 de Cálculo}
+
+\begin{solucion}{SCA5.1}
+
+Con tolerancia uno, desde algún $N$ todos los términos quedan a distancia menor que uno de $a_N$; el prefijo finito se acota por su máximo absoluto. Bolzano--Weierstrass da una subsucesión convergente a $L$. Para cualquier $\eps>0$, la propiedad de Cauchy con tolerancia $\eps/2$ y un término avanzado de esa subsucesión a distancia menor que $\eps/2$ de $L$ muestran que toda la cola está a distancia menor que $\eps$ de $L$.
+
+\end{solucion}
+
+\begin{solucion}{SCA5.2}
+
+La primera es $\lim_{\delta\downarrow0}2(1-\sqrt\delta)=\boxed2$, así converge. La segunda es $\lim_{R\to\infty}2(\sqrt R-1)=+\infty$, así diverge. La misma potencia se comporta de manera distinta cerca de cero y de infinito.
+
+\end{solucion}
+
+\begin{solucion}{SCA5.3}
+
+$\nabla f(1,-1)=(1,-1)$, así el plano es $\boxed{z-1=(x-1)-(y+1)}$. Además $f=(x+y/2)^2+3y^2/4\ge0$, con igualdad sólo si $x=y=0$. Por tanto el origen del dominio es el mínimo global único.
+
+\end{solucion}
+
+\begin{solucion}{SCA5.4}
+
+(a) La razón neta se integra para recuperar el cambio de volumen, así que
+\[
+V(u)=16+\int_0^u(6-2t)\dd t=\boxed{16+6u-u^2},\qquad 0\le u\le8 .
+\]
+(b) $V'(u)=r(u)=6-2u$ es positiva en $[0,3)$ y negativa en $(3,8]$, de modo que $V$ crece hasta $u=3$ y decrece después. Por ese cambio de signo el máximo es global y no sólo un candidato crítico: $\boxed{V(3)=25}$ litros. (c) $16+6u-u^2=0$ equivale a $u^2-6u-16=0$, cuyas raíces son $u=8$ y $u=-2$; la única del intervalo es $\boxed{u=8}$ minutos. (d) $\int_0^8r=48-64=-16$, que es exactamente $V(8)-V(0)=0-16$: el cambio neto. El signo negativo indica que en total salió más de lo que entró, aunque durante los primeros tres minutos el tanque se estuviera llenando. Nótese que el volumen nunca baja de cero dentro del intervalo, pues $V$ decrece hasta anularse justo en el extremo.
+\end{solucion}
+
+\begin{solucion}{SCA5.5}
+
+(a) $f_n(0)=0$ para todo $n$. Si $0<x\le1$, usa $e^s\ge s^2/2$ para $s\ge0$ con $s=nx^2$:
+\[
+0<f_n(x)=\frac{nx}{e^{nx^2}}\le\frac{nx\cdot2}{n^2x^4}=\frac{2}{nx^3}\xrightarrow[n\to\infty]{}0 .
+\]
+Por tanto el límite puntual es $\boxed{f\equiv0}$.
+(b) $f_n'(x)=ne^{-nx^2}(1-2nx^2)$ es positiva para $x<x_n$ y negativa para $x>x_n$, con $x_n=1/\sqrt{2n}\le1$. El máximo es
+\[
+\max_{[0,1]}f_n=f_n(x_n)=\sqrt{\tfrac n2}\,e^{-1/2}\xrightarrow[n\to\infty]{}\infty .
+\]
+Como $\sup_{[0,1]}|f_n-f|$ no tiende a cero (de hecho diverge), la convergencia \textbf{no} es uniforme en $[0,1]$.
+(c) Fija $0<r<1$. Si $n>1/(2r^2)$, entonces $x_n<r$, así que $f_n$ es decreciente en $[r,1]$ y
+\[
+\sup_{[r,1]}|f_n-f|=f_n(r)=nre^{-nr^2}\xrightarrow[n\to\infty]{}0,
+\]
+porque la exponencial domina a cualquier potencia. Dado $\eps>0$ existe $N$ con $f_n(r)<\eps$ para $n\ge N$, que es la definición de convergencia uniforme en $[r,1]$.
+(d) Con la primitiva $-\tfrac12e^{-nx^2}$,
+\[
+\int_0^1f_n=\tfrac12\left(1-e^{-n}\right)\xrightarrow[n\to\infty]{}\boxed{\tfrac12},\qquad\text{mientras}\qquad\int_0^1f=0 .
+\]
+Falla exactamente la hipótesis de convergencia uniforme en todo $[0,1]$: por (c) sólo la hay lejos del cero, y es cerca del cero donde se concentra el área, que no desaparece aunque la altura se desplace. Compara con CA03.23, que es donde se demuestra que la convergencia uniforme sí permite intercambiar límite e integral.
+\end{solucion}

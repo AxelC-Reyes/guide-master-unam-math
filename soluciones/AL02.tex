@@ -1,0 +1,505 @@
+\section*{Soluciones: AL02 --- Combinaciones lineales, independencia lineal, bases y dimensión}
+
+\begin{solucion}{AL02.01}
+\textbf{(a)} Sea $s\in S$ (existe porque $S\neq\emptyset$). Entonces $0=0\cdot s\in\gen(S)$ y $s=1\cdot s\in\gen(S)$, así que $S\subseteq\gen(S)$. Si $x=\sum_{i=1}^k a_is_i$ y $y=\sum_{j=1}^l b_jt_j$ con $s_i,t_j\in S$, y $c\in F$, entonces
+\[
+x+cy=a_1s_1+\dots+a_ks_k+(cb_1)t_1+\dots+(cb_l)t_l
+\]
+es otra combinación lineal de elementos de $S$. Luego $\gen(S)$ contiene al $0$ y es cerrado bajo suma y producto por escalar: es subespacio.
+
+\textbf{(b)} Como $W$ es subespacio, es cerrado bajo sumas y múltiplos; por inducción sobre $k$, si $s_1,\dots,s_k\in S\subseteq W$ entonces $\sum_{i=1}^k a_is_i\in W$ (el caso $k=1$ es $a_1s_1\in W$, y $\sum_{i=1}^{k+1}a_is_i=\sum_{i=1}^k a_is_i+a_{k+1}s_{k+1}$). Así $\gen(S)\subseteq W$.
+
+Sea $\mathcal W$ la familia de subespacios que contienen a $S$ e $I=\bigcap_{W\in\mathcal W}W$. Por (a), $\gen(S)\in\mathcal W$, luego $I\subseteq\gen(S)$; por lo recién probado, $\gen(S)\subseteq W$ para cada $W\in\mathcal W$, luego $\gen(S)\subseteq I$. Por tanto $\gen(S)=I$.
+
+\textbf{(c)} $S\subseteq T\subseteq\gen(T)$ y $\gen(T)$ es subespacio, así que por (b) $\gen(S)\subseteq\gen(T)$ (si $S=\emptyset$ es trivial, pues $\{0\}\subseteq\gen(T)$). Por último, $\gen(S)$ es un subespacio que contiene a $\gen(S)$, así que por (b) $\gen(\gen(S))\subseteq\gen(S)$; y por (a) $\gen(S)\subseteq\gen(\gen(S))$. Hay igualdad.
+
+Si $S=\varnothing$, la convención $\gen S=\{0\}$ resuelve (a): es un subespacio y contiene al conjunto vacío. Para (b), todos los subespacios contienen a $S$ y uno de ellos es $\{0\}$, así que su intersección es exactamente $\{0\}$. En (c), $\{0\}$ está contenido en cualquier generado, y $\gen\{0\}=\{0\}$. Si $S\ne\varnothing$, combinar dos sumas finitas sigue siendo una suma finita de elementos de $S$; aun si aparecen vectores repetidos, se agrupan sus coeficientes. Así las operaciones usadas en la prueba no exigen representaciones únicas.
+\end{solucion}
+
+\begin{solucion}{AL02.02}
+Observamos que $2v_1-v_2=(0,3,-3)=v_3$.
+
+\textbf{(a)} Buscamos $a,b$ con $av_1+bv_2=(4,5,-1)$: $a+2b=4$, $2a+b=5$, $-a+b=-1$. Las dos primeras dan $a=2$, $b=1$, que cumplen la tercera. Entonces
+\[
+\boxed{(4,5,-1)=2v_1+v_2+0\,v_3=4v_1+0\,v_2-v_3,}
+\]
+donde la segunda se obtiene sumando $2v_1-v_2-v_3=0$ a la primera. (Verificación: $4(1,2,-1)-(0,3,-3)=(4,5,-1)$.)
+
+\textbf{(b)} Como $v_3\in\gen\{v_1,v_2\}$, $\gen(S)=\gen\{v_1,v_2\}$ (AL02.03(c)). Buscamos $(a,b,c)$ con $a+2b-c=0$ y $2a+b+c=0$; sumando, $3a+3b=0$, así que $b=-a$ y $c=a+2b=-a$. Proponemos
+\[
+\boxed{x-y-z=0.}
+\]
+Sea $P=\{(x,y,z):x-y-z=0\}$. Como $v_1,v_2\in P$ y $P$ es subespacio, $\gen(S)\subseteq P$. Recíprocamente, si $x-y-z=0$, tomamos $a=\frac{2y-x}{3}$, $b=\frac{2x-y}{3}$; entonces $a+2b=x$, $2a+b=y$ y $-a+b=\frac{3x-3y}{3}=x-y=z$, es decir, $(x,y,z)=av_1+bv_2\in\gen(S)$. Luego $\gen(S)=P$.
+
+\textbf{(c)} $1-1-1=-1\neq 0$, así que $\boxed{(1,1,1)\notin\gen(S)}$.
+\end{solucion}
+
+\begin{solucion}{AL02.03}
+Usamos AL02.01 y la convención $\gen(\emptyset)=\{0\}$.
+
+\textbf{(a)} ($\subseteq$) Un elemento de $\gen(S_1\cup S_2)$ es $x=\sum_i a_is_i$ con $s_i\in S_1\cup S_2$ distintos. Separamos los sumandos con $s_i\in S_1$ (suma $y$) y los restantes, que tienen $s_i\in S_2$ (suma $z$; una suma vacía vale $0$). Entonces $y\in\gen(S_1)$, $z\in\gen(S_2)$ y $x=y+z\in\gen(S_1)+\gen(S_2)$.
+($\supseteq$) Por AL02.01(c), $\gen(S_1)$ y $\gen(S_2)$ están contenidos en $\gen(S_1\cup S_2)$, que es cerrado bajo sumas; luego $\gen(S_1)+\gen(S_2)\subseteq\gen(S_1\cup S_2)$.
+
+\textbf{(b)} Como $S_1\cap S_2\subseteq S_k$, AL02.01(c) da $\gen(S_1\cap S_2)\subseteq\gen(S_k)$ para $k=1,2$. Ejemplo estricto: $S_1=\{(1,0)\}$, $S_2=\{(2,0)\}$. Entonces $S_1\cap S_2=\emptyset$ y $\gen(S_1\cap S_2)=\{0\}$, pero $\gen(S_1)\cap\gen(S_2)=\{(t,0):t\in\R\}$.
+
+\textbf{(c)} ($\Rightarrow$) $v\in S\subseteq\gen(S)=\gen(S\setminus\{v\})$.
+($\Leftarrow$) Por AL02.01(c), $\gen(S\setminus\{v\})\subseteq\gen(S)$. Por otro lado, $S=(S\setminus\{v\})\cup\{v\}\subseteq\gen(S\setminus\{v\})$ por hipótesis, y este es un subespacio; por AL02.01(b), $\gen(S)\subseteq\gen(S\setminus\{v\})$.
+
+\textbf{(d)} Por hipótesis $S\subseteq\gen(T)$, luego $V=\gen(S)\subseteq\gen(T)\subseteq V$ por AL02.01(b). Así $\gen(T)=V$.
+\end{solucion}
+
+\begin{solucion}{AL02.04}
+\textbf{(a)} El sistema $av_1+bv_2+cv_3=0$ es
+\[
+a+b+tc=0,\qquad a+tb+c=0,\qquad ta+b+c=0.
+\]
+Restando la segunda ecuación de la primera: $(1-t)(b-c)=0$. Restando la tercera de la segunda: $(1-t)(a-b)=0$. Si $t\neq 1$, entonces $a=b=c$ y la primera ecuación da $(2+t)a=0$. Por tanto, si $t\notin\{1,-2\}$, $a=b=c=0$. Si $t=1$ o $t=-2$ veremos en (b) relaciones no triviales. Así
+\[
+\boxed{v_1,v_2,v_3 \text{ son l.i.} \iff t\neq 1 \text{ y } t\neq -2.}
+\]
+(Coincide con $\det\begin{pmatrix}1&1&t\\1&t&1\\t&1&1\end{pmatrix}=-(t-1)^2(t+2)$.)
+
+\textbf{(b)} Si $t=1$: $v_1=v_2=v_3=(1,1,1)$, $1\cdot v_1-1\cdot v_2+0\cdot v_3=0$ y $\dim\gen\{v_1,v_2,v_3\}=\boxed{1}$.
+Si $t=-2$: $v_1+v_2+v_3=(0,0,0)$. Como $v_1=(1,1,-2)$ y $v_2=(1,-2,1)$ no son múltiplo uno del otro, son l.i., y $v_3=-v_1-v_2$; luego $\dim\gen\{v_1,v_2,v_3\}=\boxed{2}$.
+\end{solucion}
+
+\begin{solucion}{AL02.05}
+\textbf{(a)} ($\Rightarrow$) Por contrapositiva: si $v\in\gen(S)$, entonces $v=\sum_{i=1}^k a_is_i$ con $s_i\in S$ distintos (si $S=\emptyset$, $v=0$). Como $v\notin S$, $v$ es distinto de todos los $s_i$, y $1\cdot v-\sum_i a_is_i=0$ es una combinación no trivial de elementos distintos de $S\cup\{v\}$: este conjunto es l.d.
+
+($\Leftarrow$) Supón $v\notin\gen(S)$ y $av+\sum_{i=1}^k a_is_i=0$ con $s_i\in S$ distintos. Si $a\neq 0$, $v=-a^{-1}\sum_i a_is_i\in\gen(S)$, contradicción. Luego $a=0$, y entonces $\sum_i a_is_i=0$ implica $a_i=0$ para todo $i$ porque $S$ es l.i. Así $S\cup\{v\}$ es l.i.
+
+\textbf{(b)} ($\Leftarrow$) Si $v_j=\sum_{i<j}c_iv_i$, entonces $c_1v_1+\dots+c_{j-1}v_{j-1}-v_j=0$ es una relación no trivial (el coeficiente de $v_j$ es $-1$).
+
+($\Rightarrow$) Sea $\sum_{i=1}^k a_iv_i=0$ con algún $a_i\neq 0$ y sea $j=\max\{i: a_i\neq 0\}$. Si $j=1$, entonces $a_1v_1=0$ con $a_1\neq 0$, así que $v_1=0$, contradicción. Luego $j\ge 2$ y, como $a_i=0$ para $i>j$,
+\[
+v_j=-a_j^{-1}\sum_{i<j}a_iv_i\in\gen\{v_1,\dots,v_{j-1}\}.
+\]
+\end{solucion}
+
+\begin{solucion}{AL02.06}
+\textbf{(a)} Si $a(u+v)+b(v+w)+c(w+u)=0$, entonces $(a+c)u+(a+b)v+(b+c)w=0$ y, por independencia, $a+c=0$, $a+b=0$, $b+c=0$. De las dos primeras, $b=c=-a$, y la tercera da $-(1+1)a=0$. Si $1+1\neq 0$, es invertible y $a=0$, luego $b=c=0$: son l.i. Si $1+1=0$, tomando $a=b=c=1$:
+\[
+(u+v)+(v+w)+(w+u)=(1+1)(u+v+w)=0,
+\]
+relación no trivial: son l.d.
+
+\textbf{(b)} Para $c=(c_1,\dots,c_n)\in F^n$,
+\[
+\sum_{j=1}^n c_jw_j=\sum_{j=1}^n c_j\sum_{i=1}^n a_{ij}v_i=\sum_{i=1}^n\Bigl(\sum_{j=1}^n a_{ij}c_j\Bigr)v_i=\sum_{i=1}^n (Ac)_i\,v_i .
+\]
+Como los $v_i$ son l.i., $\sum_j c_jw_j=0$ si y solo si $Ac=0$. Además $Ac=\sum_j c_jA^{(j)}$, donde $A^{(j)}$ es la columna $j$. Entonces
+\[
+w_1,\dots,w_n \text{ l.i.} \iff \bigl(Ac=0\Rightarrow c=0\bigr) \iff \bigl(\textstyle\sum_j c_jA^{(j)}=0\Rightarrow c=0\bigr) \iff \text{columnas de } A \text{ l.i.}
+\]
+
+\textbf{(c)} Por (b), basta estudiar las columnas $(1,k,0)$, $(0,1,k)$, $(k,0,1)$, es decir, el sistema $c_1+kc_3=0$, $kc_1+c_2=0$, $kc_2+c_3=0$. De ahí $c_1=-kc_3$, $c_2=-kc_1=k^2c_3$ y $c_3=-kc_2=-k^3c_3$, o sea $(1+k^3)c_3=0$. Si $k^3\neq -1$, $c_3=0$ y luego $c_1=c_2=0$. En $\R$, $k^3=-1$ solo si $k=-1$, y entonces $(v_1-v_2)+(v_2-v_3)+(v_3-v_1)=0$. Por tanto son l.i.\ si y solo si $\boxed{k\neq -1}$.
+\end{solucion}
+
+\begin{solucion}{AL02.07}
+\textbf{(a) Falso.} En $\R^2$: $v_1=(1,0)$, $v_2=(2,0)$, $v_3=(0,1)$. Son l.d.\ ($2v_1-v_2=0$) pero $\gen\{v_1,v_2\}=\{(t,0)\}\not\ni v_3$.
+
+\textbf{(b) Falso.} En $\R^2$: $u=(1,0)$, $v=(0,1)$, $w=(1,1)$. Ningún par es de múltiplos, así que cada par es l.i., pero $u+v-w=0$.
+
+\textbf{(c) Falso.} $S_1=\{(1,0)\}$ y $S_2=\{(0,1),(1,1)\}$ son l.i.\ y disjuntos, pero $S_1\cup S_2$ es l.d.\ por (b).
+
+\textbf{(d) Verdadero.} Primero, $S_1\cap S_2=\emptyset$: si $x\in S_1\cap S_2$, entonces $x\in\gen(S_1)\cap\gen(S_2)=\{0\}$, pero un conjunto l.i.\ no contiene al $0$. Sea ahora $\sum_i a_ix_i+\sum_j b_jy_j=0$ con $x_i\in S_1$ distintos y $y_j\in S_2$ distintos. Entonces
+\[
+z:=\sum_i a_ix_i=-\sum_j b_jy_j\in\gen(S_1)\cap\gen(S_2)=\{0\}.
+\]
+Así $\sum_i a_ix_i=0$ y $\sum_j b_jy_j=0$, y por independencia de $S_1$ y $S_2$ todos los coeficientes son cero.
+
+\textbf{(e) Falso.} $S=\{(1,0),(2,0),(0,1)\}\subseteq\R^2$ es l.d., pero $(0,1)\notin\gen\{(1,0),(2,0)\}$.
+
+\textbf{(f) Verdadero.} Sea $\sum_i a_i(v_i+w)=0$ con algún $a_i\neq 0$, y $s=\sum_i a_i$. Entonces $\sum_i a_iv_i=-s\,w$. Si $s=0$, $\sum_i a_iv_i=0$ y todos los $a_i$ serían cero, contradicción. Luego $s\neq 0$ y $w=-s^{-1}\sum_i a_iv_i\in\gen\{v_1,\dots,v_n\}$.
+\end{solucion}
+
+\begin{solucion}{AL02.08}
+\textbf{(a)} Aplicamos AL02.05(a) añadiendo $e_1,e_2,e_3,e_4$ uno por uno. Se tiene $\gen\{u_1,u_2\}=\{(a,a+b,b,0)\}$.
+\begin{itemize}
+  \item $e_1=(1,0,0,0)$: $(a,a+b,b,0)=e_1$ exige $a=1$, $b=0$ y $a+b=0$; imposible. Se añade $e_1$.
+  \item $e_2=u_1-e_1$ y $e_3=u_2-u_1+e_1$ ya están en $\gen\{u_1,u_2,e_1\}$; no se añaden.
+  \item $e_4$: todo elemento de $\gen\{u_1,u_2,e_1\}$ tiene cuarta coordenada $0$; se añade $e_4$.
+\end{itemize}
+El conjunto $\{u_1,u_2,e_1,e_4\}$ es l.i.\ y su generado contiene a $e_1,e_2,e_3,e_4$, así que genera $\R^4$:
+\[
+\boxed{\{(1,1,0,0),\ (0,1,1,0),\ (1,0,0,0),\ (0,0,0,1)\}}
+\]
+es base de $\R^4$.
+
+\textbf{(b)} Recorremos $G$ y conservamos cada vector que no está en el generado de los anteriores conservados:
+$g_1=(1,2,1)\neq 0$ se conserva; $g_2=(2,4,2)=2g_1$ se descarta; $g_3=(1,0,1)$ no es múltiplo de $g_1$, se conserva; $g_4=(0,1,0)=\tfrac12(g_1-g_3)$ se descarta; $g_5=(1,1,1)=\tfrac12(g_1+g_3)$ se descarta. Por AL02.03(c), $\gen(G)=\gen\{g_1,g_3\}$, y $\{g_1,g_3\}$ es l.i. Luego
+\[
+\boxed{\{(1,2,1),(1,0,1)\} \text{ es base},\qquad \dim\gen(G)=2.}
+\]
+Todos los vectores de $G$ cumplen $x=z$, así que $\gen(G)\subseteq P=\{(x,y,z):x-z=0\}$. Como $P=\gen\{(1,0,1),(0,1,0)\}$ tiene dimensión $2$, AL02.10(c) da $\gen(G)=P$: $\boxed{\gen(G)=\{x-z=0\}}$.
+\end{solucion}
+
+\begin{solucion}{AL02.09}
+\textbf{(a)} Inducción sobre $m$. Si $m=0$, $L=\emptyset$ y tomamos $H=G$.
+
+Supón el resultado cierto para conjuntos l.i.\ con $m$ elementos y sea $L=\{v_1,\dots,v_{m+1}\}$ l.i. Entonces $L'=\{v_1,\dots,v_m\}$ es l.i., y por hipótesis de inducción $m\le n$ y existe $H'=\{u_1,\dots,u_{n-m}\}\subseteq G$ tal que $L'\cup H'$ genera $V$. En particular
+\[
+v_{m+1}=a_1v_1+\dots+a_mv_m+b_1u_1+\dots+b_{n-m}u_{n-m}.
+\]
+Si $n-m=0$ o todos los $b_j$ fueran $0$, tendríamos $v_{m+1}\in\gen(L')$, lo que contradice que $L$ es l.i.\ (AL02.05(a)). Luego $n-m\ge 1$, es decir, $m+1\le n$, y algún $b_j\neq 0$; reordenando, $b_1\neq 0$. Despejando,
+\[
+u_1=b_1^{-1}\Bigl(v_{m+1}-\sum_{i=1}^m a_iv_i-\sum_{j=2}^{n-m}b_ju_j\Bigr).
+\]
+Sea $H=\{u_2,\dots,u_{n-m}\}\subseteq G$, con $n-(m+1)$ elementos. La igualdad anterior muestra $u_1\in\gen(L\cup H)$, y obviamente $L'\cup H\subseteq L\cup H$. Así $L'\cup H'\subseteq\gen(L\cup H)$ y, por AL02.03(d), $L\cup H$ genera $V$. Esto completa la inducción.
+
+\textbf{(b)} Sea $\beta$ una base con $n$ elementos. Aplicando (a) con $G=\beta$, $L$ es finito con $m\le n$ elementos (si $L$ fuera infinito, un subconjunto suyo con $n+1$ elementos sería l.i., contra (a)), y existe $H\subseteq\beta$ con $n-m$ elementos tal que $L\cup H$ genera $V$. Afirmamos que $L\cup H$ es base.
+
+Si $L\cup H$ tuviera menos de $n$ elementos, sería un generador con menos de $n$ elementos, y aplicando (a) con $G=L\cup H$ y el l.i.\ $\beta$ obtendríamos $n\le\abs{L\cup H}<n$. Luego $\abs{L\cup H}=n$. Si $L\cup H=\{x_1,\dots,x_n\}$ fuera l.d., alguno de sus elementos sería combinación de los demás (si algún $x_i=0$, ese; si no, por AL02.05(b)), y quitándolo obtendríamos, por AL02.03(c), un generador con $n-1$ elementos: la misma contradicción. Por tanto $L\cup H$ es l.i., genera $V$ y contiene a $L$.
+\end{solucion}
+
+\begin{solucion}{AL02.10}
+\textbf{(a)} Sea $L$ l.i. Si $L$ es finito, AL02.09(a) con $G=\beta$ da $\abs{L}\le n$. Si $L$ fuera infinito, tomaríamos $L_0\subseteq L$ con $n+1$ elementos, que es l.i., contradicción. Sea ahora $G$ un generador. Si $G$ es infinito, tiene más de $n$ elementos. Si es finito con $k$ elementos, AL02.09(a) con el l.i.\ $\beta$ da $n\le k$. Una base $\gamma$ es l.i.\ (luego $\abs{\gamma}\le n$) y genera (luego $\abs{\gamma}\ge n$): $\abs{\gamma}=n$.
+
+\textbf{(b)} Entre los subconjuntos l.i.\ de $G$ (hay al menos uno, $\emptyset$), escogemos uno, $B$, con el mayor número de elementos posible ($G$ es finito). Si $g\in G\setminus B$, entonces $B\cup\{g\}$ es l.d.\ por maximalidad, y por AL02.05(a), $g\in\gen(B)$. Así $G\subseteq\gen(B)$ y $V=\gen(G)\subseteq\gen(B)$: $B$ es una base contenida en $G$.
+
+Si $G$ genera y tiene $n$ elementos, contiene una base $B$ que, por (a), tiene $n$ elementos; luego $B=G$. Si $L$ es l.i.\ con $n$ elementos, AL02.09(a) con $G=\beta$ da $H\subseteq\beta$ con $n-n=0$ elementos tal que $L\cup\emptyset=L$ genera $V$; luego $L$ es base.
+
+\textbf{(c)} Todo subconjunto l.i.\ de $W$ es l.i.\ en $V$, así que tiene a lo más $n$ elementos por (a). Escogemos $B\subseteq W$ l.i.\ con el mayor número posible de elementos. Si $w\in W\setminus B$, $B\cup\{w\}$ es l.d., y por AL02.05(a) $w\in\gen(B)$. Luego $B$ genera $W$ y es una base finita de $W$ con $\dim W=\abs{B}\le n$. Si $\dim W=n$, $B$ es un l.i.\ de $V$ con $n$ elementos, base de $V$ por (b), y $V=\gen(B)\subseteq W$; así $W=V$.
+\end{solucion}
+
+\begin{solucion}{AL02.11}
+\textbf{(a)} Sea $\{b_1,\dots,b_k\}$ una base de $U$, espacio de dimensión $k$. La función $F^k\to U$, $(a_1,\dots,a_k)\mapsto\sum_i a_ib_i$, es suprayectiva porque la base genera, e inyectiva porque $\sum_i a_ib_i=\sum_i a'_ib_i$ implica $\sum_i(a_i-a'_i)b_i=0$ y, por independencia, $a_i=a'_i$. Luego $\abs{U}=\abs{F^k}=q^k$.
+
+\textbf{(b)} Más en general, sea $U$ un espacio de dimensión $m$ sobre $F$ y $1\le k\le m$; contamos las sucesiones l.i.\ $(v_1,\dots,v_k)$ en $U$. Por AL02.05(b), $(v_1,\dots,v_k)$ es l.i.\ si y solo si $v_1\neq 0$ y $v_{j+1}\notin\gen\{v_1,\dots,v_j\}$ para cada $j$. Hay $q^m-1$ elecciones de $v_1$. Fijados $v_1,\dots,v_j$ l.i., el subespacio $\gen\{v_1,\dots,v_j\}$ tiene dimensión $j$ y, por (a), $q^j$ elementos; hay $q^m-q^j$ elecciones de $v_{j+1}$. Por el principio del producto, el número es
+\[
+N(m,k)=(q^m-1)(q^m-q)\cdots(q^m-q^{k-1}).
+\]
+Con $U=F^n$ ($m=n$) se obtiene la fórmula pedida.
+
+\textbf{(c)} Sea $\mathcal P$ el conjunto de pares $(W,(v_1,\dots,v_k))$ con $W\le F^n$ de dimensión $k$ y $(v_1,\dots,v_k)$ una sucesión l.i.\ en $W$. Por AL02.10(b), una tal sucesión es una base ordenada de $W$, así que $W=\gen\{v_1,\dots,v_k\}$ queda determinado por la sucesión. Contando por sucesiones, $\abs{\mathcal P}=N(n,k)$. Contando por subespacios, cada $W$ aporta $N(k,k)$ sucesiones (por (b) con $U=W$, $m=k$). Si $s_k$ es el número de subespacios de dimensión $k$, $s_k\,N(k,k)=N(n,k)$, que es la fórmula pedida.
+
+\textbf{(d)} Una base ordenada de $(\Z_3)^2$ es una sucesión l.i.\ de longitud $2$: $(9-1)(9-3)=\boxed{48}$. Subespacios de dimensión $2$ de $(\Z_2)^4$:
+\[
+\frac{(16-1)(16-2)}{(4-1)(4-2)}=\frac{210}{6}=\boxed{35}.
+\]
+\end{solucion}
+
+\begin{solucion}{AL02.12}
+\textbf{(a)} La tercera ecuación es la suma de las dos primeras, así que $W$ es el conjunto solución de las dos primeras. De ellas,
+\[
+x_1=-x_2+x_3-2x_5,\qquad x_4=x_2+x_3+x_5,
+\]
+con $x_2,x_3,x_5$ libres. Así todo $x\in W$ se escribe
+\[
+x=x_2(-1,1,0,1,0)+x_3(1,0,1,1,0)+x_5(-2,0,0,1,1),
+\]
+y cada uno de esos tres vectores cumple las ecuaciones. Son l.i.: en la combinación de los tres con coeficientes $\alpha,\beta,\gamma$, las coordenadas $2$, $3$ y $5$ valen $\alpha,\beta,\gamma$, así que si la combinación es cero, $\alpha=\beta=\gamma=0$. Luego
+\[
+\boxed{\beta=\{(-1,1,0,1,0),\ (1,0,1,1,0),\ (-2,0,0,1,1)\},\qquad \dim W=3.}
+\]
+
+\textbf{(b)} $1+1-2+0=0$ y $1+2-3+0=0$ (y la tercera es la suma), así que $(1,1,2,3,0)\in W$. Sus coordenadas son sus coordenadas libres $x_2=1$, $x_3=2$, $x_5=0$: $\boxed{[(1,1,2,3,0)]_\beta=(1,2,0)}$. Comprobación: $(-1,1,0,1,0)+2(1,0,1,1,0)=(1,1,2,3,0)$.
+\end{solucion}
+
+\begin{solucion}{AL02.13}
+\textbf{(a)} Sea $\{w_1,\dots,w_k\}$ base de $W$; por AL02.09(b) se extiende a una base $\gamma=\{w_1,\dots,w_n\}$ de $F^n$. Para $x\in F^n$ sea $c(x)=(c_1(x),\dots,c_n(x))$ su vector de coordenadas: $x=\sum_i c_i(x)w_i$, con coeficientes únicos.
+
+\emph{Las coordenadas son lineales.} Si $x=\sum c_i(x)w_i$ e $y=\sum c_i(y)w_i$, entonces $x+ay=\sum(c_i(x)+ac_i(y))w_i$, y por unicidad $c(x+ay)=c(x)+ac(y)$. Sea $Q\in\Mat{n}{n}$ la matriz cuya columna $l$ es $c(e_l)$. Para $x=\sum_l x_le_l$, $c(x)=\sum_l x_lc(e_l)=Qx$. Además $c(w_j)=e_j$, es decir, $Qw_j=e_j$.
+
+\emph{Descripción de $W$.} Si $x\in W$, $x=\sum_{i\le k}d_iw_i$ y por unicidad $c_i(x)=0$ para $i>k$. Recíprocamente, si $c_i(x)=0$ para $i>k$, $x=\sum_{i\le k}c_i(x)w_i\in W$. Sea $B$ la matriz formada por las filas $k+1,\dots,n$ de $Q$. Entonces $W=\{x: Bx=0\}$.
+
+\emph{Filas l.i.} Si $\lambda\in F^n$ (fila) cumple $\lambda Q=0$, entonces para cada $j$, $0=\lambda Qw_j=\lambda e_j=\lambda_j$; así las filas de $Q$ son l.i., y en particular las de $B$.
+
+\textbf{(b)} Buscamos $(a_1,a_2,a_3,a_4)$ con $a_1+a_3+a_4=0$ y $a_2+a_3-a_4=0$: $a_1=-a_3-a_4$, $a_2=-a_3+a_4$. Con $(a_3,a_4)=(1,0)$ y $(0,1)$:
+\[
+\boxed{-x_1-x_2+x_3=0,\qquad -x_1+x_2+x_4=0.}
+\]
+Ambos generadores de $W$ las cumplen, así que $W\subseteq U:=\{\text{soluciones}\}$. En $U$, $x_3=x_1+x_2$ y $x_4=x_1-x_2$ con $x_1,x_2$ libres, así que $U=\gen\{(1,0,1,1),(0,1,1,-1)\}$ y de hecho $U=W$ (también se sigue de $\dim U=2=\dim W$ y AL02.10(c)).
+
+\textbf{(c)} \emph{Idea:} intersecar con el núcleo de un funcional baja la dimensión en a lo más uno.
+Sean $\varphi_1,\dots,\varphi_m:F^n\to F$ los funcionales lineales $\varphi_r(x)=\sum_s A_{rs}x_s$, $U_0=F^n$ y $U_r=U_{r-1}\cap\{x:\varphi_r(x)=0\}$. Entonces $U_m=U$.
+
+Afirmación: si $Y\le F^n$ y $\varphi$ es un funcional lineal, $\dim(Y\cap\{\varphi=0\})\ge\dim Y-1$. Si $\varphi(y)=0$ para todo $y\in Y$, hay igualdad de conjuntos. Si no, sea $y_0\in Y$ con $\varphi(y_0)\neq 0$. Para $y\in Y$,
+\[
+y=\Bigl(y-\tfrac{\varphi(y)}{\varphi(y_0)}y_0\Bigr)+\tfrac{\varphi(y)}{\varphi(y_0)}y_0,
+\]
+y el primer sumando está en $Y':=Y\cap\{\varphi=0\}$. Así $Y=Y'+\gen\{y_0\}$. Si $\beta'$ es base de $Y'$, entonces $\beta'\cup\{y_0\}$ genera $Y$, y por AL02.10(a) aplicado en $Y$, $\dim Y\le\abs{\beta'}+1=\dim Y'+1$.
+
+Aplicando la afirmación $m$ veces, $\dim U_m\ge n-m$.
+\end{solucion}
+
+\begin{solucion}{AL02.14}
+\textbf{(a)} $\{E_{ij}: 1\le i\le m,\ 1\le j\le n\}$ genera porque $A=\sum_{i,j}A_{ij}E_{ij}$, y es l.i.\ porque $\sum a_{ij}E_{ij}$ es la matriz con entradas $a_{ij}$, que es cero solo si todos los $a_{ij}=0$. $\boxed{\dim\Mat{m}{n}=mn}$.
+En $P_n(F)$, $\{1,x,\dots,x^n\}$ genera por definición, y es l.i.\ porque un polinomio es cero si y solo si todos sus coeficientes son cero. $\boxed{\dim P_n(F)=n+1}$.
+
+\textbf{(b)} $\{E_{ii}:1\le i\le n\}\cup\{E_{ij}+E_{ji}: i<j\}$. Genera: si $A\transp=A$, $A=\sum_i A_{ii}E_{ii}+\sum_{i<j}A_{ij}(E_{ij}+E_{ji})$. Es l.i.: la entrada $(i,j)$ con $i\le j$ de una combinación es su coeficiente correspondiente. $\boxed{\dim\mathcal S_n=n+\binom n2=\tfrac{n(n+1)}{2}}$.
+
+\textbf{(c)} Si $A\transp=-A$, entonces $A_{ii}=-A_{ii}$, es decir, $(1+1)A_{ii}=0$ y $A_{ii}=0$. Base: $\{E_{ij}-E_{ji}: i<j\}$; genera porque $A=\sum_{i<j}A_{ij}(E_{ij}-E_{ji})$, y es l.i.\ mirando la entrada $(i,j)$ con $i<j$. $\boxed{\dim\mathcal A_n=\tfrac{n(n-1)}{2}}$. (Si $1+1=0$, $\mathcal A_n=\mathcal S_n$.)
+
+\textbf{(d)} $\{E_{ij}: i\le j\}$, subconjunto de la base de (a) (l.i.) que genera las triangulares superiores. $\boxed{\dim=\tfrac{n(n+1)}{2}}$.
+
+\textbf{(e)} $\{E_{ij}: i\neq j\}\cup\{E_{ii}-E_{nn}: 1\le i\le n-1\}$. Genera: si $\tr A=0$, entonces $A_{nn}=-\sum_{i<n}A_{ii}$ y
+\[
+A=\sum_{i\neq j}A_{ij}E_{ij}+\sum_{i=1}^{n-1}A_{ii}(E_{ii}-E_{nn}).
+\]
+Es l.i.: en $\sum_{i\neq j}a_{ij}E_{ij}+\sum_{i<n}b_i(E_{ii}-E_{nn})=0$, la entrada $(i,j)$ con $i\neq j$ es $a_{ij}$ y la entrada $(i,i)$ con $i<n$ es $b_i$. $\boxed{\dim=(n^2-n)+(n-1)=n^2-1}$.
+\end{solucion}
+
+\begin{solucion}{AL02.15}
+\textbf{(a)} Para $0\le j,k\le n$, la derivada $j$-ésima de $(x-a)^k$ es $0$ si $j>k$ y $\frac{k!}{(k-j)!}(x-a)^{k-j}$ si $j\le k$; evaluada en $a$ vale $j!$ si $k=j$ y $0$ si $k\neq j$. Por tanto, si $p=\sum_{k=0}^n c_k(x-a)^k$, entonces
+\[
+p^{(j)}(a)=j!\,c_j,\qquad j=0,\dots,n. \tag{$*$}
+\]
+\emph{Independencia:} si $\sum_k c_k(x-a)^k=0$, $(*)$ aplicada al polinomio cero da $c_j=0$. Así $\beta_a$ es l.i.\ con $n+1=\dim P_n(\R)$ elementos, y por AL02.10(b) es base. \emph{Coordenadas:} escribiendo $p$ en la base, $(*)$ da $c_j=\dfrac{p^{(j)}(a)}{j!}$.
+
+\textbf{(b)} Si $p,q\in W$ y $c\in\R$, $(p+cq)(1)=0$ y $(p+cq)'(1)=p'(1)+cq'(1)=0$; y $0\in W$. Así $W$ es subespacio. Por (a) con $a=1$, $p=\sum_{k=0}^4 c_k(x-1)^k$ con $c_0=p(1)$, $c_1=p'(1)$. Luego $p\in W$ si y solo si $c_0=c_1=0$, es decir,
+\[
+W=\gen\{(x-1)^2,(x-1)^3,(x-1)^4\}.
+\]
+Estos tres son l.i.\ (subconjunto de la base $\beta_1$), así que forman base y $\boxed{\dim W=3}$.
+
+\textbf{(c)} Si $p=a+bx+cx^2$, $\int_0^1p=a+\frac b2+\frac c3$. Entonces $p\in U$ si y solo si $a=-\frac b2-\frac c3$, es decir,
+\[
+p=b\bigl(x-\tfrac12\bigr)+c\bigl(x^2-\tfrac13\bigr).
+\]
+Así $U=\gen\{2x-1,\ 3x^2-1\}$; estos dos polinomios tienen grados distintos y son l.i. Base: $\boxed{\{2x-1,\ 3x^2-1\}}$, $\dim U=2$. Como $\int_0^1 1\dd x=1\neq 0$, $1\notin U$, y por AL02.05(a) $\{2x-1,3x^2-1,1\}$ es l.i.\ con $3=\dim P_2(\R)$ elementos: $\boxed{\{2x-1,\ 3x^2-1,\ 1\}}$ es base de $P_2(\R)$.
+\end{solucion}
+
+\begin{solucion}{AL02.16}
+\textbf{(a)} Supón $\sum_{k=0}^n c_kp_k=0$ con algún $c_k\neq 0$ y sea $m=\max\{k: c_k\neq 0\}$. Como $p_k$ tiene grado $k<m$ para $k<m$, el coeficiente de $x^m$ en $\sum_{k\le m}c_kp_k$ es $c_m$ por el coeficiente principal de $p_m$, que es no nulo. Entonces $\sum_k c_kp_k$ tiene grado $m$ y no es cero: contradicción. Así $\{p_0,\dots,p_n\}$ es l.i.\ (en particular sus elementos son distintos) con $n+1=\dim P_n(F)$ elementos, y es base por AL02.10(b).
+
+\textbf{(b) Verdadero.} $\gamma=\{x^3,\ x^3+x^2,\ x^3+x,\ x^3+1\}$. Su generado contiene $x^3$, $x^2=(x^3+x^2)-x^3$, $x=(x^3+x)-x^3$ y $1=(x^3+1)-x^3$, así que genera $P_3(\R)$; tiene $4=\dim P_3(\R)$ elementos, luego es base por AL02.10(b).
+
+\textbf{(c)} $H=\{p\in P_n(F): p(c)=0\}$ es subespacio ($p\mapsto p(c)$ respeta sumas y múltiplos) y $1\notin H$, así que $H\neq P_n(F)$. Si $\{p_0,\dots,p_n\}\subseteq H$ fuera base, $P_n(F)=\gen\{p_0,\dots,p_n\}\subseteq H$, contradicción.
+
+\textbf{(d)} Supón $\sum_{k=0}^n c_kx^k(1-x)^{n-k}=0$ con algún $c_k\neq 0$, y sea $m=\min\{k:c_k\neq 0\}$. Entonces
+\[
+0=\sum_{k=m}^n c_kx^k(1-x)^{n-k}=x^m\,q(x),\qquad q(x)=\sum_{k=m}^n c_kx^{k-m}(1-x)^{n-k}.
+\]
+Como $q(0)=c_m\neq 0$, $q\neq 0$, y $x^mq(x)$ es un polinomio no nulo (su grado es $m+\deg q$): contradicción. Así los $n+1$ polinomios $b_k$ son l.i.\ en $P_n(\R)$, que tiene dimensión $n+1$; son base por AL02.10(b).
+\end{solucion}
+
+\begin{solucion}{AL02.17}
+\textbf{(a)}
+\begin{align*}
+f_0&=\frac{(x-0)(x-2)}{(-1-0)(-1-2)}=\frac{x^2-2x}{3},\\
+f_1&=\frac{(x+1)(x-2)}{(0+1)(0-2)}=-\frac{x^2-x-2}{2},\\
+f_2&=\frac{(x+1)x}{(2+1)(2-0)}=\frac{x^2+x}{6}.
+\end{align*}
+
+\textbf{(b)} $p=4f_0+f_1+7f_2$. Coeficiente de $x^2$: $\frac43-\frac12+\frac76=2$; de $x$: $-\frac83+\frac12+\frac76=-1$; constante: $0+1+0=1$. Así
+\[
+\boxed{p(x)=2x^2-x+1,}
+\]
+y en efecto $p(-1)=4$, $p(0)=1$, $p(2)=7$.
+
+\textbf{(c)} Por AL02.18(b), las coordenadas de $q$ son $(q(c_0),q(c_1),q(c_2))$. Para $x^2$: $\boxed{(1,0,4)}$, es decir, $x^2=f_0+4f_2$ (comprobación: $\frac{x^2-2x}{3}+\frac{4x^2+4x}{6}=x^2$). Para $1$: $\boxed{(1,1,1)}$, es decir, $f_0+f_1+f_2=1$.
+\end{solucion}
+
+\begin{solucion}{AL02.18}
+\textbf{(a)} Si $k\neq i$, el numerador de $f_i(c_k)$ contiene el factor $c_k-c_k=0$, así que $f_i(c_k)=0$. Si $k=i$, cada factor es $\frac{c_i-c_j}{c_i-c_j}=1$. Los denominadores no se anulan porque los $c_j$ son distintos. Cada $f_i$ tiene grado $n$, luego $f_i\in P_n(F)$. Si $\sum_i a_if_i=0$, evaluando en $c_k$ queda $\sum_i a_i\delta_{ik}=a_k=0$ para cada $k$. Así $\{f_0,\dots,f_n\}$ es l.i.\ con $n+1=\dim P_n(F)$ elementos, y es base por AL02.10(b).
+
+\textbf{(b)} Sea $p\in P_n(F)$. Por (a), $p=\sum_i a_if_i$ para ciertos $a_i$; evaluando en $c_k$, $p(c_k)=a_k$. Luego $p=\sum_i p(c_i)f_i$.
+
+\textbf{(c)} \emph{Existencia:} $p=\sum_i b_if_i$ cumple $p(c_k)=\sum_i b_i\delta_{ik}=b_k$. \emph{Unicidad:} si $p,q\in P_n(F)$ cumplen $p(c_i)=q(c_i)=b_i$, por (b) $p=\sum_i b_if_i=q$.
+
+\textbf{(d)} Si $p\in P_n(F)$ se anula en $c_0,\dots,c_n$ distintos, (b) da $p=\sum_i 0\cdot f_i=0$. Aplicando (b) a $p=1$: $1=\sum_i 1\cdot f_i=f_0+\dots+f_n$.
+\end{solucion}
+
+\begin{solucion}{AL02.19}
+Observa que $f_i(x)=\frac{1}{d_i}\prod_{j\neq i}(x-c_j)$, así que el coeficiente de $x^n$ en $f_i$ es $\frac1{d_i}$.
+
+\textbf{(a)} Para $0\le k\le n$, $x^k\in P_n(F)$, y AL02.18(b) da $x^k=\sum_i c_i^kf_i(x)$. Comparando coeficientes de $x^n$: el lado derecho tiene $\sum_i c_i^k/d_i$, y el izquierdo tiene $1$ si $k=n$ y $0$ si $k<n$.
+
+\textbf{(b)} Sea $g(x)=x^{n+1}-\prod_{j=0}^n(x-c_j)$. Ambos términos son mónicos de grado $n+1$, así que $g\in P_n(F)$. Además $g(c_i)=c_i^{n+1}-0=c_i^{n+1}$. Por AL02.18(b), $g=\sum_i c_i^{n+1}f_i$.
+
+\textbf{(c)} Como $\prod_j(x-c_j)=x^{n+1}-(c_0+\dots+c_n)x^n+\cdots$, el coeficiente de $x^n$ en $g$ es $c_0+\dots+c_n$. En $\sum_i c_i^{n+1}f_i$ es $\sum_i c_i^{n+1}/d_i$. Igualando se obtiene la identidad.
+
+\textbf{(d)} Con $n=3$ y $c_i=i$, el denominador es $d_i$. Por (a) con $k=2<3$, $\sum_i i^2/d_i=0$; por (c), $\sum_i i^4/d_i=0+1+2+3=6$. Luego la suma vale $6+5\cdot 0=\boxed{6}$.
+\end{solucion}
+
+\begin{solucion}{AL02.20}
+\textbf{(a) L.i.} Si $a\sin x+b\cos x=0$ para todo $x$: en $x=0$, $b=0$; en $x=\pi/2$, $a=0$.
+
+\textbf{(b) L.d.} $1\cdot 1-1\cdot\sin^2x-1\cdot\cos^2x=0$ para todo $x$.
+
+\textbf{(c) L.d.} $\sin(x+\pi/3)=\sin x\cos\frac\pi3+\cos x\sin\frac\pi3=\frac12\sin x+\frac{\sqrt3}2\cos x$, así que
+\[
+\tfrac12\sin x+\tfrac{\sqrt3}{2}\cos x-\sin(x+\pi/3)=0.
+\]
+
+\textbf{(d) L.i.} Si $h(x)=ae^x+be^{2x}+ce^{3x}=0$ para todo $x$, también $h'=0$ y $h''=0$. Evaluando $h,h',h''$ en $0$:
+\[
+a+b+c=0,\qquad a+2b+3c=0,\qquad a+4b+9c=0.
+\]
+Restando consecutivas: $b+2c=0$ y $2b+6c=0$, de donde $c=0$, $b=0$ y $a=0$.
+
+\textbf{(e)} En $\mathcal F(\R,\R)$ son \textbf{l.i.}: si $ax+b\abs x=0$ para todo $x$, en $x=1$ da $a+b=0$ y en $x=-1$ da $-a+b=0$, así que $a=b=0$. Restringidas a $[0,1]$ son \textbf{l.d.}: allí $\abs x=x$ y $1\cdot f-1\cdot g=0$. La independencia depende del dominio.
+\end{solucion}
+
+\begin{solucion}{AL02.21}
+\textbf{(a)} Supón $\sum_j a_jf_j(x)=0$ para todo $x\in I$. Derivando $i$ veces ($0\le i\le n-1$), $\sum_j a_jf_j^{(i)}(x)=0$ en $I$. En $x_0$, esto dice $M a=0$, donde $M=\bigl(f_j^{(i-1)}(x_0)\bigr)$ y $a=(a_1,\dots,a_n)\transp$. Como $\det M=W(x_0)\neq 0$, $M$ es invertible y $a=M^{-1}0=0$.
+
+\textbf{(b)} Sea $g(x)=\abs x^3$. Para $x\neq 0$, $g'(x)=3x\abs x$; en $0$, $g'(0)=\lim_{h\to0}\frac{\abs h^3}{h}=0=3\cdot0\cdot\abs0$. Así $g'(x)=3x\abs x$ en todo $\R$. Entonces
+\[
+W(x)=x^3\cdot 3x\abs x-3x^2\cdot\abs x^3=3x^2\abs x\,(x^2-\abs x^2)=0
+\]
+para todo $x$. Pero $f,g$ son l.i.: si $ax^3+b\abs x^3=0$, en $x=1$ da $a+b=0$ y en $x=-1$ da $-a+b=0$, luego $a=b=0$.
+
+\textbf{(c)}
+\[
+W(x)=\det\begin{pmatrix}1&\sin x&\cos x\\0&\cos x&-\sin x\\0&-\sin x&-\cos x\end{pmatrix}=-\cos^2x-\sin^2x=-1\neq 0 .
+\]
+Por (a), $1,\sin x,\cos x$ son l.i.
+
+\textbf{(d)} Con $f_j=e^{a_jx}$, $f_j^{(i-1)}(0)=a_j^{\,i-1}$, así que
+\[
+W(0)=\det\bigl(a_j^{\,i-1}\bigr)=\prod_{1\le i<j\le n}(a_j-a_i)\neq 0
+\]
+porque los $a_j$ son distintos (Vandermonde). Por (a), son l.i.
+\end{solucion}
+
+\begin{solucion}{AL02.22}
+\textbf{(a)} \emph{Lema.} Si $b\neq 0$ y $p$ es un polinomio no nulo de grado $d$, entonces $\bigl(p(x)e^{bx}\bigr)'=\bigl(p'(x)+bp(x)\bigr)e^{bx}$, y $p'+bp$ tiene grado $d$ con coeficiente principal $b$ por el de $p$. Iterando, para todo $r\ge 0$, $\frac{d^r}{dx^r}\bigl(p(x)e^{bx}\bigr)=q(x)e^{bx}$ con $q$ de grado $d$; si $p=0$, $q=0$.
+
+\emph{Inducción sobre $n$.} Para $n=1$: $p_1(x)e^{a_1x}=0$ implica $p_1(x)=0$ para todo $x\in\R$; un polinomio con infinitas raíces es nulo, así que $p_1=0$.
+
+Supón el resultado cierto para $n-1$ exponentes distintos y sea $\sum_{i=1}^n p_i(x)e^{a_ix}=0$. Multiplicando por $e^{-a_nx}$,
+\[
+\sum_{i=1}^{n-1}p_i(x)e^{b_ix}+p_n(x)=0,\qquad b_i=a_i-a_n,
+\]
+donde los $b_i$ son distintos entre sí y no nulos. Sea $D$ mayor que el grado de $p_n$ ($D=1$ si $p_n$ es constante). Derivando $D$ veces, $p_n^{(D)}=0$ y, por el lema,
+\[
+\sum_{i=1}^{n-1}q_i(x)e^{b_ix}=0,\qquad \deg q_i=\deg p_i \ \ (q_i=0\iff p_i=0).
+\]
+Por hipótesis de inducción $q_i=0$, luego $p_i=0$ para $i<n$. Queda $p_n(x)e^{a_nx}=0$, y por el caso $n=1$, $p_n=0$.
+
+\textbf{(b)} Una combinación lineal finita de elementos $x^ke^{ax}$ distintos se agrupa por exponentes distintos $a_1,\dots,a_r$:
+\[
+\sum_{i=1}^r\Bigl(\sum_k c_{k,i}x^k\Bigr)e^{a_ix}=0.
+\]
+Por (a), cada polinomio $\sum_k c_{k,i}x^k$ es cero, así que todos los $c_{k,i}=0$. El conjunto es l.i.\ e infinito. Si $C^\infty(\R)$ tuviera una base con $N$ elementos, todo l.i.\ tendría a lo más $N$ elementos (AL02.10(a)), lo cual es falso. Luego $C^\infty(\R)$ no es de dimensión finita.
+\end{solucion}
+
+\begin{solucion}{AL02.23}
+\textbf{(a)} \emph{$W_1$.} $(1,0,-1,0)=(1,1,0,0)-(0,1,1,0)$ y los otros dos no son múltiplo uno del otro: base $\{(1,1,0,0),(0,1,1,0)\}$, $\dim W_1=2$, y $W_1=\{(a,a+b,b,0)\}$.
+
+\emph{$W_2$.} Con $x_2=x_4=s$, $x_3=t$: $x_1=-2s-t$, así que $x=t(-1,0,1,0)+s(-2,1,0,1)$. Base $\{(-1,0,1,0),(-2,1,0,1)\}$ (l.i.\ por las coordenadas $3$ y $4$), $\dim W_2=2$.
+
+\emph{$W_1\cap W_2$.} $(a,a+b,b,0)\in W_2$ si y solo si $2a+2b=0$ y $a+b=0$, es decir, $b=-a$. Así $W_1\cap W_2=\gen\{(1,0,-1,0)\}$ y $\dim(W_1\cap W_2)=1$.
+
+\emph{$W_1+W_2$.} Está generado por $(1,1,0,0)$, $(0,1,1,0)$, $(-1,0,1,0)$, $(-2,1,0,1)$; el tercero es la diferencia de los dos primeros. Los vectores $(1,1,0,0),(0,1,1,0),(-2,1,0,1)$ son l.i.: los dos primeros tienen cuarta coordenada $0$ y el tercero no (AL02.05(a)). Luego $\dim(W_1+W_2)=3$ y
+\[
+\boxed{\dim(W_1+W_2)=3=2+2-1.}
+\]
+Una ecuación $a\cdot x=0$ que anule los tres generadores: $a_1+a_2=0$, $a_2+a_3=0$, $-2a_1+a_2+a_4=0$, con solución $a=(1,-1,1,3)$. El hiperplano $\{x_1-x_2+x_3+3x_4=0\}$ tiene dimensión $3$ y contiene a $W_1+W_2$, así que por AL02.10(c)
+\[
+\boxed{W_1+W_2=\{x\in\R^4:\ x_1-x_2+x_3+3x_4=0\}.}
+\]
+
+\textbf{(b)} $\dim W$: las simétricas tienen dimensión $6$ (AL02.14) y la condición $\tr A=0$ quita una. Base: $E_{12}+E_{21}$, $E_{13}+E_{31}$, $E_{23}+E_{32}$, $E_{11}-E_{33}$, $E_{22}-E_{33}$, así que $\dim W=5$. Además $\dim U=6$. Una matriz simétrica y triangular superior es diagonal; con traza cero:
+\[
+W\cap U=\{\diag(a,b,-a-b)\}=\gen\{E_{11}-E_{33},\ E_{22}-E_{33}\},\qquad \dim(W\cap U)=2.
+\]
+Por la fórmula, $\dim(W+U)=5+6-2=9=\dim\Mat[\R]{3}{3}$, así que $\boxed{W+U=\Mat[\R]{3}{3}}$ por AL02.10(c). La suma \textbf{no} es directa porque $W\cap U\neq\{0\}$.
+\end{solucion}
+
+\begin{solucion}{AL02.24}
+\textbf{(a)} $W_1\cap W_2$ es subespacio de $W_1$, que tiene base finita, así que por AL02.10(c) tiene una base $\{u_1,\dots,u_k\}$. Por AL02.09(b) la extendemos a una base $\{u_1,\dots,u_k,v_1,\dots,v_m\}$ de $W_1$ y a una base $\{u_1,\dots,u_k,w_1,\dots,w_p\}$ de $W_2$. Afirmamos que la lista
+\[
+u_1,\dots,u_k,\ v_1,\dots,v_m,\ w_1,\dots,w_p
+\]
+es l.i.\ y genera $W_1+W_2$.
+
+\emph{Genera:} si $x\in W_1$ e $y\in W_2$, $x$ es combinación de los $u,v$ e $y$ de los $u,w$; luego $x+y$ es combinación de la lista.
+
+\emph{Es l.i.:} sea $\sum_i a_iu_i+\sum_j b_jv_j+\sum_l c_lw_l=0$. Entonces $z:=\sum_l c_lw_l=-\sum_i a_iu_i-\sum_j b_jv_j$ está en $W_2$ (lado izquierdo) y en $W_1$ (lado derecho), así que $z\in W_1\cap W_2$ y $z=\sum_i d_iu_i$. Así $\sum_i d_iu_i-\sum_l c_lw_l=0$, y como $\{u,w\}$ es base de $W_2$, todos los $c_l=0$. Entonces $\sum_i a_iu_i+\sum_j b_jv_j=0$, y como $\{u,v\}$ es base de $W_1$, $a_i=b_j=0$.
+
+Una lista l.i.\ no tiene repeticiones, así que es una base de $W_1+W_2$ con $k+m+p$ elementos: $W_1+W_2$ es de dimensión finita y
+\[
+\dim(W_1+W_2)=k+m+p=(k+m)+(k+p)-k=\dim W_1+\dim W_2-\dim(W_1\cap W_2).
+\]
+
+\textbf{(b)} $W_1+W_2\le V$, así que $\dim(W_1+W_2)\le n$ por AL02.10(c). Por (a), $\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)>n-n=0$.
+
+\textbf{(c)} Si $A\in\mathcal S_n\cap\mathcal A_n$, entonces $A=A\transp=-A$, así que $(1+1)A=0$ y $A=0$. Por (a) y AL02.14,
+\[
+\dim(\mathcal S_n+\mathcal A_n)=\frac{n(n+1)}2+\frac{n(n-1)}2-0=n^2=\dim\Mat{n}{n},
+\]
+luego $\mathcal S_n+\mathcal A_n=\Mat{n}{n}$ por AL02.10(c), y la suma es directa porque la intersección es $\{0\}$.
+
+\textbf{(d)} $W_2\subseteq W_1+W_2\subseteq\R^7$ da $5\le\dim(W_1+W_2)\le 7$, y por (a) $\dim(W_1\cap W_2)=9-\dim(W_1+W_2)\in\{2,3,4\}$. Con $W_2=\gen\{e_1,\dots,e_5\}$:
+\begin{align*}
+W_1&=\gen\{e_1,e_2,e_3,e_4\}\ \Rightarrow\ \dim(W_1\cap W_2)=4,\\
+W_1&=\gen\{e_1,e_2,e_3,e_6\}\ \Rightarrow\ \dim(W_1\cap W_2)=3,\\
+W_1&=\gen\{e_1,e_2,e_6,e_7\}\ \Rightarrow\ \dim(W_1\cap W_2)=2.
+\end{align*}
+Los valores posibles son $\boxed{2,\ 3,\ 4}$.
+\end{solucion}
+
+\begin{solucion}{AL02.25}
+Recuerda que el cero de $V/W$ es $0+W=W$, y que $\sum_i a_i(v_i+W)=\bigl(\sum_i a_iv_i\bigr)+W$.
+
+\textbf{(a)} Para $a_1,\dots,a_r\in F$,
+\[
+\sum_i a_i(v_i+W)=0+W \iff \sum_i a_iv_i\in W. \tag{$*$}
+\]
+($\Leftarrow$) Supón que los $v_i$ son l.i.\ y $\gen\{v_i\}\cap W=\{0\}$. Si $\sum_i a_i(v_i+W)=0+W$, por $(*)$ $\sum_i a_iv_i\in\gen\{v_i\}\cap W=\{0\}$, y por independencia $a_i=0$.
+($\Rightarrow$) Si $\sum_i a_iv_i=0$, entonces $\sum_i a_iv_i\in W$ y por $(*)$ y la hipótesis, $a_i=0$: los $v_i$ son l.i. Si $x=\sum_i a_iv_i\in W$, por $(*)$ todos los $a_i=0$ y $x=0$.
+
+\textbf{(b)} \emph{Independencia:} los $v_j$ son l.i.\ (parte de una base). Si $x=\sum_j a_jv_j\in W$, entonces $x=\sum_i b_iw_i$ y $\sum_j a_jv_j-\sum_i b_iw_i=0$; por independencia de la base de $V$, $a_j=0$, así que $x=0$. Por (a), $v_1+W,\dots,v_r+W$ son l.i.; en particular son distintos (si $v_i+W=v_j+W$ con $i\neq j$, $(v_i+W)-(v_j+W)=0+W$ sería relación no trivial).
+\emph{Generan:} si $v=\sum_i b_iw_i+\sum_j a_jv_j$, entonces $v-\sum_j a_jv_j\in W$ y $v+W=\sum_j a_j(v_j+W)$.
+Por tanto $\dim(V/W)=r=(k+r)-k=\dim V-\dim W$.
+
+\textbf{(c)} Escribe $p=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$. Las condiciones equivalen a $a_0=a_1=0$, por lo que $(x^2,x^3,x^4)$ es base de $W$ y $\dim W=3$. Extenderla con $1,x$ da una base de $V$, de modo que $\dim(V/W)=5-3=2$ y $(1+W,x+W)$ es base del cociente. La clase de $x^3$ es cero porque $x^3\in W$, mientras que $x\notin W$ pues $x'(0)=1$. Por tanto $x^3+W\ne x+W$.
+\end{solucion}
+
+\begin{solucion}{AL02.26}
+Escribimos $d_i=\dim W_i$, $d_{ij}=\dim(W_i\cap W_j)$ y $d_{123}=\dim(W_1\cap W_2\cap W_3)$.
+
+\textbf{(a)} $W_1=\gen\{(1,0)\}$, $W_2=\gen\{(0,1)\}$, $W_3=\gen\{(1,1)\}$. Las intersecciones de dos o tres son $\{0\}$ y $W_1+W_2+W_3=\R^2$. El lado izquierdo vale $2$ y el derecho $1+1+1-0+0=3$.
+
+\textbf{(b)} $W_1\cap W_3$ y $W_2\cap W_3$ están contenidos en $W_1+W_2$ y en $W_3$, que son subespacios; por tanto su suma también. Si $W_1\subseteq W_3$ y $x\in(W_1+W_2)\cap W_3$, escribimos $x=a+b$ con $a\in W_1$, $b\in W_2$. Como $a\in W_1\subseteq W_3$ y $x\in W_3$, $b=x-a\in W_2\cap W_3$. Así $x=a+b$ con $a\in W_1=W_1\cap W_3$: $x\in(W_1\cap W_3)+(W_2\cap W_3)$.
+
+\textbf{(c)} Por AL02.24(a) dos veces,
+\begin{align*}
+\dim(W_1+W_2+W_3)&=\dim(W_1+W_2)+d_3-\dim\bigl((W_1+W_2)\cap W_3\bigr)\\
+&=d_1+d_2-d_{12}+d_3-\dim\bigl((W_1+W_2)\cap W_3\bigr).
+\end{align*}
+Como $(W_1\cap W_3)\cap(W_2\cap W_3)=W_1\cap W_2\cap W_3$, otra vez por AL02.24(a),
+\[
+\dim\bigl((W_1\cap W_3)+(W_2\cap W_3)\bigr)=d_{13}+d_{23}-d_{123}.
+\]
+Por (b) y AL02.10(c), $\dim\bigl((W_1+W_2)\cap W_3\bigr)\ge d_{13}+d_{23}-d_{123}$. Sustituyendo,
+\[
+\dim(W_1+W_2+W_3)\le d_1+d_2+d_3-d_{12}-d_{13}-d_{23}+d_{123}.
+\]
+Si $W_1\subseteq W_3$, por (b) la contención es igualdad, las dimensiones coinciden y la desigualdad es igualdad.
+\end{solucion}
+
+\begin{solucion}{AL02.27}
+\textbf{(a)} ($\Leftarrow$) Si $V$ tuviera una base con $N$ elementos, todo l.i.\ tendría a lo más $N$ elementos (AL02.10(a)), contra la hipótesis con $n=N+1$.
+($\Rightarrow$) Supón que $V$ no es de dimensión finita; entonces ningún conjunto finito genera $V$ (AL02.10(b)). Construimos por inducción $v_1,v_2,\dots$ tales que $\{v_1,\dots,v_n\}$ es l.i.\ con $n$ elementos para cada $n$ (para $n=0$ sirve $\emptyset$). Dado $\{v_1,\dots,v_n\}$ l.i., como $\gen\{v_1,\dots,v_n\}\neq V$, existe $v_{n+1}\notin\gen\{v_1,\dots,v_n\}$; en particular $v_{n+1}$ es distinto de los anteriores y, por AL02.05(a), $\{v_1,\dots,v_{n+1}\}$ es l.i.
+
+\textbf{(b)} Sea $\{q_1,\dots,q_m\}\subseteq P(F)$ y $d$ el máximo de los grados de los $q_i$ no nulos ($d=0$ si todos son nulos). Toda combinación lineal de los $q_i$ tiene grado $\le d$ o es cero, así que $x^{d+1}\notin\gen\{q_1,\dots,q_m\}$. Ningún conjunto finito genera $P(F)$.
+
+\textbf{(c)} \emph{L.i.:} si $\sum_{k\in K}a_ke_k=0$ con $K\subseteq\N$ finito, el término $k$-ésimo de la sucesión de la izquierda es $a_k$, así que $a_k=0$. \emph{No genera:} una combinación lineal finita $\sum_{k\in K}a_ke_k$ tiene todos sus términos nulos para $k\notin K$, así que la sucesión constante $(1,1,1,\dots)$ no está en $\gen\{e_k\}$.
+
+\textbf{(d)} Sea $V_0=\{f\in C([0,1]): f(0)=0\}$ y $g_k(x)=x^k$ para $k\ge 1$; $g_k\in V_0$. Si $\sum_{k=1}^n a_kg_k=0$ en $[0,1]$, el polinomio $\sum_k a_kx^k$ tiene infinitas raíces y es nulo, así que $a_k=0$. Entonces $V_0$ tiene subconjuntos l.i.\ $\{g_1,\dots,g_n\}$ para todo $n$ y, por (a), no es de dimensión finita.
+
+Para justificar el paso de un generador finito a una base sin circularidad, toma un subconjunto linealmente independiente $B$ maximal por inclusión dentro del generador finito $G$. Existe porque sólo hay finitos subconjuntos de $G$. Si algún $g\in G$ no perteneciera a $\gen B$, $B\cup\{g\}$ sería independiente, contradiciendo maximalidad. Así $G\subseteq\gen B$, luego $V=\gen B$ y $B$ es una base finita. Este argumento no presupone que $V$ tenga ya una base finita.
+\end{solucion}
+
+\begin{solucion}{AL02.28}
+\textbf{(a)} Sean $p_1,\dots,p_k$ primos distintos y $q_1,\dots,q_k\in\Q$ con $\sum_i q_i\log p_i=0$. Multiplicando por un denominador común obtenemos enteros $n_i$ con $\sum_i n_i\log p_i=0$. Exponenciando, $\prod_i p_i^{n_i}=1$, es decir,
+\[
+\prod_{n_i>0}p_i^{\,n_i}=\prod_{n_i<0}p_i^{-n_i}.
+\]
+Ambos lados son enteros positivos cuyas factorizaciones en primos usan conjuntos de primos disjuntos. Por la unicidad de la factorización, ambos valen $1$, así que no hay exponentes positivos ni negativos: $n_i=0$ y $q_i=0$ para todo $i$.
+
+\textbf{(b)} Hay una infinidad de primos, así que (a) da subconjuntos l.i.\ de $\R$ sobre $\Q$ de todos los tamaños; por AL02.27(a), $\R$ no es de dimensión finita sobre $\Q$.
+\emph{Segunda demostración:} si $\{b_1,\dots,b_n\}$ fuera base de $\R$ sobre $\Q$, la función $\Q^n\to\R$, $(a_i)\mapsto\sum_i a_ib_i$, sería biyectiva (como en AL02.11(a)). Pero $\Q^n$ es numerable y $\R$ no.
+
+\textbf{(c)} Primero: si $a+b\sqrt2=0$ con $a,b\in\Q$, entonces $b=0$ (si no, $\sqrt2=-a/b\in\Q$) y luego $a=0$.
+Sea $a+b\sqrt2+c\sqrt3+d\sqrt6=0$ con $a,b,c,d\in\Q$, es decir, $(a+b\sqrt2)+\sqrt3\,(c+d\sqrt2)=0$.
+Supón $c+d\sqrt2\neq 0$. Entonces $c-d\sqrt2\neq 0$ (si no, $c=d=0$) y $(c+d\sqrt2)(c-d\sqrt2)=c^2-2d^2\in\Q\setminus\{0\}$. Así
+\[
+\sqrt3=-\frac{(a+b\sqrt2)(c-d\sqrt2)}{c^2-2d^2}=r+s\sqrt2,\qquad r,s\in\Q.
+\]
+Elevando al cuadrado, $3=r^2+2s^2+2rs\sqrt2$, y por el primer paso $rs=0$ y $r^2+2s^2=3$. Si $s=0$, $\sqrt3=r\in\Q$, falso. Si $r=0$, $2s^2=3$, así que $(2s)^2=6$ y $\sqrt6=\abs{2s}\in\Q$, falso. Luego $c+d\sqrt2=0$, y por el primer paso $c=d=0$. Queda $a+b\sqrt2=0$, así que $a=b=0$. Por tanto $\{1,\sqrt2,\sqrt3,\sqrt6\}$ es l.i.\ sobre $\Q$.
+\end{solucion}

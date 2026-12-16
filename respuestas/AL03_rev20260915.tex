@@ -1,0 +1,502 @@
+% Mis respuestas: AL03 --- Transformaciones lineales: núcleo, imagen, isomorfismos y espacio dual
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/AL03_rev20260915.tex
+% 3. Para revisión:   revisa respuestas/AL03_rev20260915.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: AL03 --- Transformaciones lineales: núcleo, imagen, isomorfismos y espacio dual}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Definición y primeros ejemplos}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.01}{1}
+En cada inciso determina si $T$ es lineal. Si lo es, demuéstralo; si no, da un contraejemplo explícito.
+\begin{enumerate}
+  \item $\tr\colon \Mat{n}{n}\to\F$, $\tr(A)=\sum_{i=1}^n A_{ii}$.
+  \item $T\colon\Mat{m}{n}\to\Mat{n}{m}$, $T(A)=A\transp$.
+  \item $T\colon P_2(\R)\to P_2(\R)$, $T(p)(x)=p(x)+1$.
+  \item $T\colon\R^2\to\R^2$, $T(x,y)=(xy,\,x-y)$.
+  \item $\det\colon\Mat[\R]{2}{2}\to\R$.
+  \item $T\colon\C\to\C$, $T(z)=\overline{z}$, primero considerando a $\C$ como espacio vectorial sobre $\R$ y después sobre $\C$.
+  \item $T\colon P(\R)\to\R$, $T(p)=p'(0)+\int_0^1 p(t)\dd t$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.02}{1}
+Sean $\beta=\{1,x,x^2,x^3\}$ y $\gamma=\{1,x,x^2\}$ las bases ordenadas usuales de $P_3(\R)$ y $P_2(\R)$. Considera la derivación $D\colon P_3(\R)\to P_2(\R)$, $D(p)=p'$, y la integración $J\colon P_2(\R)\to P_3(\R)$, $J(p)(x)=\int_0^x p(t)\dd t$.
+\begin{enumerate}
+  \item Demuestra que $J$ es lineal.
+  \item Calcula $[D]_\beta^\gamma$ y $[J]_\gamma^\beta$.
+  \item Calcula $[DJ]_\gamma$ y $[JD]_\beta$. ¿Cuál de las composiciones $DJ$ y $JD$ es la identidad? Describe $JD(p)$ en términos de $p$.
+  \item Encuentra bases de $\Nuc(D)$, $\Img(D)$, $\Nuc(J)$ e $\Img(J)$ y verifica el teorema de la dimensión para $D$ y para $J$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.03}{1}
+Para $\theta\in\R$ sea $R_\theta\colon\R^2\to\R^2$ la rotación
+$R_\theta(x,y)=(x\cos\theta-y\sin\theta,\; x\sin\theta+y\cos\theta)$, y sea $S(x,y)=(x,-y)$ la reflexión en el eje $x$. Sea $\beta$ la base canónica de $\R^2$.
+\begin{enumerate}
+  \item Demuestra que $R_\theta$ es lineal y calcula $[R_\theta]_\beta$.
+  \item Demuestra que $R_\alpha\circ R_\theta=R_{\alpha+\theta}$ para todos $\alpha,\theta\in\R$.
+  \item Deduce que $R_\theta$ es un isomorfismo con inversa $R_{-\theta}$. ¿Quiénes son $\Nuc(R_\theta)$ e $\Img(R_\theta)$?
+  \item Encuentra todos los $\theta\in[0,2\pi)$ tales que $R_\theta^3=\id$.
+  \item Demuestra que $S\circ R_\theta\circ S=R_{-\theta}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Núcleo, imagen y teorema de la dimensión}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.04}{1}
+Encuentra bases de $\Nuc(T)$ y de $\Img(T)$ y verifica el teorema de la dimensión.
+\begin{enumerate}
+  \item $T\colon\R^4\to\R^3$, $T(x)=Ax$, con
+  $A=\begin{pmatrix}1&2&0&1\\2&4&1&4\\1&2&1&3\end{pmatrix}$.
+  \item $T\colon\Mat[\R]{2}{2}\to P_2(\R)$,
+  $T\begin{pmatrix}a&b\\c&d\end{pmatrix}=(a+d)+(b-c)x+(a+b-c+d)x^2$.
+  ¿Es $T$ suprayectiva? Si no, da un polinomio que no esté en $\Img(T)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.05}{2}
+Sean $V$ un espacio vectorial de dimensión finita, $W$ un espacio vectorial y $T\colon V\to W$ lineal. Demuestra que $\Img(T)$ es de dimensión finita y que
+\[
+\nulidad(T)+\rango(T)=\dim V.
+\]
+\end{ejercicio}
+\begin{respuesta}{AL03.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.06}{2}
+Sea $\F$ un campo en el que $1+1\neq 0$ (por ejemplo $\R$ o $\C$), y sea $T\colon\Mat{n}{n}\to\Mat{n}{n}$ dada por $T(A)=A+A\transp$.
+\begin{enumerate}
+  \item Demuestra que $T$ es lineal.
+  \item Demuestra que $\Nuc(T)$ es el subespacio de matrices antisimétricas ($A\transp=-A$) y que $\Img(T)$ es el subespacio de matrices simétricas ($A\transp=A$).
+  \item Calcula $\nulidad(T)$ y $\rango(T)$ exhibiendo bases, y verifica el teorema de la dimensión.
+  \item Demuestra que $\Mat{n}{n}$ es suma directa de las matrices simétricas y las antisimétricas.
+  \item Ahora toma $\F=\Z_2$. Describe $\Nuc(T)$ e $\Img(T)$, calcula sus dimensiones y decide si la conclusión de (d) sigue siendo cierta.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.07}{2}
+Sean $V$ y $W$ espacios de dimensión finita y $T\colon V\to W$ lineal.
+\begin{enumerate}
+  \item Demuestra que si $\dim V>\dim W$, entonces $T$ no es inyectiva, y que si $\dim V<\dim W$, entonces $T$ no es suprayectiva.
+  \item Sea $n\ge1$. Demuestra que existe $p\in P_n(\R)$, $p\neq 0$, tal que $\int_0^1 x^k p(x)\dd x=0$ para $k=0,1,\dots,n-1$. Encuentra uno para $n=2$.
+  \item Demuestra que $\{A\in\Mat{n}{n} : \tr(A)=0\}$ tiene dimensión $n^2-1$.
+  \item Sea $W_0=\{p\in P_3(\R): p(1)=p(-1)=0\}$. Usando una transformación lineal adecuada, calcula $\dim W_0$ y da una base.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.08}{3}
+Sean $V$, $W$, $Z$ espacios de dimensión finita y $T\colon V\to W$, $S\colon W\to Z$ lineales. Demuestra:
+\begin{enumerate}
+  \item $\rango(ST)\le\min\{\rango(S),\rango(T)\}$.
+  \item $\nulidad(ST)\le\nulidad(S)+\nulidad(T)$.
+  \item (Desigualdad de Sylvester) $\rango(S)+\rango(T)-\dim W\le\rango(ST)$.
+  \item Si $\dim V=\dim W=\dim Z=n$ y $ST=0$, entonces $\rango(S)+\rango(T)\le n$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Inyectividad, suprayectividad y valores en una base}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.09}{1}
+Sean $V$, $W$ espacios vectoriales sobre $\F$ y $T\colon V\to W$ lineal.
+\begin{enumerate}
+  \item Demuestra que $T$ es inyectiva si y solo si $\Nuc(T)=\{0\}$.
+  \item Demuestra que si $T$ es inyectiva y $\{x_1,\dots,x_k\}\subseteq V$ es linealmente independiente, entonces $\{T(x_1),\dots,T(x_k)\}$ es linealmente independiente (y tiene $k$ elementos).
+  \item Demuestra el recíproco: si $T$ manda todo subconjunto linealmente independiente de $V$ en un subconjunto linealmente independiente de $W$, entonces $T$ es inyectiva.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.10}{1}
+\begin{enumerate}
+  \item ¿Existe una transformación lineal $T\colon\R^3\to\R^2$ tal que $T(1,0,1)=(1,2)$, $T(0,1,1)=(0,1)$ y $T(1,1,2)=(2,3)$?
+  \item Misma pregunta cambiando la última condición por $T(1,1,2)=(1,3)$. Si existe, ¿es única? Da dos si es posible.
+  \item Encuentra la fórmula de la única transformación lineal $T\colon\R^2\to\R^2$ con $T(1,1)=(3,1)$ y $T(1,-1)=(1,-1)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.11}{2}
+Sean $V$ un espacio de dimensión finita con base $\beta=\{v_1,\dots,v_n\}$, $W$ un espacio vectorial y $w_1,\dots,w_n\in W$ vectores cualesquiera.
+\begin{enumerate}
+  \item Demuestra que existe una única transformación lineal $T\colon V\to W$ tal que $T(v_i)=w_i$ para $i=1,\dots,n$.
+  \item Demuestra que esa $T$ es inyectiva si y solo si $w_1,\dots,w_n$ son linealmente independientes (es decir, $\sum a_iw_i=0$ implica $a_1=\cdots=a_n=0$), y que es suprayectiva si y solo si $\gen\{w_1,\dots,w_n\}=W$.
+  \item Sea $V$ un espacio vectorial arbitrario y $S\subseteq V$ con $\gen(S)=V$. Demuestra que si $T,U\colon V\to W$ son lineales y $T(s)=U(s)$ para todo $s\in S$, entonces $T=U$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.12}{2}
+\begin{enumerate}
+  \item Sean $V$, $W$ de dimensión finita con $\dim V=\dim W$ y $T\colon V\to W$ lineal. Demuestra que son equivalentes: $T$ es inyectiva; $T$ es suprayectiva; $T$ es biyectiva.
+  \item Sean $A,B\in\Mat{n}{n}$ con $AB=\id_n$. Demuestra que $BA=\id_n$.
+  \item En $P(\R)$ considera $D(p)=p'$ y $J(p)(x)=\int_0^x p(t)\dd t$. Demuestra que $DJ=\id$ pero $JD\neq\id$, que $J$ es inyectiva pero no suprayectiva y que $D$ es suprayectiva pero no inyectiva. ¿Qué hipótesis de (a) falla?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Isomorfismos y el espacio $\Lin(V,W)$}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.13}{1}
+\begin{enumerate}
+  \item Sea $T\colon P_2(\R)\to\R^3$, $T(p)=(p(0),\,p'(0),\,p(1))$. Demuestra que $T$ es un isomorfismo y calcula $T^{-1}(a,b,c)$.
+  \item Construye isomorfismos explícitos entre $\{A\in\Mat[\R]{2}{2}: A\transp=A\}$ y $\R^3$, y entre $P_5(\R)$ y $\Mat[\R]{2}{3}$.
+  \item ¿Existe una transformación lineal inyectiva de $\Mat[\R]{2}{2}$ en $P_2(\R)$? Justifica.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.13}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.14}{2}
+Sean $V$, $W$ espacios vectoriales sobre $\F$.
+\begin{enumerate}
+  \item Demuestra que si $T\colon V\to W$ es lineal y biyectiva, entonces $T^{-1}\colon W\to V$ es lineal.
+  \item Sea $\beta=\{v_1,\dots,v_n\}$ una base ordenada de $V$. Demuestra que $\phi_\beta\colon V\to\F^n$, $\phi_\beta(x)=\coord{x}{\beta}$, es un isomorfismo.
+  \item Supón que $V$ y $W$ son de dimensión finita. Demuestra que $V\cong W$ si y solo si $\dim V=\dim W$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.14}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.15}{2}
+Sean $V$ y $W$ espacios de dimensión $n$ y $m$ con bases ordenadas $\beta=\{v_1,\dots,v_n\}$ y $\gamma=\{w_1,\dots,w_m\}$.
+\begin{enumerate}
+  \item Demuestra que $\Phi\colon\Lin(V,W)\to\Mat{m}{n}$, $\Phi(T)=[T]_\beta^\gamma$, es un isomorfismo. Deduce que $\dim\Lin(V,W)=mn$ y describe explícitamente una base de $\Lin(V,W)$. En particular, $\dim V^*=n$.
+  \item Sea $U\subseteq V$ un subespacio de dimensión $k$. Demuestra que $\mathcal{A}(U)=\{T\in\Lin(V,W): T(u)=0 \text{ para todo } u\in U\}$ es un subespacio de $\Lin(V,W)$ de dimensión $(n-k)m$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.15}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Proyecciones, rango de $T^2$ y operadores nilpotentes}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.16}{1}
+Sean $W=\{(x,y,z)\in\R^3: x+y-z=0\}$ y $L=\gen\{(1,1,1)\}$.
+\begin{enumerate}
+  \item Demuestra que $\R^3=W\oplus L$.
+  \item Sea $T\colon\R^3\to\R^3$ la proyección sobre $W$ a lo largo de $L$: si $v=w+\ell$ con $w\in W$, $\ell\in L$, entonces $T(v)=w$. Encuentra $T(x,y,z)$ y $[T]_\beta$, con $\beta$ la base canónica.
+  \item Verifica que $T^2=T$, $\Nuc(T)=L$, $\Img(T)=W$ y $\tr([T]_\beta)=\rango(T)$.
+  \item Calcula $[T]_\alpha$ para $\alpha=\{(1,0,1),(0,1,1),(1,1,1)\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.16}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.17}{2}
+Sean $V$ un espacio vectorial (no necesariamente de dimensión finita) y $T\colon V\to V$ lineal con $T^2=T$.
+\begin{enumerate}
+  \item Demuestra que $\Img(T)=\{x\in V: T(x)=x\}$.
+  \item Demuestra que $V=\Nuc(T)\oplus\Img(T)$.
+  \item Demuestra que $\id-T$ también cumple $(\id-T)^2=\id-T$, con $\Nuc(\id-T)=\Img(T)$ e $\Img(\id-T)=\Nuc(T)$.
+  \item Si $\dim V=n$ y $\F=\R$, demuestra que existe una base ordenada $\beta$ de $V$ tal que $[T]_\beta$ es diagonal con $\rango(T)$ unos y $n-\rango(T)$ ceros, y concluye que $\tr([T]_\beta)=\rango(T)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.17}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.18}{2}
+Sean $V$ un espacio de dimensión finita y $T\colon V\to V$ lineal con $\rango(T)=\rango(T^2)$.
+\begin{enumerate}
+  \item Demuestra que $\Img(T)\cap\Nuc(T)=\{0\}$.
+  \item Demuestra que $V=\Img(T)\oplus\Nuc(T)$.
+  \item Demuestra el recíproco: si $V=\Img(T)\oplus\Nuc(T)$, entonces $\rango(T)=\rango(T^2)$.
+  \item Da un operador en $\R^2$ con $\Img(T)\cap\Nuc(T)\neq\{0\}$. Además, muestra que en $P(\R)$ la derivación $D$ cumple $\Img(D)=\Img(D^2)$ y sin embargo $\Img(D)\cap\Nuc(D)\neq\{0\}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.18}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.19}{2}
+Un operador $T\colon V\to V$ es \emph{nilpotente} si $T^k=0$ para algún entero $k\ge1$.
+\begin{enumerate}
+  \item Sea $A=\begin{pmatrix}1&-2&0&1\\1&0&-1&1\\1&0&-1&1\\0&2&-1&0\end{pmatrix}\in\Mat[\R]{4}{4}$. Calcula $A^2$ y $A^3$, una base de $\Nuc(A)$ y $\dim\Nuc(A^k)$ para $k=1,2,3,4$.
+  \item Demuestra que si $T^k=0$, entonces $\id-T$ es invertible con inversa $\id+T+\cdots+T^{k-1}$.
+  \item Demuestra que si $V\neq\{0\}$ y $T$ es nilpotente, entonces $\Nuc(T)\neq\{0\}$.
+  \item Sea $\dim V=n$ y $T^2=0$. Demuestra que $\Img(T)\subseteq\Nuc(T)$ y que $\rango(T)\le n/2$.
+  \item Da un operador $T$ en $\R^4$ con $T^2=0$ y $\rango(T)=2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.19}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.20}{3}
+Sean $V$ un espacio de dimensión $n$ y $T\colon V\to V$ lineal.
+\begin{enumerate}
+  \item Demuestra que $\{0\}\subseteq\Nuc(T)\subseteq\Nuc(T^2)\subseteq\cdots$ y $V\supseteq\Img(T)\supseteq\Img(T^2)\supseteq\cdots$.
+  \item Demuestra que si $\Nuc(T^m)=\Nuc(T^{m+1})$ para algún $m\ge0$, entonces $\Nuc(T^m)=\Nuc(T^{m+j})$ para todo $j\ge0$.
+  \item Demuestra que $\Nuc(T^n)=\Nuc(T^k)$ para todo $k\ge n$, y deduce que si $T$ es nilpotente, entonces $T^n=0$.
+  \item Demuestra que $V=\Nuc(T^n)\oplus\Img(T^n)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.20}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.21}{3}
+Sean $V$ un espacio de dimensión $n\ge1$ y $T\colon V\to V$ lineal con $T^n=0$ y $T^{n-1}\neq0$.
+\begin{enumerate}
+  \item Demuestra que existe $v\in V$ tal que $\beta=\{v,\,T(v),\,\dots,\,T^{n-1}(v)\}$ es una base ordenada de $V$.
+  \item Calcula $[T]_\beta$.
+  \item Demuestra que $\dim\Nuc(T^k)=k$ para $0\le k\le n$.
+  \item Demuestra que si $S\colon V\to V$ es lineal y $ST=TS$, entonces existen $a_0,\dots,a_{n-1}\in\F$ con $S=a_0\id+a_1T+\cdots+a_{n-1}T^{n-1}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.21}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Espacio cociente y teoremas de isomorfismo}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.22}{2}
+Recuerda que si $U$ es subespacio de $V$, el conjunto $V/U=\{v+U: v\in V\}$ es un espacio vectorial con $(v_1+U)+(v_2+U)=(v_1+v_2)+U$ y $a(v+U)=av+U$, y que $v+U=v'+U$ si y solo si $v-v'\in U$.
+\begin{enumerate}
+  \item (Primer teorema de isomorfismo) Sea $T\colon V\to W$ lineal. Demuestra que $\overline{T}\colon V/\Nuc(T)\to\Img(T)$, $\overline{T}(v+\Nuc(T))=T(v)$, está bien definida y es un isomorfismo.
+  \item Sea $\dim V<\infty$. Demuestra que $\pi\colon V\to V/U$, $\pi(v)=v+U$, es lineal y suprayectiva con $\Nuc(\pi)=U$, y deduce que $\dim(V/U)=\dim V-\dim U$.
+  \item Demuestra que $\Mat{n}{n}/\{A:\tr(A)=0\}\cong\F$.
+  \item Sea $C([0,1])$ el espacio de funciones continuas $[0,1]\to\R$ y $W_0=\{f: f(0)=0\}$. Demuestra que $C([0,1])/W_0\cong\R$ y describe cuándo $f+W_0=g+W_0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.22}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.23}{2}
+Sean $U$ y $W$ subespacios de un espacio vectorial $V$.
+\begin{enumerate}
+  \item (Segundo teorema de isomorfismo) Demuestra que $(U+W)/W\cong U/(U\cap W)$.
+  \item Si $\dim V<\infty$, deduce que $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.
+  \item (Tercer teorema de isomorfismo) Si $W\subseteq U$, demuestra que $U/W=\{u+W:u\in U\}$ es subespacio de $V/W$ y que $(V/W)/(U/W)\cong V/U$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.23}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Espacio dual}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.24}{1}
+\begin{enumerate}
+  \item Demuestra que $\beta=\{v_1,v_2,v_3\}=\{(1,0,-1),(0,1,1),(1,1,1)\}$ es una base de $\R^3$ y calcula su base dual $\beta^*=\{f_1,f_2,f_3\}$, escribiendo cada $f_i(x,y,z)$ explícitamente.
+  \item Escribe $f(x,y,z)=x+2y-z$ como combinación lineal de $f_1,f_2,f_3$.
+  \item Usa $\beta^*$ para calcular $\coord{(2,3,1)}{\beta}$.
+  \item En $P_1(\R)$ sean $g_1(p)=p(1)$ y $g_2(p)=\int_0^1 p(t)\dd t$. Encuentra una base $\{p_1,p_2\}$ de $P_1(\R)$ cuya base dual sea $\{g_1,g_2\}$, y concluye que $\{g_1,g_2\}$ es base de $P_1(\R)^*$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.24}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.25}{2}
+Sean $c_0,c_1,\dots,c_n\in\R$ distintos y $f_i\in P_n(\R)^*$ dada por $f_i(p)=p(c_i)$.
+\begin{enumerate}
+  \item Sean $L_i(x)=\prod_{j\neq i}\frac{x-c_j}{c_i-c_j}$ (polinomios de Lagrange). Demuestra que $f_i(L_j)=\delta_{ij}$, que $\{L_0,\dots,L_n\}$ es base de $P_n(\R)$ y que $\{f_0,\dots,f_n\}$ es su base dual.
+  \item Deduce que $p=\sum_{i=0}^n p(c_i)L_i$ para todo $p\in P_n(\R)$ y que toda $g\in P_n(\R)^*$ cumple $g=\sum_{i=0}^n g(L_i)f_i$.
+  \item Con $n=2$ y $c_0=0$, $c_1=1$, $c_2=2$, calcula $L_0,L_1,L_2$ y demuestra que para todo $p\in P_2(\R)$
+  \[
+  \int_0^2 p(x)\dd x=\tfrac13\,p(0)+\tfrac43\,p(1)+\tfrac13\,p(2).
+  \]
+  \item ¿Sigue siendo válida la fórmula de (c) para todo $p\in P_3(\R)$? ¿Y para todo $p\in P_4(\R)$?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.25}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.26}{2}
+Sea $V$ un espacio de dimensión $n$. Para $S\subseteq V$, el \emph{anulador} de $S$ es $S^0=\{f\in V^*: f(s)=0\text{ para todo } s\in S\}$.
+\begin{enumerate}
+  \item Demuestra que $S^0$ es subespacio de $V^*$ y que si $W\subseteq V$ es un subespacio de dimensión $k$, entonces $\dim W^0=n-k$.
+  \item Demuestra que $W=\{x\in V: f(x)=0\text{ para toda } f\in W^0\}$.
+  \item Sean $W_1$, $W_2$ subespacios de $V$. Demuestra que $(W_1+W_2)^0=W_1^0\cap W_2^0$ y que $(W_1\cap W_2)^0=W_1^0+W_2^0$.
+  \item Sea $W=\gen\{(1,0,1,1),(0,1,1,-1)\}\subseteq\R^4$. Encuentra una base de $W^0$ y describe $W$ como el conjunto de soluciones de dos ecuaciones lineales.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.26}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.27}{2}
+Sean $V$, $W$ espacios de dimensión finita con bases ordenadas $\beta=\{v_1,\dots,v_n\}$ y $\gamma=\{w_1,\dots,w_m\}$, y $T\colon V\to W$ lineal. La \emph{transpuesta} de $T$ es $T^{t}\colon W^*\to V^*$, $T^{t}(g)=g\circ T$.
+\begin{enumerate}
+  \item Demuestra que $T^{t}$ es lineal y que $(ST)^{t}=T^{t}S^{t}$ si $S\colon W\to Z$ es lineal.
+  \item Demuestra que $[T^{t}]_{\gamma^*}^{\beta^*}=\left([T]_\beta^\gamma\right)\transp$.
+  \item Demuestra que $\Nuc(T^{t})=(\Img(T))^0$.
+  \item Demuestra que $\rango(T^{t})=\rango(T)$ y deduce que para toda $A\in\Mat{m}{n}$ el número máximo de columnas linealmente independientes es igual al número máximo de renglones linealmente independientes.
+  \item Demuestra que $\Img(T^{t})=(\Nuc(T))^0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.27}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.28}{3}
+Sea $V$ un espacio de dimensión finita $n$ sobre $\F$.
+\begin{enumerate}
+  \item Demuestra que si $x\in V$, $x\neq0$, existe $f\in V^*$ con $f(x)=1$.
+  \item Demuestra que $\psi\colon V\to V^{**}$, $\psi(x)(f)=f(x)$, es un isomorfismo.
+  \item Demuestra que toda base de $V^*$ es la base dual de alguna base de $V$.
+  \item Ahora sea $V$ cualquier espacio vectorial (no necesariamente de dimensión finita) y $f_1,\dots,f_k,g\in V^*$. Demuestra que $g\in\gen\{f_1,\dots,f_k\}$ si y solo si $\bigcap_{i=1}^k\Nuc(f_i)\subseteq\Nuc(g)$.
+  \item Deduce que si $f,g\in V^*$ tienen el mismo núcleo, entonces existe $c\in\F$ con $g=cf$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL03.28}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.29}{2}
+Sean $U,V$ espacios vectoriales sobre $F$ y $f\colon U\to V$ una función. Su gráfica es $G_f=\{(u,f(u)):u\in U\}\subset U\times V$, con operaciones componente a componente. (a) Demuestra que $f$ es lineal si y sólo si $G_f$ es subespacio. (b) Para $f(x,y)=(x+y,2x)$ sobre $\R$, da una base de su gráfica. (c) Explica por qué la gráfica de $g(x)=x+1$ no es subespacio.
+\end{ejercicio}
+\begin{respuesta}{AL03.29}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.30}{2}
+Sea $T\colon V\to W$ lineal con imagen de base finita $(w_1,\ldots,w_r)$. (a) Construye funcionales lineales únicos $\rho_i\colon V\to F$ tales que $Tv=\sum_{i=1}^r\rho_i(v)w_i$. (b) Demuestra $\Nuc T=\bigcap_i\Nuc\rho_i$. (c) Si $\psi\colon V\to F$ es lineal y $\psi(u)\ne0$, demuestra $V=\Nuc\psi\oplus\gen u$ y da explícitamente la descomposición de $v$.
+\end{ejercicio}
+\begin{respuesta}{AL03.30}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL03.31}{2}
+Sean $T\colon V\to W$ lineal, vectores $w_1,\ldots,w_r\in\Img T$ y funcionales $\alpha_i$ tales que $Tv=\sum_i\alpha_i(v)w_i$ para todo $v$. Decide y justifica: (a) los $w_i$ generan $\Img T$; (b) necesariamente son independientes; (c) necesariamente generan $W$. Da contraejemplos explícitos para lo falso.
+\end{ejercicio}
+\begin{respuesta}{AL03.31}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

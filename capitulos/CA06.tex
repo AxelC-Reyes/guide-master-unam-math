@@ -1,0 +1,175 @@
+\capitulo{CA06}{Integral de Riemann y teorema fundamental}
+
+\begin{dominar}
+
+\begin{itemize}
+
+\item Una partición divide $[a,b]$ en subintervalos; las sumas inferior y superior usan ínfimos y supremos en cada uno.
+
+\item Una función acotada es Riemann integrable si para cada $\eps>0$ existe una partición con $U-L<\eps$.
+
+\item Toda función continua o monótona en un intervalo cerrado es Riemann integrable.
+
+\item La integral respeta suma, escala y orden; $|\int f|\le\int|f|$.
+
+\item Si $f$ es continua, $F(x)=\int_a^xf(t)\dd t$ es derivable y $F'=f$.
+
+\item Si $G'=f$ con $f$ continua, $\int_a^bf=G(b)-G(a)$.
+
+\item Para extremos variables derivables, $\frac{\dd}{\dd x}\int_{u(x)}^{v(x)}f=f(v(x))v'(x)-f(u(x))u'(x)$ si $f$ es continua.
+
+\item Las integrales impropias se definen por límites; una singularidad interior requiere separar ambos lados.
+
+\end{itemize}
+
+\end{dominar}
+
+\begin{ejercicio}{CA06.01}{1}
+
+Calcula $\int_0^1x\dd x$ por sumas inferiores y superiores uniformes.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.02}{1}
+
+Calcula $\int_0^1x^2\dd x$ usando sumas de Riemann.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.03}{1}
+
+Calcula $\lim_{n\to\infty}\sum_{k=1}^n1/(n+k)$ como integral.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.04}{1}
+
+Deriva $F(x)=\int_0^{x^2}e^{-t^2}\dd t$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.05}{1}
+
+Deriva $G(x)=\int_{\sin x}^{\cos x}(1+t^2)\dd t$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.06}{1}
+
+Calcula $\int_1^4x^{-1/2}\dd x$ y $\int_0^{\pi/2}\cos x\dd x$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.07}{1}
+
+Determina para qué $p\in\R$ converge $\int_1^\infty x^{-p}\dd x$ y calcula su valor cuando converge.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.08}{2}
+
+Sea $f$ acotada en $[a,b]$ y sea $P'$ un refinamiento de una partición $P$. Demuestra $L(f,P)\le L(f,P')$ y $U(f,P')\le U(f,P)$. Explica por qué no necesariamente son desigualdades estrictas.
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.09}{2}
+
+Demuestra que una función continua en $[a,b]$ es Riemann integrable usando continuidad uniforme.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.10}{2}
+
+Demuestra que una función creciente en $[a,b]$ es Riemann integrable, incluso si tiene discontinuidades.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.11}{2}
+
+Demuestra que la indicadora de $\Q$ no es Riemann integrable en $[0,1]$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.12}{2}
+
+Demuestra que una función acotada en $[a,b]$ que vale cero salvo en un número finito de puntos es integrable con integral cero.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.13}{2}
+
+Si $f,g$ son integrables y $f\le g$ en $[a,b]$, demuestra $\int f\le\int g$ y deduce $|\int f|\le\int|f|$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.14}{2}
+
+Sea $f\ge0$ continua en $[a,b]$, $a<b$, y $\int_a^bf=0$. Demuestra $f=0$ en todo el intervalo.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.15}{2}
+
+Demuestra el teorema del valor medio integral para $f$ continua en $[a,b]$, $a<b$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.16}{2}
+
+Demuestra que $F(x)=\int_a^xf(t)\dd t$ satisface $F'(x)=f(x)$ en el interior si $f$ es continua.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.17}{2}
+
+Sean $f\colon[a,b]\to\R$ continua y $G\colon[a,b]\to\R$ continua, con $G'=f$ en $(a,b)$. Deduce $\int_a^bf(x)\dd x=G(b)-G(a)$.
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.18}{2}
+
+Resuelve entre funciones continuas la ecuación $f(x)=2+\int_0^xf(t)\dd t$ para todo real $x$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.19}{2}
+
+Determina para qué $p$ converge $\int_0^1x^{-p}\dd x$ y explica por qué $\int_{-1}^11/x\dd x$ no es una integral impropia convergente.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.20}{3}
+
+Demuestra Cauchy--Schwarz integral para funciones continuas reales $f,g$ en $[a,b]$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.21}{2}
+
+Demuestra que $\int_1^\infty\sin x/x\dd x$ converge, mediante integración por partes y una cota de colas.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.22}{1}
+
+Demuestra que $\int_0^\infty e^{-x^2}\dd x$ converge sin calcular su valor.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.23}{3}
+
+Define $L(x)=\int_1^x\dd t/t$ para $x>0$. Demuestra $L(xy)=L(x)+L(y)$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.24}{3}
+
+Sea $f$ integrable y acotada por $M$ en valor absoluto en $[a,b]$. Demuestra que $F(x)=\int_a^xf$ es Lipschitz. ¿Debe cumplirse $F'=f$ en todos los puntos interiores?
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.25}{2}
+Un depósito contiene $M>2$ litros y pierde líquido a razón $R(t)=3Me^{-3t}$ litros por hora, $t\ge0$. (a) Interpreta $\int_0^uR$. (b) Calcula el líquido restante y comprueba su derivada. (c) ¿Cuándo quedan exactamente dos litros y para qué tiempos quedan menos de dos? (d) ¿Se vacía por completo en tiempo finito según este modelo?
+\end{ejercicio}
+
+\begin{ejercicio}{CA06.26}{2}
+Un vehículo tiene velocidad $v(t)=2t-4$ m/s en $0\le t\le4$ y posición inicial $s(0)=3$ m. (a) Encuentra $s(t)$. (b) Calcula desplazamiento y distancia total recorrida. (c) Explica geométricamente por qué integrar $v$ y $|v|$ da cantidades distintas. (d) Encuentra cuándo cambia de sentido.
+\end{ejercicio}

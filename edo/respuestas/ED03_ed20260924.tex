@@ -1,0 +1,220 @@
+% Mis respuestas: ED03 --- Ecuaciones no lineales de primer orden
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED03_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED03_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED03 --- Ecuaciones no lineales de primer orden}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Ecuaciones separables y homogéneas}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.01}{1}
+\begin{enumerate}
+  \item Resuelve el PVI $y' = 2x(1 + y^{2})$, $y(0) = 1$, y da el intervalo abierto más grande que contiene a $0$ en el que está definida la solución.
+  \item Encuentra la solución general de $y' = 3x^{2}(y^{2} - 1)$ separando variables. Identifica las soluciones constantes y di cuál de ellas no se obtiene de la familia para ningún valor de la constante.
+  \item Resuelve la ecuación del inciso (b) con cada una de las condiciones $y(0) = 0$, $y(0) = 3$ y $y(0) = -1$. En cada caso da el intervalo abierto más grande que contiene a $0$ en el que está definida la solución.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.02}{1}
+Considera la ecuación $(x^{2} + 3y^{2})\dd x - 2xy\dd y = 0$.
+\begin{enumerate}
+  \item Verifica que es homogénea e indica el grado.
+  \item Con el cambio $y = ux$, encuentra la solución general en la región $x > 0$, $y \neq 0$, en forma implícita y sin logaritmos.
+  \item Resuelve el PVI con $y(1) = 1$, escribe $y$ de forma explícita y da el intervalo abierto más grande que contiene a $1$ en el que la solución está definida y cumple la ecuación en la forma $y' = \dfrac{x^{2} + 3y^{2}}{2xy}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.03}{2}
+Falso o verdadero. Justifica con una demostración o con un contraejemplo explícito y verificado.
+\begin{enumerate}
+  \item Si $h$ es continua en $\R$ y $h(0) = 0$, la única solución del PVI $y' = h(y)$, $y(0) = 0$, es $y \equiv 0$.
+  \item Sean $g$ continua en un intervalo abierto $I$ y $h$ de clase $C^{1}$ en $\R$. Si $y$ es solución de $y' = g(x)h(y)$ en un intervalo abierto $J \subset I$ y $h(y(x_1)) = 0$ para algún $x_1 \in J$, entonces $y$ es constante en $J$. Puedes usar el teorema de existencia y unicidad local (Picard): si $f$ y $\partial f/\partial y$ son continuas en un abierto que contiene a $(x_0, y_0)$, dos soluciones de $y' = f(x,y)$ que coinciden en $x_0$ coinciden en un intervalo abierto que contiene a $x_0$.
+  \item Como $f(x,y) = y^{2}$ es de clase $C^{\infty}$ en todo el plano, la solución del PVI $y' = y^{2}$, $y(0) = 1$, está definida en todo $\R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.04}{2}
+Considera la ecuación
+\[
+x\,y' = y + \sqrt{x^{2} - y^{2}}
+\]
+en la región $D = \{(x,y) : x > 0,\ \abs{y} \le x\}$.
+\begin{enumerate}
+  \item Verifica que la ecuación es homogénea. Con $y = ux$ obtén $xu' = \sqrt{1 - u^{2}}$ y, en la parte de $D$ donde $\abs{y} < x$, encuentra la familia de soluciones $y = x\sin(\ln x + c)$. Indica para qué valores de $x$ vale cada una.
+  \item Resuelve el PVI con $y(1) = 0$ y da el intervalo abierto más grande que contiene a $1$ en el que la solución cumple $\abs{y} < x$.
+  \item Verifica que $y = x$ y $y = -x$ son soluciones en $(0,\infty)$. Explica por qué no aparecen en la familia de (a) y en qué paso se perdieron.
+  \item Sea $Y(x) = -x$ si $0 < x \le e^{-\pi/2}$, $Y(x) = x\sin(\ln x)$ si $e^{-\pi/2} < x < e^{\pi/2}$ y $Y(x) = x$ si $x \ge e^{\pi/2}$. Demuestra que $Y$ es derivable en $(0,\infty)$, con derivada continua, y que resuelve el PVI $y(1) = 0$ en todo $(0,\infty)$.
+  \item Falso o verdadero, justifica: por el punto $(e^{\pi}, e^{\pi})$ pasa una sola solución de la ecuación definida en $(0,\infty)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Ecuaciones exactas y factores integrantes}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.05}{1}
+Verifica que cada ecuación es exacta y resuélvela.
+\begin{enumerate}
+  \item $2xy\dd x + (x^{2} + 2y)\dd y = 0$, con $y(0) = 1$. Escribe la solución de forma explícita y da su intervalo de definición.
+  \item $(y\cos x + 2xe^{y})\dd x + (\sin x + x^{2}e^{y} - 1)\dd y = 0$. Da la solución general en forma implícita.
+  \item Encuentra la constante $k$ para la que $(kxy^{2} + 3x^{2})\dd x + (4x^{2}y - 1)\dd y = 0$ es exacta y resuélvela con ese valor.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.06}{1}
+Demuestra que cada ecuación no es exacta, encuentra un factor integrante que dependa de una sola variable y resuélvela.
+\begin{enumerate}
+  \item $(3xy + 2y^{2})\dd x + (x^{2} + 2xy)\dd y = 0$.
+  \item $(2xy + y^{2})\dd x + (2x^{2} + 3xy)\dd y = 0$, con $y(1) = 1$. Deja la solución en forma implícita.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.07}{2}
+Sean $M, N$ de clase $C^{1}$ en un rectángulo abierto $R$, con $N(x,y) \neq 0$ en $R$. Llamamos factor integrante a una función $\mu$ de clase $C^{1}$, sin ceros en $R$, tal que $(\mu M)_y = (\mu N)_x$ en $R$.
+\begin{enumerate}
+  \item Demuestra que existe un factor integrante que depende solo de $x$ si y solo si $\dfrac{M_y - N_x}{N}$ depende solo de $x$. Demuestra también que, en ese caso, $\mu(x) = \exp\!\int \dfrac{M_y - N_x}{N}\dd x$ es un factor integrante.
+  \item Aplica (a) a la ecuación lineal $y' + p(x)y = g(x)$, con $p, g$ continuas en un intervalo $I$, escrita como $\big(p(x)y - g(x)\big)\dd x + \dd y = 0$. ¿Qué factor integrante obtienes?
+  \item Falso o verdadero, justifica: si $M$ y $N$ son de clase $C^{1}$ y homogéneas del mismo grado $n$ en una región donde $xM + yN \neq 0$, entonces $\mu = \dfrac{1}{xM + yN}$ es un factor integrante. \emph{Sugerencia:} deriva $M(tx,ty) = t^{n}M(x,y)$ respecto a $t$ y evalúa en $t = 1$.
+  \item Usa (c) para resolver otra vez la ecuación de ED03.02 en la región $x > 0$ y compara con lo que obtuviste allí.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.08}{3}
+Sean $M, N$ continuas y con primeras derivadas parciales continuas en un rectángulo abierto $R = (a,b)\times(c,d)$, donde se permite $a = -\infty$, $b = \infty$, $c = -\infty$ o $d = \infty$.
+\begin{enumerate}
+  \item Demuestra que si existe $f$ con $f_x = M$ y $f_y = N$ en $R$, entonces $M_y = N_x$ en $R$.
+  \item Recíprocamente, supón que $M_y = N_x$ en $R$ y fija $(x_0,y_0) \in R$. Demuestra que
+  \[
+  f(x,y) = \int_{x_0}^{x} M(s,y)\dd s + \int_{y_0}^{y} N(x_0,t)\dd t
+  \]
+  está bien definida en $R$ y cumple $f_x = M$ y $f_y = N$. Señala en qué paso usas que $R$ es un rectángulo.
+  \item Sea $f$ como en (b) y sea $\varphi$ derivable en un intervalo $J$ con $(x,\varphi(x)) \in R$ para todo $x \in J$. Demuestra que $\varphi$ resuelve $M(x,y) + N(x,y)\,y' = 0$ en $J$ si y solo si $f(x,\varphi(x))$ es constante en $J$.
+  \item Sean $M = \dfrac{-y}{x^{2} + y^{2}}$ y $N = \dfrac{x}{x^{2} + y^{2}}$ en $U = \R^{2}\setminus\{(0,0)\}$. Verifica que $M_y = N_x$ en $U$ y demuestra que no existe $f$ de clase $C^{1}$ en $U$ con $f_x = M$ y $f_y = N$. \emph{Sugerencia:} deriva $\theta \mapsto f(\cos\theta, \sin\theta)$ en $[0, 2\pi]$. Encuentra después una $f$ que sí funcione en el semiplano $x > 0$ y describe las soluciones de $M\dd x + N\dd y = 0$ en ese semiplano.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Ecuaciones de Bernoulli y de Riccati}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.09}{2}
+\begin{enumerate}
+  \item Resuelve el PVI $y' = y - xy^{3}$, $y(0) = 1$. Demuestra que la solución está definida en todo $\R$. ¿Qué solución de la ecuación se pierde al dividir entre $y^{3}$?
+  \item Resuelve el PVI $y' + y = e^{x}y^{2}$, $y(0) = 1$, y da el intervalo abierto más grande que contiene a $0$ en el que está definida la solución.
+  \item La ecuación de Riccati $y' = e^{2x} + (1 + 2e^{x})\,y + y^{2}$ tiene una solución de la forma $y_1 = ae^{x}$. Encuentra $a$, obtén la solución general y resuelve el PVI con $y(0) = 0$, indicando su intervalo de definición.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.10}{3}
+Sean $q_0, q_1, q_2$ continuas en un intervalo abierto $I$ y considera la ecuación de Riccati $y' = q_0(x) + q_1(x)y + q_2(x)y^{2}$.
+\begin{enumerate}
+  \item Sea $y_1$ una solución en $I$ y sea $v$ derivable y sin ceros en un intervalo $J \subset I$. Demuestra que $y = y_1 + \frac{1}{v}$ es solución en $J$ si y solo si $v' = -\big(q_1 + 2q_2y_1\big)v - q_2$ en $J$.
+  \item Sean $y_1, y_2$ soluciones en un intervalo $J \subset I$ y sea $y$ otra solución en $J$ con $y(x) \neq y_1(x)$ y $y(x) \neq y_2(x)$ para todo $x \in J$. Demuestra que existe una constante $C \neq 0$ tal que
+  \[
+  \frac{y - y_1}{y - y_2} = C\exp\!\left(\int_{x_0}^{x} q_2(s)\big(y_1(s) - y_2(s)\big)\dd s\right), \qquad x \in J,
+  \]
+  donde $x_0 \in J$ está fijo. Con dos soluciones conocidas, la general se obtiene sin integrar ninguna ecuación lineal.
+  \item Deduce de (b) que si $y_1, y_2, y_3$ son soluciones en $J$ y $y$ es otra solución en $J$, todas con valores distintos entre sí en cada punto de $J$, entonces la razón doble
+  \[
+  \frac{(y - y_1)(y_3 - y_2)}{(y - y_2)(y_3 - y_1)}
+  \]
+  es constante en $J$.
+  \item Encuentra las dos soluciones de la forma $y = b/x$ de $y' = y^{2} - \dfrac{2}{x^{2}}$ en $(0,\infty)$. Usa (b) para obtener la solución general y resuelve el PVI con $y(1) = 0$, indicando su intervalo de definición.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Trayectorias ortogonales y modelos}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.11}{2}
+Encuentra las trayectorias ortogonales de cada familia y descríbelas geométricamente.
+\begin{enumerate}
+  \item $y^{2} = cx^{3}$, con $c \neq 0$ y $x \neq 0$.
+  \item $x^{2} + y^{2} = 2cx$, con $c \neq 0$: circunferencias con centro en el eje $x$, tangentes al eje $y$ en el origen. Comprueba que la ecuación de las trayectorias es homogénea y resuélvela con $y = ux$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED03.12}{2}
+Una población de peces $P(t)$, medida en miles de individuos con $t$ en años, sigue sin pesca el modelo logístico $P' = rP\left(1 - \frac{P}{K}\right)$ con $r, K > 0$.
+\begin{enumerate}
+  \item Resuelve el modelo logístico con $P(0) = P_0 > 0$ por separación de variables y fracciones parciales. Demuestra que la solución está definida para todo $t \ge 0$ y que $P(t) \to K$ cuando $t \to \infty$.
+  \item Con $r = \frac{6}{5}$, $K = 6$ y $P_0 = 2$, ¿en qué instante la población alcanza la mitad de la capacidad de carga?
+  \item Se pesca a razón constante de $h = 1$ (mil peces por año): $P' = \frac{1}{5}P(6 - P) - 1$. Encuentra los equilibrios, clasifícalos con la línea fase y resuelve la ecuación con $P(0) = 3$. Calcula $\lim_{t\to\infty} P(t)$.
+  \item Con la misma pesca y $P(0) = \frac{1}{2}$, encuentra el instante en que la población se extingue ($P = 0$).
+  \item Demuestra que si la tasa de pesca es una constante $h > \frac{9}{5}$, la población se extingue en tiempo finito para cualquier $P(0) > 0$, y da una cota superior de ese tiempo en términos de $P(0)$ y $h$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED03.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

@@ -1,0 +1,162 @@
+\section*{Soluciones: CA05 --- Tangentes, gráficas y optimización}
+
+\begin{solucion}{CA05.01}
+
+La pendiente es $f'(1)=2$. Por tanto la tangente es $\boxed{y-1=2(x-1)}$ y la normal, de pendiente $-1/2$, es $\boxed{y-1=-(x-1)/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.02}
+
+Las pendientes son $2,-1$. Así $\tan\theta=|(-1-2)/(1-2)|=3$, de donde $\boxed{\theta=\arctan3}$. Ambas curvas son regulares en el punto, por lo que el ángulo se define mediante esas tangentes.
+
+\end{solucion}
+
+\begin{solucion}{CA05.03}
+
+El punto es $(1,1)$ y $r'(1)=(2,3)\ne0$. La tangente es $\boxed{(x,y)=(1,1)+s(2,3)}$, o $y-1=\frac32(x-1)$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.04}
+
+$V=4\pi r^3/3$, luego $V'=4\pi r^2r'$. Sustituir $r=3,r'=2$ da $\boxed{72\pi\ \text{cm}^3/\text{s}}$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.05}
+
+Con $x^2+y^2=25$, en ese instante $y=4$. Al derivar, $2xx'+2yy'=0$, así $y'=-xx'/y=\boxed{-3/4\ \text{m/s}}$. La rapidez de descenso es $3/4$ m/s.
+
+\end{solucion}
+
+\begin{solucion}{CA05.06}
+
+Para $f(x)=\sqrt x$, $f(4)=2$ y $f'(4)=1/4$. La aproximación es $2+0.04/4=\boxed{2.01}$. Como $f''(x)=-1/(4x^{3/2})<0$, su tangente está por encima de la gráfica: sobreestima.
+
+\end{solucion}
+
+\begin{solucion}{CA05.07}
+
+La regla es $x_{n+1}=(x_n+2/x_n)/2$. Así $\boxed{x_1=3/2}$ y $\boxed{x_2=17/12}$. Los denominadores de ambas iteraciones son no nulos.
+
+\end{solucion}
+
+\begin{solucion}{CA05.08}
+
+Si un lado es $x\in(0,10)$, el otro es $10-x$. El área es $A(x)=x(10-x)=25-(x-5)^2\le25$. La igualdad ocurre únicamente en $x=5$, por lo que el máximo global lo da el cuadrado de lado $5$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.09}
+
+El dominio es $0<x<6$, y $V=x(12-2x)^2$. Derivar da $V'=(12-2x)(12-6x)$: positivo hasta $x=2$ y negativo después. Los volúmenes tienden a cero en los extremos. Así el máximo global es $\boxed{x=2,\ V=128}$, con base $8\times8$ y altura $2$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.10}
+
+De $\pi r^2h=16\pi$ resulta $h=16/r^2$ y $S(r)=2\pi r^2+32\pi/r$, $r>0$. Su derivada se anula cuando $4\pi r-32\pi/r^2=0$, es decir $r=2$, $h=4$. La derivada cambia de negativa a positiva y $S\to\infty$ en ambos extremos del dominio; el mínimo es global, $\boxed{S=24\pi}$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.11}
+
+Sus vértices son $(\pm x,\pm y)$, $x,y\ge0$, y $A=4xy$. Sea $u=x/3,v=y/2$: $u^2+v^2=1$ y $A=24uv\le12$ porque $(u-v)^2\ge0$. Igualdad cuando $u=v=1/\sqrt2$. Las dimensiones son $\boxed{3\sqrt2\text{ y }2\sqrt2}$ y el área máxima $12$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.12}
+
+$L(x)=\sqrt{x^2+36}+\sqrt{(20-x)^2+81}$. Igualar la derivada a cero da $x/\sqrt{x^2+36}=(20-x)/\sqrt{(20-x)^2+81}$. Al cuadrar y cancelar resulta $9x=6(20-x)$, luego $\boxed{x=8}$ desde el poste de $6$. Cada raíz tiene segunda derivada positiva, así que es el único mínimo global. La longitud mínima es $10+15=25$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.13}
+
+Minimizar la distancia equivale a minimizar $D(x)=(x-a)^2+(mx+c-b)^2$. Su derivada es $2((1+m^2)x-a+m(c-b))$, que se anula en el valor propuesto. Como $D''=2(1+m^2)>0$, es el mínimo global único. El segmento al punto minimizador es perpendicular a la recta.
+
+\end{solucion}
+
+\begin{solucion}{CA05.14}
+
+$f'=3(x^2-1)$: crece en $(-\infty,-1)$ y $(1,\infty)$, decrece en $(-1,1)$. Máximo local $f(-1)=2$, mínimo local $f(1)=-2$. $f''=6x$ cambia de signo en cero, punto de inflexión. Hay tres soluciones distintas si $|c|<2$, dos si $|c|=2$ y una si $|c|>2$, por monotonía de las tres ramas y sus límites.
+
+\end{solucion}
+
+\begin{solucion}{CA05.15}
+
+$f'=(1-x^2)/(1+x^2)^2$, así decrece para $|x|>1$ y crece para $|x|<1$. El mínimo global es $f(-1)=-1/2$ y máximo global $f(1)=1/2$. El denominador nunca se anula, por lo que no hay asíntotas verticales. En ambos infinitos $f\to0$, así $y=0$ es asíntota horizontal.
+
+Los límites de $f$ en ambos infinitos son cero, pero para demostrar directamente que los extremos locales son globales puede usarse $2|x|\le1+x^2$, equivalente a $(|x|-1)^2\ge0$. Así $|f(x)|\le1/2$ para todo real, con igualdad sólo si $|x|=1$. El signo de $x$ distingue el máximo de $1/2$ en $1$ del mínimo de $-1/2$ en $-1$. Como el denominador $1+x^2$ nunca se anula, la función es continua y finita en cualquier punto real; no hay asíntotas verticales.
+\end{solucion}
+
+\begin{solucion}{CA05.16}
+
+El valor medio aplicado a $f'$ implica que ésta es estrictamente creciente, por lo que tiene a lo más un cero $a$. Si existe, $f'<0$ a su izquierda y $f'>0$ a su derecha; el valor medio para $f$ implica que decrece antes de $a$ y crece después. Por tanto $a$ es mínimo estricto global en el intervalo.
+
+\end{solucion}
+
+\begin{solucion}{CA05.17}
+
+Para $0<t<1$, convexidad da $f(a+t(x-a))\le(1-t)f(a)+tf(x)$. Reordenar produce $f(x)-f(a)\ge[f(a+t(x-a))-f(a)]/t$. Al tomar $t\downarrow0$, el lado derecho tiende a $f'(a)(x-a)$. Así $\boxed{f(x)\ge f(a)+f'(a)(x-a)}$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.18}
+
+(a) Falso: $f(x)=x^3$ en cero no tiene extremo. (b) Falso: $f(x)=x^4$ tiene $f''(0)=0$ pero $f''=12x^2\ge0$ sin cambio de concavidad. (c) Verdadero: los cocientes incrementales a derecha e izquierda tienen signos opuestos y, si el límite existe, sólo puede ser cero.
+
+Para verificar que los contraejemplos tienen exactamente el comportamiento afirmado, $x^3$ toma valores negativos y positivos arbitrariamente cerca de cero, por lo que allí no hay máximo ni mínimo aunque $f'(0)=0$. Para $x^4$, $f''(x)=12x^2$ es positiva a ambos lados de cero; no hay cambio de concavidad, aunque el valor de $f''$ en cero sea nulo. En (c), la derivabilidad y la condición de punto interior son esenciales: $|x|$ tiene un mínimo sin derivada en cero, y $f(x)=x$ en $[0,1]$ tiene un mínimo de frontera con derivada lateral no nula.
+\end{solucion}
+
+\begin{solucion}{CA05.19}
+
+$f(x)=x$ y $g(x)=-x$ son afines, por tanto convexas, pero $fg=-x^2$ es cóncava y no convexa. Si $f,g$ son $C^2$, no negativas, convexas y sus derivadas tienen el mismo signo en cada punto, entonces $(fg)''=f''g+2f'g'+fg''\ge0$, una condición suficiente.
+
+\end{solucion}
+
+\begin{solucion}{CA05.20}
+
+Para $t\in[0,1]$, $g(tx+(1-t)y)\le tg(x)+(1-t)g(y)$. La monotonía de $f$ permite aplicar $f$ conservando esta desigualdad. Su convexidad da después
+$f(tg(x)+(1-t)g(y))\le tf(g(x))+(1-t)f(g(y))$, que es la condición de convexidad de la composición.
+
+\end{solucion}
+
+\begin{solucion}{CA05.21}
+
+Si $a<x<y$, escribe $x=(1-t)a+ty$ con $t=(x-a)/(y-a)\in(0,1)$. Por concavidad, $f(x)\ge(1-t)f(a)+tf(y)$. Restar $f(a)$ y dividir entre $x-a=t(y-a)>0$ da la desigualdad de pendientes solicitada.
+
+\end{solucion}
+
+\begin{solucion}{CA05.22}
+
+Con radio $r$ y altura $h$, $P=2h+(2+\pi)r$ y $A=2rh+\pi r^2/2=Pr-(2+\pi/2)r^2$. Es una parábola estrictamente cóncava; su máximo ocurre en $\boxed{r=P/(4+\pi)}$. Sustituir en la restricción da $h=r>0$, dentro del dominio factible, de modo que es el máximo global.
+
+\end{solucion}
+
+\begin{solucion}{CA05.23}
+
+Refleja $B$ en $B'=(d,-b)$. Para $X$ en el eje, $|XB|=|XB'|$, y la desigualdad triangular da $|AX|+|XB'|\ge|AB'|$. Hay igualdad cuando $X$ es la intersección del segmento $AB'$ con el eje, que ocurre en $x=ad/(a+b)$. La reflexión conserva ángulos respecto a la normal, y la recta $AB'$ forma el mismo ángulo a ambos lados; se obtiene la ley pedida.
+
+La igualdad en la desigualdad triangular exige que $A,X,B'$ estén alineados y que $X$ se sitúe entre los otros dos. El segmento se parametriza por $(0,a)+s(d,-a-b)$, $0\le s\le1$. Su altura es cero cuando $s=a/(a+b)\in(0,1)$, por lo que el punto de igualdad sí es factible y está entre los postes. Su coordenada es $x=ad/(a+b)$. Reflejar $B'$ nuevamente en el eje conserva la longitud del segundo tramo y el ángulo con la vertical, demostrando tanto el mínimo como la ley de reflexión.
+\end{solucion}
+
+\begin{solucion}{CA05.24}
+
+La desigualdad de la tangente para convexas da $0=f(r)\ge f(x)+f'(x)(r-x)$, luego $x-f(x)/f'(x)\ge r$. Si $x>r$, la monotonía implica $f(x)>0$, así el paso de Newton es estrictamente menor que $x$. Los términos decrecen y están acotados inferiormente por $r$, de modo que convergen a $l$. Por continuidad y $f'(l)>0$, pasar al límite en la iteración da $f(l)=0$. La raíz es única por monotonía, luego $l=r$.
+
+\end{solucion}
+
+\begin{solucion}{CA05.25}
+(a) La gráfica de $f'$ está por encima del eje para $-2<x<-1$ y $1<x<2$: $f$ crece allí. Está por debajo en $(-1,1)$: $f$ decrece allí.
+(b) En $x=-1$, $f'$ cambia de positivo a negativo, dando máximo local. En $x=1$ cambia de negativo a positivo, dando mínimo local.
+(c) $f'$ decrece hasta cero y crece después: por la figura, $f$ es cóncava hacia abajo en $(-2,0)$ y hacia arriba en $(0,2)$, con inflexión en cero.
+(d) El bosquejo pasa por $(0,0)$, sube hasta el máximo en $-1$, baja cruzando el origen hasta el mínimo en $1$ y vuelve a subir; cambia de concavidad al cruzar el origen. Los ceros de $f'$ indican tangentes horizontales, no alturas nulas. Una traslación vertical conserva toda la gráfica de $f'$ y cambia los ceros de $f$, por lo que éstos no se deducen sólo de $f'$.
+\end{solucion}
+
+\begin{solucion}{CA05.26}
+(a) $D(t)=\norm{r(t)-P}^2=t^2+(t^2-1)^2+1=t^4-t^2+2$.
+(b) $D'(t)=2t(2t^2-1)$ da $t=0,\pm1/\sqrt2$. Como $D''=12t^2-2$, en cero hay máximo local y en $\pm1/\sqrt2$ mínimos locales.
+(c) $D(t)=(t^2-1/2)^2+7/4\ge7/4$, con igualdad exactamente en esos dos instantes. Las posiciones son $(\pm1/\sqrt2,1/2,0)$ y la distancia mínima es $\boxed{\sqrt7/2}$. Minimizar el cuadrado es equivalente a minimizar la distancia porque la raíz cuadrada es estrictamente creciente.
+\end{solucion}

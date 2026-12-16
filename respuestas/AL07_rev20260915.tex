@@ -1,0 +1,485 @@
+% Mis respuestas: AL07 --- Subespacios invariantes, teorema de Cayley-Hamilton y polinomio mínimo
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/AL07_rev20260915.tex
+% 3. Para revisión:   revisa respuestas/AL07_rev20260915.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: AL07 --- Subespacios invariantes, teorema de Cayley-Hamilton y polinomio mínimo}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Subespacios invariantes y matrices en bloques}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.01}{1}
+Sean $V$ un espacio vectorial sobre $F$ y $T,U\in\Lin(V)$ tales que $TU=UT$.
+\begin{enumerate}
+  \item Demuestra que $\Nuc(U)$ e $\Img(U)$ son subespacios $T$-invariantes.
+  \item Deduce que, para todo $\lambda\in F$ y todo polinomio $g\in P(F)$, los subespacios $\Nuc(T)$, $\Img(T)$, $E_\lambda=\Nuc(T-\lambda\id)$, $\Nuc(g(T))$ e $\Img(g(T))$ son $T$-invariantes.
+  \item Demuestra que si $W_1$ y $W_2$ son $T$-invariantes, entonces $W_1+W_2$ y $W_1\cap W_2$ también lo son.
+  \item Sea $S\colon\R^2\to\R^2$, $S(a,b)=(b,a)$. Demuestra que $\gen\{(1,0)\}$ no es $S$-invariante y encuentra todos los subespacios $S$-invariantes de $\R^2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.02}{1}
+Sean $T\colon\R^3\to\R^3$, $T(a,b,c)=(2a,\,-2a-b+3c,\,-a+3c)$, y $W=\{(a,b,c)\in\R^3: a=c\}$.
+\begin{enumerate}
+  \item Demuestra que $W$ es $T$-invariante y que $\gamma=\{(1,0,1),(1,1,1)\}$ es una base de $W$.
+  \item Calcula $[T_W]_\gamma$ y $[T]_\beta$, donde $\beta=\{(1,0,1),(1,1,1),(0,0,1)\}$. Identifica el bloque $[T_W]_\gamma$ dentro de $[T]_\beta$.
+  \item Calcula $f_{T_W}$ y $f_T$, y comprueba que $f_{T_W}$ divide a $f_T$.
+  \item ¿Es $U=\{(a,b,c)\in\R^3: b=0\}$ un subespacio $T$-invariante?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.03}{2}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$, $T\in\Lin(V)$ y $W$ un subespacio $T$-invariante con $1\le k=\dim W<n$. Sea $\gamma=\{v_1,\dots,v_k\}$ una base de $W$, extendida a una base $\beta=\{v_1,\dots,v_n\}$ de $V$.
+\begin{enumerate}
+  \item Demuestra que
+  $[T]_\beta=\begin{pmatrix} B_1 & B_2\\ O & B_3\end{pmatrix}$,
+  donde $B_1=[T_W]_\gamma\in\Mat{k}{k}$, $B_3\in\Mat{(n-k)}{(n-k)}$ y $O$ es el bloque cero de tamaño $(n-k)\times k$.
+  \item Demuestra que $\det\begin{pmatrix} B_1 & B_2\\ O & B_3\end{pmatrix}=\det(B_1)\det(B_3)$. Deduce que $f_T(t)=f_{T_W}(t)\cdot\det(B_3-t\id_{n-k})$ y, en particular, que $f_{T_W}$ divide a $f_T$.
+  \item Demuestra que $\overline{T}\colon V/W\to V/W$, $\overline{T}(v+W)=T(v)+W$, está bien definida y es lineal, que $\alpha=\{v_{k+1}+W,\dots,v_n+W\}$ es una base de $V/W$ y que $[\overline{T}]_\alpha=B_3$. Concluye que $f_T=f_{T_W}\,f_{\overline{T}}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.04}{2}
+\begin{enumerate}
+  \item Sean $V$ un espacio vectorial sobre $F$ y $T\in\Lin(V)$. Demuestra que un subespacio $W$ de dimensión $1$ es $T$-invariante si y solo si $W=\gen\{v\}$ con $v$ un eigenvector de $T$.
+  \item Sea $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Demuestra que los únicos subespacios $L_A$-invariantes de $\R^2$ son $\{0\}$ y $\R^2$.
+  \item Considera ahora $L_A\colon\C^2\to\C^2$ con la misma $A$. Encuentra todos los subespacios $L_A$-invariantes de $\C^2$.
+  \item Sean $n$ impar y $T\in\Lin(\R^n)$. Demuestra que $\R^n$ tiene un subespacio $T$-invariante de dimensión $1$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.05}{2}
+Sean $n\ge 1$ y $D\colon P_n(\R)\to P_n(\R)$, $D(g)=g'$.
+\begin{enumerate}
+  \item Demuestra que $P_k(\R)$ es $D$-invariante para cada $k\in\{0,1,\dots,n\}$.
+  \item Sea $W\neq\{0\}$ un subespacio $D$-invariante y sea $k$ el mayor grado de un polinomio de $W$. Demuestra que $W=P_k(\R)$. Concluye que los subespacios $D$-invariantes de $P_n(\R)$ son exactamente $\{0\},P_0(\R),P_1(\R),\dots,P_n(\R)$.
+  \item Deduce que no existen subespacios $D$-invariantes $W_1,W_2$, ambos distintos de $\{0\}$, con $P_n(\R)=W_1\oplus W_2$. Concluye que $D$ no es diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.06}{3}
+Sean $V$ de dimensión $n\ge 1$ sobre $F$ y $T\in\Lin(V)$ con $n$ eigenvalores distintos $\lambda_1,\dots,\lambda_n$ y eigenvectores correspondientes $v_1,\dots,v_n$.
+\begin{enumerate}
+  \item Sean $W$ un subespacio $T$-invariante y $w=c_1v_1+\cdots+c_nv_n\in W$. Demuestra que $c_jv_j\in W$ para cada $j$. \emph{Sugerencia:} aplica a $w$ el operador $\prod_{i\neq j}(T-\lambda_i\id)$.
+  \item Deduce que todo subespacio $T$-invariante es de la forma $\gen\{v_j: j\in S\}$ para algún $S\subseteq\{1,\dots,n\}$, y que $T$ tiene exactamente $2^n$ subespacios invariantes.
+  \item Muestra que la hipótesis es necesaria: si $F$ es infinito y $T$ tiene un eigenvalor $\lambda$ con $\dim E_\lambda\ge 2$, entonces $T$ tiene una infinidad de subespacios invariantes.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Suma directa de invariantes y subespacios cíclicos}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.07}{1}
+Sea $T=L_A\colon\R^4\to\R^4$ con
+$A=\begin{pmatrix}0&0&1&0\\0&2&2&0\\-1&0&2&1\\0&0&0&-1\end{pmatrix}$,
+y denota por $Z(x)=\gen\{x,T(x),T^2(x),\dots\}$ el subespacio $T$-cíclico generado por $x$. Sea $\{e_1,e_2,e_3,e_4\}$ la base canónica.
+\begin{enumerate}
+  \item Encuentra una base de $Z(e_1)$ y demuestra que $Z(e_1)=\{(a,b,c,d)\in\R^4: d=0\}$.
+  \item Escribe $A^3e_1$ como combinación lineal de $e_1,Ae_1,A^2e_1$ y deduce el polinomio característico de $T_{Z(e_1)}$.
+  \item Demuestra que $Z(e_4)=\R^4$. Escribe $A^4e_4$ como combinación lineal de $e_4,Ae_4,A^2e_4,A^3e_4$ y deduce $f_T$ sin calcular un determinante de $4\times 4$. Comprueba que $f_{T_{Z(e_1)}}$ divide a $f_T$.
+  \item Determina $Z(e_2)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.08}{2}
+Sean $V$ de dimensión finita sobre $F$, $T\in\Lin(V)$, $x\in V$ con $x\neq 0$ y $W=Z(x)=\gen\{x,T(x),T^2(x),\dots\}$.
+\begin{enumerate}
+  \item Demuestra que $W$ es $T$-invariante y que todo subespacio $T$-invariante que contiene a $x$ contiene a $W$.
+  \item Sea $j$ el mayor entero tal que $\{x,T(x),\dots,T^{j-1}(x)\}$ es linealmente independiente. Demuestra que ese conjunto es una base de $W$; en particular $j=\dim W$.
+  \item Sea $k=\dim W$ y escribe $T^k(x)=-a_0x-a_1T(x)-\cdots-a_{k-1}T^{k-1}(x)$. Demuestra que
+  \[
+  f_{T_W}(t)=(-1)^k\bigl(a_0+a_1t+\cdots+a_{k-1}t^{k-1}+t^k\bigr).
+  \]
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.09}{2}
+Sean $V$ de dimensión finita sobre $F$, $T\in\Lin(V)$ y $V=W_1\oplus\cdots\oplus W_k$, donde cada $W_i$ es un subespacio $T$-invariante distinto de $\{0\}$. Sean $\beta_i$ una base ordenada de $W_i$ y $\beta=\beta_1\cup\cdots\cup\beta_k$, ordenada poniendo primero $\beta_1$, luego $\beta_2$, etcétera.
+\begin{enumerate}
+  \item Demuestra que $\beta$ es una base de $V$ y que $[T]_\beta$ es diagonal por bloques, con bloques $B_i=[T_{W_i}]_{\beta_i}$.
+  \item Demuestra que $f_T=f_{T_{W_1}}\cdots f_{T_{W_k}}$, que $\det(T)=\prod_i\det(T_{W_i})$ y que $\tr(T)=\sum_i\tr(T_{W_i})$.
+  \item Demuestra que $T$ es invertible si y solo si cada $T_{W_i}$ es invertible.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.10}{2}
+Sean $B\in\Mat{2}{2}$ y $T\colon\Mat{2}{2}\to\Mat{2}{2}$, $T(X)=BX$. Sean $W_1$ el subespacio de matrices cuya segunda columna es cero y $W_2$ el de matrices cuya primera columna es cero. Denota por $E_{ij}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás.
+\begin{enumerate}
+  \item Demuestra que $W_1$ y $W_2$ son $T$-invariantes y que $\Mat{2}{2}=W_1\oplus W_2$.
+  \item Demuestra que $[T_{W_1}]_{\gamma_1}=[T_{W_2}]_{\gamma_2}=B$, con $\gamma_1=\{E_{11},E_{21}\}$ y $\gamma_2=\{E_{12},E_{22}\}$. Deduce que $f_T=(f_B)^2$.
+  \item Sea $F=\R$ y $B=\begin{pmatrix}1&2\\3&2\end{pmatrix}$. Calcula $f_T$ y demuestra que $T^2-3T-4\id=T_0$.
+  \item Con la $B$ de (c), determina los subespacios $T$-cíclicos generados por $E_{11}$ y por $\id_2$. ¿Existe $X$ tal que $Z(X)=\Mat[\R]{2}{2}$?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Teorema de Cayley-Hamilton}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.11}{1}
+Sea $A=\begin{pmatrix}0&1&1\\0&0&1\\1&2&1\end{pmatrix}\in\Mat[\R]{3}{3}$.
+\begin{enumerate}
+  \item Calcula $f_A(t)=\det(A-t\id)$ y verifica directamente que $f_A(A)=O$.
+  \item Usa (a) para escribir $A^{-1}$ como polinomio en $A$ y calcula $A^{-1}$.
+  \item Usa el algoritmo de la división para escribir $A^5$ como combinación lineal de $\id$, $A$ y $A^2$, y calcula $A^5$.
+  \item Demuestra que si $M\in\Mat{n}{n}$ es invertible, existe un polinomio $g$ de grado a lo más $n-1$ tal que $M^{-1}=g(M)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.12}{1}
+Sea $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Mat{2}{2}$.
+\begin{enumerate}
+  \item Verifica por cálculo directo que $A^2-\tr(A)\,A+\det(A)\,\id=O$, y explica por qué esto es el teorema de Cayley-Hamilton para $n=2$.
+  \item Demuestra que si $A^k=O$ para algún entero $k\ge 1$, entonces $A^2=O$.
+  \item Demuestra que si $\tr(A)=0$, entonces $A^2=-\det(A)\,\id$. Deduce que si $a^2+bc=1$, la matriz $\begin{pmatrix}a&b\\c&-a\end{pmatrix}$ es su propia inversa.
+  \item Sea $A\in\Mat[\R]{2}{2}$ con $\tr(A)=\det(A)=1$. Demuestra que $A^3=-\id$ y calcula $A^{100}$ en términos de $A$ e $\id$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.13}{2}
+En este ejercicio demostrarás el teorema de Cayley-Hamilton. Sean $V$ de dimensión finita $n\ge1$ sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Sean $x\neq 0$, $W=Z(x)$ el subespacio $T$-cíclico generado por $x$, $k=\dim W$ y $T^k(x)=-\sum_{i=0}^{k-1}a_iT^i(x)$. Usando el ejercicio AL07.08, demuestra que $f_{T_W}(T)(x)=0$.
+  \item Usando que $f_{T_W}$ divide a $f_T$ (ejercicio AL07.03), demuestra que $f_T(T)(x)=0$.
+  \item Concluye que $f_T(T)=T_0$ y que $f_A(A)=O$ para toda $A\in\Mat{n}{n}$.
+  \item Explica por qué el \emph{argumento} ``$f_A(A)=\det(A-A\id)=\det(O)=0$'' no es una demostración.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.13}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.14}{2}
+Sea $A=\begin{pmatrix}2&2&1\\0&2&0\\-1&-1&0\end{pmatrix}\in\Mat[\R]{3}{3}$.
+\begin{enumerate}
+  \item Demuestra que $f_A(t)=-(t-1)^2(t-2)$ y que $A$ no es diagonalizable.
+  \item Sea $m\ge 0$ un entero y sea $r_m(t)=\alpha_mt^2+\beta_mt+\gamma_m$ el residuo de dividir $t^m$ entre $(t-1)^2(t-2)$. Demuestra que $r_m(1)=1$, $r_m'(1)=m$ y $r_m(2)=2^m$, y calcula $\alpha_m,\beta_m,\gamma_m$.
+  \item Deduce que $A^m=\alpha_mA^2+\beta_mA+\gamma_m\id$ y obtén una fórmula explícita para las entradas de $A^m$.
+  \item Calcula $A^{10}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.14}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.15}{3}
+Sean $A,B\in\Mat[\C]{n}{n}$ tales que $AB-BA=A$.
+\begin{enumerate}
+  \item Demuestra por inducción que $A^kB-BA^k=kA^k$ para todo entero $k\ge 1$.
+  \item Considera $L\colon\Mat[\C]{n}{n}\to\Mat[\C]{n}{n}$, $L(X)=XB-BX$. Demuestra que existe $m\ge 1$ con $A^m=O$.
+  \item Usa el teorema de Cayley-Hamilton para demostrar que $A^n=O$.
+  \item Verifica que $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ y $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ cumplen $AB-BA=A$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.15}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Polinomio mínimo}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.16}{1}
+Considera las matrices de $\Mat[\R]{3}{3}$
+\[
+A_1=\begin{pmatrix}3&0&0\\2&2&3\\2&0&2\end{pmatrix},\quad
+A_2=\begin{pmatrix}2&2&0\\0&3&0\\0&3&2\end{pmatrix},\quad
+A_3=\begin{pmatrix}2&-1&0\\0&2&0\\0&1&2\end{pmatrix},\quad
+A_4=\begin{pmatrix}2&0&0\\-1&2&2\\-1&0&2\end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Demuestra que $f_{A_1}=f_{A_2}=-(t-2)^2(t-3)$ y $f_{A_3}=f_{A_4}=-(t-2)^3$.
+  \item Calcula el polinomio mínimo de cada una.
+  \item Decide cuáles son diagonalizables y si $A_1$ y $A_2$ son semejantes, y si $A_3$ y $A_4$ lo son.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.16}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.17}{2}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Sin usar el teorema de Cayley-Hamilton, demuestra que existe un polinomio no nulo $g$ de grado a lo más $n^2$ con $g(T)=T_0$.
+  \item Sea $p$ un polinomio mónico de grado mínimo entre los polinomios no nulos que anulan a $T$. Demuestra que si $g(T)=T_0$, entonces $p$ divide a $g$.
+  \item Demuestra que $p$ es único. (Es el \emph{polinomio mínimo} $p_T$.)
+  \item Demuestra que $p_T$ divide a $f_T$ y que $\deg p_T\le n$.
+  \item Demuestra que si $A,B\in\Mat{n}{n}$ son semejantes, entonces $p_A=p_B$. ¿Es cierto el recíproco? Justifica con $n=4$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.17}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.18}{2}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$, $T\in\Lin(V)$ y $p=p_T$ su polinomio mínimo.
+\begin{enumerate}
+  \item Demuestra que $\lambda\in F$ es raíz de $p$ si y solo si $\lambda$ es eigenvalor de $T$.
+  \item Supón que $f_T(t)=(-1)^n(t-\lambda_1)^{m_1}\cdots(t-\lambda_k)^{m_k}$ con $\lambda_1,\dots,\lambda_k$ distintos. Demuestra que $p(t)=(t-\lambda_1)^{s_1}\cdots(t-\lambda_k)^{s_k}$ con $1\le s_i\le m_i$.
+  \item Demuestra que $T$ es invertible si y solo si $p(0)\neq 0$, y que en tal caso $T^{-1}$ es un polinomio en $T$ de grado $\deg p-1$.
+  \item Demuestra que si $W\neq\{0\}$ es $T$-invariante, entonces $p_{T_W}$ divide a $p_T$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.18}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.19}{2}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Demuestra que si $T^k=T_0$ para algún $k\ge 1$, entonces $p_T=t^j$ para algún $1\le j\le n$ y, en consecuencia, $T^n=T_0$.
+  \item Supón que $V=W_1\oplus W_2$ con $W_1,W_2$ subespacios $T$-invariantes no nulos, y sean $p_i=p_{T_{W_i}}$. Demuestra que $p_T$ es el mínimo común múltiplo mónico de $p_1$ y $p_2$.
+  \item Calcula el polinomio característico y el polinomio mínimo de
+  $A=\begin{pmatrix}2&1&0&0\\0&2&0&0\\0&0&2&0\\0&0&1&3\end{pmatrix}\in\Mat[\R]{4}{4}$.
+  ¿Es $A$ diagonalizable?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.19}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.20}{3}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$ y $T\in\Lin(V)$, y supón que $V$ es \emph{$T$-cíclico}: existe $x\in V$ con $Z(x)=V$.
+\begin{enumerate}
+  \item Demuestra que $\{x,T(x),\dots,T^{n-1}(x)\}$ es una base de $V$, que $\deg p_T=n$ y que $p_T=(-1)^nf_T$. ¿Es $\R^2$ un espacio $\id$-cíclico?
+  \item Sea $U\in\Lin(V)$ con $UT=TU$. Demuestra que existe un polinomio $g$ de grado a lo más $n-1$ tal que $U=g(T)$.
+  \item Demuestra que $\mathcal{C}(T)=\{U\in\Lin(V): UT=TU\}$ es un subespacio de $\Lin(V)$ de dimensión $n$.
+  \item Sea $P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$. Demuestra que $\R^3$ es $L_P$-cíclico y describe explícitamente todas las matrices $X\in\Mat[\R]{3}{3}$ con $XP=PX$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.20}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Polinomio mínimo y diagonalización}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.21}{1}
+Para $a,b\in\R$ sea
+$A=\begin{pmatrix}2&a&0&0\\0&2&b&0\\0&0&2&0\\0&0&0&-1\end{pmatrix}\in\Mat[\R]{4}{4}$.
+\begin{enumerate}
+  \item Calcula $f_A$.
+  \item Calcula el polinomio mínimo de $A$ en términos de $a$ y $b$.
+  \item Determina para qué valores de $a$ y $b$ la matriz $A$ es diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.21}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.22}{2}
+Sean $V$ de dimensión finita $n\ge1$ sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Demuestra que si $T$ es diagonalizable y $\lambda_1,\dots,\lambda_k$ son sus eigenvalores distintos, entonces $p_T=(t-\lambda_1)\cdots(t-\lambda_k)$.
+  \item Recíprocamente, supón que $p_T=(t-\lambda_1)\cdots(t-\lambda_k)$ con $\lambda_1,\dots,\lambda_k\in F$ distintos, y sean
+  $L_j(t)=\prod_{i\neq j}\frac{t-\lambda_i}{\lambda_j-\lambda_i}$ ($L_1=1$ si $k=1$).
+  Demuestra que $L_1+\cdots+L_k=1$ y que $\Img(L_j(T))\subseteq E_{\lambda_j}$ para cada $j$.
+  \item Concluye que $V=E_{\lambda_1}+\cdots+E_{\lambda_k}$ y que $T$ es diagonalizable.
+  \item Deduce que $T$ es diagonalizable si y solo si existe un polinomio $g$ que se descompone en factores lineales distintos sobre $F$ y cumple $g(T)=T_0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.22}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.23}{2}
+Decide si cada afirmación es verdadera o falsa. Si es verdadera, demuéstrala; si es falsa, da un contraejemplo explícito.
+\begin{enumerate}
+  \item Si $A\in\Mat[\R]{n}{n}$ cumple $A^3=A$, entonces $A$ es diagonalizable y sus eigenvalores están en $\{-1,0,1\}$.
+  \item Si $A\in\Mat[\R]{n}{n}$ cumple $A^2=A$, entonces $\rango(A)=\tr(A)$.
+  \item Si $A\in\Mat[\C]{n}{n}$ cumple $A^k=\id$ para algún entero $k\ge 1$, entonces $A$ es diagonalizable.
+  \item Si $A\in\Mat[\R]{n}{n}$ cumple $A^4=\id$, entonces $A$ es diagonalizable sobre $\R$.
+  \item Si $A\in\Mat[\Z_3]{n}{n}$ cumple $A^3=\id$, entonces $A$ es diagonalizable sobre $\Z_3$.
+  \item Si $A\in\Mat{n}{n}$ cumple $A^3=A^2$, entonces $A$ es diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.23}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.24}{3}
+Sean $V$ de dimensión finita sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Demuestra que si $T$ es diagonalizable y $W\neq\{0\}$ es $T$-invariante, entonces $T_W$ es diagonalizable.
+  \item Sea $V=W_1\oplus W_2$ con $W_1,W_2$ subespacios $T$-invariantes no nulos. Demuestra que $T$ es diagonalizable si y solo si $T_{W_1}$ y $T_{W_2}$ lo son.
+  \item Demuestra que si $T$ es diagonalizable, todo subespacio $T$-invariante $W$ tiene un complemento $T$-invariante, es decir, existe $W'$ $T$-invariante con $V=W\oplus W'$.
+  \item Sea $F=\C$. Demuestra que si todo subespacio $T$-invariante tiene un complemento $T$-invariante, entonces $T$ es diagonalizable.
+  \item Muestra que (d) es falso sobre $\R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.24}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Operadores que conmutan y triangulación}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.25}{1}
+\begin{enumerate}
+  \item Sean $A=\begin{pmatrix}1&1&1\\0&1&0\\0&1&2\end{pmatrix}$ y $B=\begin{pmatrix}-1&-2&0\\0&1&0\\0&-2&-1\end{pmatrix}$ en $\Mat[\R]{3}{3}$. Verifica que $AB=BA$ y encuentra $Q$ invertible tal que $Q^{-1}AQ$ y $Q^{-1}BQ$ sean ambas diagonales.
+  \item Sea $C=\begin{pmatrix}2&0&-1\\2&2&2\\1&0&0\end{pmatrix}\in\Mat[\R]{3}{3}$. Demuestra que $C$ no es diagonalizable y encuentra $Q$ invertible tal que $Q^{-1}CQ$ sea triangular superior.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.25}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.26}{2}
+Sean $V$ de dimensión finita $n\ge 1$ sobre $F$ y $T,U\in\Lin(V)$ con $TU=UT$.
+\begin{enumerate}
+  \item Demuestra que cada eigenespacio de $T$ es $U$-invariante.
+  \item Si $F=\C$, demuestra que $T$ y $U$ tienen un eigenvector común.
+  \item Si $T$ y $U$ son diagonalizables, demuestra que existe una base ordenada $\beta$ de $V$ tal que $[T]_\beta$ y $[U]_\beta$ son diagonales.
+  \item Demuestra el recíproco de (c): si existe una base $\beta$ con $[T]_\beta$ y $[U]_\beta$ diagonales, entonces $TU=UT$.
+  \item Muestra que (b) es falso sobre $\R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.26}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.27}{2}
+Sean $V$ de dimensión finita $n\ge 1$ sobre $F$ y $T\in\Lin(V)$. Decimos que $T$ es \emph{triangulable} si existe una base ordenada $\beta$ de $V$ tal que $[T]_\beta$ es triangular superior.
+\begin{enumerate}
+  \item Sea $\beta=\{v_1,\dots,v_n\}$ una base. Demuestra que $[T]_\beta$ es triangular superior si y solo si $W_j=\gen\{v_1,\dots,v_j\}$ es $T$-invariante para cada $j$.
+  \item Demuestra que si $T$ es triangulable, entonces $f_T$ se descompone en factores lineales sobre $F$ y la diagonal de $[T]_\beta$ consiste en los eigenvalores de $T$, repetidos según su multiplicidad algebraica.
+  \item Sean $\lambda$ un eigenvalor de $T$ y $W$ un subespacio de dimensión $n-1$ con $\Img(T-\lambda\id)\subseteq W$. Demuestra que $W$ es $T$-invariante.
+  \item Demuestra por inducción sobre $n$ que si $f_T$ se descompone en factores lineales sobre $F$, entonces $T$ es triangulable. Deduce que toda $A\in\Mat[\C]{n}{n}$ es semejante a una matriz triangular superior.
+  \item Si $[T]_\beta$ es triangular superior con diagonal $\lambda_1,\dots,\lambda_n$, demuestra que $(T-\lambda_1\id)(T-\lambda_2\id)\cdots(T-\lambda_n\id)=T_0$. (Esto da otra demostración de Cayley-Hamilton cuando $f_T$ se descompone.)
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.27}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL07.28}{3}
+Sean $A,B\in\Mat[\C]{n}{n}$ con $AB=BA$.
+\begin{enumerate}
+  \item Demuestra que existe $u\in\C^n$ no nulo que es eigenvector de $A\transp$ y de $B\transp$, y que $W=\{x\in\C^n: u\transp x=0\}$ es un subespacio de dimensión $n-1$ que es $L_A$-invariante y $L_B$-invariante.
+  \item Demuestra que existe $Q$ invertible tal que $Q^{-1}AQ$ y $Q^{-1}BQ$ son triangulares superiores. \emph{Sugerencia:} demuestra, por inducción sobre $n$, el enunciado análogo para dos operadores que conmutan en un $\C$-espacio de dimensión $n$.
+  \item Deduce que existen un orden $\lambda_1,\dots,\lambda_n$ de los eigenvalores de $A$ y un orden $\mu_1,\dots,\mu_n$ de los de $B$ (con multiplicidad) tales que los eigenvalores de $A+B$ son $\lambda_i+\mu_i$ y los de $AB$ son $\lambda_i\mu_i$. Concluye que si $A$ y $B$ son nilpotentes y conmutan, $A+B$ es nilpotente.
+  \item Con $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ y $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ muestra que (c) puede fallar si $AB\neq BA$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL07.28}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

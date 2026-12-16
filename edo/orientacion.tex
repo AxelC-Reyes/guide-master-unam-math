@@ -1,0 +1,84 @@
+\section*{Cómo usar esta guía}
+\subsection*{Propósito y fuentes}
+Esta es una guía personal para aprender \textbf{ecuaciones diferenciales ordinarias} desde cero práctico, con un capítulo final que abre la puerta a las \textbf{ecuaciones en derivadas parciales}. Sigue el temario y el orden del curso \href{https://blog.nekomath.com/ed1/}{Ecuaciones Diferenciales I} del blog de Leo (notas de Omar González Franco; videos de Eduardo Vera Rosales y colaboradores), que a su vez cubre el temario oficial de la Facultad de Ciencias de la UNAM. Los ejercicios y soluciones son material propio, redactado para esta guía con ayuda de IA y verificado con cálculo simbólico; no son una publicación del blog ni de la UNAM. Cada capítulo te dice qué notas leer antes de resolver.
+
+Las ecuaciones diferenciales \emph{no} forman parte del examen de admisión a la maestría, pero sí de lo que viene después (Finanzas Matemáticas descansa en Black--Scholes, que es una EDP parabólica). Por eso el capítulo ED12 existe y por eso el calendario de abajo está pensado para no estorbar a la guía de admisión.
+
+\subsection*{Qué hace distinta a esta guía}
+\begin{itemize}
+\item \textbf{Métodos con hipótesis.} En EDO uno reprueba no por no saber integrar sino por aplicar un método donde no aplica. Cada solución dice por qué el método aplica y en qué intervalo vale la solución.
+\item \textbf{Teoría y cuentas juntas.} Alrededor de un tercio de los ejercicios son demostraciones o ``falso o verdadero''. Sin ellas los métodos se olvidan; sin las cuentas la teoría no se entiende.
+\item \textbf{Verificación.} Toda cuenta de las soluciones se comprobó con sympy (\path{herramientas/checks/}). Si encuentras algo que no cuadra, casi seguro hay un error de redacción; anótalo y vuelve a comprobarlo tú.
+\end{itemize}
+
+\subsection*{Método de estudio por capítulo}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Lee las notas del blog} indicadas en la ruta (una o dos horas). Lee con lápiz: reproduce cada ejemplo resuelto tapando la solución.
+\item \textbf{Reescribe la caja ``Lo que tienes que dominar''} con tus palabras, sin mirar. Lo que no puedas reescribir es lo primero que debes releer.
+\item \textbf{Resuelve todos los de una estrella} del capítulo seguidos. Son mecánicos a propósito: buscan que el método te salga sin pensar.
+\item \textbf{Resuelve los de dos estrellas} sin mirar el solucionario. Cuando te atores más de 20 minutos, lee solo la primera línea de la solución (la \emph{Idea}) y vuelve a intentar.
+\item \textbf{Corrige} comparando con el solucionario. En cada error identifica el primer paso que falló y reescribe desde ahí sin copiar. Registra B/A/M en la bitácora.
+\item \textbf{Los de tres estrellas} son para una segunda vuelta o para cuando el capítulo te haya quedado cómodo. No son obligatorios en la primera pasada.
+\item \textbf{Cierra el capítulo} explicándole a alguien (o a una hoja en blanco) qué problemas resuelve cada método y cuándo no se puede usar.
+\end{enumerate}
+
+\subsection*{Dificultad y tiempo}
+Una estrella: aplicación directa de un método. Dos: combinación de herramientas, un modelo completo o una demostración estándar. Tres: demostración de un teorema del capítulo, contraejemplo fino o análisis cualitativo completo. Las estrellas no miden duración: un ejercicio de dos estrellas con cuatro incisos puede llevarte una hora. Cuenta con 5--10 minutos por ejercicio de una estrella, 15--30 por uno de dos y 30--60 por uno de tres.
+
+\subsection*{Prerrequisitos y dónde repasarlos}
+Casi todos los tropiezos en EDO son de cálculo o de álgebra lineal, no de EDO. Antes de cada bloque repasa en la guía de admisión (carpeta superior) lo que se indica:
+\begin{itemize}
+\item \textbf{ED01--ED03:} integración por partes, fracciones parciales, integrales con sustitución (CA07); derivación implícita y regla de la cadena (CA04).
+\item \textbf{ED04:} sucesiones de funciones y convergencia uniforme (CA03), desigualdades con integrales (CA06).
+\item \textbf{ED05--ED06:} números complejos y fórmula de Euler; determinantes $2\times2$ y $3\times3$ (AL05).
+\item \textbf{ED07:} series de potencias, radio de convergencia y Taylor (CA08).
+\item \textbf{ED08:} integrales impropias (CA06) y fracciones parciales (CA07).
+\item \textbf{ED09--ED11:} valores y vectores propios, diagonalización (AL06); Cayley--Hamilton (AL07); jacobiana y regla de la cadena en varias variables (CV02); teorema de Green (CV06).
+\item \textbf{ED12:} integrales de senos y cosenos (CA07), series de funciones (CA08), derivadas parciales (CV02).
+\end{itemize}
+
+\input{ruta-lectura.tex}
+
+\subsection*{Calendario: dos velocidades}
+Tu disponibilidad declarada es de 10--12 horas por semana y la guía de admisión ya programa 8 más 2 de reserva. Por eso la guía de EDO no se planea ``además de todo'' sino en fases:
+\begin{longtable}{@{}p{3.1cm}p{1.6cm}p{9.9cm}@{}}
+\toprule Fase & Ritmo & Trabajo \\ \midrule
+Fase 1: oct.--dic.\ 2026 & 3 h/sem & ED01, ED02 y ED03 (unas 20 horas en 7 semanas). Son puro cálculo aplicado: refuerzan la integración y las técnicas que también pide el examen de admisión. Consumen la reserva de esa guía; si el diagnóstico de admisión sale mal, pospón esta fase entera. \\
+Fase 2 (opcional): ene.--abr.\ 2027 & 2--3 h/sem & ED05 y ED06 (15 horas) sólo si la guía de admisión va al día. Vuelven a ser cálculo y un poco de álgebra lineal. \\
+Fase 3: oct.\ 2027--ene.\ 2028 & 8 h/sem & Después del examen de admisión y antes de las clases: ED04, ED07--ED12 y los dos simulacros (unas 63 horas en 8--9 semanas). Aquí va la teoría (existencia y unicidad, sistemas, cualitativa) y el puente a EDP. \\
+\bottomrule
+\end{longtable}
+Si prefieres hacerlo todo de corrido a 8 horas por semana, son 12--13 semanas: un capítulo por semana y una semana final de simulacros. No lo hagas a costa de la guía de admisión: el examen tiene fecha y esto no.
+
+\subsection*{Redacción y bitácora}
+En cada solución que escribas: (1) clasifica la ecuación y di qué método usarás y por qué aplica; (2) escribe el intervalo o dominio en el que trabajas; (3) resuelve; (4) verifica sustituyendo cuando sea corto; (5) escribe la respuesta final en una caja o subrayada. En una demostración: hipótesis, objetivo, herramienta, verificación de que la herramienta aplica, conclusión. En la bitácora (al final de la guía) marca B (bien sin ayuda), A (con ayuda o incompleto) o M (mal) y el tiempo real. Repite los A/M en otra sesión antes de avanzar de capítulo.
+
+\subsection*{Responder en LaTeX o a mano}
+Las hojas \path{respuestas/ED01_ed20260924.tex} (y su PDF) contienen los enunciados con espacio para escribir a mano o en LaTeX. Sustituye el comentario y el espacio vertical de cada caja por tu solución y compila desde la carpeta \path{edo}:
+\begin{verbatim}
+./compilar.sh respuestas/ED01_ed20260924.tex
+\end{verbatim}
+Para un intento adicional:
+\begin{verbatim}
+python3 herramientas/armar.py intento ED01 2
+\end{verbatim}
+El generador nunca sobrescribe una hoja existente. Para pedir revisión, indica el archivo exacto que contestaste.
+
+\subsection*{Glosario de notaciones}
+\begin{longtable}{@{}p{3.6cm}p{3.6cm}p{7.4cm}@{}}
+\toprule Aquí & Otras formas & Significado y precaución \\ \midrule
+$y'$, $\dv{y}{x}$ & $\dot y$, $D y$ & Derivada respecto a la variable independiente. En modelos y sistemas la variable es $t$ y a veces se escribe $\dot y$. \\
+$y' = f(x,y)$ & forma normal & Ecuación de primer orden despejada. El blog llama a $f$ ``función razón''. \\
+PVI & problema de Cauchy & Ecuación más condición inicial $y(x_0) = y_0$. \\
+Punto crítico & punto de equilibrio, estacionario & Raíz de $f$ en $y' = f(y)$; la solución constante es la ``solución de equilibrio''. \\
+Atractor / repulsor & estable / inestable, sumidero / fuente & En una dimensión el blog usa atractor, repulsor y nodo (semiestable). \\
+$\mu(x)$ & factor integrante & Función que vuelve exacta o directamente integrable una ecuación. \\
+$\Wr(y_1,y_2)$ & $W[y_1,y_2](x)$ & Wronskiano: $y_1y_2' - y_1'y_2$. \\
+$c_1, c_2$ & $C_1, C_2$, $A, B$ & Constantes de la solución general. \\
+$\Lap\{f\}(s) = F(s)$ & $\mathcal{L}[f]$ & Transformada de Laplace; $\Lap^{-1}$ su inversa. \\
+$\vect{Y}' = A\vect{Y}$ & $\mathbf{x}' = A\mathbf{x}$, $\dot{\mathbf x}$ & Sistema lineal; $\Phi(t)$ matriz fundamental; $e^{At}$ exponencial de matriz. \\
+Nodo, silla, foco, centro & sumidero, fuente, espiral & Tipos de equilibrio de un sistema lineal plano; ``foco'' = ``espiral'', ``nodo estrella'' = ``nodo propio''. \\
+$\Jac(x_0,y_0)$ & $Df(x_0,y_0)$ & Jacobiana del campo en el equilibrio, para linealizar. \\
+$u_t, u_{xx}$ & $\pd{u}{t}$, $\pd{^2 u}{x^2}$ & Derivadas parciales en el capítulo de EDP. \\
+\bottomrule
+\end{longtable}

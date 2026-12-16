@@ -1,0 +1,169 @@
+\section*{Soluciones: AL10 --- Forma de Jordan y operadores nilpotentes}
+
+\begin{solucion}{AL10.01}
+
+$J_3(2)=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$. Su parte nilpotente al cuadrado tiene un único $1$ en la entrada $(1,3)$. Resolver $Nx=0$ da $E_2=\gen e_1$; los eigenvectores son los múltiplos no nulos de $e_1$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.02}
+
+Con la convención $f_J(t)=\det(J-tI)$,
+$\boxed{f_J=-(t-1)^3(t+2)^2,\quad p_J=(t-1)^2(t+2)^2}$.
+Hay dos bloques para $1$ y uno para $-2$, luego $\dim E_1=2$, $\dim E_{-2}=1$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.03}
+
+Un bloque de tamaño $r$ aporta $\min(k,r)$ al núcleo. Por tanto las dimensiones son $\boxed{3,5,6,6}$; rango-nulidad da $\boxed{\rango N=3}$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.04}
+
+Las diferencias son $3,2,1,1$: hay tres bloques en total, dos de tamaño al menos dos, uno de tamaño al menos tres y uno de tamaño cuatro. Por tanto los tamaños son $\boxed{4,2,1}$ y el mínimo es $\boxed{t^4}$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.05}
+
+La base estándar ya es una base de Jordan: $(A-2I)e_2=e_1$ y $(A-2I)e_1=0$, mientras $Ae_3=3e_3$. El bloque $J_2(2)$ tiene tamaño dos, así que no es diagonalizable.
+
+\end{solucion}
+
+\begin{solucion}{AL10.06}
+
+Con $N=A-I$, $Ne_1=e_2$, $Ne_2=e_3$, $Ne_3=0$. La base ordenada $\boxed{(e_3,e_2,e_1)}$ produce $J_3(1)$. Verificar esas tres igualdades también verifica directamente el cambio de base.
+
+\end{solucion}
+
+\begin{solucion}{AL10.07}
+
+Se tiene $(A-2I)e_2=e_1$ y $(A-3I)(1,0,1)=0$. Por tanto
+$\boxed{P=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix}}$.
+Su determinante es uno; las relaciones anteriores dan $AP=P\diag(J_2(2),3)$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.08}
+
+En una relación no trivial, sea $j$ el índice menor con coeficiente $a_j\ne0$. Aplicar $N^{r-1-j}$ elimina los términos posteriores y deja $a_jN^{r-1}v=0$, contradicción. Por tanto no hay relación no trivial.
+
+\end{solucion}
+
+\begin{solucion}{AL10.09}
+
+En un bloque de tamaño $r$, $N^ke_j$ es $e_{j-k}$ si $j>k$ y cero en otro caso. Su nulidad es $\min(k,r)$; el incremento respecto a $k-1$ es uno exactamente si $r\ge k$. Sumar sobre bloques prueba el resultado.
+
+\end{solucion}
+
+\begin{solucion}{AL10.10}
+
+Resta los números de bloques de tamaño al menos $k$ y al menos $k+1$:
+$\boxed{b_k=2d_k-d_{k-1}-d_{k+1}}$.
+Aquí $b_1=1,b_2=2,b_3=1$, dando tamaños $\boxed{3,2,2,1}$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.11}
+
+Los bloques sólo pueden tener tamaños uno y dos, pues el mínimo divide a $t^2$. Si hay $r$ bloques de tamaño dos, quedan $5-2r$ de tamaño uno, y $r=0,1,2$. Las tres clases son
+$\boxed{0_5,\ J_2(0)\oplus0_3,\ J_2(0)\oplus J_2(0)\oplus0_1}$.
+Sus rangos $0,1,2$ distinguen las clases.
+
+\end{solucion}
+
+\begin{solucion}{AL10.12}
+
+Ambos tienen característico $t^6$ y mínimo $t^3$. Sin embargo $\dim\Nuc A=2$ y $\dim\Nuc B=3$, pues cada bloque aporta uno. La nulidad se conserva bajo semejanza, así que no son semejantes. Esto verifica que característico y mínimo juntos no siempre determinan la clase.
+
+\end{solucion}
+
+\begin{solucion}{AL10.13}
+
+Un bloque de tamaño $r$ aporta un solo eigenvector independiente; así la suma de dimensiones de eigenespacios es el número de bloques. Es igual a la dimensión total, suma de tamaños, exactamente cuando todos los tamaños valen uno. Una eigenbase existe exactamente en ese caso.
+
+Más explícitamente, en $J_r(\lambda)$ la ecuación $(J_r(\lambda)-\lambda I)v=0$ fuerza $v_2=\cdots=v_r=0$, dejando libre sólo $v_1$. Por tanto el eigenespacio aporta una dimensión aunque el bloque ocupe $r$. Los bloques de eigenvalores distintos pertenecen a sumandos independientes. Si algún $r>1$, el número total de eigenvectores independientes es menor que $n$, de modo que no hay eigenbase. Si todos son de tamaño uno, la propia base de Jordan ya es eigenbase.
+\end{solucion}
+
+\begin{solucion}{AL10.14}
+
+Como $N^2=0$ y $N$ conmuta con $\lambda I$, el binomio da
+$\boxed{J_2(\lambda)^m=\lambda^mI+m\lambda^{m-1}N}$ (para $m=0$ el segundo término es cero).
+Multiplicar comprueba $\boxed{J_2(\lambda)^{-1}=\lambda^{-1}I-\lambda^{-2}N}$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.15}
+
+El binomio se trunca por $N^3=0$:
+$\boxed{J_3(1)^m=\begin{pmatrix}1&m&\binom m2\\0&1&m\\0&0&1\end{pmatrix}}$.
+Multiplicar por $x_0$ da $\boxed{x_m=(\binom m2,m,1)}$. La fórmula también vale para $m=0,1$ tomando $\binom m2=m(m-1)/2$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.16}
+
+Las partes $2I$ y $N$ conmutan, y $N^3=0$, luego
+$\boxed{e^{tJ_3(2)}=e^{2t}(I+tN+t^2N^2/2)}$.
+Derivar el producto da $2X+e^{2t}(N+tN^2)=(2I+N)X$; en $t=0$ vale $I$. Las series matriciales convergen absolutamente, justificando separar los factores.
+
+La factorización de exponenciales se justifica porque $2tI$ y $tN$ conmutan. El producto de las dos series absolutamente convergentes se puede agrupar por grado total; el binomio para matrices que conmutan da $\sum_k(2tI+tN)^k/k!$. La segunda serie se trunca exactamente después de $N^2$ porque $N^3=0$. Por tanto no es una aproximación: cada entrada de $e^{tJ_3(2)}$ queda dada por $e^{2t}\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}$, y la derivación indicada verifica la ecuación matricial entrada por entrada.
+\end{solucion}
+
+\begin{solucion}{AL10.17}
+
+La matriz que invierte el orden de los vectores de un bloque transforma $J_r(\lambda)$ en $J_r(\lambda)\transp$. La suma por bloques de esas matrices hace semejantes $J$ y $J\transp$. Si $A=PJP^{-1}$, entonces $A\transp=(P^{-1})\transp J\transp P\transp$; por transitividad de semejanza, $A$ es semejante a $A\transp$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.18}
+
+El mínimo divide a $t(t-1)(t+1)$, cuyas raíces son simples. Por AL07.22, $A$ es diagonalizable y sus eigenvalores pertenecen a $0,1,-1$. Sus bloques son de tamaño uno y queda clasificada por las tres multiplicidades, cuya suma es $n$. Recíprocamente cualquier tal diagonal satisface la ecuación.
+
+\end{solucion}
+
+\begin{solucion}{AL10.19}
+
+Cada bloque aporta exactamente una dimensión al eigenespacio. Si éste tiene dimensión uno, hay un bloque, necesariamente de tamaño $n$. Por tanto $A\sim J_n(\lambda)$ y $\boxed{p_A=(t-\lambda)^n}$.
+
+\end{solucion}
+
+\begin{solucion}{AL10.20}
+
+Bézout da $ap+bq=1$. Para $v\in V$,
+$v=b(T)q(T)v+a(T)p(T)v$.
+El primer término está en $\Nuc p(T)$ y el segundo en $\Nuc q(T)$, por la identidad anuladora. Si $v$ pertenece a ambos núcleos, aplicar Bézout da $v=0$. Esto prueba suma y unicidad.
+
+\end{solucion}
+
+\begin{solucion}{AL10.21}
+
+Cayley--Hamilton anula a $T$ con el producto de las potencias $(t-\lambda)^{m_\lambda}$, coprimas entre sí. Aplicar repetidamente AL10.20 separa los núcleos de esos factores. En el núcleo correspondiente, $(T-\lambda I)^{m_\lambda}=0$. En los otros sumandos $T-\lambda I$ es invertible por Bézout; así el núcleo de su potencia $n$ es exactamente el sumando correspondiente. Éste es $K_\lambda$.
+
+La separación en más de dos factores se prueba por inducción en el número de eigenvalores: separa el factor $(t-\lambda_1)^{m_1}$ del producto de todos los demás usando AL10.20; aplica el mismo argumento a la restricción en el núcleo del segundo producto. En el sumando asociado a $\mu\ne\lambda$, los polinomios $t-\lambda$ y $(t-\mu)^{m_\mu}$ son coprimos. Bézout da $a(t)(t-\lambda)+b(t)(t-\mu)^{m_\mu}=1$; al evaluar en la restricción, $a(T)(T-\lambda I)=I$. Así $T-\lambda I$ es invertible allí, y ninguna de sus potencias tiene núcleo no trivial en ese sumando.
+\end{solucion}
+
+\begin{solucion}{AL10.22}
+
+Elige $v$ con $N^{r-1}v\ne0$ y $e_i=N^{r-i}v$. Son independientes por AL10.08. Escoge un funcional $\ell$ con $\ell(e_1)=1$ y $\ell(e_i)=0$ para $i>1$, extendiendo esta asignación a una base. Define
+$P(x)=\sum_{i=1}^r\ell(N^{i-1}x)e_i$.
+Se verifica $P(e_j)=e_j$ y $PN=NP$, pues $N^r=0$ y $Ne_i=e_{i-1}$. Por tanto $P^2=P$, su imagen es la cadena y $\Nuc P$ es invariante. Aplica inducción en dimensión a la restricción de $N$ a $\Nuc P$. Así se obtiene una base de cadenas, probando existencia de Jordan para nilpotentes.
+
+Para verificar $P(e_j)=e_j$, observa que $N^{i-1}e_j=e_{j-i+1}$ cuando $i\le j$ y es cero en otro caso. El funcional sólo vale uno cuando ese índice es uno, es decir $i=j$. Para la conmutación,
+$PNx=\sum_{i=1}^{r-1}\ell(N^ix)e_i$ porque $N^r=0$, mientras $NPx=\sum_{i=2}^r\ell(N^{i-1}x)e_{i-1}$, que es la misma suma reindexada. Por ello $\Nuc P$ es invariante. La descomposición $x=Px+(x-Px)$ es directa, y la dimensión del núcleo es menor que la original porque la cadena elegida es no nula. La inducción comienza en dimensión cero y por tanto termina.
+\end{solucion}
+
+\begin{solucion}{AL10.23}
+
+La fórmula $b_k=2d_k-d_{k-1}-d_{k+1}$ recupera el número de bloques de cada tamaño a partir de nulidades, que son invariantes de semejanza. Hazlo en cada eigenespacio generalizado. Los incrementos $d_k-d_{k-1}$ deben ser no crecientes, porque cuentan bloques de tamaño al menos $k$. Los datos propuestos dan incrementos $2,3$, imposibles.
+
+Cada nulidad es invariante de semejanza, pues si $B=S^{-1}AS$, entonces $(B-\lambda I)^k=S^{-1}(A-\lambda I)^kS$ y $S$ da una biyección entre sus núcleos. En cada eigenvalor, las diferencias recuperan primero los bloques de tamaño al menos $k$ y luego, al restar diferencias consecutivas, los de tamaño exactamente $k$. Como la secuencia se estabiliza a partir de $k=n$, se recuperan todos los tamaños. Esto prueba la unicidad sin depender de la elección de cadenas usada para construir la forma.
+\end{solucion}
+
+\begin{solucion}{AL10.24}
+
+Su característico y mínimo son $t^2+1$, sin raíces reales. Todo bloque real $J_r(\lambda)$ daría eigenvalores reales, imposible. Sobre $\C$, los vectores $(1,-i),(1,i)$ dan $\diag(i,-i)$. Sobre $\R$, $(e_1,Ae_1)$ es base cíclica y $A^2e_1=-e_1$; su matriz es la compañera de $t^2+1$. Este bloque racional existe aunque el polinomio no se descomponga en el campo.
+
+\end{solucion}

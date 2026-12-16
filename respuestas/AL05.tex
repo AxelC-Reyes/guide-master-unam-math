@@ -1,0 +1,460 @@
+% Mis respuestas: AL05 --- Determinantes
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/AL05.tex
+% 3. Para revisión:   revisa respuestas/AL05.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: AL05 --- Determinantes}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Definición: permutaciones y cofactores}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.01}{1}
+Calcula los siguientes determinantes eligiendo, en cada caso, el renglón o la columna más conveniente para la expansión por cofactores.
+\begin{enumerate}
+  \item $\det\begin{pmatrix}2&0&1&3\\1&0&0&2\\0&4&1&1\\3&0&2&1\end{pmatrix}$.
+  \item $\det\begin{pmatrix}3&-1&2\\1&4&0\\2&1&5\end{pmatrix}$. Comprueba el resultado con la fórmula de las seis permutaciones de $S_3$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.02}{1}
+Usa la definición $\det A=\sum_{\sigma\in S_n}\sgn(\sigma)\,a_{1\sigma(1)}\cdots a_{n\sigma(n)}$.
+\begin{enumerate}
+  \item ¿Con qué signo aparece el producto $a_{13}a_{21}a_{34}a_{42}$ en el determinante de una matriz $4\times4$?
+  \item ¿Con qué signo aparece el producto $a_{12}a_{21}a_{35}a_{44}a_{53}$ en el determinante de una matriz $5\times5$?
+  \item Sin calcular el determinante completo, encuentra los coeficientes de $x^4$ y de $x^3$ en el polinomio
+  \[
+  f(x)=\det\begin{pmatrix}2x&x&1&2\\1&x&1&-1\\3&2&x&1\\1&1&1&x\end{pmatrix}.
+  \]
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.03}{2}
+Sea $\F$ un campo y define el determinante de $A\in\Mat{n}{n}$ por la fórmula de permutaciones. Demuestra, usando solo esa definición:
+\begin{enumerate}
+  \item Si $A$ es triangular superior, $\det A=a_{11}a_{22}\cdots a_{nn}$.
+  \item $\det(A\transp)=\det A$.
+  \item Si $A$ es triangular inferior, $\det A=a_{11}\cdots a_{nn}$; y si $A$ tiene una columna de ceros, $\det A=0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.04}{2}
+Sea $\F$ un campo. Define $\delta:\Mat{n}{n}\to\F$ recursivamente: $\delta\bigl((a)\bigr)=a$ si $n=1$, y para $n\ge2$
+\[
+\delta(A)=\sum_{j=1}^n(-1)^{1+j}a_{1j}\,\delta(\tilde A_{1j}),
+\]
+donde $\tilde A_{1j}\in M_{(n-1)\times(n-1)}(\F)$ se obtiene de $A$ borrando el renglón $1$ y la columna $j$.
+\begin{enumerate}
+  \item Demuestra por inducción sobre $n$ que $\delta$ es lineal en cada renglón: si $A$, $B$, $C$ tienen los mismos renglones salvo el $r$-ésimo, y el renglón $r$ de $A$ es $b_r+k\,c_r$ (donde $b_r$ y $c_r$ son los renglones $r$ de $B$ y $C$, y $k\in\F$), entonces $\delta(A)=\delta(B)+k\,\delta(C)$.
+  \item Deduce que $\delta(kA)=k^n\delta(A)$ y que $\delta(A)=0$ si $A$ tiene un renglón de ceros.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Multilinealidad, alternancia y operaciones elementales}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.05}{1}
+Sean $a,b,\dots,i\in\R$ tales que $\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=5$. Llama $M$ a esa matriz. Calcula, justificando cada paso con las propiedades del determinante:
+\begin{enumerate}
+  \item $\det\begin{pmatrix}d&e&f\\g&h&i\\a&b&c\end{pmatrix}$.
+  \item $\det\begin{pmatrix}2a&2b&2c\\d-3a&e-3b&f-3c\\g&h&i\end{pmatrix}$.
+  \item $\det\begin{pmatrix}a+d&b+e&c+f\\d+g&e+h&f+i\\g+a&h+b&i+c\end{pmatrix}$.
+  \item $\det\begin{pmatrix}-a&-d&-g\\b&e&h\\3c&3f&3i\end{pmatrix}$.
+  \item $\det(-2M)$.
+  \item $\det\begin{pmatrix}a-b&b-c&c-a\\d-e&e-f&f-d\\g-h&h-i&i-g\end{pmatrix}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.06}{2}
+Sea $\F$ un campo y sea $\delta:\Mat{n}{n}\to\F$ una función lineal en cada renglón y \emph{alternante}: $\delta(A)=0$ siempre que $A$ tenga dos renglones iguales. Demuestra:
+\begin{enumerate}
+  \item Si $B$ se obtiene de $A$ intercambiando dos renglones, entonces $\delta(B)=-\delta(A)$.
+  \item Si $B$ se obtiene de $A$ sumando a un renglón un múltiplo escalar de otro, entonces $\delta(B)=\delta(A)$.
+  \item $\delta(A)=\delta(\id_n)\det A$ para toda $A$, donde $\det$ está dado por la fórmula de permutaciones. En particular, $\det$ es la única función lineal en cada renglón y alternante con valor $1$ en $\id_n$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Producto, transpuesta e invertibilidad}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.07}{1}
+Sea $A\in\Mat{n}{n}$. Puedes usar que $\det(AB)=\det A\det B$ y que $\det$ es lineal en cada renglón y alternante.
+\begin{enumerate}
+  \item Demuestra que si $A$ es invertible, entonces $\det A\neq0$ y $\det(A^{-1})=(\det A)^{-1}$.
+  \item Demuestra que si $\rango(A)<n$, entonces $\det A=0$. Concluye que $A$ es invertible si y solo si $\det A\ne 0$.
+  \item Sean $A,B\in\Mat[\R]{3}{3}$ con $\det A=2$ y $\det B=-3$. Calcula $\det(A^2B^{-1})$, $\det(2A\transp B)$ y $\det(B^{-1}A^3B)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.08}{2}
+Sean $A,B\in\Mat{n}{n}$.
+\begin{enumerate}
+  \item Sea $E$ una matriz elemental. Usando el efecto de las operaciones elementales de renglón sobre el determinante, demuestra que $\det(EB)=\det(E)\det(B)$.
+  \item Demuestra que $\det(AB)=\det(A)\det(B)$. Puedes usar que toda matriz invertible es producto de matrices elementales y el inciso (b) del ejercicio AL05.07.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.09}{2}
+Falso o verdadero. Justifica: demuestra las verdaderas y da un contraejemplo explícito de las falsas. En todos los incisos $A,B\in\Mat{n}{n}$ salvo que se indique otra cosa.
+\begin{enumerate}
+  \item $\det(A+B)=\det A+\det B$.
+  \item Si $A^2=A$ y $A\neq\id_n$, entonces $\det A=0$.
+  \item Si $A\in\Mat[\R]{n}{n}$ y $A^2=-\id_n$, entonces $n$ es par.
+  \item Si $A\in\Mat[\C]{n}{n}$ y $A^2=-\id_n$, entonces $n$ es par.
+  \item Si $A\neq0$, $B\neq0$ y $AB=0$, entonces $\det A=\det B=0$.
+  \item Si $\det A=\det B$, entonces $A$ y $B$ son semejantes.
+  \item Si $A\in M_{2\times3}(\R)$ y $B\in M_{3\times2}(\R)$, entonces $\det(AB)=\det(BA)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.10}{3}
+Sea $A\in\Mat[\R]{n}{n}$ con \emph{diagonal estrictamente dominante}: $a_{ii}>\sum_{j\neq i}\abs{a_{ij}}$ para toda $i$.
+\begin{enumerate}
+  \item Demuestra que $A$ es invertible. (Si $Ax=0$ con $x\neq0$, fíjate en una coordenada de $x$ de valor absoluto máximo.)
+  \item Demuestra que $\det A>0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.11}{3}
+Sean $\F$ un campo, $n\ge2$ y $f:\Mat{n}{n}\to\F$ una función tal que $f(AB)=f(A)f(B)$ para todas $A,B$, y $f\bigl(\diag(a,1,\dots,1)\bigr)=a$ para toda $a\in\F$. Demuestra que $f(A)=\det A$ para toda $A\in\Mat{n}{n}$.
+
+\emph{Sugerencia:} prueba primero que $f$ y $\det$ coinciden en las matrices elementales; para las de la forma $\id+c\,e_{ij}$ ($i\neq j$) conjuga con una matriz diagonal.
+\end{ejercicio}
+\begin{respuesta}{AL05.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Adjunta clásica y regla de Cramer}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.12}{1}
+\begin{enumerate}
+  \item Sea $A=\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}$. Calcula $\operatorname{adj}A$ y, con ella, $A^{-1}$.
+  \item Sea $B=\begin{pmatrix}1&0&2&1\\0&1&1&0\\1&1&0&1\\2&0&1&1\end{pmatrix}$. Calcula $\det B$ y la entrada $(2,3)$ de $B^{-1}$ sin calcular toda la inversa.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.13}{1}
+Usa la regla de Cramer.
+\begin{enumerate}
+  \item Resuelve el sistema $x+2y+z=4$, \ $2x-y+z=-1$, \ $x+y-z=4$.
+  \item Sea $a\in\R$. Encuentra los valores de $a$ para los que el sistema
+  \[
+  ax+y+z=1,\qquad x+ay+z=a,\qquad x+y+az=a^2
+  \]
+  tiene solución única, y en ese caso escribe $x$, $y$, $z$ como funciones de $a$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.13}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.14}{2}
+Sea $A\in\Mat{n}{n}$ con cofactores $c_{ij}=(-1)^{i+j}\det\tilde A_{ij}$. Puedes usar que el determinante se calcula expandiendo por cofactores a lo largo de cualquier renglón y que $\det A\transp=\det A$.
+\begin{enumerate}
+  \item Demuestra que si $i\neq k$, entonces $\sum_{j=1}^n a_{ij}c_{kj}=0$.
+  \item Demuestra que $A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)\,\id_n$. Concluye que si $\det A\ne0$, entonces $A^{-1}=(\det A)^{-1}\operatorname{adj}A$.
+  \item Demuestra la regla de Cramer: si $\det A\neq0$ y $b\in\F^n$, la única solución de $Ax=b$ cumple $x_k=\det M_k/\det A$, donde $M_k$ es $A$ con su columna $k$ reemplazada por $b$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.14}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.15}{2}
+Sea $A\in\Mat[\R]{n}{n}$ con todas sus entradas enteras.
+\begin{enumerate}
+  \item Demuestra que $A$ es invertible y $A^{-1}$ tiene todas sus entradas enteras si y solo si $\det A\in\{1,-1\}$.
+  \item Encuentra todos los $k\in\Z$ para los que $\begin{pmatrix}k&1\\3&k\end{pmatrix}^{-1}$ existe y tiene entradas enteras, y calcula esas inversas.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.15}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.16}{3}
+Sea $A\in\Mat{n}{n}$ con $n\ge2$. Demuestra:
+\begin{enumerate}
+  \item $\det(\operatorname{adj}A)=(\det A)^{n-1}$ (también cuando $\det A=0$).
+  \item Si $A$ es invertible, $\operatorname{adj}(\operatorname{adj}A)=(\det A)^{n-2}A$.
+  \item $\rango(\operatorname{adj}A)=n$ si $\rango(A)=n$; $\rango(\operatorname{adj}A)=1$ si $\rango(A)=n-1$; y $\operatorname{adj}A=0$ si $\rango(A)\le n-2$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.16}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Matrices por bloques y determinantes con patrón}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.17}{1}
+\begin{enumerate}
+  \item Calcula $\det\begin{pmatrix}2&1&7&-3&5\\1&1&4&0&2\\0&0&1&2&0\\0&0&3&1&1\\0&0&0&2&1\end{pmatrix}$.
+  \item Sea $n\ge1$ y $A\in\Mat[\R]{n}{n}$ con $a_{ij}=\min(i,j)$. Calcula $\det A$ con operaciones elementales.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.17}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.18}{2}
+Sean $A\in\Mat{k}{k}$, $B\in\Mat{k}{m}$, $C\in\Mat{m}{k}$ y $D\in\Mat{m}{m}$.
+\begin{enumerate}
+  \item Demuestra que $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\det D$.
+  \item Muestra con un ejemplo que, en general, $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}\neq\det A\det D-\det B\det C$ (con $k=m$).
+  \item Si $A$ es invertible, demuestra que $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det A\,\det(D-CA^{-1}B)$.
+  \item Si $k=m$, $A$ es invertible y $AC=CA$, demuestra que $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.18}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.19}{2}
+Sean $\F$ un campo, $x_1,\dots,x_n\in\F$ y $V(x_1,\dots,x_n)$ la matriz $n\times n$ con entradas $V_{ij}=x_i^{\,j-1}$.
+\begin{enumerate}
+  \item Demuestra que $\det V(x_1,\dots,x_n)=\prod_{1\le i<j\le n}(x_j-x_i)$.
+  \item Sean $x_0,\dots,x_n\in\F$ distintos y $y_0,\dots,y_n\in\F$. Demuestra que existe un único polinomio $p$ de grado a lo más $n$ con $p(x_i)=y_i$ para $i=0,\dots,n$.
+  \item Calcula $\det\begin{pmatrix}1&1&1&1\\1&2&4&8\\1&3&9&27\\1&4&16&64\end{pmatrix}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.19}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.20}{2}
+Sean $\F$ un campo, $a,b\in\F$, $n\ge2$ y $M_n\in\Mat{n}{n}$ la matriz con $a$ en cada entrada de la diagonal y $b$ en todas las demás.
+\begin{enumerate}
+  \item Demuestra que $\det M_n=(a-b)^{n-1}\bigl(a+(n-1)b\bigr)$.
+  \item ¿Para qué valores de $x\in\R$ es invertible la matriz $n\times n$ con unos en la diagonal y $x$ en las demás entradas?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.20}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.21}{2}
+Sean $a,b,c\in\F$ y $D_n$ el determinante de la matriz tridiagonal $n\times n$ con $a$ en la diagonal, $b$ en la superdiagonal ($i,i+1$), $c$ en la subdiagonal ($i+1,i$) y ceros en lo demás.
+\begin{enumerate}
+  \item Demuestra que $D_n=aD_{n-1}-bc\,D_{n-2}$ para $n\ge3$, con $D_1=a$, $D_2=a^2-bc$.
+  \item Si $a=2$ y $b=c=-1$, demuestra que $D_n=n+1$.
+  \item Si $a=5$ y $b=c=2$, demuestra que $D_n=\dfrac{4^{n+1}-1}{3}$.
+  \item Si $a=b=1$ y $c=-1$, demuestra que $D_n=F_{n+1}$, donde $F_1=F_2=1$ y $F_{k+2}=F_{k+1}+F_k$ (Fibonacci).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.21}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.22}{3}
+Sea $n\ge2$ y $A\in\Mat[\R]{n}{n}$ con $a_{ij}=\abs{i-j}$. Demuestra que
+\[
+\det A=(-1)^{n-1}(n-1)\,2^{n-2}.
+\]
+\end{ejercicio}
+\begin{respuesta}{AL05.22}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Transformaciones lineales, área, volumen y ortogonalidad}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.23}{1}
+\begin{enumerate}
+  \item Calcula el área del triángulo con vértices $(1,2)$, $(4,3)$ y $(2,7)$.
+  \item Calcula el volumen del paralelepípedo generado por $(1,0,2)$, $(2,1,0)$, $(0,3,1)$, y el del tetraedro con vértices en el origen y esos tres puntos.
+  \item Sea $T(x,y)=(2x+y,\,x+3y)$. Calcula el área de $T([0,1]^2)$ y el área de la región $E=\{(x,y)\in\R^2:(2x+y)^2+(x+3y)^2\le1\}$.
+  \item Encuentra los $t\in\R$ para los que los puntos $(1,1,t)$, $(t,1,1)$, $(1,t,1)$ y el origen están en un mismo plano.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.23}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.24}{2}
+Sea $V$ un espacio vectorial de dimensión finita sobre $\F$ y $T\in\Lin(V,V)$.
+\begin{enumerate}
+  \item Demuestra que si $\beta$ y $\gamma$ son bases ordenadas de $V$, entonces $\det[T]_\beta=\det[T]_\gamma$. Así, $\det T:=\det[T]_\beta$ está bien definido.
+  \item Calcula $\det T$ para $T:P_2(\R)\to P_2(\R)$, $T(p)=p+(x+1)p'$.
+  \item Calcula $\det T$ para $T:\Mat[\R]{2}{2}\to\Mat[\R]{2}{2}$, $T(X)=X\transp$.
+  \item Sea $A\in\Mat{n}{n}$ y $L_A,R_A:\Mat{n}{n}\to\Mat{n}{n}$ dadas por $L_A(X)=AX$ y $R_A(X)=XA$. Demuestra que $\det L_A=\det R_A=(\det A)^n$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.24}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.25}{2}
+Sea $Q\in\Mat[\R]{n}{n}$ ortogonal, es decir, $Q\transp Q=\id_n$.
+\begin{enumerate}
+  \item Demuestra que $\det Q\in\{1,-1\}$.
+  \item Demuestra que si $\det Q=-1$, entonces $-1$ es eigenvalor de $Q$.
+  \item Demuestra que si $n$ es impar y $\det Q=1$, entonces $1$ es eigenvalor de $Q$ (toda rotación de $\R^3$ fija un eje).
+  \item Muestra que el recíproco de (a) es falso.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.25}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.26}{2}
+Una matriz $A\in\Mat{n}{n}$ es antisimétrica si $A\transp=-A$.
+\begin{enumerate}
+  \item Demuestra que si $A\in\Mat[\R]{n}{n}$ es antisimétrica y $n$ es impar, entonces $\det A=0$.
+  \item Muestra que (a) es falso sobre el campo $\Z_2$.
+  \item Demuestra que para $a,b,c,d,e,f\in\R$
+  \[
+  \det\begin{pmatrix}0&a&b&c\\-a&0&d&e\\-b&-d&0&f\\-c&-e&-f&0\end{pmatrix}=(af-be+cd)^2 .
+  \]
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.26}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Perturbaciones de rango uno}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.27}{2}
+Sean $u,v\in\F^n$ (vectores columna).
+\begin{enumerate}
+  \item Verifica la identidad por bloques
+  \[
+  \begin{pmatrix}\id_n&0\\v\transp&1\end{pmatrix}\begin{pmatrix}\id_n+uv\transp&u\\0&1\end{pmatrix}\begin{pmatrix}\id_n&0\\-v\transp&1\end{pmatrix}=\begin{pmatrix}\id_n&u\\0&1+v\transp u\end{pmatrix}
+  \]
+  y deduce que $\det(\id_n+uv\transp)=1+v\transp u$.
+  \item Si $A\in\Mat{n}{n}$ es invertible, demuestra que $\det(A+uv\transp)=\det A\,\bigl(1+v\transp A^{-1}u\bigr)$.
+  \item Sean $d_1,\dots,d_n\in\F$ no nulos y $J$ la matriz $n\times n$ de unos. Calcula $\det\bigl(\diag(d_1,\dots,d_n)+J\bigr)$, y úsalo para recuperar la fórmula del ejercicio AL05.20 cuando $a\neq b$.
+  \item Sea $u\in\R^n$, $u\neq0$, y $H=\id_n-\dfrac{2}{u\transp u}\,uu\transp$. Demuestra que $H$ es ortogonal y que $\det H=-1$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.27}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{AL05.28}{3}
+Sean $m,n\ge1$, $A\in\Mat{m}{n}$ y $B\in\Mat{n}{m}$.
+\begin{enumerate}
+  \item Demuestra que $\det(\id_m+AB)=\det(\id_n+BA)$. \emph{Sugerencia:} calcula de dos maneras el determinante de $\begin{pmatrix}\id_m&-A\\B&\id_n\end{pmatrix}$.
+  \item Demuestra que para toda $\lambda\in\F$ se cumple $\lambda^n\det(\lambda\id_m-AB)=\lambda^m\det(\lambda\id_n-BA)$, y deduce que $AB$ y $BA$ tienen los mismos eigenvalores no nulos.
+  \item Sean $A=\begin{pmatrix}1&0\\2&1\\0&1\end{pmatrix}$ y $B=\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}$. Calcula $\det(\id_3+AB)$ evaluando solo un determinante $2\times2$, y encuentra los eigenvalores de $AB$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{AL05.28}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

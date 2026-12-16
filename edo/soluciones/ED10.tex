@@ -1,0 +1,444 @@
+\section*{Soluciones: ED10 --- Teoría cualitativa de sistemas lineales}
+
+\begin{solucion}{ED10.01}
+\begin{enumerate}
+  \item Con $y = x'$ se tiene $y' = x'' = -4x$, así que el sistema es
+  \[
+  x' = y, \qquad y' = -4x, \qquad A = \begin{pmatrix} 0 & 1\\ -4 & 0\end{pmatrix}.
+  \]
+  Es autónomo porque $F(x,y) = (y,-4x)$ no depende de $t$. Un equilibrio cumple $y = 0$ y $-4x = 0$, luego el único es $\boxed{(0,0)}$ (coincide con que $\det A = 4 \neq 0$). Físicamente: la masa en reposo en la posición natural del resorte.
+  \item Si $(x(t),y(t))$ es solución, por la regla de la cadena
+  \[
+  \frac{\mathrm{d}}{\mathrm{d}t}E(x(t),y(t)) = 8x\,x' + 2y\,y' = 8xy + 2y(-4x) = 0,
+  \]
+  así que $E(x(t),y(t)) = C$ es constante en $\R$ (derivada nula en un intervalo). Como $E \ge 0$ y $E = 0$ solo en el origen, una solución no constante tiene $C > 0$ (si $C = 0$, la solución sería el equilibrio) y su órbita está contenida en la elipse
+  \[
+  \frac{x^2}{C/4} + \frac{y^2}{C} = 1, \qquad \text{semiejes } \tfrac{\sqrt{C}}{2} \text{ (en $x$) y } \sqrt{C} \text{ (en $y$)}.
+  \]
+  Sentido: en el punto $(1,0)$ el campo vale $F(1,0) = (0,-4)$, que apunta hacia abajo cuando estamos a la derecha del origen; la elipse se recorre en sentido \textbf{horario}. (Coincide con la física: con $x > 0$ el resorte jala hacia atrás y la velocidad $y$ se vuelve negativa.)
+  \item La ecuación $x'' + 4x = 0$ tiene ecuación auxiliar $k^2 + 4 = 0$, $k = \pm 2i$, así que $x = c_1\cos 2t + c_2\sin 2t$ y $y = x' = -2c_1\sin 2t + 2c_2\cos 2t$.
+  \begin{itemize}
+    \item $Y(0) = (1,0)$: $c_1 = 1$, $2c_2 = 0$. \quad $\boxed{Y(t) = (\cos 2t,\ -2\sin 2t)}$.
+    \item $Z(0) = (0,-2)$: $c_1 = 0$, $2c_2 = -2$. \quad $\boxed{Z(t) = (-\sin 2t,\ -2\cos 2t)}$.
+  \end{itemize}
+  Ambas cumplen $4x^2 + y^2 = 4$: $4\cos^2 2t + 4\sin^2 2t = 4$ y $4\sin^2 2t + 4\cos^2 2t = 4$. Por el inciso (b) están en la elipse $x^2 + y^2/4 = 1$, y como cada una da la vuelta completa (el ángulo $2t$ recorre todo $[0,2\pi)$), las dos órbitas son esa elipse completa.
+
+  Buscamos $c$ con $\cos(2t + 2c) = -\sin 2t$ y $-2\sin(2t + 2c) = -2\cos 2t$: basta $2c = \pi/2$, es decir $\boxed{c = \pi/4}$. En efecto, $\cos(2t + \tfrac{\pi}{2}) = -\sin 2t$ y $\sin(2t + \tfrac{\pi}{2}) = \cos 2t$. Son soluciones distintas (como funciones) con la misma órbita: $Z$ es $Y$ con el reloj adelantado $\pi/4$, lo que ilustra que una órbita representa a muchas soluciones.
+
+  Periodo: $\cos 2t$ y $\sin 2t$ tienen periodo $\boxed{\pi}$, y ningún $0 < T < \pi$ sirve porque $Y(T) = (1,0)$ exige $\cos 2T = 1$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.0,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.13 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2.2,0) -- (2.4000000000000004,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2.2) -- (0,2.4000000000000004) node[above,black] {$y$};
+\draw[tray] plot coordinates {(0.40,0.00) (0.40,-0.11) (0.38,-0.22) (0.37,-0.33) (0.34,-0.42) (0.30,-0.53) (0.25,-0.62) (0.20,-0.70) (0.11,-0.77) (0.01,-0.80) (-0.09,-0.78) (-0.17,-0.72) (-0.24,-0.64) (-0.29,-0.54) (-0.33,-0.44) (-0.36,-0.34) (-0.38,-0.24) (-0.39,-0.13) (-0.40,-0.02) (-0.40,0.09) (-0.39,0.20) (-0.37,0.31) (-0.34,0.41) (-0.31,0.51) (-0.26,0.61) (-0.20,0.69) (-0.12,0.76) (-0.03,0.80) (0.07,0.79) (0.17,0.73) (0.23,0.65) (0.29,0.55) (0.33,0.45) (0.36,0.36) (0.38,0.25) (0.39,0.15) (0.40,0.03) (0.40,0.00)};
+\draw[tray] plot coordinates {(0.70,0.00) (0.70,-0.11) (0.69,-0.22) (0.68,-0.33) (0.66,-0.44) (0.64,-0.55) (0.62,-0.65) (0.59,-0.74) (0.55,-0.86) (0.51,-0.96) (0.46,-1.06) (0.40,-1.15) (0.33,-1.23) (0.25,-1.30) (0.16,-1.36) (0.06,-1.39) (-0.05,-1.40) (-0.15,-1.37) (-0.24,-1.32) (-0.32,-1.25) (-0.39,-1.16) (-0.45,-1.08) (-0.50,-0.99) (-0.54,-0.88) (-0.58,-0.77) (-0.61,-0.67) (-0.64,-0.57) (-0.66,-0.47) (-0.68,-0.36) (-0.69,-0.25) (-0.70,-0.14) (-0.70,-0.03) (-0.70,0.08) (-0.69,0.19) (-0.68,0.30) (-0.67,0.41) (-0.65,0.52) (-0.63,0.62) (-0.60,0.72) (-0.56,0.83) (-0.52,0.94) (-0.47,1.04) (-0.41,1.13) (-0.34,1.22) (-0.27,1.29) (-0.17,1.36) (-0.08,1.39) (0.03,1.40) (0.14,1.37) (0.24,1.32) (0.32,1.25) (0.39,1.17) (0.44,1.08) (0.50,0.99) (0.54,0.88) (0.58,0.77) (0.61,0.68) (0.64,0.57) (0.66,0.47) (0.68,0.36) (0.69,0.26) (0.70,0.14) (0.70,0.03) (0.70,0.00)};
+\draw[tray] plot coordinates {(1.00,0.00) (1.00,-0.12) (0.99,-0.24) (0.98,-0.36) (0.97,-0.48) (0.96,-0.59) (0.94,-0.70) (0.91,-0.82) (0.89,-0.92) (0.86,-1.03) (0.83,-1.13) (0.79,-1.23) (0.75,-1.32) (0.70,-1.43) (0.64,-1.54) (0.57,-1.64) (0.51,-1.72) (0.44,-1.80) (0.34,-1.88) (0.25,-1.94) (0.15,-1.98) (0.05,-2.00) (-0.07,-2.00) (-0.17,-1.97) (-0.27,-1.93) (-0.36,-1.87) (-0.45,-1.78) (-0.52,-1.71) (-0.59,-1.62) (-0.65,-1.52) (-0.71,-1.41) (-0.76,-1.29) (-0.80,-1.20) (-0.84,-1.10) (-0.87,-1.00) (-0.90,-0.89) (-0.92,-0.78) (-0.94,-0.67) (-0.96,-0.56) (-0.98,-0.44) (-0.99,-0.32) (-0.99,-0.20) (-1.00,-0.08) (-1.00,0.04) (-1.00,0.16) (-0.99,0.28) (-0.98,0.39) (-0.97,0.51) (-0.95,0.63) (-0.93,0.74) (-0.91,0.85) (-0.88,0.96) (-0.85,1.06) (-0.81,1.16) (-0.78,1.26) (-0.73,1.38) (-0.67,1.49) (-0.61,1.59) (-0.54,1.68) (-0.47,1.76) (-0.40,1.83) (-0.31,1.90) (-0.21,1.96) (-0.11,1.99) (-0.01,2.00) (0.09,1.99) (0.19,1.96) (0.28,1.92) (0.38,1.85) (0.47,1.77) (0.54,1.69) (0.60,1.60) (0.67,1.49) (0.72,1.38) (0.78,1.26) (0.81,1.17) (0.85,1.07) (0.88,0.96) (0.90,0.86) (0.93,0.75) (0.95,0.64) (0.97,0.52) (0.98,0.40) (0.99,0.29) (1.00,0.17) (1.00,0.05) (1.00,0.00)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+\end{center}
+\end{solucion}
+
+\begin{solucion}{ED10.02}
+\begin{enumerate}
+  \item Las ecuaciones están desacopladas: $x(t) = x_0e^{-t}$, $y(t) = y_0e^{-3t}$ con $(x_0,y_0) = Y(0)$. Para $t \ge 0$ se tiene $e^{-6t} \le e^{-2t}$, luego
+  \[
+  \norm{Y(t)}^2 = x_0^2e^{-2t} + y_0^2e^{-6t} \le e^{-2t}\left(x_0^2 + y_0^2\right) = e^{-2t}\norm{Y(0)}^2 \le \norm{Y(0)}^2 .
+  \]
+  \emph{Estabilidad:} dado $\eps > 0$ toma $\boxed{\delta = \eps}$; si $\norm{Y(0)} < \delta$, entonces $\norm{Y(t)} \le \norm{Y(0)} < \eps$ para todo $t \ge 0$. \emph{Atracción:} de la misma desigualdad, $\norm{Y(t)} \le e^{-t}\norm{Y(0)} \to 0$ para \emph{cualquier} dato inicial (sirve $\delta_0 = 1$). El origen es asintóticamente estable.
+  \item $\frac{\mathrm{d}}{\mathrm{d}t}(x^2 + y^2) = 2x(2y) + 2y(-2x) = 0$, así que $\norm{Y(t)} = \norm{Y(0)}$ para todo $t$. Dado $\eps > 0$, $\delta = \eps$ funciona: el origen es \textbf{estable}. No es asintóticamente estable: para cualquier $\delta_0 > 0$, la solución con $Y(0) = (\delta_0/2, 0)$ tiene $\norm{Y(t)} = \delta_0/2$ para todo $t$, y no tiende a $(0,0)$. (Las órbitas son circunferencias; es un centro.)
+  \item Negación: existe $\eps > 0$ tal que para todo $\delta > 0$ hay una solución con $\norm{Y(0)} < \delta$ y un $t_1 \ge 0$ con $\norm{Y(t_1)} \ge \eps$.
+
+  Toma $\eps = 1$. Dado $\delta > 0$, sea $\eta = \tfrac12\min\{\delta, 1\}$ y la solución $Y(t) = (\eta e^{t}, 0)$ (resuelve $x' = x$, $y' = -2y$ con $Y(0) = (\eta,0)$). Entonces $\norm{Y(0)} = \eta < \delta$, y con $t_1 = \ln(1/\eta) \ge \ln 2 > 0$ se tiene $\norm{Y(t_1)} = \eta\cdot\frac1\eta = 1 \ge \eps$. El origen es \textbf{inestable} (es un punto silla: el eje $x$ es la dirección que se aleja).
+  \item \textbf{Verdadero.} Sean $\vect{\phi}_1, \vect{\phi}_2$ las columnas de $e^{At}$: son las soluciones con $\vect{\phi}_1(0) = (1,0)$ y $\vect{\phi}_2(0) = (0,1)$. Por hipótesis están acotadas en $[0,\infty)$: $\norm{\vect{\phi}_j(t)} \le M_j$. La solución con $\vect{Y}(0) = (x_0,y_0)$ es, por unicidad, $\vect{Y}(t) = x_0\vect{\phi}_1(t) + y_0\vect{\phi}_2(t)$. Como $\abs{x_0}, \abs{y_0} \le \norm{\vect{Y}(0)}$,
+  \[
+  \norm{\vect{Y}(t)} \le \abs{x_0}M_1 + \abs{y_0}M_2 \le M\norm{\vect{Y}(0)}, \qquad M = M_1 + M_2 \ \ (M \ge 1 \text{ porque } \norm{\vect{\phi}_1(0)} = 1).
+  \]
+  Dado $\eps > 0$, $\delta = \eps/M$ cumple la definición de estabilidad. (La linealidad es esencial: controla todas las soluciones con solo dos.)
+  \item \textbf{Verdadero} (para sistemas lineales). Sea $\delta_0$ el de la definición y sea $\vect{Y}$ una solución cualquiera con $\vect{Y}(0) \neq \vect{0}$ (si $\vect{Y}(0) = \vect{0}$, es la solución cero). Con $s = \delta_0/(2\norm{\vect{Y}(0)})$, la función $s\vect{Y}$ es solución (linealidad) y $\norm{s\vect{Y}(0)} = \delta_0/2 < \delta_0$, así que $s\vect{Y}(t) \to \vect{0}$ y por tanto $\vect{Y}(t) \to \vect{0}$. En sistemas no lineales esto falla: la estabilidad asintótica es una propiedad local.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.03}
+\emph{Idea:} trasladar en el tiempo produce soluciones nuevas; si coinciden con otra en un instante, el teorema de existencia y unicidad (TEU) las identifica. El TEU aplica porque $F$ tiene derivadas parciales continuas, luego es localmente Lipschitz.
+\begin{enumerate}
+  \item Por la regla de la cadena (la derivada interior de $t \mapsto t + c$ es $1$),
+  \[
+  \vect{Z}'(t) = \vect{Y}'(t + c) = F(\vect{Y}(t + c)) = F(\vect{Z}(t)) \qquad \text{para todo } t \in \R .
+  \]
+  Se usó que $F$ no depende de $t$: se evalúa en el punto $\vect{Y}(t+c)$ sin importar el instante. Contraejemplo no autónomo: $\vect{Y}(t) = (t,t^2)$ resuelve $x' = 1$, $y' = 2t$, pero $\vect{Z}(t) = (t + 1, (t+1)^2)$ tiene $y' = 2t + 2 \neq 2t$, así que no es solución. Lo que $\vect{Z}$ satisface es $\vect{Z}'(t) = G(t + 1, \vect{Z}(t))$, que es otra ecuación.
+  \item Supón $\vect{\phi}(t_1) = \vect{\psi}(t_2) = \vect{q}$. Por (a), $\vect{\chi}(t) = \vect{\psi}(t + t_2 - t_1)$ es solución y $\vect{\chi}(t_1) = \vect{\psi}(t_2) = \vect{q} = \vect{\phi}(t_1)$. Por el TEU, $\vect{\chi} = \vect{\phi}$ en todo $\R$, es decir, $\vect{\psi}(s) = \vect{\phi}(s - t_2 + t_1)$ para todo $s \in \R$. Como $s \mapsto s - t_2 + t_1$ es una biyección de $\R$,
+  \[
+  \{\vect{\psi}(s) : s \in \R\} = \{\vect{\phi}(u) : u \in \R\},
+  \]
+  y las órbitas coinciden. Si dos órbitas son distintas, no tienen ningún punto en común: no se cruzan.
+  \item $\vect{\psi}(t) = \vect{\phi}(t + T)$ es solución por (a) y $\vect{\psi}(t_0) = \vect{\phi}(t_0 + T) = \vect{\phi}(t_0)$. Por el TEU, $\vect{\psi} \equiv \vect{\phi}$: $\vect{\phi}(t + T) = \vect{\phi}(t)$ para todo $t$. Así, una solución que regresa a un punto ya visitado es periódica, y su órbita es una curva cerrada; el recíproco (periódica $\Rightarrow$ órbita cerrada) es inmediato.
+  \item La función constante $\vect{\eta}(t) \equiv p$ es solución porque $\vect{\eta}' = 0 = F(p)$. Como $\vect{\eta}(t_1) = p = \vect{\phi}(t_1)$, el TEU da $\vect{\phi} \equiv p$. Por tanto una solución no constante nunca toma el valor de un equilibrio: puede tender a él, pero no alcanzarlo en tiempo finito.
+
+  Para $x' = -x$, $y' = -y$, la solución con $\vect{\phi}(0) = (1,1)$ es $\vect{\phi}(t) = (e^{-t}, e^{-t})$. Cuando $t$ recorre $\R$, $s = e^{-t}$ recorre $(0,\infty)$ biyectivamente, así que la órbita es $\boxed{\{(s,s) : s > 0\}}$; no contiene a $(0,0)$ (consistente con lo anterior, pues el origen es equilibrio), aunque $\vect{\phi}(t) \to (0,0)$ cuando $t \to \infty$. Por (b), es la única órbita que pasa por $(1,1)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.04}
+\begin{enumerate}
+  \item $T = -1$, $D = 0 - 6 = -6$; polinomio característico $\lambda^2 + \lambda - 6 = (\lambda - 2)(\lambda + 3)$, valores propios $\lambda_1 = 2$, $\lambda_2 = -3$.
+  \begin{itemize}
+    \item $\lambda_1 = 2$: $A - 2\id = \begin{pmatrix} -3 & 3\\ 2 & -2\end{pmatrix}$, núcleo generado por $\vect{v}_1 = (1,1)$.
+    \item $\lambda_2 = -3$: $A + 3\id = \begin{pmatrix} 2 & 3\\ 2 & 3\end{pmatrix}$, núcleo generado por $\vect{v}_2 = (3,-2)$.
+  \end{itemize}
+  \[
+  \vect{Y}(t) = c_1e^{2t}\begin{pmatrix} 1\\ 1\end{pmatrix} + c_2e^{-3t}\begin{pmatrix} 3\\ -2\end{pmatrix}.
+  \]
+  Valores propios reales de signos opuestos: el origen es un \textbf{punto silla} (inestable). La recta $y = x$ es la recta propia inestable (sus soluciones $c_1e^{2t}(1,1)$ se alejan) y la recta $2x + 3y = 0$ es la estable (sus soluciones $c_2e^{-3t}(3,-2)$ entran al origen).
+
+  PVI: $c_1(1,1) + c_2(3,-2) = (4,-1)$, es decir, $c_1 + 3c_2 = 4$, $c_1 - 2c_2 = -1$. Restando, $5c_2 = 5$: $c_2 = 1$, $c_1 = 1$.
+  \[
+  \boxed{\vect{Y}(t) = \left(e^{2t} + 3e^{-3t},\ e^{2t} - 2e^{-3t}\right).}
+  \]
+  Cuando $t \to \infty$: $\vect{Y}(t) - e^{2t}(1,1) = e^{-3t}(3,-2) \to \vect{0}$, así que la solución se va a infinito pegándose a la recta $y = x$ (en el primer cuadrante). Cuando $t \to -\infty$: $\vect{Y}(t) - e^{-3t}(3,-2) = e^{2t}(1,1) \to \vect{0}$, así que viene de infinito pegada a la recta $2x + 3y = 0$, por el lado de $(3,-2)$ (cuarto cuadrante). Su órbita es una ``hipérbola'' entre las dos rectas propias.
+
+  Tienden al origen exactamente las soluciones con $c_1 = 0$ (si $c_1 \neq 0$, el término $c_1e^{2t}(1,1)$ explota), es decir, las de condición inicial $\vect{Y}(0) = c_2(3,-2)$: \quad $\boxed{2x_0 + 3y_0 = 0}$.
+  \begin{center}
+\begin{tikzpicture}[scale=1.1,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+\draw[tray,thick] plot coordinates {(0.04,0.04) (0.12,0.12) (0.19,0.19) (0.26,0.26) (0.33,0.33) (0.41,0.41) (0.49,0.49) (0.56,0.56) (0.63,0.63) (0.71,0.71) (0.78,0.78) (0.87,0.87) (0.94,0.94) (1.02,1.02) (1.10,1.10) (1.19,1.19) (1.27,1.27) (1.35,1.35) (1.43,1.43) (1.52,1.52) (1.61,1.61) (1.71,1.71) (1.82,1.82) (1.89,1.89) (1.97,1.97) (2.00,2.00)};
+\draw[tray,thick] plot coordinates {(-0.04,-0.04) (-0.12,-0.12) (-0.19,-0.19) (-0.26,-0.26) (-0.33,-0.33) (-0.41,-0.41) (-0.49,-0.49) (-0.56,-0.56) (-0.63,-0.63) (-0.71,-0.71) (-0.78,-0.78) (-0.87,-0.87) (-0.94,-0.94) (-1.02,-1.02) (-1.10,-1.10) (-1.19,-1.19) (-1.27,-1.27) (-1.35,-1.35) (-1.43,-1.43) (-1.52,-1.52) (-1.61,-1.61) (-1.71,-1.71) (-1.82,-1.82) (-1.89,-1.89) (-1.97,-1.97) (-2.00,-2.00)};
+\draw[tray,thick] plot coordinates {(2.00,-1.33) (1.89,-1.26) (1.78,-1.19) (1.68,-1.12) (1.58,-1.05) (1.49,-0.99) (1.40,-0.93) (1.28,-0.85) (1.17,-0.78) (1.07,-0.71) (0.98,-0.65) (0.89,-0.60) (0.79,-0.53) (0.70,-0.47) (0.61,-0.40) (0.52,-0.35) (0.44,-0.29) (0.34,-0.23) (0.25,-0.17) (0.17,-0.11) (0.08,-0.05) (0.05,-0.03)};
+\draw[tray,thick] plot coordinates {(-2.00,1.33) (-1.89,1.26) (-1.78,1.19) (-1.68,1.12) (-1.58,1.05) (-1.49,0.99) (-1.40,0.93) (-1.28,0.85) (-1.17,0.78) (-1.07,0.71) (-0.98,0.65) (-0.89,0.60) (-0.79,0.53) (-0.70,0.47) (-0.61,0.40) (-0.52,0.35) (-0.44,0.29) (-0.34,0.23) (-0.25,0.17) (-0.17,0.11) (-0.08,0.05) (-0.05,0.03)};
+\draw[tray] plot coordinates {(2.00,-1.00) (1.90,-0.92) (1.81,-0.85) (1.73,-0.78) (1.65,-0.71) (1.54,-0.61) (1.45,-0.52) (1.36,-0.44) (1.29,-0.36) (1.22,-0.29) (1.14,-0.19) (1.08,-0.10) (1.02,0.00) (0.98,0.10) (0.95,0.22) (0.94,0.33) (0.96,0.45) (0.98,0.54) (1.02,0.64) (1.07,0.75) (1.13,0.84) (1.18,0.93) (1.25,1.03) (1.33,1.13) (1.40,1.21) (1.47,1.30) (1.54,1.39) (1.62,1.48) (1.71,1.58) (1.80,1.69) (1.91,1.80) (1.98,1.88) (2.00,1.90)};
+\draw[tray] plot coordinates {(2.00,-0.60) (1.93,-0.52) (1.86,-0.45) (1.77,-0.34) (1.69,-0.23) (1.63,-0.13) (1.57,-0.04) (1.53,0.06) (1.48,0.18) (1.45,0.29) (1.43,0.41) (1.43,0.52) (1.44,0.64) (1.47,0.75) (1.51,0.87) (1.56,1.00) (1.60,1.09) (1.66,1.19) (1.72,1.29) (1.79,1.39) (1.86,1.50) (1.95,1.62) (2.00,1.69)};
+\draw[tray] plot coordinates {(2.00,-0.10) (1.94,0.02) (1.89,0.13) (1.85,0.24) (1.82,0.35) (1.80,0.46) (1.79,0.57) (1.80,0.68) (1.81,0.79) (1.83,0.90) (1.86,1.01) (1.90,1.12) (1.95,1.24) (2.00,1.34)};
+\draw[tray] plot coordinates {(-2.00,1.00) (-1.90,0.92) (-1.81,0.85) (-1.73,0.78) (-1.65,0.71) (-1.54,0.61) (-1.45,0.52) (-1.36,0.44) (-1.29,0.36) (-1.22,0.29) (-1.14,0.19) (-1.08,0.10) (-1.02,-0.00) (-0.98,-0.10) (-0.95,-0.22) (-0.94,-0.33) (-0.96,-0.45) (-0.98,-0.54) (-1.02,-0.64) (-1.07,-0.75) (-1.13,-0.84) (-1.18,-0.93) (-1.25,-1.03) (-1.33,-1.13) (-1.40,-1.21) (-1.47,-1.30) (-1.54,-1.39) (-1.62,-1.48) (-1.71,-1.58) (-1.80,-1.69) (-1.91,-1.80) (-1.98,-1.88) (-2.00,-1.90)};
+\draw[tray] plot coordinates {(-2.00,0.60) (-1.93,0.52) (-1.86,0.45) (-1.77,0.34) (-1.69,0.23) (-1.63,0.13) (-1.57,0.04) (-1.53,-0.06) (-1.48,-0.18) (-1.45,-0.29) (-1.43,-0.41) (-1.43,-0.52) (-1.44,-0.64) (-1.47,-0.75) (-1.51,-0.87) (-1.56,-1.00) (-1.60,-1.09) (-1.66,-1.19) (-1.72,-1.29) (-1.79,-1.39) (-1.86,-1.50) (-1.95,-1.62) (-2.00,-1.69)};
+\draw[tray] plot coordinates {(-2.00,0.10) (-1.94,-0.02) (-1.89,-0.13) (-1.85,-0.24) (-1.82,-0.35) (-1.80,-0.46) (-1.79,-0.57) (-1.80,-0.68) (-1.81,-0.79) (-1.83,-0.90) (-1.86,-1.01) (-1.90,-1.12) (-1.95,-1.24) (-2.00,-1.34)};
+\draw[tray] plot coordinates {(1.20,-2.00) (1.06,-1.95) (0.92,-1.92) (0.79,-1.88) (0.67,-1.85) (0.54,-1.83) (0.42,-1.81) (0.31,-1.79) (0.20,-1.78) (0.09,-1.78) (-0.02,-1.78) (-0.13,-1.78) (-0.23,-1.79) (-0.33,-1.80) (-0.43,-1.81) (-0.53,-1.83) (-0.63,-1.86) (-0.73,-1.88) (-0.83,-1.91) (-0.93,-1.95) (-1.02,-1.99) (-1.05,-2.00)};
+\draw[tray] plot coordinates {(0.50,-2.00) (0.37,-1.98) (0.25,-1.97) (0.13,-1.96) (0.01,-1.96) (-0.11,-1.96) (-0.22,-1.97) (-0.34,-1.98) (-0.45,-2.00) (-0.47,-2.00)};
+\draw[tray] plot coordinates {(-1.20,2.00) (-1.06,1.95) (-0.92,1.92) (-0.79,1.88) (-0.67,1.85) (-0.54,1.83) (-0.42,1.81) (-0.31,1.79) (-0.20,1.78) (-0.09,1.78) (0.02,1.78) (0.13,1.78) (0.23,1.79) (0.33,1.80) (0.43,1.81) (0.53,1.83) (0.63,1.86) (0.73,1.88) (0.83,1.91) (0.93,1.95) (1.02,1.99) (1.05,2.00)};
+\draw[tray] plot coordinates {(-0.50,2.00) (-0.37,1.98) (-0.25,1.97) (-0.13,1.96) (-0.01,1.96) (0.11,1.96) (0.22,1.97) (0.34,1.98) (0.45,2.00) (0.47,2.00)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+  \end{center}
+  \item $T = -7$, $D = 12 - 2 = 10$; $\lambda^2 + 7\lambda + 10 = (\lambda + 2)(\lambda + 5)$.
+  \begin{itemize}
+    \item $\lambda_1 = -2$: $A + 2\id = \begin{pmatrix} -2 & 1\\ 2 & -1\end{pmatrix}$, $\vect{v}_1 = (1,2)$.
+    \item $\lambda_2 = -5$: $A + 5\id = \begin{pmatrix} 1 & 1\\ 2 & 2\end{pmatrix}$, $\vect{v}_2 = (1,-1)$.
+  \end{itemize}
+  \[
+  \vect{Y}(t) = c_1e^{-2t}\begin{pmatrix} 1\\ 2\end{pmatrix} + c_2e^{-5t}\begin{pmatrix} 1\\ -1\end{pmatrix}.
+  \]
+  Ambos valores propios son negativos: \textbf{nodo atractor}, asintóticamente estable (toda solución tiende a $\vect{0}$). Dirección de llegada: si $c_1 \neq 0$, $e^{2t}\vect{Y}(t) = c_1(1,2) + c_2e^{-3t}(1,-1) \to c_1(1,2)$, así que la trayectoria llega al origen \textbf{tangente a la recta $y = 2x$} (la del valor propio lento, $-2$), por el lado de $\sgn(c_1)(1,2)$. Solo las soluciones con $c_1 = 0$ llegan por la recta $y = -x$. Hacia atrás en el tiempo domina $e^{-5t}$: lejos del origen las trayectorias se ven paralelas a $(1,-1)$.
+  \begin{center}
+\begin{tikzpicture}[scale=1.1,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+\draw[tray,thick] plot coordinates {(1.00,2.00) (0.94,1.88) (0.89,1.77) (0.84,1.67) (0.79,1.57) (0.74,1.48) (0.68,1.37) (0.63,1.26) (0.58,1.17) (0.54,1.08) (0.49,0.97) (0.44,0.88) (0.39,0.78) (0.34,0.68) (0.29,0.58) (0.24,0.48) (0.19,0.39) (0.15,0.29) (0.10,0.20) (0.06,0.11) (0.03,0.05)};
+\draw[tray,thick] plot coordinates {(-1.00,-2.00) (-0.94,-1.88) (-0.89,-1.77) (-0.84,-1.67) (-0.79,-1.57) (-0.74,-1.48) (-0.68,-1.37) (-0.63,-1.26) (-0.58,-1.17) (-0.54,-1.08) (-0.49,-0.97) (-0.44,-0.88) (-0.39,-0.78) (-0.34,-0.68) (-0.29,-0.58) (-0.24,-0.48) (-0.19,-0.39) (-0.15,-0.29) (-0.10,-0.20) (-0.06,-0.11) (-0.03,-0.05)};
+\draw[tray,thick] plot coordinates {(2.00,-2.00) (1.90,-1.90) (1.81,-1.81) (1.72,-1.72) (1.64,-1.64) (1.56,-1.56) (1.48,-1.48) (1.41,-1.41) (1.28,-1.28) (1.15,-1.15) (1.04,-1.04) (0.94,-0.94) (0.85,-0.85) (0.77,-0.77) (0.70,-0.70) (0.60,-0.60) (0.52,-0.52) (0.45,-0.45) (0.37,-0.37) (0.28,-0.28) (0.21,-0.21) (0.13,-0.13) (0.06,-0.06) (0.04,-0.04)};
+\draw[tray,thick] plot coordinates {(-2.00,2.00) (-1.90,1.90) (-1.81,1.81) (-1.72,1.72) (-1.64,1.64) (-1.56,1.56) (-1.48,1.48) (-1.41,1.41) (-1.28,1.28) (-1.15,1.15) (-1.04,1.04) (-0.94,0.94) (-0.85,0.85) (-0.77,0.77) (-0.70,0.70) (-0.60,0.60) (-0.52,0.52) (-0.45,0.45) (-0.37,0.37) (-0.28,0.28) (-0.21,0.21) (-0.13,0.13) (-0.06,0.06) (-0.04,0.04)};
+\draw[tray] plot coordinates {(2.00,-1.00) (1.91,-0.93) (1.83,-0.87) (1.75,-0.81) (1.60,-0.69) (1.46,-0.59) (1.34,-0.51) (1.23,-0.43) (1.13,-0.36) (1.03,-0.29) (0.95,-0.24) (0.84,-0.17) (0.74,-0.11) (0.63,-0.04) (0.53,0.00) (0.44,0.05) (0.34,0.09) (0.23,0.11) (0.13,0.11) (0.04,0.07) (0.03,0.05)};
+\draw[tray] plot coordinates {(2.00,0.00) (1.85,0.07) (1.71,0.14) (1.58,0.19) (1.46,0.24) (1.35,0.28) (1.26,0.32) (1.12,0.36) (1.01,0.39) (0.90,0.41) (0.79,0.43) (0.69,0.43) (0.58,0.43) (0.48,0.42) (0.38,0.39) (0.28,0.34) (0.20,0.28) (0.13,0.21) (0.07,0.13) (0.03,0.05)};
+\draw[tray] plot coordinates {(2.00,1.00) (1.87,1.02) (1.74,1.03) (1.63,1.03) (1.52,1.03) (1.38,1.03) (1.25,1.01) (1.14,1.00) (1.04,0.97) (0.92,0.94) (0.82,0.90) (0.71,0.84) (0.62,0.79) (0.53,0.72) (0.44,0.64) (0.36,0.56) (0.29,0.48) (0.23,0.39) (0.17,0.31) (0.12,0.22) (0.07,0.13) (0.03,0.05)};
+\draw[tray] plot coordinates {(2.00,2.00) (1.88,1.96) (1.78,1.92) (1.68,1.87) (1.58,1.83) (1.45,1.76) (1.34,1.68) (1.23,1.61) (1.14,1.54) (1.05,1.47) (0.97,1.40) (0.88,1.31) (0.80,1.23) (0.72,1.15) (0.66,1.07) (0.58,0.98) (0.52,0.89) (0.45,0.80) (0.40,0.71) (0.34,0.63) (0.29,0.54) (0.23,0.44) (0.18,0.35) (0.13,0.26) (0.09,0.17) (0.04,0.08) (0.03,0.05)};
+\draw[tray] plot coordinates {(-2.00,1.00) (-1.91,0.93) (-1.83,0.87) (-1.75,0.81) (-1.60,0.69) (-1.46,0.59) (-1.34,0.51) (-1.23,0.43) (-1.13,0.36) (-1.03,0.29) (-0.95,0.24) (-0.84,0.17) (-0.74,0.11) (-0.63,0.04) (-0.53,-0.00) (-0.44,-0.05) (-0.34,-0.09) (-0.23,-0.11) (-0.13,-0.11) (-0.04,-0.07) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(-2.00,0.00) (-1.85,-0.07) (-1.71,-0.14) (-1.58,-0.19) (-1.46,-0.24) (-1.35,-0.28) (-1.26,-0.32) (-1.12,-0.36) (-1.01,-0.39) (-0.90,-0.41) (-0.79,-0.43) (-0.69,-0.43) (-0.58,-0.43) (-0.48,-0.42) (-0.38,-0.39) (-0.28,-0.34) (-0.20,-0.28) (-0.13,-0.21) (-0.07,-0.13) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(-2.00,-1.00) (-1.87,-1.02) (-1.74,-1.03) (-1.63,-1.03) (-1.52,-1.03) (-1.38,-1.03) (-1.25,-1.01) (-1.14,-1.00) (-1.04,-0.97) (-0.92,-0.94) (-0.82,-0.90) (-0.71,-0.84) (-0.62,-0.79) (-0.53,-0.72) (-0.44,-0.64) (-0.36,-0.56) (-0.29,-0.48) (-0.23,-0.39) (-0.17,-0.31) (-0.12,-0.22) (-0.07,-0.13) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(-2.00,-2.00) (-1.88,-1.96) (-1.78,-1.92) (-1.68,-1.87) (-1.58,-1.83) (-1.45,-1.76) (-1.34,-1.68) (-1.23,-1.61) (-1.14,-1.54) (-1.05,-1.47) (-0.97,-1.40) (-0.88,-1.31) (-0.80,-1.23) (-0.72,-1.15) (-0.66,-1.07) (-0.58,-0.98) (-0.52,-0.89) (-0.45,-0.80) (-0.40,-0.71) (-0.34,-0.63) (-0.29,-0.54) (-0.23,-0.44) (-0.18,-0.35) (-0.13,-0.26) (-0.09,-0.17) (-0.04,-0.08) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(-1.00,-2.00) (-0.94,-1.88) (-0.89,-1.77) (-0.84,-1.67) (-0.79,-1.57) (-0.74,-1.48) (-0.68,-1.37) (-0.63,-1.26) (-0.58,-1.17) (-0.54,-1.08) (-0.49,-0.97) (-0.44,-0.88) (-0.39,-0.78) (-0.34,-0.68) (-0.29,-0.58) (-0.24,-0.48) (-0.19,-0.39) (-0.15,-0.29) (-0.10,-0.20) (-0.06,-0.11) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(0.00,-2.00) (-0.04,-1.88) (-0.07,-1.78) (-0.10,-1.68) (-0.13,-1.54) (-0.16,-1.41) (-0.18,-1.30) (-0.19,-1.20) (-0.21,-1.08) (-0.21,-0.97) (-0.22,-0.86) (-0.21,-0.74) (-0.20,-0.63) (-0.19,-0.52) (-0.16,-0.42) (-0.13,-0.31) (-0.10,-0.22) (-0.06,-0.13) (-0.03,-0.05)};
+\draw[tray] plot coordinates {(1.00,-2.00) (0.89,-1.85) (0.78,-1.71) (0.69,-1.58) (0.61,-1.46) (0.54,-1.35) (0.47,-1.26) (0.41,-1.17) (0.33,-1.04) (0.27,-0.94) (0.21,-0.84) (0.15,-0.73) (0.10,-0.64) (0.06,-0.54) (0.02,-0.45) (-0.01,-0.35) (-0.04,-0.25) (-0.04,-0.15) (-0.02,-0.05)};
+\draw[tray] plot coordinates {(1.00,2.00) (0.94,1.88) (0.89,1.77) (0.84,1.67) (0.79,1.57) (0.74,1.48) (0.68,1.37) (0.63,1.26) (0.58,1.17) (0.54,1.08) (0.49,0.97) (0.44,0.88) (0.39,0.78) (0.34,0.68) (0.29,0.58) (0.24,0.48) (0.19,0.39) (0.15,0.29) (0.10,0.20) (0.06,0.11) (0.03,0.05)};
+\draw[tray] plot coordinates {(0.00,2.00) (0.04,1.88) (0.07,1.78) (0.10,1.68) (0.13,1.54) (0.16,1.41) (0.18,1.30) (0.19,1.20) (0.21,1.08) (0.21,0.97) (0.22,0.86) (0.21,0.74) (0.20,0.63) (0.19,0.52) (0.16,0.42) (0.13,0.31) (0.10,0.22) (0.06,0.13) (0.03,0.05)};
+\draw[tray] plot coordinates {(-1.00,2.00) (-0.89,1.85) (-0.78,1.71) (-0.69,1.58) (-0.61,1.46) (-0.54,1.35) (-0.47,1.26) (-0.41,1.17) (-0.33,1.04) (-0.27,0.94) (-0.21,0.84) (-0.15,0.73) (-0.10,0.64) (-0.06,0.54) (-0.02,0.45) (0.01,0.35) (0.04,0.25) (0.04,0.15) (0.02,0.05)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.05}
+\begin{enumerate}
+  \item $T = -2$, $D = -3 + 8 = 5$; $\lambda^2 + 2\lambda + 5 = 0$ da $\lambda = -1 \pm 2i$. Para $\lambda = -1 + 2i$:
+  \[
+  A - \lambda\id = \begin{pmatrix} 2 - 2i & -4\\ 2 & -2 - 2i\end{pmatrix};
+  \]
+  el segundo renglón da $2x = (2 + 2i)y$, así que $\vect{z} = (1 + i, 1) = \underbrace{(1,1)}_{\vect{a}} + i\underbrace{(1,0)}_{\vect{b}}$. (Comprobación: $A\vect{z} = (-3 + i, -1 + 2i) = (-1+2i)\vect{z}$.) Con $\alpha = -1$, $\beta = 2$, las partes real e imaginaria de $e^{\lambda t}\vect{z}$ son
+  \[
+  \vect{Y}_1 = e^{-t}\begin{pmatrix} \cos 2t - \sin 2t\\ \cos 2t\end{pmatrix}, \qquad
+  \vect{Y}_2 = e^{-t}\begin{pmatrix} \sin 2t + \cos 2t\\ \sin 2t\end{pmatrix},
+  \]
+  soluciones reales porque $A$ es real; son linealmente independientes porque en $t = 0$ valen $(1,1)$ y $(1,0)$, con determinante $-1 \neq 0$. La solución general es $c_1\vect{Y}_1 + c_2\vect{Y}_2$.
+
+  Clasificación: valores propios complejos con parte real $-1 < 0$: \textbf{foco atractor}, \textbf{asintóticamente estable} (cada componente es $e^{-t}$ por algo acotado, luego $\norm{\vect{Y}(t)} \le 3(\abs{c_1} + \abs{c_2})e^{-t} \to 0$ y el origen es estable por ED10.02(d)).
+
+  Sentido de giro: con $\theta$ el ángulo polar, $\theta' = \dfrac{xy' - yx'}{x^2 + y^2}$ y
+  \[
+  xy' - yx' = x(2x - 3y) - y(x - 4y) = 2x^2 - 4xy + 4y^2 = 2(x - y)^2 + 2y^2 > 0 \quad \text{si } (x,y) \neq (0,0).
+  \]
+  Las trayectorias giran en sentido \textbf{antihorario} mientras se acercan en espiral al origen (en $(1,0)$ el campo es $(1,2)$, apunta hacia arriba).
+  \begin{center}
+\begin{tikzpicture}[scale=1.1,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+\draw[tray] plot coordinates {(0.34,1.92) (0.23,1.84) (0.12,1.77) (0.02,1.69) (-0.08,1.62) (-0.17,1.54) (-0.27,1.47) (-0.36,1.39) (-0.45,1.32) (-0.53,1.25) (-0.61,1.18) (-0.69,1.11) (-0.77,1.04) (-0.86,0.94) (-0.95,0.85) (-1.04,0.77) (-1.12,0.68) (-1.19,0.59) (-1.26,0.51) (-1.32,0.43) (-1.39,0.34) (-1.46,0.24) (-1.52,0.15) (-1.57,0.05) (-1.62,-0.04) (-1.67,-0.15) (-1.70,-0.25) (-1.72,-0.35) (-1.72,-0.45) (-1.71,-0.55) (-1.66,-0.65) (-1.59,-0.73) (-1.50,-0.78) (-1.40,-0.81) (-1.29,-0.82) (-1.19,-0.82) (-1.09,-0.81) (-0.98,-0.80) (-0.88,-0.77) (-0.78,-0.74) (-0.68,-0.71) (-0.58,-0.68) (-0.49,-0.63) (-0.40,-0.59) (-0.30,-0.54) (-0.21,-0.49) (-0.12,-0.43) (-0.03,-0.37) (0.05,-0.31) (0.13,-0.25) (0.20,-0.17) (0.27,-0.09) (0.33,-0.01) (0.36,0.08) (0.30,0.17) (0.20,0.16) (0.10,0.13) (0.01,0.08) (-0.02,0.06)};
+\draw[tray] plot coordinates {(-0.34,-1.92) (-0.23,-1.84) (-0.12,-1.77) (-0.02,-1.69) (0.08,-1.62) (0.17,-1.54) (0.27,-1.47) (0.36,-1.39) (0.45,-1.32) (0.53,-1.25) (0.61,-1.18) (0.69,-1.11) (0.77,-1.04) (0.86,-0.94) (0.95,-0.85) (1.04,-0.77) (1.12,-0.68) (1.19,-0.59) (1.26,-0.51) (1.32,-0.43) (1.39,-0.34) (1.46,-0.24) (1.52,-0.15) (1.57,-0.05) (1.62,0.04) (1.67,0.15) (1.70,0.25) (1.72,0.35) (1.72,0.45) (1.71,0.55) (1.66,0.65) (1.59,0.73) (1.50,0.78) (1.40,0.81) (1.29,0.82) (1.19,0.82) (1.09,0.81) (0.98,0.80) (0.88,0.77) (0.78,0.74) (0.68,0.71) (0.58,0.68) (0.49,0.63) (0.40,0.59) (0.30,0.54) (0.21,0.49) (0.12,0.43) (0.03,0.37) (-0.05,0.31) (-0.13,0.25) (-0.20,0.17) (-0.27,0.09) (-0.33,0.01) (-0.36,-0.08) (-0.30,-0.17) (-0.20,-0.16) (-0.10,-0.13) (-0.01,-0.08) (0.02,-0.06)};
+\draw[tray] plot coordinates {(-0.82,1.77) (-0.90,1.70) (-0.98,1.63) (-1.05,1.56) (-1.16,1.46) (-1.26,1.36) (-1.36,1.26) (-1.45,1.17) (-1.54,1.07) (-1.63,0.98) (-1.71,0.88) (-1.79,0.79) (-1.86,0.71) (-1.93,0.62) (-1.99,0.53) (-2.00,0.52)};
+\draw[tray] plot coordinates {(0.82,-1.77) (0.90,-1.70) (0.98,-1.63) (1.05,-1.56) (1.16,-1.46) (1.26,-1.36) (1.36,-1.26) (1.45,-1.17) (1.54,-1.07) (1.63,-0.98) (1.71,-0.88) (1.79,-0.79) (1.86,-0.71) (1.93,-0.62) (1.99,-0.53) (2.00,-0.52)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+  \end{center}
+  \item $A^2 = \begin{pmatrix} 1 & -2\\ 1 & -1\end{pmatrix}\begin{pmatrix} 1 & -2\\ 1 & -1\end{pmatrix} = \begin{pmatrix} 1 - 2 & -2 + 2\\ 1 - 1 & -2 + 1\end{pmatrix} = -\id$. Entonces $A^{2m} = (-1)^m\id$ y $A^{2m+1} = (-1)^mA$, y separando la serie en potencias pares e impares,
+  \[
+  e^{At} = \sum_{m\ge0}\frac{(-1)^mt^{2m}}{(2m)!}\,\id + \sum_{m\ge0}\frac{(-1)^mt^{2m+1}}{(2m+1)!}\,A = (\cos t)\id + (\sin t)A .
+  \]
+  Luego $\vect{Y}(t) = e^{At}(1,0) = \cos t\,(1,0) + \sin t\,(1,1)$:
+  \[
+  \boxed{\vect{Y}(t) = (\cos t + \sin t,\ \sin t).}
+  \]
+  Comprobación: $\vect{Y}' = (-\sin t + \cos t, \cos t)$ y $A\vect{Y} = (\cos t + \sin t - 2\sin t,\ \cos t + \sin t - \sin t)$, iguales.
+
+  $T = 0$, $D = -1 + 2 = 1$: valores propios $\pm i$, el origen es un \textbf{centro}, estable pero no asintóticamente estable. Para $H$:
+  \[
+  \frac{\mathrm{d}H}{\mathrm{d}t} = (2x - 2y)x' + (4y - 2x)y' = 2(x - y)(x - 2y) - 2(x - 2y)(x - y) = 0 .
+  \]
+  Como $H = (x - y)^2 + y^2$, es positiva fuera del origen y sus conjuntos de nivel $H = C > 0$ son elipses (imágenes de la circunferencia $u^2 + v^2 = C$ bajo el cambio lineal invertible $u = x - y$, $v = y$). Para nuestra solución $H = \cos^2 t + \sin^2 t = 1$. Periodo: $e^{At}$ tiene periodo $\boxed{2\pi}$. Sentido: $xy' - yx' = x(x - y) - y(x - 2y) = H > 0$, así que el giro es \textbf{antihorario}.
+  \begin{center}
+\begin{tikzpicture}[scale=1.1,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.1 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+\draw[tray] plot coordinates {(0.50,0.00) (0.57,0.07) (0.63,0.16) (0.68,0.25) (0.71,0.35) (0.67,0.44) (0.59,0.49) (0.49,0.50) (0.39,0.49) (0.29,0.47) (0.19,0.43) (0.09,0.40) (-0.00,0.35) (-0.09,0.30) (-0.18,0.25) (-0.27,0.19) (-0.35,0.13) (-0.44,0.06) (-0.51,-0.01) (-0.58,-0.08) (-0.64,-0.17) (-0.69,-0.26) (-0.71,-0.35) (-0.67,-0.45) (-0.57,-0.49) (-0.47,-0.50) (-0.37,-0.49) (-0.27,-0.46) (-0.17,-0.43) (-0.07,-0.39) (0.02,-0.34) (0.11,-0.29) (0.20,-0.24) (0.29,-0.18) (0.37,-0.12) (0.45,-0.05) (0.50,0.00)};
+\draw[tray] plot coordinates {(1.00,0.00) (1.08,0.08) (1.15,0.16) (1.21,0.24) (1.27,0.32) (1.33,0.42) (1.37,0.51) (1.40,0.61) (1.41,0.72) (1.39,0.82) (1.33,0.90) (1.24,0.96) (1.15,0.99) (1.04,1.00) (0.94,1.00) (0.83,0.99) (0.72,0.97) (0.62,0.95) (0.52,0.92) (0.41,0.88) (0.32,0.85) (0.22,0.81) (0.12,0.77) (0.02,0.72) (-0.08,0.67) (-0.17,0.61) (-0.27,0.56) (-0.37,0.50) (-0.46,0.44) (-0.56,0.37) (-0.65,0.31) (-0.73,0.24) (-0.81,0.17) (-0.89,0.10) (-0.97,0.03) (-1.05,-0.05) (-1.12,-0.13) (-1.19,-0.21) (-1.25,-0.29) (-1.30,-0.38) (-1.35,-0.47) (-1.39,-0.56) (-1.41,-0.67) (-1.41,-0.77) (-1.37,-0.87) (-1.29,-0.94) (-1.20,-0.98) (-1.10,-0.99) (-0.99,-1.00) (-0.89,-0.99) (-0.78,-0.98) (-0.68,-0.96) (-0.57,-0.93) (-0.47,-0.90) (-0.36,-0.86) (-0.26,-0.83) (-0.17,-0.79) (-0.07,-0.74) (0.03,-0.69) (0.13,-0.64) (0.23,-0.58) (0.33,-0.53) (0.42,-0.46) (0.51,-0.40) (0.61,-0.34) (0.69,-0.27) (0.78,-0.20) (0.86,-0.13) (0.93,-0.06) (1.00,0.00)};
+\draw[tray] plot coordinates {(1.40,0.00) (1.48,0.08) (1.56,0.17) (1.63,0.25) (1.69,0.33) (1.76,0.43) (1.82,0.52) (1.87,0.61) (1.92,0.71) (1.95,0.80) (1.97,0.90) (1.98,1.00) (1.96,1.11) (1.92,1.20) (1.85,1.28) (1.76,1.33) (1.66,1.37) (1.56,1.39) (1.46,1.40) (1.34,1.40) (1.24,1.39) (1.13,1.38) (1.03,1.36) (0.93,1.34) (0.82,1.31) (0.71,1.28) (0.60,1.24) (0.50,1.21) (0.41,1.17) (0.31,1.13) (0.21,1.09) (0.11,1.04) (0.01,1.00) (-0.09,0.95) (-0.19,0.89) (-0.28,0.84) (-0.38,0.78) (-0.48,0.72) (-0.57,0.66) (-0.67,0.60) (-0.76,0.53) (-0.85,0.47) (-0.94,0.40) (-1.02,0.33) (-1.11,0.27) (-1.19,0.20) (-1.27,0.13) (-1.34,0.06) (-1.43,-0.03) (-1.51,-0.11) (-1.58,-0.19) (-1.65,-0.28) (-1.71,-0.36) (-1.78,-0.45) (-1.83,-0.54) (-1.88,-0.63) (-1.92,-0.73) (-1.96,-0.83) (-1.98,-0.94) (-1.98,-1.05) (-1.95,-1.15) (-1.89,-1.24) (-1.81,-1.31) (-1.71,-1.36) (-1.61,-1.38) (-1.50,-1.40) (-1.39,-1.40) (-1.29,-1.40) (-1.18,-1.38) (-1.06,-1.37) (-0.96,-1.35) (-0.86,-1.32) (-0.75,-1.29) (-0.64,-1.26) (-0.52,-1.22) (-0.43,-1.18) (-0.33,-1.14) (-0.23,-1.10) (-0.13,-1.05) (-0.04,-1.01) (0.06,-0.96) (0.16,-0.91) (0.26,-0.85) (0.36,-0.79) (0.46,-0.74) (0.55,-0.68) (0.65,-0.61) (0.74,-0.55) (0.83,-0.48) (0.92,-0.42) (1.00,-0.35) (1.09,-0.28) (1.17,-0.21) (1.25,-0.14) (1.32,-0.07) (1.40,-0.00) (1.40,0.00)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.06}
+\begin{enumerate}
+  \item Cada componente cumple $u' = -2u$, así que $\vect{Y}(t) = e^{-2t}\vect{Y}(0)$. Para $\vect{Y}(0) \neq \vect{0}$ la órbita es la semirrecta abierta $\{s\vect{Y}(0) : s > 0\}$, recorrida hacia el origen. Todas las rectas por el origen son rectas propias: el origen es una \textbf{estrella atractora} (nodo propio), asintóticamente estable, pues $\norm{\vect{Y}(t)} = e^{-2t}\norm{\vect{Y}(0)}$.
+  \item $T = 4$, $D = 3 + 1 = 4$, $\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$: valor propio doble $\lambda = 2$. $A - 2\id = \begin{pmatrix} 1 & -1\\ 1 & -1\end{pmatrix} \neq 0$ tiene núcleo generado por $\boxed{\vect{v} = (1,1)}$. Para $\vect{w} = (w_1,w_2)$ pedimos $w_1 - w_2 = 1$: $\boxed{\vect{w} = (1,0)}$. Solución general:
+  \[
+  \vect{Y}(t) = e^{2t}\left[c_1\begin{pmatrix} 1\\ 1\end{pmatrix} + c_2\left(t\begin{pmatrix} 1\\ 1\end{pmatrix} + \begin{pmatrix} 1\\ 0\end{pmatrix}\right)\right] = e^{2t}\begin{pmatrix} c_1 + c_2 + c_2t\\ c_1 + c_2t\end{pmatrix}.
+  \]
+  PVI: $c_1 + c_2 = 1$, $c_1 = -1$, luego $c_2 = 2$ y
+  \[
+  \boxed{\vect{Y}(t) = e^{2t}\,(1 + 2t,\ -1 + 2t).}
+  \]
+  Comprobación: $\vect{Y}' = e^{2t}(4 + 4t, 4t)$ y $A\vect{Y} = e^{2t}\big(3(1 + 2t) - (-1 + 2t),\ (1 + 2t) + (-1 + 2t)\big) = e^{2t}(4 + 4t, 4t)$.
+
+  Clasificación: valor propio doble positivo con una sola recta propia: \textbf{nodo impropio repulsor}, inestable. Las trayectorias salen del origen tangentes a $y = x$ y lejos del origen vuelven a ser paralelas a $y = x$ (véase ED10.08(c)); giran en sentido antihorario, pues $xy' - yx' = x(x + y) - y(3x - y) = (x - y)^2 \ge 0$, con igualdad solo sobre la recta propia.
+  \begin{center}
+\begin{tikzpicture}[scale=1.1,tray/.style={thin,postaction={decorate},decoration={markings,mark=at position 0.6 with {\arrow{Stealth}}}}]
+\draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+\draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+\draw[tray,thick] plot coordinates {(0.04,0.04) (0.11,0.11) (0.19,0.19) (0.26,0.26) (0.34,0.34) (0.41,0.41) (0.48,0.48) (0.56,0.56) (0.63,0.63) (0.71,0.71) (0.78,0.78) (0.86,0.86) (0.94,0.94) (1.01,1.01) (1.10,1.10) (1.19,1.19) (1.26,1.26) (1.34,1.34) (1.43,1.43) (1.51,1.51) (1.61,1.61) (1.71,1.71) (1.81,1.81) (1.89,1.89) (1.96,1.96) (2.00,2.00)};
+\draw[tray,thick] plot coordinates {(-0.04,-0.04) (-0.11,-0.11) (-0.19,-0.19) (-0.26,-0.26) (-0.34,-0.34) (-0.41,-0.41) (-0.48,-0.48) (-0.56,-0.56) (-0.63,-0.63) (-0.71,-0.71) (-0.78,-0.78) (-0.86,-0.86) (-0.94,-0.94) (-1.01,-1.01) (-1.10,-1.10) (-1.19,-1.19) (-1.26,-1.26) (-1.34,-1.34) (-1.43,-1.43) (-1.51,-1.51) (-1.61,-1.61) (-1.71,-1.71) (-1.81,-1.81) (-1.89,-1.89) (-1.96,-1.96) (-2.00,-2.00)};
+\draw[tray] plot coordinates {(0.06,-0.02) (0.16,0.01) (0.25,0.05) (0.35,0.10) (0.45,0.14) (0.54,0.19) (0.64,0.24) (0.73,0.29) (0.83,0.34) (0.92,0.39) (1.02,0.45) (1.13,0.51) (1.22,0.56) (1.31,0.61) (1.41,0.67) (1.53,0.74) (1.65,0.81) (1.77,0.89) (1.86,0.94) (1.96,1.00) (2.00,1.02)};
+\draw[tray] plot coordinates {(0.05,0.03) (0.14,0.08) (0.22,0.14) (0.31,0.20) (0.39,0.26) (0.49,0.32) (0.57,0.39) (0.66,0.45) (0.76,0.52) (0.85,0.59) (0.93,0.65) (1.02,0.71) (1.12,0.79) (1.23,0.87) (1.31,0.93) (1.41,1.00) (1.51,1.08) (1.61,1.16) (1.73,1.24) (1.81,1.30) (1.89,1.37) (1.98,1.43) (2.00,1.45)};
+\draw[tray] plot coordinates {(0.03,0.05) (0.08,0.14) (0.11,0.24) (0.12,0.34) (0.12,0.44) (0.09,0.55) (0.03,0.64) (-0.04,0.71) (-0.13,0.77) (-0.22,0.81) (-0.32,0.85) (-0.42,0.87) (-0.53,0.89) (-0.64,0.91) (-0.76,0.91) (-0.86,0.92) (-0.97,0.92) (-1.09,0.91) (-1.22,0.91) (-1.36,0.89) (-1.47,0.88) (-1.58,0.87) (-1.69,0.86) (-1.81,0.84) (-1.94,0.82) (-2.00,0.81)};
+\draw[tray] plot coordinates {(0.02,0.06) (-0.03,0.14) (-0.13,0.16) (-0.24,0.16) (-0.34,0.15) (-0.45,0.13) (-0.56,0.10) (-0.67,0.07) (-0.79,0.03) (-0.89,0.00) (-1.00,-0.04) (-1.12,-0.08) (-1.23,-0.12) (-1.34,-0.16) (-1.46,-0.21) (-1.59,-0.26) (-1.73,-0.32) (-1.83,-0.37) (-1.93,-0.41) (-2.00,-0.44)};
+\draw[tray] plot coordinates {(-0.02,0.06) (-0.12,0.06) (-0.22,0.04) (-0.32,0.01) (-0.42,-0.03) (-0.52,-0.07) (-0.62,-0.10) (-0.71,-0.14) (-0.82,-0.19) (-0.91,-0.23) (-1.02,-0.28) (-1.13,-0.34) (-1.23,-0.38) (-1.33,-0.43) (-1.44,-0.49) (-1.56,-0.55) (-1.69,-0.62) (-1.78,-0.66) (-1.88,-0.71) (-1.98,-0.77) (-2.00,-0.78)};
+\draw[tray] plot coordinates {(-0.06,0.02) (-0.16,-0.01) (-0.25,-0.05) (-0.35,-0.10) (-0.45,-0.14) (-0.54,-0.19) (-0.64,-0.24) (-0.73,-0.29) (-0.83,-0.34) (-0.92,-0.39) (-1.02,-0.45) (-1.13,-0.51) (-1.22,-0.56) (-1.31,-0.61) (-1.41,-0.67) (-1.53,-0.74) (-1.65,-0.81) (-1.77,-0.89) (-1.86,-0.94) (-1.96,-1.00) (-2.00,-1.02)};
+\draw[tray] plot coordinates {(-0.05,-0.03) (-0.14,-0.08) (-0.22,-0.14) (-0.31,-0.20) (-0.39,-0.26) (-0.49,-0.32) (-0.57,-0.39) (-0.66,-0.45) (-0.76,-0.52) (-0.85,-0.59) (-0.93,-0.65) (-1.02,-0.71) (-1.12,-0.79) (-1.23,-0.87) (-1.31,-0.93) (-1.41,-1.00) (-1.51,-1.08) (-1.61,-1.16) (-1.73,-1.24) (-1.81,-1.30) (-1.89,-1.37) (-1.98,-1.43) (-2.00,-1.45)};
+\draw[tray] plot coordinates {(-0.03,-0.05) (-0.08,-0.14) (-0.11,-0.24) (-0.12,-0.34) (-0.12,-0.44) (-0.09,-0.55) (-0.03,-0.64) (0.04,-0.71) (0.13,-0.77) (0.22,-0.81) (0.32,-0.85) (0.42,-0.87) (0.53,-0.89) (0.64,-0.91) (0.76,-0.91) (0.86,-0.92) (0.97,-0.92) (1.09,-0.91) (1.22,-0.91) (1.36,-0.89) (1.47,-0.88) (1.58,-0.87) (1.69,-0.86) (1.81,-0.84) (1.94,-0.82) (2.00,-0.81)};
+\draw[tray] plot coordinates {(-0.02,-0.06) (0.03,-0.14) (0.13,-0.16) (0.24,-0.16) (0.34,-0.15) (0.45,-0.13) (0.56,-0.10) (0.67,-0.07) (0.79,-0.03) (0.89,-0.00) (1.00,0.04) (1.12,0.08) (1.23,0.12) (1.34,0.16) (1.46,0.21) (1.59,0.26) (1.73,0.32) (1.83,0.37) (1.93,0.41) (2.00,0.44)};
+\draw[tray] plot coordinates {(0.02,-0.06) (0.12,-0.06) (0.22,-0.04) (0.32,-0.01) (0.42,0.03) (0.52,0.07) (0.62,0.10) (0.71,0.14) (0.82,0.19) (0.91,0.23) (1.02,0.28) (1.13,0.34) (1.23,0.38) (1.33,0.43) (1.44,0.49) (1.56,0.55) (1.69,0.62) (1.78,0.66) (1.88,0.71) (1.98,0.77) (2.00,0.78)};
+\fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+  \end{center}
+  \item Sean $\vect{v}_1, \vect{v}_2$ vectores propios linealmente independientes de $\lambda$: forman una base de $\R^2$ y $(A - \lambda\id)\vect{v}_j = \vect{0}$. Una transformación lineal que se anula en una base es cero, así que $A - \lambda\id = 0$, es decir, $A = \lambda\id$.
+
+  Por definición, el origen es una estrella cuando hay un valor propio doble $\lambda \neq 0$ con dos vectores propios independientes; por lo anterior eso equivale a $A = \lambda\id$ con $\lambda \neq 0$. Recíprocamente, si $A = \lambda\id$ con $\lambda \neq 0$, todo vector no nulo es propio y las soluciones $e^{\lambda t}\vect{Y}(0)$ recorren semirrectas: una estrella. ($\lambda = 0$ da $A = 0$: todo punto es equilibrio.)
+  \item El polinomio característico es $(\mu - \lambda)^2$, así que por Cayley--Hamilton $N = A - \lambda\id$ cumple $N^2 = 0$. Como $\lambda\id$ y $N$ conmutan, $e^{At} = e^{\lambda t\id}e^{Nt}$, con $e^{\lambda t\id} = e^{\lambda t}\id$ y $e^{Nt} = \id + tN$ (la serie se corta porque $N^k = 0$ para $k \ge 2$):
+  \[
+  e^{At} = e^{\lambda t}\left(\id + t(A - \lambda\id)\right).
+  \]
+  Si $\lambda < 0$: sea $n = \norm{N}_F$ la norma de Frobenius (raíz de la suma de los cuadrados de las entradas); por Cauchy--Schwarz $\norm{N\vect{u}} \le n\norm{\vect{u}}$. Entonces
+  \[
+  \norm{\vect{Y}(t)} \le g(t)\norm{\vect{Y}(0)}, \qquad g(t) = (1 + nt)e^{\lambda t}.
+  \]
+  $g$ es continua en $[0,\infty)$ y $g(t) \to 0$ cuando $t \to \infty$ (la exponencial decreciente vence al polinomio), así que está acotada por algún $M \ge g(0) = 1$. Con $\delta = \eps/M$ se obtiene la estabilidad, y $\norm{\vect{Y}(t)} \le g(t)\norm{\vect{Y}(0)} \to 0$ da la atracción: el origen es \textbf{asintóticamente estable}.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.07}
+\begin{enumerate}
+  \item $T = -5$, $D = 4 - 4 = 0$: $\lambda^2 + 5\lambda = \lambda(\lambda + 5)$, valores propios $0$ y $-5$.
+  \begin{itemize}
+    \item $\lambda = 0$: $-x + 2y = 0$, $\vect{v}_1 = (2,1)$. Los equilibrios son $\Nuc(A)$: la recta $\boxed{x = 2y}$.
+    \item $\lambda = -5$: $A + 5\id = \begin{pmatrix} 4 & 2\\ 2 & 1\end{pmatrix}$, $\vect{v}_2 = (1,-2)$.
+  \end{itemize}
+  \[
+  \vect{Y}(t) = c_1\begin{pmatrix} 2\\ 1\end{pmatrix} + c_2e^{-5t}\begin{pmatrix} 1\\ -2\end{pmatrix}.
+  \]
+  Órbitas: si $c_2 = 0$, un equilibrio. Si $c_2 \neq 0$, el punto se mueve sobre la recta que pasa por $c_1(2,1)$ con dirección $(1,-2)$ (perpendicular a la recta de equilibrios), del lado de $\sgn(c_2)(1,-2)$; la órbita es una semirrecta abierta que termina (sin alcanzarlo) en el equilibrio $c_1(2,1)$, al que tiende cuando $t \to \infty$.
+
+  Estabilidad de un equilibrio $p = c(2,1)$: como $(2,1) \perp (1,-2)$ y $\norm{(2,1)}^2 = \norm{(1,-2)}^2 = 5$,
+  \[
+  \norm{\vect{Y}(t) - p}^2 = 5(c_1 - c)^2 + 5c_2^2e^{-10t} \le 5(c_1 - c)^2 + 5c_2^2 = \norm{\vect{Y}(0) - p}^2 \qquad (t \ge 0),
+  \]
+  así que $\delta = \eps$ sirve: $p$ es \textbf{estable}. No es asintóticamente estable: todo disco alrededor de $p$ contiene otros equilibrios $q \neq p$ de la recta, y la solución constante $q$ no tiende a $p$.
+
+  PVI $\vect{Y}(0) = (5,0)$: $2c_1 + c_2 = 5$, $c_1 - 2c_2 = 0$, de donde $c_2 = 1$, $c_1 = 2$ y $\vect{Y}(t) = (4 + e^{-5t}, 2 - 2e^{-5t}) \to \boxed{(4,2)}$, que es la proyección ortogonal de $(5,0)$ sobre la recta $x = 2y$.
+  \item $B^2 = \begin{pmatrix} 4 - 4 & -8 + 8\\ 2 - 2 & -4 + 4\end{pmatrix} = 0$, así que $e^{Bt} = \id + tB$ y, con $m = x_0 - 2y_0$,
+  \[
+  \vect{Y}(t) = \begin{pmatrix} x_0 + t(2x_0 - 4y_0)\\ y_0 + t(x_0 - 2y_0)\end{pmatrix} = \begin{pmatrix} x_0\\ y_0\end{pmatrix} + m\,t\begin{pmatrix} 2\\ 1\end{pmatrix}.
+  \]
+  $\frac{\mathrm{d}}{\mathrm{d}t}(x - 2y) = (2x - 4y) - 2(x - 2y) = 0$. Los equilibrios son $\Nuc(B)$, la recta $x = 2y$ ($m = 0$). Si $m \neq 0$, la órbita es la \emph{recta completa} $x - 2y = m$, paralela a la de equilibrios, recorrida con velocidad constante $m(2,1)$: del lado $x - 2y > 0$ (debajo de la recta, por ejemplo $(1,0)$) se mueve en dirección $(2,1)$, y del lado $x - 2y < 0$ en dirección $(-2,-1)$: flujos opuestos a cada lado.
+
+  Inestabilidad: sea $p$ en la recta $x = 2y$, $\eps = 1$ y $\delta > 0$. La solución con $\vect{Y}(0) = p + (\eta,0)$, $\eta = \delta/2$, tiene $m = \eta$ (porque $p$ aporta $0$) y $\vect{Y}(t) - p = (\eta,0) + \eta t(2,1)$, así que $\norm{\vect{Y}(t) - p} \ge \sqrt5\,\eta t - \eta \to \infty$; en particular supera $\eps = 1$. Todo equilibrio es \textbf{inestable}.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+  \draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+  \draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+  \draw[very thick] (-2,-1) -- (2,1) node[above right] {\small $x = 2y$};
+  \foreach \s in {-0.8,-0.4,0,0.4,0.8} {
+    \draw[-{Stealth}] ({2*\s+0.45},{\s-0.9}) -- ({2*\s+0.07},{\s-0.14});
+    \draw[-{Stealth}] ({2*\s-0.45},{\s+0.9}) -- ({2*\s-0.07},{\s+0.14});
+    \fill ({2*\s},{\s}) circle (1.2pt);
+  }
+  \node at (0,-2.5) {\small (a) $\lambda = 0,\ -5$};
+  \end{tikzpicture}
+  \qquad
+  \begin{tikzpicture}[scale=0.8,tray/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}}]
+  \draw[gray,-{Stealth}] (-2,0) -- (2.2,0) node[right,black] {$x$};
+  \draw[gray,-{Stealth}] (0,-2) -- (0,2.2) node[above,black] {$y$};
+  \draw[very thick] (-2,-1) -- (2,1);
+  \foreach \m in {1,2} {
+    \draw[tray] ({\m-2},{-1}) -- ({2},{1-\m/2});
+    \draw[tray] ({2-\m},{1}) -- ({-2},{\m/2-1});
+  }
+  \node at (0,-2.5) {\small (b) $B^2 = 0$};
+  \end{tikzpicture}
+  \end{center}
+  \item \textbf{Falso.} La matriz $B$ del inciso (b) tiene $\det B = -4 + 4 = 0$ y todos sus equilibrios (en particular el origen) son inestables. Con $\det A = 0$ los equilibrios son estables en casos como (a), pero no siempre.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.08}
+\emph{Idea:} factorizar la exponencial dominante y observar que lo que queda tiende a un vector no nulo; la dirección de $\vect{Y}$ es la de ese vector, porque un factor positivo no cambia $\widehat{\vect{Y}}$.
+
+Usaremos que $\vect{u} \mapsto \hat{\vect{u}}$ es continua en $\R^2\setminus\{\vect{0}\}$ y que $\widehat{r\vect{u}} = \sgn(r)\,\hat{\vect{u}}$ para $r \neq 0$.
+\begin{enumerate}
+  \item Para $t \to \infty$: $\vect{Y}(t) = e^{\lambda_1t}\vect{U}(t)$ con $\vect{U}(t) = c_1\vect{v}_1 + c_2e^{(\lambda_2 - \lambda_1)t}\vect{v}_2$. Como $\lambda_2 - \lambda_1 < 0$, $\vect{U}(t) \to c_1\vect{v}_1 \neq \vect{0}$, y como $e^{\lambda_1t} > 0$,
+  \[
+  \widehat{\vect{Y}(t)} = \widehat{\vect{U}(t)} \longrightarrow \widehat{c_1\vect{v}_1} = \sgn(c_1)\,\hat{\vect{v}}_1 .
+  \]
+  (Y $\vect{Y}(t) \to \vect{0}$ porque $\lambda_1 < 0$.) Para $t \to -\infty$: $\vect{Y}(t) = e^{\lambda_2t}\vect{V}(t)$ con $\vect{V}(t) = c_2\vect{v}_2 + c_1e^{(\lambda_1 - \lambda_2)t}\vect{v}_1 \to c_2\vect{v}_2 \neq \vect{0}$, pues $\lambda_1 - \lambda_2 > 0$ y $t \to -\infty$. Como $\lambda_2 < 0$, $e^{\lambda_2t} \to \infty$, luego $\norm{\vect{Y}(t)} = e^{\lambda_2t}\norm{\vect{V}(t)} \to \infty$ y $\widehat{\vect{Y}(t)} \to \sgn(c_2)\,\hat{\vect{v}}_2$.
+  \item $\vect{Y}(0) = c_1\vect{v}_1 + c_2\vect{v}_2$ y $\{\vect{v}_1,\vect{v}_2\}$ es base (valores propios distintos), así que $\vect{Y}(0) \in \gen\{\vect{v}_2\}$ si y solo si $c_1 = 0$. Si $c_1 = 0$, $\vect{Y}(t) = c_2e^{\lambda_2t}\vect{v}_2 \to \vect{0}$. Si $c_1 \neq 0$, con $\vect{U}$ como en (a), $\norm{\vect{Y}(t)} = e^{\lambda_1t}\norm{\vect{U}(t)}$, con $e^{\lambda_1t} \to \infty$ ($\lambda_1 > 0$) y $\norm{\vect{U}(t)} \to \norm{c_1\vect{v}_1} > 0$: la solución no está acotada hacia adelante (y no tiende al origen). Si además $c_2 \neq 0$, cuando $t \to -\infty$ se tiene $\norm{\vect{Y}(t)} = e^{\lambda_2t}\norm{\vect{V}(t)} \to \infty$, porque $e^{\lambda_2t} \to \infty$ ($\lambda_2 < 0$) y $\vect{V}(t) \to c_2\vect{v}_2 \neq \vect{0}$.
+  \item Primero, $\vect{v}$ y $\vect{w}$ son linealmente independientes: si $\vect{w} = s\vect{v}$, entonces $(A - \lambda\id)\vect{w} = s(A - \lambda\id)\vect{v} = \vect{0} \neq \vect{v}$. Escribe $\vect{Y}(t) = e^{\lambda t}\left[(c_1 + c_2t)\vect{v} + c_2\vect{w}\right]$. Para $t \neq 0$,
+  \[
+  \vect{Y}(t) = e^{\lambda t}\,t\,\vect{U}(t), \qquad \vect{U}(t) = \left(\frac{c_1}{t} + c_2\right)\vect{v} + \frac{c_2}{t}\vect{w} \xrightarrow[t\to\pm\infty]{} c_2\vect{v} \neq \vect{0}.
+  \]
+  Como $e^{\lambda t} > 0$, $\widehat{\vect{Y}(t)} = \sgn(t)\,\widehat{\vect{U}(t)} \to \sgn(t)\sgn(c_2)\,\hat{\vect{v}}$: el límite es $\sgn(c_2)\hat{\vect{v}}$ cuando $t \to \infty$ y $-\sgn(c_2)\hat{\vect{v}}$ cuando $t \to -\infty$. La trayectoria sale en una dirección de la recta propia y regresa por la opuesta: por eso tiene forma de ``S''.
+
+  Cruces: todo vector es $p\vect{v} + q\vect{w}$ y, para $\vect{u} = \alpha\vect{v} + \beta\vect{w} \neq \vect{0}$, el vector $p\vect{v} + q\vect{w}$ está en $\gen\{\vect{u}\}$ si y solo si
+  \[
+  \det\big[p\vect{v} + q\vect{w} \mid \alpha\vect{v} + \beta\vect{w}\big] = (p\beta - q\alpha)\det[\vect{v}\mid\vect{w}] = 0 \iff p\beta - q\alpha = 0,
+  \]
+  pues $\det[\vect{v}\mid\vect{w}] \neq 0$. Para $\vect{Y}(t)$, $p = e^{\lambda t}(c_1 + c_2t)$ y $q = e^{\lambda t}c_2$, así que la condición es $c_2\beta\,t = c_2\alpha - c_1\beta$. Si la recta no es $\gen\{\vect{v}\}$, entonces $\beta \neq 0$ y hay exactamente una solución $t = \dfrac{c_2\alpha - c_1\beta}{c_2\beta}$ (recuerda $c_2 \neq 0$). Si la recta es $\gen\{\vect{v}\}$ ($\beta = 0$, $\alpha \neq 0$), la condición $-c_2\alpha = 0$ es imposible: nunca la toca. Además la trayectoria no pasa por el origen, porque $q = e^{\lambda t}c_2 \neq 0$.
+  \item Sistema de ED10.04(b): $\lambda_2 = -5 < \lambda_1 = -2 < 0$ y $\vect{v}_1 = (1,2)$; toda trayectoria con $c_1 \neq 0$ llega al origen tangente a $y = 2x$, desde el lado de $\sgn(c_1)(1,2)$; hacia atrás en el tiempo se aleja paralela a $(1,-1)$.
+
+  Sistema de ED10.06(b): $\vect{v} = (1,1)$, $\vect{w} = (1,0)$, $c_1 = -1$, $c_2 = 2$ y $\vect{Y}(t) = e^{2t}(1 + 2t, -1 + 2t)$. Eje $y$ ($x = 0$): $t = -\tfrac12$, punto $\boxed{(0,\,-2e^{-1})}$. Eje $x$ ($y = 0$): $t = \tfrac12$, punto $\boxed{(2e,\,0)}$. Coincide con la fórmula de (c): el eje $x$ es $\gen\{\vect{w}\}$ ($\alpha = 0$, $\beta = 1$) y da $t = \frac{0 + 1}{2} = \frac12$; el eje $y$ es $\gen\{\vect{v} - \vect{w}\}$ ($\alpha = 1$, $\beta = -1$) y da $t = \frac{2 - 1}{-2} = -\frac12$. Como $c_2 = 2 > 0$, la trayectoria sale del origen en la dirección $-(1,1)$ (tercer cuadrante) y se va a infinito en la dirección $(1,1)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.09}
+Recuerda: $D < 0$ silla; $D > 0$ con $T^2 - 4D > 0$ nodo, $< 0$ foco (o centro si $T = 0$), $= 0$ estrella o nodo impropio; con $D > 0$, $T < 0$ atrae y $T > 0$ repele. En focos y centros, el giro es antihorario si la entrada $c$ (renglón 2, columna 1) es positiva: en $(1,0)$ el campo es $(a,c)$.
+\begin{center}
+\begin{tabular}{cccccl}
+\toprule
+ & $T$ & $D$ & $T^2 - 4D$ & valores propios & clasificación\\
+\midrule
+$A_1$ & $0$ & $-1$ & $4$ & $\pm 1$ & silla, inestable\\
+$A_2$ & $-6$ & $13$ & $-16$ & $-3 \pm 2i$ & foco atractor, asint.\ estable, antihorario ($c = 2$)\\
+$A_3$ & $5$ & $6$ & $1$ & $2,\ 3$ & nodo repulsor, inestable\\
+$A_4$ & $-2$ & $1$ & $0$ & $-1$ (doble) & nodo impropio atractor, asint.\ estable\\
+$A_5$ & $0$ & $1$ & $-4$ & $\pm i$ & centro, estable no asint., horario ($c = -2$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Detalles: $D(A_1) = -4 + 3 = -1$; $D(A_2) = 5 + 8 = 13$; $D(A_3) = 4 + 2 = 6$; $D(A_4) = -3 + 4 = 1$; $D(A_5) = -9 + 10 = 1$. Para $A_4$ el discriminante es nulo y $A_4 \neq -\id$ (tiene entradas fuera de la diagonal), así que por ED10.06(c) no es estrella: $A_4 + \id = \begin{pmatrix} 2 & -4\\ 1 & -2\end{pmatrix}$ tiene núcleo de dimensión $1$, generado por $(2,1)$, y el origen es \textbf{nodo impropio}. Para $A_1$ los valores propios salen de $\lambda^2 - 1 = 0$; para $A_2$ de $\lambda = \frac{-6 \pm \sqrt{-16}}{2} = -3 \pm 2i$; para $A_3$ de $\lambda^2 - 5\lambda + 6 = 0$.
+\end{solucion}
+
+\begin{solucion}{ED10.10}
+\begin{enumerate}
+  \item Con $\vect{Y} = (x, v)$, $v = x'$: $x' = v$, $v' = -kx - bv$,
+  \[
+  A = \begin{pmatrix} 0 & 1\\ -k & -b\end{pmatrix}, \qquad \boxed{T = -b,\quad D = k,\quad T^2 - 4D = b^2 - 4k.}
+  \]
+  \item $k = 4$: $D = 4 > 0$ (nunca es silla) y $T^2 - 4D = b^2 - 16$.
+  \begin{itemize}
+    \item $b > 4$: $T < 0$, discriminante positivo: \textbf{nodo atractor}. Sobreamortiguado: la masa regresa al equilibrio sin oscilar.
+    \item $b = 4$: $\lambda = -2$ doble y $A = \begin{pmatrix} 0 & 1\\ -4 & -4\end{pmatrix} \neq -2\id$: \textbf{nodo impropio atractor}. Amortiguamiento crítico: el regreso más rápido sin oscilación.
+    \item $0 < b < 4$: $T < 0$, discriminante negativo: \textbf{foco atractor}. Subamortiguado: oscila con amplitud que decae como $e^{-bt/2}$.
+    \item $b = 0$: $T = 0$, $D = 4$: \textbf{centro} (oscilador armónico, periodo $\pi$; ED10.01).
+    \item $-4 < b < 0$: \textbf{foco repulsor}; $b = -4$: \textbf{nodo impropio repulsor}; $b < -4$: \textbf{nodo repulsor}. (Fricción negativa: el medio inyecta energía.)
+  \end{itemize}
+  En focos y centro el giro es horario, pues $c = -4 < 0$.
+  \item $b = 2$: $T = -2 < 0$, $D = k$, $T^2 - 4D = 4 - 4k$.
+  \begin{itemize}
+    \item $k < 0$: $D < 0$, \textbf{silla}. Físicamente, la fuerza $-kx$ empuja \emph{alejando} del equilibrio (resorte repulsivo, como un péndulo invertido cerca de su posición vertical): el equilibrio es inestable.
+    \item $k = 0$: $D = 0$, valores propios $0$ y $-2$. Equilibrios: $\Nuc(A) = \{v = 0\}$, el eje $x$ (sin resorte, la masa en reposo se queda donde esté). Como $A + 2\id = \begin{pmatrix} 2 & 1\\ 0 & 0\end{pmatrix}$, $\vect{v}_2 = (1,-2)$: las soluciones son $\vect{Y}(t) = c_1(1,0) + c_2e^{-2t}(1,-2)$ y las órbitas son semirrectas de pendiente $-2$ que llegan al eje $x$. Cada equilibrio $p = (c,0)$ es estable: $\norm{\vect{Y}(t) - p} \le \abs{c_1 - c} + \sqrt5\,\abs{c_2}$ para $t \ge 0$, y las coordenadas $(c_1 - c, c_2)$ de $\vect{Y}(0) - p$ en la base $\{(1,0),(1,-2)\}$ dependen linealmente de $\vect{Y}(0) - p$, así que son pequeñas si $\vect{Y}(0)$ está cerca de $p$. No es asintóticamente estable, porque tiene otros equilibrios tan cerca como se quiera.
+    \item $0 < k < 1$: \textbf{nodo atractor}; $k = 1$: $\lambda = -1$ doble y $A \neq -\id$, \textbf{nodo impropio atractor}; $k > 1$: \textbf{foco atractor}.
+  \end{itemize}
+  \item La familia de (b) es la recta horizontal $D = 4$ recorrida al variar $T = -b$; corta a la parábola en $T = \pm 4$ y al eje $D$ en el centro. La de (c) es la recta vertical $T = -2$, que corta a la parábola en $D = 1$ y al eje $T$ en $D = 0$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.5]
+  \draw[gray,-{Stealth}] (-6,0) -- (6.3,0) node[right,black] {$T$};
+  \draw[gray,-{Stealth}] (0,-2.5) -- (0,6.3) node[above,black] {$D$};
+  \draw[thick,domain=-4.9:4.9,samples=60] plot (\x,{\x*\x/4});
+  \node[right] at (5,5.2) {\small $T^2 = 4D$};
+  \draw[very thick,NavyBlue] (-6,4) -- (6,4);
+  \draw[very thick,ForestGreen!70!black] (-2,-2.5) -- (-2,6);
+  \foreach \p in {(-4,4),(4,4),(0,4),(-2,1),(-2,0)} \fill \p circle (3pt);
+  \node[NavyBlue,above] at (-5.2,4) {\small (b)};
+  \node[ForestGreen!70!black,left] at (-2,5.6) {\small (c)};
+  \node at (3,-1.3) {\small silla};
+  \node at (-4.8,1.2) {\small nodo};
+  \node at (1.3,2.6) {\small foco};
+  \end{tikzpicture}
+  \end{center}
+  \item $\lambda^2 + 5\lambda + 4 = (\lambda + 1)(\lambda + 4)$, así que $x = c_1e^{-t} + c_2e^{-4t}$. Condiciones: $c_1 + c_2 = 1$ y $-c_1 - 4c_2 = 0$, de donde $c_2 = -\frac13$, $c_1 = \frac43$:
+  \[
+  \boxed{x(t) = \tfrac43e^{-t} - \tfrac13e^{-4t} = \tfrac13e^{-t}\left(4 - e^{-3t}\right).}
+  \]
+  Para $t \ge 0$, $e^{-3t} \le 1 < 4$, luego $x(t) > 0$: la masa nunca pasa por $x = 0$. Además $x'(t) = -\tfrac43e^{-t}\left(1 - e^{-3t}\right) < 0$ para $t > 0$, así que $x$ decrece monótonamente hacia $0$: es el comportamiento sobreamortiguado del nodo atractor.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED10.11}
+\begin{enumerate}
+  \item $\det(A - \lambda\id) = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\lambda + (ad - bc) = \lambda^2 - T\lambda + D$. Si $\lambda_1, \lambda_2 \in \C$ son sus raíces (con multiplicidad), $\lambda^2 - T\lambda + D = (\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2$ y, comparando coeficientes, $\lambda_1 + \lambda_2 = T$, $\lambda_1\lambda_2 = D$. Por la fórmula general, $\lambda = \frac{T \pm \sqrt{T^2 - 4D}}{2}$: reales distintas si $T^2 - 4D > 0$, una real doble si $T^2 - 4D = 0$ y complejas conjugadas no reales si $T^2 - 4D < 0$.
+  \item Si $D < 0$, entonces $T^2 - 4D > T^2 \ge 0$: valores propios reales distintos, con producto $D < 0$, luego de signos opuestos: silla. Recíprocamente, si son reales de signos opuestos, $D = \lambda_1\lambda_2 < 0$.
+  \item Por Cayley--Hamilton, $A^2 - TA + D\id = 0$; con $T = 0$ queda $A^2 = -D\id = -\omega^2\id$. Entonces $A^{2m} = (-1)^m\omega^{2m}\id$ y $A^{2m+1} = (-1)^m\omega^{2m}A$, y
+  \[
+  e^{At} = \sum_{m\ge0}\frac{(-1)^m(\omega t)^{2m}}{(2m)!}\,\id + \frac1\omega\sum_{m\ge0}\frac{(-1)^m(\omega t)^{2m+1}}{(2m+1)!}\,A = (\cos\omega t)\id + \frac{\sin\omega t}{\omega}A .
+  \]
+  Esta matriz tiene periodo $2\pi/\omega$ en $t$, así que toda solución $e^{At}\vect{Y}(0)$ es periódica de periodo $2\pi/\omega$.
+
+  $T = 0$ significa $d = -a$, de modo que $x' = ax + by$, $y' = cx - ay$ y $D = -a^2 - bc$. Derivando $H$:
+  \begin{align*}
+  \frac{\mathrm{d}H}{\mathrm{d}t} &= (2cx - 2ay)(ax + by) + (-2ax - 2by)(cx - ay)\\
+  &= (2acx^2 + 2bcxy - 2a^2xy - 2aby^2) + (-2acx^2 + 2a^2xy - 2bcxy + 2aby^2) = 0 .
+  \end{align*}
+  La matriz simétrica de $H$ es $S = \begin{pmatrix} c & -a\\ -a & -b\end{pmatrix}$, con $\det S = -bc - a^2 = D > 0$: sus dos valores propios (reales) tienen el mismo signo, así que $H$ es definida (positiva si $c > 0$, negativa si $c < 0$; $c \neq 0$ porque si no $D = -a^2 \le 0$). Diagonalizando $S$ con una rotación, $H = \mu_1u^2 + \mu_2v^2$ con $\mu_1\mu_2 > 0$, y cada conjunto de nivel $H = C \neq 0$ no vacío es una elipse. Cada órbita no constante está en una de ellas; de hecho la llena, porque $xy' - yx' = cx^2 - 2axy - by^2 = H$, así que el ángulo polar es estrictamente monótono ($\theta' = H/r^2$ tiene signo constante) y, siendo la solución periódica, el ángulo da vueltas completas. El origen es un \textbf{centro}.
+  \item ($\Leftarrow$) Supón $T < 0$ y $D > 0$. Si $T^2 - 4D > 0$, los valores propios son reales con suma negativa y producto positivo: ambos negativos. Si $T^2 - 4D = 0$, $\lambda = T/2 < 0$ doble. Si $T^2 - 4D < 0$, son $\alpha \pm i\beta$ con $\alpha = T/2 < 0$. En los tres casos cada entrada de $e^{At}$ es combinación de $e^{\lambda_1t}, e^{\lambda_2t}$, o de $e^{\lambda t}, te^{\lambda t}$ (ED10.06(d)), o de $e^{\alpha t}\cos\beta t, e^{\alpha t}\sin\beta t$, y por tanto tiende a $0$ cuando $t \to \infty$. Así, las columnas de $e^{At}$ son soluciones acotadas en $[0,\infty)$ que tienden a $\vect{0}$; como $\vect{Y}(t) = x_0\vect{\phi}_1(t) + y_0\vect{\phi}_2(t)$, toda solución tiende a $\vect{0}$, y el argumento de ED10.02(d) da la estabilidad. El origen es asintóticamente estable.
+
+  ($\Rightarrow$) Por contrapositiva: supón que no se cumple ``$T < 0$ y $D > 0$''.
+  \begin{itemize}
+    \item $D < 0$: por (b) hay $\lambda_1 > 0$ con vector propio $\vect{v}_1$; las soluciones $se^{\lambda_1t}\vect{v}_1$ empiezan tan cerca como se quiera del origen ($s$ pequeño) y no están acotadas: inestable.
+    \item $D = 0$: $\lambda = 0$ es valor propio, con vector propio $\vect{v}$; las soluciones constantes $s\vect{v}$ ($s \neq 0$ pequeño) empiezan cerca y no tienden a $\vect{0}$: no es asintóticamente estable.
+    \item $D > 0$ y $T \ge 0$. Si los valores propios son reales, tienen el mismo signo (producto positivo) y suma $T \ge 0$, así que ambos son positivos y, como en el primer caso, el origen es inestable. Si son $\alpha \pm i\beta$ con $\beta \neq 0$, entonces $\alpha = T/2 \ge 0$. Sea $\vect{z} \neq \vect{0}$ un vector propio complejo de $\alpha + i\beta$ y $e^{(\alpha + i\beta)t}\vect{z} = \vect{Y}_1(t) + i\vect{Y}_2(t)$, con $\vect{Y}_1, \vect{Y}_2$ soluciones reales. Sumando los módulos al cuadrado de las componentes,
+    \[
+    \norm{\vect{Y}_1(t)}^2 + \norm{\vect{Y}_2(t)}^2 = \abs{e^{(\alpha + i\beta)t}}^2\left(\abs{z_1}^2 + \abs{z_2}^2\right) = e^{2\alpha t}\left(\abs{z_1}^2 + \abs{z_2}^2\right) \ge \abs{z_1}^2 + \abs{z_2}^2 > 0,
+    \]
+    así que $\vect{Y}_1$ y $\vect{Y}_2$ no tienden ambas a $\vect{0}$; multiplicándolas por $s$ pequeño obtenemos soluciones que empiezan cerca del origen y no tienden a él.
+  \end{itemize}
+  En todos los casos el origen no es asintóticamente estable.
+  \item \textbf{Falso.} $A = \begin{pmatrix} 1 & 0\\ 0 & -2\end{pmatrix}$ tiene $\tr A = -1 < 0$ pero $\det A = -2 < 0$: es una silla, y la solución $(se^{t}, 0)$ muestra que el origen es inestable. La traza negativa no basta; hace falta también $D > 0$.
+  \item \textbf{Verdadero.} Como $D \neq 0$ y el origen no es asintóticamente estable, por (d) se tiene $D < 0$ o bien ($D > 0$ y $T \ge 0$). Observa que la estabilidad implica que toda solución está acotada en $[0,\infty)$ (con $\eps = 1$ y el $\delta$ correspondiente, reescala cualquier dato inicial como en ED10.02(e)). Si $D < 0$, hay soluciones no acotadas (silla): contradicción. Si $D > 0$ y $T > 0$: con valores propios reales ambos son positivos y $e^{\lambda_1t}\vect{v}_1$ no está acotada; con valores propios complejos, $\alpha = T/2 > 0$ y en la identidad de (d) el lado derecho $e^{2\alpha t}(\abs{z_1}^2 + \abs{z_2}^2) \to \infty$, así que $\vect{Y}_1$ o $\vect{Y}_2$ no está acotada: contradicción. Queda $T = 0$ y $D > 0$, que por (c) es un \textbf{centro}.
+\end{enumerate}
+\end{solucion}

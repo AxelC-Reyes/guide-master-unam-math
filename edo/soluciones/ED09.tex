@@ -1,0 +1,342 @@
+\section*{Soluciones: ED09 --- Sistemas lineales de primer orden}
+
+\begin{solucion}{ED09.01}
+\begin{enumerate}
+  \item Con $y_1 = x$, $y_2 = x'$ se tiene $y_1' = x' = y_2$ y, despejando la derivada de mayor orden, $y_2' = x'' = -3x - 4x' + 2\cos t = -3y_1 - 4y_2 + 2\cos t$. Por tanto
+  \[
+  \boxed{\vect{Y}' = \begin{pmatrix} 0 & 1 \\ -3 & -4 \end{pmatrix}\vect{Y} + \begin{pmatrix} 0 \\ 2\cos t \end{pmatrix}.}
+  \]
+  El último renglón de la matriz compañera lleva los coeficientes de la ecuación con signo cambiado.
+  \item Para poder despejar $y'''$ hay que dividir entre $t - 1$, lo que exige $t \neq 1$: $y''' = \dfrac{t}{t-1}\,y - \dfrac{1}{t-1}\,y' + \dfrac{e^{t}}{t-1}$. Con $y_1 = y$, $y_2 = y'$, $y_3 = y''$:
+  \[
+  \vect{Y}' = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ \dfrac{t}{t-1} & -\dfrac{1}{t-1} & 0 \end{pmatrix}\vect{Y} + \begin{pmatrix} 0 \\ 0 \\ \dfrac{e^{t}}{t-1} \end{pmatrix}.
+  \]
+  Las entradas de $A(t)$ y de $\vect{G}(t)$ son continuas en $(-\infty,1)$ y en $(1,\infty)$, y solo ahí. El TEU lineal da una única solución definida en todo intervalo abierto que contenga a $t_0 = 3$ donde $A$ y $\vect{G}$ sean continuas; el más grande es $\boxed{(1,\infty)}$. El dato inicial es $\vect{Y}(3) = (1,0,2)\transp$.
+  \item Con $\vect{Y} = (y_1,y_2,y_3,y_4)\transp = (x,x',y,y')\transp$: $y_1' = y_2$, $y_2' = x'' = -2y_1 + y_3$, $y_3' = y_4$, $y_4' = y'' = y_1 - 2y_3$. Así
+  \[
+  \boxed{\vect{Y}' = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -2 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 1 & 0 & -2 & 0 \end{pmatrix}\vect{Y}.}
+  \]
+  Dos ecuaciones de segundo orden dan un sistema de $2 + 2 = 4$ ecuaciones de primer orden.
+  \item Desarrollamos por la primera columna:
+  \[
+  \det(\lambda\id - A) = \det\begin{pmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ a_0 & a_1 & \lambda + a_2 \end{pmatrix}
+  = \lambda\det\begin{pmatrix} \lambda & -1 \\ a_1 & \lambda + a_2 \end{pmatrix} + a_0\det\begin{pmatrix} -1 & 0 \\ \lambda & -1 \end{pmatrix}.
+  \]
+  El primer menor vale $\lambda^{2} + a_2\lambda + a_1$ y el segundo vale $1$ (el cofactor de la posición $(3,1)$ lleva signo $(-1)^{3+1} = +$). Entonces
+  \[
+  \boxed{\det(\lambda\id - A) = \lambda^{3} + a_2\lambda^{2} + a_1\lambda + a_0,}
+  \]
+  que es exactamente el polinomio auxiliar de $y''' + a_2y'' + a_1y' + a_0y = 0$. Por eso los valores propios de la matriz compañera son las raíces de la ecuación auxiliar, y los dos métodos (orden superior y sistemas) dan los mismos exponentes.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.02}
+\begin{enumerate}
+  \item $\vect{Y}_1' = (1,-1)\transp e^{t}$ y $A\vect{Y}_1 = (2 - 1,\ 2 - 3)\transp e^{t} = (1,-1)\transp e^{t}$. Igualmente $\vect{Y}_2' = (4, 8)\transp e^{4t}$ y $A\vect{Y}_2 = (2 + 2,\ 2 + 6)\transp e^{4t} = (4,8)\transp e^{4t}$. Ambas son soluciones en $\R$: $(1,-1)\transp$ y $(1,2)\transp$ son vectores propios de $A$ con valores propios $1$ y $4$.
+  \item
+  \[
+  \Wr(\vect{Y}_1,\vect{Y}_2)(t) = \det\begin{pmatrix} e^{t} & e^{4t} \\ -e^{t} & 2e^{4t} \end{pmatrix} = 2e^{5t} + e^{5t} = \boxed{3e^{5t}} \neq 0 \quad\text{para todo } t.
+  \]
+  Como son dos soluciones de un sistema $2\times 2$ con Wronskiano no nulo, son linealmente independientes y forman un conjunto fundamental en $\R$. La solución general es
+  \[
+  \boxed{\vect{Y}(t) = c_1\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{t} + c_2\begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{4t}.}
+  \]
+  Abel--Liouville: $\tr A = 2 + 3 = 5$ y $\Wr(0) = 3$, así que $\Wr(t) = 3e^{\int_0^{t}5\dd s} = 3e^{5t}$, que coincide.
+  \item $\Phi(0) = \begin{pmatrix} 1 & 1 \\ -1 & 2 \end{pmatrix}$, con $\det\Phi(0) = 3$ y $\Phi(0)^{-1} = \frac13\begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}$. Entonces $\vect{c} = \Phi(0)^{-1}(3,0)\transp = \frac13(6, 3)\transp = (2, 1)\transp$, y
+  \[
+  \boxed{\vect{Y}(t) = \begin{pmatrix} 2e^{t} + e^{4t} \\ -2e^{t} + 2e^{4t} \end{pmatrix}.}
+  \]
+  Comprobación: $\vect{Y}(0) = (3, 0)\transp$, y es solución por ser combinación lineal de $\vect{Y}_1$ y $\vect{Y}_2$ (superposición).
+  \item
+  \[
+  e^{At} = \Phi(t)\Phi(0)^{-1} = \frac13\begin{pmatrix} e^{t} & e^{4t} \\ -e^{t} & 2e^{4t} \end{pmatrix}\begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}
+  = \boxed{\frac13\begin{pmatrix} 2e^{t} + e^{4t} & -e^{t} + e^{4t} \\ -2e^{t} + 2e^{4t} & e^{t} + 2e^{4t} \end{pmatrix}.}
+  \]
+  En $t = 0$: $\frac13\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix} = \id$. Nota que la solución de (c) es $e^{At}(3,0)\transp$, es decir, $3$ veces la primera columna.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.03}
+\emph{Idea:} derivar el determinante renglón por renglón y usar que cada renglón de $\Phi'$ es combinación lineal de los renglones de $\Phi$; solo sobrevive el término diagonal.
+\begin{enumerate}
+  \item Escribe $\Phi = (\varphi_{ij})$. Por la fórmula de Leibniz, $W = \sum_{\sigma}\sgn(\sigma)\,\varphi_{1\sigma(1)}\cdots\varphi_{n\sigma(n)}$, suma finita de productos de funciones derivables. Por la regla del producto,
+  \[
+  W' = \sum_{\sigma}\sgn(\sigma)\sum_{i=1}^{n}\varphi_{1\sigma(1)}\cdots\varphi_{i\sigma(i)}'\cdots\varphi_{n\sigma(n)}
+  = \sum_{i=1}^{n}\Big(\sum_{\sigma}\sgn(\sigma)\,\varphi_{1\sigma(1)}\cdots\varphi_{i\sigma(i)}'\cdots\varphi_{n\sigma(n)}\Big),
+  \]
+  y la suma entre paréntesis es, otra vez por Leibniz, $\det\Phi_i$.
+
+  Como cada columna de $\Phi$ resuelve el sistema, $\Phi' = A(t)\Phi$; en renglones, el renglón $i$ de $\Phi'$ es $\sum_{k}a_{ik}(t)\,(\text{renglón } k \text{ de } \Phi)$. El determinante es lineal en el renglón $i$, luego
+  \[
+  \det\Phi_i = \sum_{k=1}^{n}a_{ik}(t)\det\big(\Phi \text{ con el renglón } i \text{ sustituido por el renglón } k\big).
+  \]
+  Para $k \neq i$ esa matriz tiene dos renglones iguales y su determinante es $0$; para $k = i$ es $\Phi$. Queda $\det\Phi_i = a_{ii}(t)W$ y, sumando,
+  \[
+  W'(t) = \big(a_{11}(t) + \dots + a_{nn}(t)\big)W(t) = \tr A(t)\,W(t).
+  \]
+  Es una ecuación lineal escalar con coeficiente continuo $\tr A$. Con el factor integrante $e^{-\int_{t_0}^{t}\tr A}$ obtenemos $\big(W(t)e^{-\int_{t_0}^{t}\tr A(s)\dd s}\big)' = 0$ en el intervalo $I$, así que esa función es constante e igual a su valor $W(t_0)$ en $t_0$:
+  \[
+  \boxed{W(t) = W(t_0)\exp\Big(\int_{t_0}^{t}\tr A(s)\dd s\Big), \qquad t \in I.}
+  \]
+  \item El factor exponencial es positivo. Si $W(t_0) = 0$, entonces $W \equiv 0$; si $W(t_0) \neq 0$, $W$ no se anula en ningún punto. Como $t_0$ es arbitrario, $W$ es idénticamente cero o nunca se anula.
+
+  Supón $W(t_1) = 0$. Entonces $\Phi(t_1)$ es singular y existe $\vect{c} \neq \vect{0}$ con $\Phi(t_1)\vect{c} = \vect{0}$. Por superposición, $\vect{Y} = \Phi\vect{c} = c_1\vect{Y}_1 + \dots + c_n\vect{Y}_n$ resuelve $\vect{Y}' = A(t)\vect{Y}$ en $I$ con $\vect{Y}(t_1) = \vect{0}$. La función cero resuelve el mismo PVI y, por el TEU ($A$ continua en $I$), $\vect{Y} \equiv \vect{0}$ en $I$: $c_1\vect{Y}_1 + \dots + c_n\vect{Y}_n = \vect{0}$ en $I$ con $\vect{c} \neq \vect{0}$, es decir, las soluciones son linealmente dependientes. Recíprocamente, si son dependientes, $\Phi(t)\vect{c} = \vect{0}$ para todo $t$ con $\vect{c} \neq \vect{0}$ y $W \equiv 0$. En conclusión: $n$ soluciones son l.i.\ si y solo si $W$ no se anula en $I$.
+  \item \textbf{Falso.} $\Wr(\vect{Y}_1,\vect{Y}_2)(t) = \det\begin{pmatrix} t & t^{2} \\ 1 & 2t \end{pmatrix} = 2t^{2} - t^{2} = t^{2}$. Si existiera $A(t)$ continua en $\R$ con $\vect{Y}_1,\vect{Y}_2$ soluciones, el inciso (b) aplicado en $I = \R$ diría que $W$ es idénticamente cero o nunca se anula. Pero $W(0) = 0$ y $W(1) = 1$: contradicción.
+  \item En $(0,\infty)$, $\det\Phi = t^{2} \neq 0$, así que $\Phi' = A\Phi$ obliga a $A = \Phi'\Phi^{-1}$, que es única. Con $\Phi' = \begin{pmatrix} 1 & 2t \\ 0 & 2 \end{pmatrix}$ y $\Phi^{-1} = \frac{1}{t^{2}}\begin{pmatrix} 2t & -t^{2} \\ -1 & t \end{pmatrix}$:
+  \[
+  A(t) = \frac{1}{t^{2}}\begin{pmatrix} 2t - 2t & -t^{2} + 2t^{2} \\ -2 & 2t \end{pmatrix} = \boxed{\begin{pmatrix} 0 & 1 \\ -\dfrac{2}{t^{2}} & \dfrac{2}{t} \end{pmatrix},}
+  \]
+  continua en $(0,\infty)$ (y no extendible a $t = 0$). Es la matriz compañera de $y'' - \frac{2}{t}y' + \frac{2}{t^{2}}y = 0$, es decir, de la ecuación de Cauchy--Euler $\boxed{t^{2}y'' - 2ty' + 2y = 0}$, cuyas soluciones $t$ y $t^{2}$ son las primeras componentes de $\vect{Y}_1$ y $\vect{Y}_2$ (ecuación indicial $r(r-1) - 2r + 2 = (r-1)(r-2)$). Abel--Liouville: $\tr A = 2/t$ y $W(t) = W(1)\exp\int_1^{t}\frac{2}{s}\dd s = 1\cdot e^{2\ln t} = t^{2}$, como debe ser.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.04}
+\begin{enumerate}
+  \item $D^{k} = \diag(2^{k}, (-1)^{k}, 0^{k})$ con $0^{0} = 1$ (así $D^{0} = \id$). La serie se hace entrada por entrada en la diagonal:
+  \[
+  e^{Dt} = \sum_{k\ge0}\frac{t^{k}}{k!}\diag(2^{k},(-1)^{k},0^{k}) = \diag\Big(\sum\frac{(2t)^{k}}{k!},\ \sum\frac{(-t)^{k}}{k!},\ 1\Big) = \boxed{\diag(e^{2t}, e^{-t}, 1).}
+  \]
+  \item $N^{2} = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ y $N^{3} = N^{2}N = 0$, luego $N^{k} = 0$ para $k \ge 3$ y la serie es finita:
+  \[
+  e^{Nt} = \id + tN + \frac{t^{2}}{2}N^{2} = \boxed{\begin{pmatrix} 1 & t & t^{2}/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix}.}
+  \]
+  \item $A = 3\id + N$ y $3\id$ conmuta con toda matriz, en particular con $N$. Para matrices que conmutan, $e^{(B+C)t} = e^{Bt}e^{Ct}$ (ejercicio ED09.05), así que $e^{At} = e^{3t\id}e^{Nt} = e^{3t}e^{Nt}$, porque $e^{3t\id} = \sum\frac{(3t)^{k}}{k!}\id = e^{3t}\id$. La solución del PVI es $e^{At}\vect{Y}_0$, la tercera columna de $e^{At}$:
+  \[
+  \boxed{\vect{Y}(t) = e^{3t}\begin{pmatrix} t^{2}/2 \\ t \\ 1 \end{pmatrix}.}
+  \]
+  Comprobación: $y_3' = 3e^{3t} = 3y_3$; $y_2' = (1 + 3t)e^{3t} = 3y_2 + y_3$; $y_1' = (t + \frac32t^{2})e^{3t} = 3y_1 + y_2$, que son los tres renglones de $A\vect{Y}$.
+  \item \textbf{Falso.} Con las matrices sugeridas, $B^{2} = C^{2} = 0$, así que $e^{B} = \id + B$ y $e^{C} = \id + C$:
+  \[
+  e^{B}e^{C} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}.
+  \]
+  Por otro lado $S = B + C = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ cumple $S^{2} = \id$; separando potencias pares e impares,
+  \[
+  e^{S} = \Big(\sum_{m}\frac{1}{(2m)!}\Big)\id + \Big(\sum_{m}\frac{1}{(2m+1)!}\Big)S = \begin{pmatrix} \cosh 1 & \sinh 1 \\ \sinh 1 & \cosh 1 \end{pmatrix}.
+  \]
+  La entrada $(2,2)$ de $e^{B+C}$ es $\cosh 1 > 1$, mientras que la de $e^{B}e^{C}$ es $1$: $e^{B+C} \neq e^{B}e^{C}$. La propiedad falla porque $BC = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \neq \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = CB$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.05}
+\begin{enumerate}
+  \item Derivando término a término,
+  \[
+  \frac{\mathrm d}{\mathrm dt}e^{At} = \sum_{k\ge1}\frac{k\,t^{k-1}}{k!}A^{k} = \sum_{k\ge1}\frac{t^{k-1}}{(k-1)!}A^{k}.
+  \]
+  Factorizando una $A$ por la izquierda queda $A\sum_{j\ge0}\frac{t^{j}}{j!}A^{j} = Ae^{At}$; factorizándola por la derecha queda $e^{At}A$. Ambas factorizaciones valen porque $A^{k} = A\cdot A^{k-1} = A^{k-1}\cdot A$.
+  \item Si $AB = BA$, por inducción $A^{k}B = BA^{k}$ ($A^{k+1}B = A(A^{k}B) = A(BA^{k}) = (AB)A^{k} = BA^{k+1}$). Entonces $B$ conmuta con cada suma parcial de la serie y, pasando al límite entrada por entrada (el producto por una matriz fija es continuo), $Be^{At} = e^{At}B$.
+
+  Sean $X_1(t) = e^{(A+B)t}$ y $X_2(t) = e^{At}e^{Bt}$. Por (a), $X_1' = (A + B)X_1$ y $X_1(0) = \id$. Por la regla del producto y (a),
+  \[
+  X_2' = Ae^{At}e^{Bt} + e^{At}Be^{Bt} = Ae^{At}e^{Bt} + Be^{At}e^{Bt} = (A + B)X_2,
+  \]
+  donde usamos $e^{At}B = Be^{At}$. Además $X_2(0) = \id\cdot\id = \id$. Las dos resuelven el mismo PVI matricial $X' = (A+B)X$, $X(0) = \id$ (coeficientes constantes, continuos en $\R$), y por el TEU $X_1 = X_2$ para todo $t$.
+  \item $A$ y $-A$ conmutan; por (b), $e^{At}e^{-At} = e^{(A - A)t} = e^{0} = \id$, y lo mismo en el otro orden. Luego $e^{At}$ es invertible con $\boxed{(e^{At})^{-1} = e^{-At}}$.
+
+  Por (a), cada columna de $e^{At}$ resuelve $\vect{Y}' = A\vect{Y}$, y como $\det e^{At} \neq 0$ esas columnas son l.i.: $e^{At}$ es una matriz fundamental (la que vale $\id$ en $t = 0$).
+
+  Sea $\Phi$ cualquier matriz fundamental y $t_0 \in \R$. $\Phi(t_0)$ es invertible porque su determinante es el Wronskiano de soluciones l.i., que no se anula. $\Psi(t) = \Phi(t)\Phi(t_0)^{-1}$ cumple $\Psi' = A\Phi\Phi(t_0)^{-1} = A\Psi$ y $\Psi(t_0) = \id$. Por la regla de la cadena, $E(t) = e^{A(t - t_0)}$ cumple $E' = AE$ y $E(t_0) = \id$. Por unicidad, $\boxed{e^{A(t-t_0)} = \Phi(t)\Phi(t_0)^{-1}}$; en particular, la solución de $\vect{Y}' = A\vect{Y}$, $\vect{Y}(t_0) = \vect{Y}_0$ es $\Phi(t)\Phi(t_0)^{-1}\vect{Y}_0 = e^{A(t-t_0)}\vect{Y}_0$.
+  \item $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ cumple $J^{2} = -\id$, luego $J^{2m} = (-1)^{m}\id$ y $J^{2m+1} = (-1)^{m}J$. Separando pares e impares,
+  \[
+  e^{\beta Jt} = \sum_{m\ge0}\frac{(-1)^{m}(\beta t)^{2m}}{(2m)!}\id + \sum_{m\ge0}\frac{(-1)^{m}(\beta t)^{2m+1}}{(2m+1)!}J = \cos\beta t\,\id + \sin\beta t\,J.
+  \]
+  Como $\alpha\id$ conmuta con $\beta J$, por (b) $e^{At} = e^{\alpha t\id}e^{\beta Jt} = e^{\alpha t}(\cos\beta t\,\id + \sin\beta t\,J)$, es decir,
+  \[
+  \boxed{e^{At} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t & \cos\beta t \end{pmatrix}.}
+  \]
+  Trayectorias: $\vect{Y}(t) = e^{At}\vect{Y}_0$ es $\vect{Y}_0$ rotado un ángulo $\beta t$ (en sentido antihorario si $\beta > 0$) y escalado por $e^{\alpha t}$; como la rotación preserva la norma, $\norm{\vect{Y}(t)} = e^{\alpha t}\norm{\vect{Y}_0}$. Si $\alpha < 0$ son espirales que se enrollan hacia el origen; si $\alpha > 0$, espirales que se alejan; si $\alpha = 0$, circunferencias centradas en el origen (soluciones periódicas de periodo $2\pi/\abs{\beta}$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.06}
+\begin{enumerate}
+  \item Desarrollando por el primer renglón,
+  \[
+  \det(A - \lambda\id) = (1 - \lambda)\big[(2 - \lambda)(1 - \lambda) - 1\big] - (1 - \lambda) = (1 - \lambda)(\lambda^{2} - 3\lambda) = -\lambda(\lambda - 1)(\lambda - 3).
+  \]
+  Los valores propios son $0, 1, 3$, reales y distintos. Vectores propios:
+  \begin{itemize}
+    \item $\lambda = 0$: $k_1 + k_2 = 0$, $k_2 + k_3 = 0$, así que $\vect{K}_0 = (1,-1,1)\transp$.
+    \item $\lambda = 1$: $A - \id$ tiene renglones $(0,1,0)$, $(1,1,1)$, $(0,1,0)$, luego $k_2 = 0$ y $k_1 = -k_3$: $\vect{K}_1 = (1,0,-1)\transp$.
+    \item $\lambda = 3$: de $-2k_1 + k_2 = 0$ y $k_2 - 2k_3 = 0$ sale $\vect{K}_3 = (1,2,1)\transp$.
+  \end{itemize}
+  Solución general: $\vect{Y} = c_1\vect{K}_0 + c_2\vect{K}_1e^{t} + c_3\vect{K}_3e^{3t}$. En $t = 0$: $c_1 + c_2 + c_3 = 2$, $-c_1 + 2c_3 = 0$, $c_1 - c_2 + c_3 = 4$. Sumando la primera y la tercera, $c_1 + c_3 = 3$; con $c_1 = 2c_3$ sale $c_3 = 1$, $c_1 = 2$, $c_2 = -1$. Entonces
+  \[
+  \boxed{\vect{Y}(t) = 2\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} - \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}e^{t} + \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}e^{3t} = \begin{pmatrix} 2 - e^{t} + e^{3t} \\ -2 + 2e^{3t} \\ 2 + e^{t} + e^{3t} \end{pmatrix}.}
+  \]
+  (Como $A$ es simétrica, los $\vect{K}_i$ son ortogonales; también puedes obtener $c_i = \ip{\vect{Y}_0}{\vect{K}_i}/\norm{\vect{K}_i}^{2}$, por ejemplo $c_1 = 6/3 = 2$.) El valor propio $0$ aporta una solución constante: $2\vect{K}_0$ es un equilibrio del sistema.
+  \item De la primera ecuación, $y = 4x - x'$, luego $y' = 4x' - x''$. Sustituyendo en $y' = 2x + y$:
+  \[
+  4x' - x'' = 2x + 4x - x' \quad\Longleftrightarrow\quad x'' - 5x' + 6x = 0.
+  \]
+  Ecuación auxiliar $k^{2} - 5k + 6 = (k-2)(k-3)$, así que $x = c_1e^{2t} + c_2e^{3t}$ y $y = 4x - x' = 4c_1e^{2t} + 4c_2e^{3t} - 2c_1e^{2t} - 3c_2e^{3t}$:
+  \[
+  \boxed{x = c_1e^{2t} + c_2e^{3t}, \qquad y = 2c_1e^{2t} + c_2e^{3t}.}
+  \]
+  Con valores propios: $\det\begin{pmatrix} 4 - \lambda & -1 \\ 2 & 1 - \lambda \end{pmatrix} = \lambda^{2} - 5\lambda + 6$ (el mismo polinomio), $\lambda = 2$ con $(1,2)\transp$ y $\lambda = 3$ con $(1,1)\transp$, así que $\vect{Y} = c_1(1,2)\transp e^{2t} + c_2(1,1)\transp e^{3t}$, que es lo mismo escrito en vectores. Observa que $y$ no introduce constantes nuevas: sale de $x$ por derivación.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.07}
+\begin{enumerate}
+  \item Como $A$ es real, $A\vect{Z} = A\vect{U} + iA\vect{V}$ con $A\vect{U}$ y $A\vect{V}$ reales. De $\vect{U}' + i\vect{V}' = A\vect{U} + iA\vect{V}$, igualando partes reales e imaginarias, $\vect{U}' = A\vect{U}$ y $\vect{V}' = A\vect{V}$.
+
+  Independencia de $\vect{a},\vect{b}$: conjugando $A\vect{K} = \lambda\vect{K}$ (y usando que $A$ es real) queda $A\overline{\vect{K}} = \bar\lambda\,\overline{\vect{K}}$, así que $\overline{\vect{K}} = \vect{a} - i\vect{b}$ es vector propio de $\bar\lambda$. Como $\beta \neq 0$, $\lambda \neq \bar\lambda$, y vectores propios de valores propios distintos son l.i.\ (sobre $\C$). Si $\vect{a},\vect{b}$ fueran dependientes sobre $\R$, ambos serían múltiplos reales de un vector $\vect{w} \neq \vect{0}$: $\vect{a} = p\vect{w}$, $\vect{b} = q\vect{w}$. Entonces $\vect{K} = (p + iq)\vect{w}$ con $p + iq \neq 0$ (porque $\vect{K} \neq \vect{0}$) y $\overline{\vect{K}} = (p - iq)\vect{w} = \frac{p - iq}{p + iq}\vect{K}$, en contradicción con lo anterior. Luego $\vect{a},\vect{b}$ son l.i.
+
+  $\vect{Z} = \vect{K}e^{\lambda t}$ resuelve $\vect{Z}' = A\vect{Z}$ (aquí $\vect{Z}' = \lambda\vect{Z} = A\vect{Z}$). Con $e^{\lambda t} = e^{\alpha t}(\cos\beta t + i\sin\beta t)$,
+  \[
+  \vect{U} = e^{\alpha t}(\vect{a}\cos\beta t - \vect{b}\sin\beta t), \qquad \vect{V} = e^{\alpha t}(\vect{b}\cos\beta t + \vect{a}\sin\beta t),
+  \]
+  que son soluciones reales por lo anterior. Si $c_1\vect{U} + c_2\vect{V} \equiv \vect{0}$, en $t = 0$ queda $c_1\vect{a} + c_2\vect{b} = \vect{0}$, luego $c_1 = c_2 = 0$: son l.i.
+  \item $\det(A - \lambda\id) = (1 - \lambda)(-3 - \lambda) + 5 = \lambda^{2} + 2\lambda + 2$, con raíces $\lambda = -1 \pm i$. Para $\lambda = -1 + i$, el primer renglón de $A - \lambda\id$ es $(2 - i,\ -5)$, así que $(2 - i)k_1 = 5k_2$; con $k_2 = 1$, $k_1 = 5/(2 - i) = 2 + i$. Entonces $\vect{K} = (2 + i, 1)\transp$ (comprueba el segundo renglón: $k_1 + (-2 - i)k_2 = 0$), y $\vect{a} = (2,1)\transp$, $\vect{b} = (1,0)\transp$, $\alpha = -1$, $\beta = 1$:
+  \[
+  \vect{U} = e^{-t}\begin{pmatrix} 2\cos t - \sin t \\ \cos t \end{pmatrix}, \qquad \vect{V} = e^{-t}\begin{pmatrix} \cos t + 2\sin t \\ \sin t \end{pmatrix}.
+  \]
+  $\vect{Y}(0) = c_1\vect{a} + c_2\vect{b} = (2c_1 + c_2, c_1)\transp = (1,1)\transp$ da $c_1 = 1$, $c_2 = -1$:
+  \[
+  \boxed{\vect{Y}(t) = \vect{U} - \vect{V} = e^{-t}\begin{pmatrix} \cos t - 3\sin t \\ \cos t - \sin t \end{pmatrix}, \qquad \lim_{t\to\infty}\vect{Y}(t) = \vect{0},}
+  \]
+  porque cada componente está acotada en valor absoluto por $4e^{-t}$. La trayectoria es una espiral que se enrolla hacia el origen.
+  \item Sea $M = A - \alpha\id$. Su polinomio característico es $\det(\mu\id - M) = \det\big((\mu + \alpha)\id - A\big) = p_A(\mu + \alpha)$, y como $p_A(\lambda) = (\lambda - \alpha - i\beta)(\lambda - \alpha + i\beta)$ queda $(\mu - i\beta)(\mu + i\beta) = \mu^{2} + \beta^{2}$. Por Cayley--Hamilton, $M^{2} + \beta^{2}\id = 0$, es decir, $\boxed{(A - \alpha\id)^{2} = -\beta^{2}\id}$. Entonces $M^{2m} = (-\beta^{2})^{m}\id$ y $M^{2m+1} = (-\beta^{2})^{m}M$, y
+  \[
+  e^{Mt} = \sum_{m\ge0}\frac{(-1)^{m}(\beta t)^{2m}}{(2m)!}\id + \frac{1}{\beta}\sum_{m\ge0}\frac{(-1)^{m}(\beta t)^{2m+1}}{(2m+1)!}M = \cos\beta t\,\id + \frac{\sin\beta t}{\beta}M.
+  \]
+  Como $A = \alpha\id + M$ y $\alpha\id$ conmuta con $M$, $e^{At} = e^{\alpha t}e^{Mt}$, que es la fórmula pedida.
+
+  Para (b): $\alpha = -1$, $\beta = 1$, $M = A + \id = \begin{pmatrix} 2 & -5 \\ 1 & -2 \end{pmatrix}$ (efectivamente $M^{2} = -\id$), y
+  \[
+  e^{At} = e^{-t}\begin{pmatrix} \cos t + 2\sin t & -5\sin t \\ \sin t & \cos t - 2\sin t \end{pmatrix}, \qquad e^{At}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = e^{-t}\begin{pmatrix} \cos t - 3\sin t \\ \cos t - \sin t \end{pmatrix},
+  \]
+  que coincide con (b).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.08}
+\begin{enumerate}
+  \item $\det(A - \lambda\id) = (3 - \lambda)(1 - \lambda) + 1 = \lambda^{2} - 4\lambda + 4 = (\lambda - 2)^{2}$: único valor propio $\lambda = 2$, doble. $A - 2\id = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}$ tiene rango $1$, así que su núcleo (el espacio propio) tiene dimensión $2 - 1 = 1$, generado por $\vect{K} = (1,1)\transp$. Solo hay una solución de la forma $\vect{K}e^{2t}$ y falta otra.
+
+  $(A - 2\id)\vect{P} = \vect{K}$ se reduce a $p_1 - p_2 = 1$; tomamos $\vect{P} = (1,0)\transp$ (cualquier $\vect{P} + s\vect{K}$ también sirve). Comprobación: con $A\vect{K} = 2\vect{K}$ y $A\vect{P} = 2\vect{P} + \vect{K}$,
+  \[
+  \vect{Y}_2' = \big(\vect{K} + 2t\vect{K} + 2\vect{P}\big)e^{2t}, \qquad A\vect{Y}_2 = \big(tA\vect{K} + A\vect{P}\big)e^{2t} = \big(2t\vect{K} + 2\vect{P} + \vect{K}\big)e^{2t},
+  \]
+  que son iguales. El Wronskiano es
+  \[
+  \Wr(t) = \det\begin{pmatrix} e^{2t} & (t+1)e^{2t} \\ e^{2t} & te^{2t} \end{pmatrix} = e^{4t}(t - t - 1) = -e^{4t} \neq 0,
+  \]
+  así que forman un conjunto fundamental (y $\Wr = \Wr(0)e^{(\tr A)t}$ con $\tr A = 4$). La solución general es
+  \[
+  \boxed{\vect{Y}(t) = c_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{2t} + c_2\begin{pmatrix} t + 1 \\ t \end{pmatrix}e^{2t}.}
+  \]
+  \item \textbf{Verdadero.} El polinomio característico es $(\lambda - \lambda_0)^{2}$ (escribimos $\lambda_0$ para el valor propio). Por Cayley--Hamilton, $N = A - \lambda_0\id$ cumple $N^{2} = 0$. Como $\lambda_0\id$ conmuta con $N$, $e^{At} = e^{\lambda_0t}e^{Nt} = e^{\lambda_0t}(\id + tN)$, porque la serie de $e^{Nt}$ se corta en el término lineal. (Incluye el caso $A = \lambda_0\id$, con $N = 0$.) Para la matriz de (a):
+  \[
+  \boxed{e^{At} = e^{2t}\begin{pmatrix} 1 + t & -t \\ t & 1 - t \end{pmatrix}.}
+  \]
+  Su primera columna es $\vect{Y}_2$ y la segunda es $\vect{K}e^{2t} - \vect{Y}_2$, de acuerdo con (a).
+  \item $A$ es la matriz compañera de $y''' - 3y'' + 3y' - y = 0$ ($a_2 = -3$, $a_1 = 3$, $a_0 = -1$), así que por ED09.01(d), $\det(\lambda\id - A) = \lambda^{3} - 3\lambda^{2} + 3\lambda - 1 = (\lambda - 1)^{3}$: $\lambda = 1$ es triple. En $A - \id = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & -3 & 2 \end{pmatrix}$ los dos primeros renglones son l.i.\ y el tercero es $-(\text{renglón }1) + 2(\text{renglón }2)$, así que el rango es $2$ y el espacio propio tiene dimensión $1$: $-k_1 + k_2 = 0$ y $-k_2 + k_3 = 0$ dan $\vect{K} = (1,1,1)\transp$.
+
+  Cadena: $(A - \id)\vect{P} = \vect{K}$ da $-p_1 + p_2 = 1$ y $-p_2 + p_3 = 1$; con $p_1 = 0$ sale $\vect{P} = (0,1,2)\transp$ (el tercer renglón da $0 - 3 + 4 = 1$). $(A - \id)\vect{Q} = \vect{P}$ da $-q_1 + q_2 = 0$ y $-q_2 + q_3 = 1$; con $q_1 = 0$ sale $\vect{Q} = (0,0,1)\transp$ (el tercer renglón da $2 = p_3$). Las soluciones son
+  \[
+  \boxed{\vect{Y}_1 = \vect{K}e^{t},\quad \vect{Y}_2 = (t\vect{K} + \vect{P})e^{t},\quad \vect{Y}_3 = \Big(\frac{t^{2}}{2}\vect{K} + t\vect{P} + \vect{Q}\Big)e^{t}.}
+  \]
+  Por ejemplo, con $A\vect{K} = \vect{K}$, $A\vect{P} = \vect{P} + \vect{K}$ y $A\vect{Q} = \vect{Q} + \vect{P}$:
+  \[
+  A\vect{Y}_3 = \Big(\tfrac{t^{2}}{2}\vect{K} + t(\vect{P} + \vect{K}) + \vect{Q} + \vect{P}\Big)e^{t} = \Big(t\vect{K} + \vect{P}\Big)e^{t} + \Big(\tfrac{t^{2}}{2}\vect{K} + t\vect{P} + \vect{Q}\Big)e^{t} = \vect{Y}_3'.
+  \]
+  $\Wr(0) = \det(\vect{K}\ \vect{P}\ \vect{Q}) = \det\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 2 & 1 \end{pmatrix} = 1 \neq 0$ (triangular), así que son l.i.
+
+  Como $A$ es compañera, toda solución es $(y, y', y'')\transp$ con $y$ solución de $y''' - 3y'' + 3y' - y = 0$, cuya ecuación auxiliar $(k - 1)^{3}$ da $e^{t}, te^{t}, t^{2}e^{t}$. Las primeras componentes son $1\cdot e^{t}$, $(t\cdot 1 + 0)e^{t}$ y $(\tfrac{t^{2}}{2}\cdot 1 + t\cdot 0 + 0)e^{t}$, es decir, $e^{t}$, $te^{t}$ y $\tfrac{t^{2}}{2}e^{t}$, porque $k_1 = 1$ y $p_1 = q_1 = 0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.09}
+\begin{enumerate}
+  \item Si $\vect{Y}_p = \Phi\vect{U}$ con $\vect{U}$ derivable, por la regla del producto y $\Phi' = A\Phi$,
+  \[
+  \vect{Y}_p' = \Phi'\vect{U} + \Phi\vect{U}' = A\Phi\vect{U} + \Phi\vect{U}' = A\vect{Y}_p + \Phi\vect{U}'.
+  \]
+  Así $\vect{Y}_p' = A\vect{Y}_p + \vect{G}$ si y solo si $\Phi\vect{U}' = \vect{G}$. Para cada $t \in I$, $\det\Phi(t)$ es el Wronskiano de $n$ soluciones l.i., que por Abel--Liouville no se anula en ningún punto de $I$, así que $\Phi(t)$ es invertible. Además $\Phi^{-1}$ es continua (sus entradas son cofactores entre $\det\Phi \neq 0$). Basta tomar $\vect{U}' = \Phi^{-1}\vect{G}$, continua, y $\vect{U}(t) = \int_{t_0}^{t}\Phi(s)^{-1}\vect{G}(s)\dd s$ (teorema fundamental del cálculo, entrada por entrada). Esta $\vect{Y}_p$ cumple $\vect{Y}_p(t_0) = \vect{0}$.
+
+  El término $\Phi(t)\vect{c}$ con $\vect{c} = \Phi(t_0)^{-1}\vect{Y}_0$ resuelve el sistema homogéneo y vale $\vect{Y}_0$ en $t_0$. Por superposición, la suma resuelve el no homogéneo y vale $\vect{Y}_0 + \vect{0}$ en $t_0$. Por el TEU es \emph{la} solución del PVI.
+  \item $\det(A - \lambda\id) = (2 - \lambda)(-2 - \lambda) + 3 = \lambda^{2} - 1$, así que $\lambda = \pm1$. Para $\lambda = 1$, $A - \id = \begin{pmatrix} 1 & -1 \\ 3 & -3 \end{pmatrix}$ da $(1,1)\transp$; para $\lambda = -1$, $A + \id = \begin{pmatrix} 3 & -1 \\ 3 & -1 \end{pmatrix}$ da $(1,3)\transp$. Entonces
+  \[
+  \Phi(t) = \begin{pmatrix} e^{t} & e^{-t} \\ e^{t} & 3e^{-t} \end{pmatrix}, \quad \det\Phi = 3 - 1 = 2, \quad \Phi(t)^{-1} = \frac12\begin{pmatrix} 3e^{-t} & -e^{-t} \\ -e^{t} & e^{t} \end{pmatrix}.
+  \]
+  $\Phi(s)^{-1}\vect{G}(s) = \frac12\begin{pmatrix} 3 \\ -e^{2s} \end{pmatrix}$ e $\int_0^{t}\Phi(s)^{-1}\vect{G}(s)\dd s = \begin{pmatrix} 3t/2 \\ -(e^{2t} - 1)/4 \end{pmatrix}$. Como $\vect{Y}_0 = \vect{0}$, solo queda el término integral:
+  \[
+  \vect{Y}(t) = \frac{3t}{2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{t} - \frac{e^{2t} - 1}{4}\begin{pmatrix} 1 \\ 3 \end{pmatrix}e^{-t}
+  = \boxed{\begin{pmatrix} \frac32te^{t} - \frac14e^{t} + \frac14e^{-t} \\[3pt] \frac32te^{t} - \frac34e^{t} + \frac34e^{-t} \end{pmatrix}.}
+  \]
+  Comprobación: $\vect{Y}(0) = (0,0)\transp$. En el primer renglón, $y_1' = \frac32te^{t} + \frac54e^{t} - \frac14e^{-t}$ y
+  \[
+  2y_1 - y_2 + e^{t} = \big(3 - \tfrac32\big)te^{t} + \big(-\tfrac12 + \tfrac34 + 1\big)e^{t} + \big(\tfrac12 - \tfrac34\big)e^{-t} = \tfrac32te^{t} + \tfrac54e^{t} - \tfrac14e^{-t}.
+  \]
+  El segundo renglón se comprueba igual.
+  \item Si $\vect{Y}_p = \vect{a}e^{t}$, sustituyendo queda $\vect{a} = A\vect{a} + (1,0)\transp$, es decir, $(A - \id)\vect{a} = (-1, 0)\transp$: $a_1 - a_2 = -1$ y $3(a_1 - a_2) = 0$, un sistema incompatible. La razón es que $1$ es valor propio de $A$: $A - \id$ es singular, su imagen es la recta generada por $(1,3)\transp$, y $(-1,0)\transp$ no está en ella. Es la resonancia de los sistemas, análoga a la regla de modificación de ED06; el tanteo correcto es $(\vect{a}t + \vect{b})e^{t}$, y por eso aparece $\frac32te^{t}(1,1)\transp$, un múltiplo de $t$ por el vector propio de $\lambda = 1$. Variación de parámetros no necesita adivinar nada.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.10}
+\begin{enumerate}
+  \item Tanque 1: entran $3 + 1 = 4$ L/min y salen $4$; tanque 2: entran $4$ y salen $1 + 3 = 4$. Los volúmenes se quedan en $20$ L. La concentración del tanque $i$ es $x_i/20$ kg/L, y cada flujo transporta sal a razón de (flujo)$\times$(concentración de donde sale). El agua que entra es pura, así que no aporta sal:
+  \[
+  x_1' = -\frac{4}{20}x_1 + \frac{1}{20}x_2, \qquad x_2' = \frac{4}{20}x_1 - \frac{4}{20}x_2, \qquad
+  \boxed{A = \begin{pmatrix} -\frac15 & \frac1{20} \\[2pt] \frac15 & -\frac15 \end{pmatrix}.}
+  \]
+  \item $\det(A - \lambda\id) = (\lambda + \frac15)^{2} - \frac1{20}\cdot\frac15 = (\lambda + \frac15)^{2} - \frac1{100}$, así que $\lambda + \frac15 = \pm\frac1{10}$: $\lambda_1 = -\frac1{10}$ y $\lambda_2 = -\frac3{10}$. Para $\lambda_1$, el primer renglón de $A - \lambda_1\id$ es $(-\frac1{10}, \frac1{20})$ y da $(1,2)\transp$; para $\lambda_2$ es $(\frac1{10},\frac1{20})$ y da $(1,-2)\transp$. De $\vect{X}(0) = c_1(1,2)\transp + c_2(1,-2)\transp = (20,0)\transp$ salen $c_1 + c_2 = 20$ y $c_1 - c_2 = 0$, es decir, $c_1 = c_2 = 10$:
+  \[
+  \boxed{x_1(t) = 10e^{-t/10} + 10e^{-3t/10}, \qquad x_2(t) = 20e^{-t/10} - 20e^{-3t/10}.}
+  \]
+  Ambas tienden a $0$: la sal se va lavando por la salida del tanque 2.
+  \item $x_2'(t) = -2e^{-t/10} + 6e^{-3t/10} = 2e^{-t/10}\big(3e^{-t/5} - 1\big)$. Es positiva mientras $e^{t/5} < 3$ y negativa después, así que el máximo global en $t \ge 0$ está en $e^{t/5} = 3$, es decir, en $\boxed{t^{*} = 5\ln 3 \approx 5{,}5 \text{ min}}$. Ahí $e^{-t^{*}/10} = 3^{-1/2}$ y $e^{-3t^{*}/10} = 3^{-3/2}$:
+  \[
+  x_2(t^{*}) = \frac{20}{\sqrt3}\Big(1 - \frac13\Big) = \frac{40}{3\sqrt3} = \boxed{\frac{40\sqrt3}{9} \text{ kg} \approx 7{,}7 \text{ kg}.}
+  \]
+  \item Ahora entran $3 \text{ L/min} \times 2 \text{ kg/L} = 6$ kg/min de sal al tanque 1, y el sistema es $\vect{X}' = A\vect{X} + \vect{G}$ con $\vect{G} = (6, 0)\transp$. Equilibrio ($\vect{X}' = \vect{0}$): $A\vect{X}^{*} = -\vect{G}$. La segunda ecuación da $x_1 = x_2$, y la primera $-\frac15x_1 + \frac1{20}x_1 = -\frac{3}{20}x_1 = -6$, así que $\boxed{\vect{X}^{*} = (40, 40)\transp}$. Como $\vect{G}$ es constante, $\vect{X} - \vect{X}^{*}$ resuelve el homogéneo:
+  \[
+  \vect{X}(t) = \begin{pmatrix} 40 \\ 40 \end{pmatrix} + c_1\begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{-t/10} + c_2\begin{pmatrix} 1 \\ -2 \end{pmatrix}e^{-3t/10}.
+  \]
+  $\vect{X}(0) = (20,0)\transp$ da $c_1 + c_2 = -20$ y $2c_1 - 2c_2 = -40$, así que $c_1 = -20$ y $c_2 = 0$:
+  \[
+  \boxed{x_1(t) = 40 - 20e^{-t/10}, \qquad x_2(t) = 40 - 40e^{-t/10}, \qquad \lim_{t\to\infty}\vect{X}(t) = \begin{pmatrix} 40 \\ 40 \end{pmatrix}.}
+  \]
+  Interpretación: $40$ kg en $20$ L son $2$ kg/L en ambos tanques, la concentración de lo que entra. A largo plazo todo el sistema queda con la salmuera de entrada, y el límite no depende de los datos iniciales porque los dos valores propios son negativos.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED09.11}
+\emph{Idea:} la parte lineal $A(t)\vect{Y}$ es Lipschitz con constante global en $\vect{Y}$ en cada compacto de tiempo; Gronwall convierte eso en unicidad. En el caso no lineal la constante crece con el tamaño de la región y la solución puede escapar al infinito.
+\begin{enumerate}
+  \item La componente $i$ de $M\vect{Y}$ es $\sum_jm_{ij}y_j$. Por Cauchy--Schwarz en $\R^{n}$, $\big(\sum_jm_{ij}y_j\big)^{2} \le \big(\sum_jm_{ij}^{2}\big)\big(\sum_jy_j^{2}\big)$; sumando sobre $i$,
+  \[
+  \norm{M\vect{Y}}^{2} \le \Big(\sum_{i,j}m_{ij}^{2}\Big)\norm{\vect{Y}}^{2} = \norm{M}_F^{2}\norm{\vect{Y}}^{2}.
+  \]
+  La función $t \mapsto \norm{A(t)}_F$ es continua en $[a,b]$ (raíz de una suma de cuadrados de funciones continuas) y $[a,b]$ es cerrado y acotado, así que alcanza su máximo $L$ (teorema de Weierstrass). Entonces, para $t \in [a,b]$, $\norm{\vect{F}(t,\vect{Y}) - \vect{F}(t,\vect{Z})} = \norm{A(t)(\vect{Y} - \vect{Z})} \le \norm{A(t)}_F\norm{\vect{Y} - \vect{Z}} \le L\norm{\vect{Y} - \vect{Z}}$: el término $\vect{G}(t)$ se cancela.
+  \item \emph{Lema de Gronwall.} Sea $v(t) = \int_{t_0}^{t}u(s)\dd s$, derivable con $v' = u$ (teorema fundamental del cálculo), $v \ge 0$ y $v(t_0) = 0$. La hipótesis dice $v' \le Lv$, así que
+  \[
+  \big(e^{-L(t-t_0)}v(t)\big)' = e^{-L(t-t_0)}\big(v'(t) - Lv(t)\big) \le 0.
+  \]
+  Luego $e^{-L(t-t_0)}v(t)$ es no creciente en $[t_0,b]$ y vale $0$ en $t_0$, así que $e^{-L(t-t_0)}v(t) \le 0$. Con $v \ge 0$ queda $v \equiv 0$, y entonces $0 \le u \le Lv = 0$: $u \equiv 0$.
+
+  \emph{Unicidad.} Sea $\vect{W} = \vect{Y} - \vect{Z}$. Restando, $\vect{W}' = A(t)\vect{W}$ (se cancela $\vect{G}$) con $\vect{W}(t_0) = \vect{0}$, e integrando, $\vect{W}(t) = \int_{t_0}^{t}A(s)\vect{W}(s)\dd s$. Sea $t_1 \in I$ con $t_1 > t_0$, y toma $[a,b] \subset I$ con $t_0, t_1 \in [a,b]$ (posible porque $I$ es un intervalo abierto) y $L$ como en (a). Para $t \in [t_0,b]$, usando $\norm{\int\vect{H}} \le \int\norm{\vect{H}}$,
+  \[
+  u(t) := \norm{\vect{W}(t)} \le \int_{t_0}^{t}\norm{A(s)\vect{W}(s)}\dd s \le L\int_{t_0}^{t}u(s)\dd s.
+  \]
+  $u$ es continua y no negativa; por Gronwall, $u \equiv 0$ en $[t_0,b]$, en particular $\vect{W}(t_1) = \vect{0}$. Para $t_1 < t_0$, la función $\widetilde{\vect{W}}(\tau) = \vect{W}(2t_0 - \tau)$ resuelve $\widetilde{\vect{W}}' = -A(2t_0 - \tau)\widetilde{\vect{W}}$ con $\widetilde{\vect{W}}(t_0) = \vect{0}$, y la matriz $-A(2t_0 - \tau)$ tiene la misma cota $L$ de Frobenius; el mismo argumento da $\vect{W}(t_1) = \vect{0}$. Por tanto $\boxed{\vect{Y} = \vect{Z} \text{ en todo } I.}$
+  \item Sean $p = (x,y)$ y $q = (u,v)$ en $[-R,R]^{2}$. Entonces
+  \begin{align*}
+  \abs{x^{2} - u^{2}} &= \abs{x + u}\abs{x - u} \le 2R\abs{x - u},\\
+  \abs{xy - uv} &= \abs{x(y - v) + v(x - u)} \le R\abs{y - v} + R\abs{x - u}.
+  \end{align*}
+  Con $(\abs{x-u} + \abs{y-v})^{2} \le 2\big((x-u)^{2} + (y-v)^{2}\big)$,
+  \[
+  \norm{\vect{F}(p) - \vect{F}(q)}^{2} \le 4R^{2}(x-u)^{2} + 2R^{2}\norm{p - q}^{2} \le 6R^{2}\norm{p - q}^{2},
+  \]
+  así que $\vect{F}$ es Lipschitz en el cuadrado con $L = \sqrt6\,R$. En todo $\R^{2}$ no lo es: con $p = (u + 1, 0)$ y $q = (u, 0)$, $\norm{p - q} = 1$ pero $\norm{\vect{F}(p) - \vect{F}(q)} = \abs{(u+1)^{2} - u^{2}} = \abs{2u + 1}$, que no está acotado cuando $u \to \infty$. Por eso el TEU no lineal (con $\vect{F}$ localmente Lipschitz) solo da una solución local.
+
+  Resolución: $x' = x^{2}$ es separable; con $x(0) = 1$, $-1/x = t - 1$, es decir, $x = \frac{1}{1 - t}$. Entonces $y' = \frac{y}{1 - t}$, también separable: $\ln\abs{y} = -\ln\abs{1 - t} + c$, y con $y(0) = 2$, $y = \frac{2}{1 - t}$. Así
+  \[
+  \boxed{(x(t), y(t)) = \Big(\frac{1}{1 - t}, \frac{2}{1 - t}\Big), \qquad t \in (-\infty, 1),}
+  \]
+  y el intervalo maximal es $(-\infty,1)$, porque $\norm{(x,y)} = \frac{\sqrt5}{1 - t} \to \infty$ cuando $t \to 1^{-}$: la solución explota en tiempo finito aunque $\vect{F}$ sea polinomial y esté definida en todo $\R\times\R^{2}$. Contraste: en un sistema \emph{lineal} con $A, \vect{G}$ continuas en $I$, la solución existe en todo $I$. La diferencia es que en el caso lineal la constante de Lipschitz $L$ no depende del tamaño de $\vect{Y}$, y Gronwall impide que $\norm{\vect{Y}}$ crezca más que $Ce^{L\abs{t - t_0}}$.
+\end{enumerate}
+\end{solucion}

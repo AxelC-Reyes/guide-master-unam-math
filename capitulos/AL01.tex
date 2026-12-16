@@ -1,0 +1,318 @@
+\capitulo{AL01}{Espacios vectoriales, subespacios, sumas directas y espacios cociente}
+
+\begin{dominar}
+\begin{itemize}
+  \item Axiomas (VS1)--(VS8) y sus consecuencias: el $0$ y el inverso $-x$ son únicos, hay cancelación, $0x=0$, $a0=0$, $(-1)x=-x$, y $ax=0$ implica $a=0$ o $x=0$.
+  \item Ejemplos básicos: $\F^n$, $\Mat{m}{n}$, $P_n(\F)$, $\mathcal{F}(S,\F)$, sucesiones; sobre $\Z_p$, un espacio de dimensión $n$ tiene $p^n$ elementos.
+  \item Criterio de subespacio: $W\neq\varnothing$ y $cx+y\in W$ para todos $x,y\in W$, $c\in\F$.
+  \item La intersección de cualquier familia de subespacios es subespacio; $\gen(S)$ es el menor subespacio que contiene a $S$.
+  \item $W_1\cup W_2$ es subespacio si y solo si $W_1\subseteq W_2$ o $W_2\subseteq W_1$.
+  \item $W_1+W_2=\gen(W_1\cup W_2)$ y, en dimensión finita, $\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)$.
+  \item $V=W_1\oplus W_2$ $\iff$ $W_1\cap W_2=\{0\}$ y $W_1+W_2=V$ $\iff$ cada $v$ se escribe de forma única como $w_1+w_2$.
+  \item $V=W_1\oplus\cdots\oplus W_k$ $\iff$ $W_j\cap\sum_{i\neq j}W_i=\{0\}$ para todo $j$ (y la suma es $V$) $\iff$ escritura única; no basta que las intersecciones por pares sean $\{0\}$.
+  \item Si la característica de $\F$ no es $2$: $A=\tfrac12(A+A\transp)+\tfrac12(A-A\transp)$ da $\Mat{n}{n}=\{\text{simétricas}\}\oplus\{\text{antisimétricas}\}$; en $\mathcal{F}(\R,\R)$, pares $\oplus$ impares.
+  \item $v+W=v'+W\iff v-v'\in W$; la clase lateral $v+W$ es subespacio si y solo si $v\in W$.
+  \item $V/W$ con $(v+W)+(v'+W)=(v+v')+W$ y $a(v+W)=av+W$ es espacio vectorial (operaciones bien definidas, cero $=W$), y si $V$ es de dimensión finita, $\dim(V/W)=\dim V-\dim W$.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Axiomas y ejemplos de espacios vectoriales}
+
+\begin{ejercicio}{AL01.01}{1}
+Recuerda que un \emph{espacio vectorial} $V$ sobre un campo $\F$ es un conjunto con una suma $V\times V\to V$ y un producto por escalares $\F\times V\to V$ tales que, para todos $x,y,z\in V$ y $a,b\in\F$:
+\begin{itemize}[leftmargin=3.8em]
+  \item[(VS1)] $x+y=y+x$;
+  \item[(VS2)] $(x+y)+z=x+(y+z)$;
+  \item[(VS3)] existe un elemento $0\in V$ tal que $x+0=x$ para todo $x\in V$;
+  \item[(VS4)] para cada $x\in V$ existe $y\in V$ tal que $x+y=0$;
+  \item[(VS5)] $1x=x$;
+  \item[(VS6)] $(ab)x=a(bx)$;
+  \item[(VS7)] $a(x+y)=ax+ay$;
+  \item[(VS8)] $(a+b)x=ax+bx$.
+\end{itemize}
+Usando únicamente estos axiomas, demuestra que para todos $x,y,z\in V$ y $a\in\F$:
+\begin{enumerate}
+  \item si $x+z=y+z$, entonces $x=y$ (ley de cancelación);
+  \item el vector $0$ de (VS3) es único y, para cada $x$, el vector $y$ de (VS4) es único (se denota $-x$);
+  \item $0x=0$ y $a0=0$;
+  \item $(-a)x=-(ax)=a(-x)$; en particular, $(-1)x=-x$;
+  \item si $ax=0$, entonces $a=0$ o $x=0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.02}{1}
+\begin{enumerate}
+  \item Sea $V=\{x\in\R : x>0\}$ con las operaciones $x\oplus y=xy$ y $c\odot x=x^{c}$ (para $x,y\in V$ y $c\in\R$). Demuestra que $V$ es un espacio vectorial sobre $\R$. ¿Cuál es el vector cero de $V$? ¿Cuál es el inverso aditivo de $x$? ¿Cuánto vale $0\odot x$?
+  \item En $\R^2$ considera la suma usual y el producto por escalares $c\odot(a_1,a_2)=(ca_1,a_2)$. Determina cuáles de los axiomas (VS1)--(VS8) se cumplen y cuáles no. ¿Es $\R^2$ un espacio vectorial con estas operaciones?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.03}{1}
+Sea $p$ un número primo y $\Z_p$ el campo de los enteros módulo $p$.
+\begin{enumerate}
+  \item ¿Cuántos elementos tienen $\Z_3^4$, $\Mat[\Z_3]{2}{3}$ y $P_2(\Z_3)$?
+  \item En $\Z_3^3$ escribe $(1,0,2)$ como combinación lineal de $u=(1,1,0)$, $v=(0,1,1)$ y $w=(1,0,1)$. ¿Es única la combinación?
+  \item Demuestra que en todo espacio vectorial $V$ sobre $\Z_p$ se cumple $x+x+\cdots+x=0$ ($p$ sumandos) para todo $x\in V$. En particular, sobre $\Z_2$ se tiene $x=-x$.
+  \item Encuentra todos los subespacios de $\Z_2^2$.
+  \item Muestra que los polinomios $x^2+x$ y $0$ de $P_2(\Z_2)$ son vectores distintos, pero definen la misma función $\Z_2\to\Z_2$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.04}{2}
+Sea $V$ un espacio vectorial sobre un campo $\F$.
+\begin{enumerate}
+  \item Demuestra que si $\F$ es infinito y $V\neq\{0\}$, entonces $V$ es infinito.
+  \item Demuestra que si $\F=\Z_p$ ($p$ primo) y $V$ tiene dimensión finita $n$, entonces $V$ tiene exactamente $p^n$ elementos.
+  \item Deduce que no existe un espacio vectorial sobre $\Z_2$ con exactamente $6$ elementos, ni uno sobre $\Q$ con exactamente $6$ elementos.
+  \item Demuestra que $\Z_p^n$ tiene exactamente $\dfrac{p^n-1}{p-1}$ subespacios de dimensión $1$. ¿Cuántos tiene $\Z_3^3$?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.05}{3}
+Sea $V$ un conjunto con una suma y un producto por escalares de un campo $\F$ que satisfacen los axiomas (VS2)--(VS8) del Ejercicio AL01.01. No se supone (VS1).
+\begin{enumerate}
+  \item Demuestra que si $x+y=0$, entonces $y+x=0$, y que $0+x=x$ para todo $x\in V$.
+  \item Demuestra las dos leyes de cancelación: si $z+x=z+y$, entonces $x=y$; y si $x+z=y+z$, entonces $x=y$.
+  \item Desarrolla $(1+1)(x+y)$ de dos maneras y concluye que $V$ satisface (VS1); es decir, la conmutatividad de la suma es consecuencia de los demás axiomas.
+  \item En cambio, (VS5) no se deduce de los demás: en $\R^2$ con la suma usual y $c\odot x=0$ para todos $c\in\R$, $x\in\R^2$, verifica que se cumplen (VS1)--(VS4) y (VS6)--(VS8), pero no (VS5).
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Subespacios: criterio, intersecciones y uniones}
+
+\begin{ejercicio}{AL01.06}{1}
+Denotamos por $\mathcal{F}(S,\F)$ el espacio de funciones $S\to\F$ con las operaciones puntuales; las sucesiones reales $(a_n)_{n\in\N}$ forman el espacio $\mathcal{F}(\N,\R)$. Determina cuáles de los siguientes conjuntos son subespacios del espacio indicado. Justifica con una demostración o con un contraejemplo explícito.
+\begin{enumerate}
+  \item $\{A\in\Mat[\R]{2}{2} : \det A=0\}$ en $\Mat[\R]{2}{2}$.
+  \item $\{A\in\Mat{n}{n} : \tr(A)=0\}$ en $\Mat{n}{n}$.
+  \item $\{p\in P_3(\R) : p(2)=0 \text{ y } p'(2)=0\}$ en $P_3(\R)$.
+  \item $\{f\in\mathcal{F}(\R,\R) : f(x+1)=f(x) \text{ para todo } x\in\R\}$ en $\mathcal{F}(\R,\R)$.
+  \item $\{(a_n)_{n\in\N} : a_{n+2}=a_{n+1}+a_n \text{ para todo } n\in\N\}$ en $\mathcal{F}(\N,\R)$.
+  \item $\{(a_n)_{n\in\N} : \lim_{n\to\infty}a_n=1\}$ en $\mathcal{F}(\N,\R)$.
+  \item $\{(x,y)\in\R^2 : x\ge0 \text{ y } y\ge0\}$ en $\R^2$.
+  \item $\{(x_1,x_2,x_3)\in\Z_2^3 : x_1x_2=0\}$ en $\Z_2^3$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.07}{1}
+Sea $V$ un espacio vectorial sobre $\F$ y $W\subseteq V$. Recuerda que $W$ es un \emph{subespacio} de $V$ si $W$ es un espacio vectorial sobre $\F$ con la suma y el producto por escalares de $V$ restringidos a $W$.
+\begin{enumerate}
+  \item Demuestra que si $W$ es subespacio, entonces el vector cero de $W$ es el vector cero de $V$, y el inverso aditivo en $W$ de cada $x\in W$ es el mismo $-x$ de $V$.
+  \item Demuestra que $W$ es subespacio de $V$ si y solo si $W\neq\varnothing$ y $cx+y\in W$ para todos $x,y\in W$ y $c\in\F$.
+  \item Muestra que la condición $W\neq\varnothing$ no puede omitirse en (b).
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.08}{1}
+Sea $V$ un espacio vectorial sobre $\F$.
+\begin{enumerate}
+  \item Sea $\{W_i\}_{i\in I}$ una familia no vacía (posiblemente infinita) de subespacios de $V$. Demuestra que $\bigcap_{i\in I}W_i$ es un subespacio de $V$.
+  \item Para $S\subseteq V$, $\gen(S)$ es el conjunto de combinaciones lineales finitas de elementos de $S$, con $\gen(\varnothing)=\{0\}$. Demuestra que $\gen(S)$ es la intersección de todos los subespacios de $V$ que contienen a $S$; es decir, $\gen(S)$ es el menor subespacio de $V$ que contiene a $S$.
+  \item Deduce que si $S\subseteq T\subseteq V$, entonces $\gen(S)\subseteq\gen(T)$; que $S$ es subespacio si y solo si $\gen(S)=S$; y que $\gen(\gen(S))=\gen(S)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.09}{2}
+Sean $W_1$ y $W_2$ subespacios de un espacio vectorial $V$.
+\begin{enumerate}
+  \item Demuestra que $W_1\cup W_2$ es subespacio de $V$ si y solo si $W_1\subseteq W_2$ o $W_2\subseteq W_1$.
+  \item Deduce que $V$ no es unión de dos subespacios propios.
+  \item Demuestra que si $U$ es un subespacio de $V$ con $U\subseteq W_1\cup W_2$, entonces $U\subseteq W_1$ o $U\subseteq W_2$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.10}{3}
+Sea $V$ un espacio vectorial sobre un campo $\F$ y sea $k\ge1$ un entero.
+\begin{enumerate}
+  \item Demuestra que si $\F$ tiene al menos $k$ elementos (por ejemplo, si $\F$ es infinito), entonces $V$ no es unión de $k$ subespacios propios.
+  \item Muestra que la hipótesis sobre $\F$ es necesaria: $\Z_2^2$ es unión de tres subespacios propios.
+  \item Sea $\F$ infinito y sean $W_1,\dots,W_k$ subespacios de $V$. Demuestra que si un subespacio $U$ de $V$ cumple $U\subseteq W_1\cup\cdots\cup W_k$, entonces $U\subseteq W_i$ para algún $i$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Suma de subespacios y suma directa}
+
+\begin{ejercicio}{AL01.11}{1}
+Sean $W_1,W_2$ subespacios de $V$ y $W_1+W_2=\{x+y : x\in W_1,\ y\in W_2\}$.
+\begin{enumerate}
+  \item Demuestra que $W_1+W_2$ es un subespacio de $V$ que contiene a $W_1$ y a $W_2$.
+  \item Demuestra que todo subespacio de $V$ que contiene a $W_1$ y a $W_2$ contiene a $W_1+W_2$. Concluye que $W_1+W_2=\gen(W_1\cup W_2)$.
+  \item Demuestra que $W_1+W_2=W_1$ si y solo si $W_2\subseteq W_1$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.12}{1}
+En $\R^4$ considera los subespacios
+\begin{gather*}
+W_1=\gen\{(1,0,1,0),\ (0,1,0,1),\ (1,1,1,1)\},\\
+W_2=\{(x_1,x_2,x_3,x_4)\in\R^4 : x_1+x_2-2x_3=0,\ x_2-x_4=0\}.
+\end{gather*}
+\begin{enumerate}
+  \item Encuentra una base y la dimensión de $W_1$ y de $W_2$.
+  \item Encuentra una base y la dimensión de $W_1\cap W_2$.
+  \item Demuestra que $W_1+W_2=\{(x_1,x_2,x_3,x_4)\in\R^4 : x_2=x_4\}$ y verifica la fórmula $\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)$.
+  \item ¿Es directa la suma $W_1+W_2$?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.13}{2}
+Sean $W_1,W_2$ subespacios de $V$. Decimos que $V$ es \emph{suma directa} de $W_1$ y $W_2$, y escribimos $V=W_1\oplus W_2$, si $W_1\cap W_2=\{0\}$ y $W_1+W_2=V$.
+\begin{enumerate}
+  \item Demuestra que $V=W_1\oplus W_2$ si y solo si cada $v\in V$ se escribe de manera única como $v=w_1+w_2$ con $w_1\in W_1$ y $w_2\in W_2$.
+  \item Demuestra que $V=W_1\oplus W_2$ si y solo si la función $L\colon W_1\times W_2\to V$, $L(w_1,w_2)=w_1+w_2$, es biyectiva.
+  \item Supón que $V$ tiene dimensión finita, que $\{u_1,\dots,u_k\}$ es base de $W_1$ y que $\{v_1,\dots,v_m\}$ es base de $W_2$. Demuestra que $V=W_1\oplus W_2$ si y solo si la lista $u_1,\dots,u_k,v_1,\dots,v_m$ es linealmente independiente y genera $V$. Deduce que en ese caso $\dim V=\dim W_1+\dim W_2$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.14}{2}
+En $V=P_3(\R)$ considera $W_1=\{p\in V : p(0)=p(1)=0\}$, $W_2=P_1(\R)$ y $W_3=\gen\{1,x^3\}$.
+\begin{enumerate}
+  \item Encuentra una base de $W_1$ y demuestra que $V=W_1\oplus W_2$.
+  \item Escribe $p(x)=x^3+2x^2-x+4$ como $p=w_1+w_2$ con $w_1\in W_1$ y $w_2\in W_2$.
+  \item Demuestra que también $V=W_1\oplus W_3$ y escribe el mismo $p$ como $p=w_1'+w_3$ con $w_1'\in W_1$ y $w_3\in W_3$. ¿Coinciden $w_1$ y $w_1'$? ¿Qué te dice esto sobre los complementos de un subespacio?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.15}{2}
+Sean $W_1,\dots,W_k$ subespacios de $V$ y $\sum_{i=1}^k W_i=\{w_1+\cdots+w_k : w_i\in W_i\}$. Decimos que $V$ es \emph{suma directa} de ellos, y escribimos $V=W_1\oplus\cdots\oplus W_k$, si
+\[
+V=\sum_{i=1}^k W_i\qquad\text{y}\qquad W_j\cap\sum_{i\neq j}W_i=\{0\}\quad\text{para cada } j=1,\dots,k.
+\]
+Demuestra que las siguientes afirmaciones son equivalentes:
+\begin{enumerate}
+  \item $V=W_1\oplus\cdots\oplus W_k$;
+  \item $V=\sum_{i=1}^k W_i$ y, si $w_1+\cdots+w_k=0$ con $w_i\in W_i$ para cada $i$, entonces $w_i=0$ para todo $i$;
+  \item cada $v\in V$ se escribe de manera única como $v=w_1+\cdots+w_k$ con $w_i\in W_i$ para cada $i$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.16}{2}
+Sea $V$ un espacio vectorial de dimensión finita.
+\begin{enumerate}
+  \item Sean $W_1,\dots,W_k$ subespacios de $V$ con $V=W_1+\cdots+W_k$. Demuestra que $\dim V\le\sum_{i=1}^k\dim W_i$, con igualdad si y solo si $V=W_1\oplus\cdots\oplus W_k$. (Puedes usar el Ejercicio AL01.15).
+  \item Demuestra que todo subespacio $W$ de $V$ tiene un \emph{complemento}, es decir, un subespacio $U$ tal que $V=W\oplus U$.
+  \item Demuestra que si $\{0\}\neq W\neq V$, entonces $W$ tiene al menos dos complementos distintos. Describe todos los complementos de $W=\gen\{(1,0)\}$ en $\R^2$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.17}{2}
+Sean $W_1,W_2,W_3$ subespacios de un espacio vectorial $V$ de dimensión finita. Decide si cada afirmación es verdadera o falsa. Si es verdadera, demuéstrala; si es falsa, da un contraejemplo explícito.
+\begin{enumerate}
+  \item Si $W_1\cap W_2=W_1\cap W_3=W_2\cap W_3=\{0\}$, entonces la suma $W_1+W_2+W_3$ es directa.
+  \item Si $W_1+W_2=W_1+W_3$, entonces $W_2=W_3$.
+  \item Si $V=W_1\oplus W_2$ y $W$ es un subespacio de $V$, entonces $W=(W\cap W_1)\oplus(W\cap W_2)$.
+  \item Si $\dim W_1+\dim W_2>\dim V$, entonces $W_1\cap W_2\neq\{0\}$.
+  \item Si $V=W_1\oplus W_2$ y $W_3\cap W_1=\{0\}$, entonces $\dim W_3\le\dim W_2$.
+  \item Siempre se cumple
+  \begin{multline*}
+  \dim(W_1+W_2+W_3)=\dim W_1+\dim W_2+\dim W_3\\
+  -\dim(W_1\cap W_2)-\dim(W_1\cap W_3)-\dim(W_2\cap W_3)+\dim(W_1\cap W_2\cap W_3).
+  \end{multline*}
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.18}{3}
+Sean $U,W_1,W_2,W_3$ subespacios de un espacio vectorial $V$.
+\begin{enumerate}
+  \item Demuestra que $(U\cap W_1)+(U\cap W_2)\subseteq U\cap(W_1+W_2)$ y da un ejemplo en $\R^2$ en el que la contención sea estricta.
+  \item (Ley modular) Demuestra que si $W_1\subseteq U$, entonces $U\cap(W_1+W_2)=W_1+(U\cap W_2)$.
+  \item Deduce que si $V=W_1\oplus W_2$ y $W_1\subseteq U$, entonces $U=W_1\oplus(U\cap W_2)$.
+  \item Demuestra que $(W_1+W_2)\cap(W_1+W_3)=W_1+\bigl(W_2\cap(W_1+W_3)\bigr)$ y encuentra subespacios de $\R^2$ para los que $(W_1+W_2)\cap(W_1+W_3)\neq W_1+(W_2\cap W_3)$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Matrices simétricas y antisimétricas; funciones pares e impares}
+
+\begin{ejercicio}{AL01.19}{1}
+Una matriz $A\in\Mat{n}{n}$ es \emph{simétrica} si $A\transp=A$ y \emph{antisimétrica} si $A\transp=-A$.
+\begin{enumerate}
+  \item Escribe $A=\begin{pmatrix}1&4&-2\\0&3&5\\6&1&-1\end{pmatrix}\in\Mat[\R]{3}{3}$ como $A=S+K$ con $S$ simétrica y $K$ antisimétrica.
+  \item Da una base del subespacio de matrices simétricas y una del subespacio de matrices antisimétricas de $\Mat[\R]{3}{3}$, e indica sus dimensiones.
+  \item En $\Mat[\Z_3]{2}{2}$ escribe $B=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ como suma de una matriz simétrica y una antisimétrica, ambas con entradas en $\Z_3$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.20}{2}
+Sea $\F$ un campo de característica distinta de $2$ (es decir, $1+1\neq0$ en $\F$) y sean $W_1$ y $W_2$ los conjuntos de matrices simétricas y antisimétricas de $\Mat{n}{n}$, respectivamente.
+\begin{enumerate}
+  \item Demuestra que $W_1$ y $W_2$ son subespacios de $\Mat{n}{n}$ y que $\Mat{n}{n}=W_1\oplus W_2$.
+  \item Demuestra que $\dim W_1=\dfrac{n(n+1)}{2}$ y $\dim W_2=\dfrac{n(n-1)}{2}$.
+  \item Demuestra que si en cambio $\F=\Z_2$, entonces $W_1=W_2$ y, en consecuencia, $\Mat[\Z_2]{n}{n}$ no es suma directa de $W_1$ y $W_2$ para ningún $n\ge1$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.21}{2}
+En $V=\mathcal{F}(\R,\R)$ sean
+\begin{gather*}
+W_p=\{f\in V : f(-x)=f(x)\ \text{para todo } x\in\R\},\\
+W_i=\{f\in V : f(-x)=-f(x)\ \text{para todo } x\in\R\}
+\end{gather*}
+los conjuntos de funciones pares e impares.
+\begin{enumerate}
+  \item Demuestra que $W_p$ y $W_i$ son subespacios de $V$ y que $V=W_p\oplus W_i$.
+  \item Encuentra la parte par y la parte impar de $f(x)=e^x+x^3+x^2$ y de $g(x)=\dfrac{1}{x^2+x+1}$.
+  \item Sean $E_n=P_n(\R)\cap W_p$ y $O_n=P_n(\R)\cap W_i$. Demuestra que $P_n(\R)=E_n\oplus O_n$ y calcula $\dim E_n$ y $\dim O_n$ en términos de $n$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.22}{3}
+Sea $V$ un espacio vectorial sobre $\F$ y $T\colon V\to V$ lineal; escribimos $T^2=T\circ T$ y $T^3=T\circ T\circ T$. Para $\lambda\in\F$ sea $V_\lambda=\{v\in V : T(v)=\lambda v\}$, que es un subespacio de $V$ (posiblemente $\{0\}$).
+\begin{enumerate}
+  \item Supón que la característica de $\F$ es distinta de $2$ y que $T^2=\id$. Demuestra que $V=V_1\oplus V_{-1}$.
+  \item Muestra que la parte (a) de los Ejercicios AL01.20 y AL01.21 es un caso particular de (a), eligiendo $T$ adecuadamente.
+  \item Muestra que en (a) la hipótesis sobre la característica es necesaria, usando $V=\Z_2^2$ y $T(x,y)=(y,x)$.
+  \item Sea ahora $\F=\C$, $\omega=e^{2\pi i/3}$, y supón que $T^3=\id$. Demuestra que $V=V_1\oplus V_\omega\oplus V_{\omega^2}$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Clases laterales y espacio cociente}
+
+\begin{ejercicio}{AL01.23}{1}
+Sea $W$ un subespacio de $V$. Para $v\in V$, la \emph{clase lateral} de $W$ que contiene a $v$ es $v+W=\{v+w : w\in W\}$. Sean $v,v'\in V$.
+\begin{enumerate}
+  \item Demuestra que $v\in v+W$, y que $v+W=v'+W$ si y solo si $v-v'\in W$.
+  \item Demuestra que dos clases laterales de $W$ son iguales o ajenas; por lo tanto, las clases laterales de $W$ forman una partición de $V$.
+  \item Demuestra que $v+W$ es subespacio de $V$ si y solo si $v\in W$.
+  \item Si $V=\R^2$ y $W=\gen\{(1,2)\}$, describe geométricamente $(3,1)+W$ y decide si $(3,1)+W=(1,-3)+W$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.24}{2}
+Sea $W$ un subespacio de un espacio vectorial $V$ sobre $\F$ y sea $V/W=\{v+W : v\in V\}$ el conjunto de clases laterales de $W$. Define
+\[
+(v_1+W)+(v_2+W)=(v_1+v_2)+W,\qquad a(v+W)=av+W\qquad(v_1,v_2,v\in V,\ a\in\F).
+\]
+\begin{enumerate}
+  \item Demuestra que estas operaciones están bien definidas: si $v_1+W=v_1'+W$ y $v_2+W=v_2'+W$, entonces $(v_1+v_2)+W=(v_1'+v_2')+W$ y $av_1+W=av_1'+W$.
+  \item Demuestra que $V/W$ es un espacio vectorial sobre $\F$ con estas operaciones. ¿Cuál es su vector cero y cuál es el inverso aditivo de $v+W$?
+  \item Demuestra que $\eta\colon V\to V/W$, $\eta(v)=v+W$, es lineal y suprayectiva, y que $\Nuc(\eta)=W$.
+  \item Demuestra que $V/W=\{0\}$ si y solo si $W=V$. Muestra además que, si $W\neq\{0\}$, la regla $v+W\mapsto v$ no define una función $V/W\to V$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.25}{2}
+\begin{enumerate}
+  \item Sea $V=\R^3$ y $W=\gen\{(1,1,1)\}$. Decide si $(2,3,5)+W=(0,1,3)+W$ y si $(1,2,3)+W=(3,2,1)+W$. Demuestra que $\{e_1+W,\ e_2+W\}$ es una base de $V/W$ y escribe $(3,-1,4)+W$ en esa base.
+  \item Sea $V=P_3(\R)$ y $W=\{p\in V : p(1)=p(-1)=0\}$. Demuestra que $p+W=q+W$ si y solo si $p(1)=q(1)$ y $p(-1)=q(-1)$. Demuestra que $\{1+W,\ x+W\}$ es una base de $V/W$ y escribe $x^3+2x^2+W$ en esa base.
+  \item Sea $V=\Z_2^3$ y $W=\{(x_1,x_2,x_3)\in V : x_1+x_2+x_3=0\}$. Lista los elementos de cada clase lateral de $W$. ¿Cuántos elementos tiene $V/W$ y cuál es su dimensión?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.26}{2}
+Sea $W$ un subespacio de un espacio vectorial $V$.
+\begin{enumerate}
+  \item Supón que $\dim V=n$ es finita, sea $\{u_1,\dots,u_k\}$ una base de $W$ y extiéndela a una base $\{u_1,\dots,u_n\}$ de $V$. Demuestra que las clases $u_{k+1}+W,\dots,u_n+W$ son distintas y forman una base de $V/W$. Concluye que $\dim(V/W)=\dim V-\dim W$.
+  \item Sin suponer dimensión finita, demuestra que si $v_1+W,\dots,v_m+W$ son linealmente independientes en $V/W$ y $w_1,\dots,w_r\in W$ son linealmente independientes, entonces $v_1,\dots,v_m,w_1,\dots,w_r$ son linealmente independientes en $V$.
+  \item Sea $P(\R)$ el espacio de todos los polinomios con coeficientes reales y $W=\{p\in P(\R) : p(0)=0\}$. Demuestra que $W$ no tiene dimensión finita y que $\dim\bigl(P(\R)/W\bigr)=1$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL01.27}{3}
+Sea $W$ un subespacio de un espacio vectorial $V$ (no se supone dimensión finita) y sea $\eta\colon V\to V/W$, $\eta(v)=v+W$.
+\begin{enumerate}
+  \item Sea $U$ un subespacio de $V$ con $W\subseteq U$. Demuestra que $U/W=\{u+W : u\in U\}$ es un subespacio de $V/W$ y que $\eta^{-1}(U/W)=U$.
+  \item (Teorema de correspondencia) Demuestra que $U\mapsto U/W$ es una biyección entre el conjunto de subespacios de $V$ que contienen a $W$ y el conjunto de subespacios de $V/W$, cuya inversa es $Z\mapsto\eta^{-1}(Z)=\{v\in V : v+W\in Z\}$. Demuestra además que $U_1\subseteq U_2$ si y solo si $U_1/W\subseteq U_2/W$.
+  \item Supón que $V=W\oplus U$. Demuestra que $\varphi\colon U\to V/W$, $\varphi(u)=u+W$, es lineal y biyectiva.
+  \item Deduce de (c) que, si $V$ tiene dimensión finita, todos los complementos de $W$ en $V$ tienen dimensión $\dim V-\dim W$, aunque puede haber muchos (Ejercicio AL01.16).
+\end{enumerate}
+\end{ejercicio}

@@ -1,0 +1,379 @@
+\section*{Soluciones: AL03 --- Transformaciones lineales: núcleo, imagen, isomorfismos y espacio dual}
+
+\begin{solucion}{AL03.01}
+\begin{enumerate}
+  \item \textbf{Lineal.} $\tr(aA+B)=\sum_i(aA_{ii}+B_{ii})=a\tr(A)+\tr(B)$.
+  \item \textbf{Lineal.} $\big((aA+B)\transp\big)_{ij}=(aA+B)_{ji}=aA_{ji}+B_{ji}=(aA\transp+B\transp)_{ij}$ para todos $i,j$.
+  \item \textbf{No lineal.} Toda transformación lineal manda $0$ en $0$, pero $T(0)=1\neq0$.
+  \item \textbf{No lineal.} $T(1,1)=(1,0)$ y $T(2,2)=(4,0)\neq 2\,T(1,1)=(2,0)$.
+  \item \textbf{No lineal.} Con $E_{11}=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $E_{22}=\begin{pmatrix}0&0\\0&1\end{pmatrix}$: $\det E_{11}+\det E_{22}=0$, pero $\det(E_{11}+E_{22})=\det\id_2=1$.
+  \item Sobre $\R$: si $a\in\R$ y $z,w\in\C$, $\overline{az+w}=\overline a\,\overline z+\overline w=a\overline z+\overline w$, así que es \textbf{lineal}. Sobre $\C$: $T(i\cdot1)=-i$, pero $i\,T(1)=i$; \textbf{no es lineal}.
+  \item \textbf{Lineal.} $(ap+q)'(0)=ap'(0)+q'(0)$ y $\int_0^1(ap+q)=a\int_0^1p+\int_0^1q$; al sumar, $T(ap+q)=aT(p)+T(q)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.02}
+\begin{enumerate}
+  \item Si $p=a_0+a_1x+a_2x^2$, entonces $J(p)=a_0x+\frac{a_1}{2}x^2+\frac{a_2}{3}x^3\in P_3(\R)$. Por linealidad de la integral, $J(ap+q)(x)=\int_0^x(ap+q)=aJ(p)(x)+J(q)(x)$.
+  \item $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$; $J(1)=x$, $J(x)=\frac{x^2}{2}$, $J(x^2)=\frac{x^3}{3}$. Las columnas son las coordenadas:
+  \[
+  [D]_\beta^\gamma=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix},\qquad
+  [J]_\gamma^\beta=\begin{pmatrix}0&0&0\\1&0&0\\0&\frac12&0\\0&0&\frac13\end{pmatrix}.
+  \]
+  \item Multiplicando, $[DJ]_\gamma=[D]_\beta^\gamma[J]_\gamma^\beta=\id_3$ y $[JD]_\beta=[J]_\gamma^\beta[D]_\beta^\gamma=\diag(0,1,1,1)$. Entonces $\boxed{DJ=\id}$ y $JD\neq\id$; de hecho $JD(p)=\int_0^xp'=p-p(0)$.
+  \item $D(a_0+a_1x+a_2x^2+a_3x^3)=0$ si y solo si $a_1=a_2=a_3=0$, así que $\Nuc(D)=\gen\{1\}$. Como $D(x^{k+1}/(k+1))=x^k$, $\Img(D)=P_2(\R)$ con base $\{1,x,x^2\}$. Se cumple $1+3=4=\dim P_3(\R)$.
+  Como $DJ=\id$, si $J(p)=0$ entonces $p=DJ(p)=0$: $\Nuc(J)=\{0\}$. $\Img(J)=\gen\{J(1),J(x),J(x^2)\}=\gen\{x,x^2,x^3\}=\{q\in P_3(\R): q(0)=0\}$. Se cumple $0+3=3=\dim P_2(\R)$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.03}
+\begin{enumerate}
+  \item $R_\theta(v)=M_\theta v$ con $M_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$, y la multiplicación por una matriz es lineal: $M(av+w)=aMv+Mw$. Como $R_\theta(e_1)=(\cos\theta,\sin\theta)$ y $R_\theta(e_2)=(-\sin\theta,\cos\theta)$, $[R_\theta]_\beta=M_\theta$.
+  \item Por las fórmulas de suma de ángulos,
+  \[
+  M_\alpha M_\theta=\begin{pmatrix}\cos\alpha\cos\theta-\sin\alpha\sin\theta&-(\sin\alpha\cos\theta+\cos\alpha\sin\theta)\\ \sin\alpha\cos\theta+\cos\alpha\sin\theta&\cos\alpha\cos\theta-\sin\alpha\sin\theta\end{pmatrix}=M_{\alpha+\theta}.
+  \]
+  Como $[R_\alpha\circ R_\theta]_\beta=M_\alpha M_\theta=M_{\alpha+\theta}=[R_{\alpha+\theta}]_\beta$ y una transformación lineal queda determinada por su matriz, $R_\alpha R_\theta=R_{\alpha+\theta}$.
+  \item $R_\theta R_{-\theta}=R_0=\id=R_{-\theta}R_\theta$, así que $R_\theta$ es biyectiva con inversa $R_{-\theta}$. Por lo tanto $\Nuc(R_\theta)=\{0\}$ e $\Img(R_\theta)=\R^2$.
+  \item $R_\theta^3=R_{3\theta}$ por (b). Además $R_\varphi=\id$ si y solo si $\cos\varphi=1$ y $\sin\varphi=0$, o sea $\varphi\in2\pi\Z$. Así que $3\theta\in2\pi\Z$ con $\theta\in[0,2\pi)$: $\boxed{\theta\in\{0,\ 2\pi/3,\ 4\pi/3\}}$.
+  \item $[S]_\beta=\diag(1,-1)$ y
+  \[
+  \diag(1,-1)\,M_\theta\,\diag(1,-1)=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}=\begin{pmatrix}\cos(-\theta)&-\sin(-\theta)\\\sin(-\theta)&\cos(-\theta)\end{pmatrix}=M_{-\theta}.
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.04}
+\begin{enumerate}
+  \item Reduciendo por renglones ($R_2-2R_1$, $R_3-R_1$ y luego $R_3-R_2$):
+  \[
+  A\sim\begin{pmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{pmatrix}.
+  \]
+  Las variables libres son $x_2=s$, $x_4=u$; $x_3=-2u$, $x_1=-2s-u$. Base de $\Nuc(T)$: $\boxed{\{(-2,1,0,0),\,(-1,0,-2,1)\}}$. Los pivotes están en las columnas 1 y 3, así que una base de $\Img(T)$ es $\boxed{\{(1,2,1),\,(0,1,1)\}}$. Se cumple $2+2=4$.
+  \item $T(E_{11})=T(E_{22})=1+x^2$, $T(E_{12})=x+x^2$, $T(E_{21})=-x-x^2$. Así $\Img(T)=\gen\{1+x^2,\,x+x^2\}$, y estos dos son linealmente independientes (los coeficientes de $1$ y de $x$ lo muestran): $\rango(T)=2$.
+  $T(A)=0$ equivale a $a+d=0$ y $b-c=0$ (la tercera condición es la suma de las dos primeras), o sea $A=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$. Base de $\Nuc(T)$: $\left\{\begin{pmatrix}1&0\\0&-1\end{pmatrix},\begin{pmatrix}0&1\\1&0\end{pmatrix}\right\}$. Se cumple $2+2=4=\dim\Mat[\R]{2}{2}$.
+  $T$ \textbf{no es suprayectiva} ($\rango 2<3$). Por ejemplo $x^2\notin\Img(T)$: $\alpha(1+x^2)+\beta(x+x^2)=\alpha+\beta x+(\alpha+\beta)x^2=x^2$ obliga a $\alpha=\beta=0$ y $\alpha+\beta=1$. En general, $\Img(T)=\{c_0+c_1x+c_2x^2: c_2=c_0+c_1\}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.05}
+Sea $n=\dim V$. $\Nuc(T)$ es subespacio de $V$, luego tiene dimensión finita $k\le n$. Sea $\{v_1,\dots,v_k\}$ una base de $\Nuc(T)$ y extiéndela a una base $\{v_1,\dots,v_n\}$ de $V$. Afirmamos que $\{T(v_{k+1}),\dots,T(v_n)\}$ son $n-k$ vectores distintos que forman una base de $\Img(T)$.
+
+\emph{Generan.} Si $y=T(x)$ con $x=\sum_{i=1}^n a_iv_i$, entonces $y=\sum_{i=1}^na_iT(v_i)=\sum_{i=k+1}^na_iT(v_i)$, pues $T(v_i)=0$ para $i\le k$. En particular $\Img(T)$ es de dimensión finita.
+
+\emph{Son linealmente independientes.} Si $\sum_{i=k+1}^nb_iT(v_i)=0$, entonces $T\big(\sum_{i>k}b_iv_i\big)=0$, así que $\sum_{i>k}b_iv_i\in\Nuc(T)$ y existen $c_1,\dots,c_k$ con $\sum_{i>k}b_iv_i=\sum_{i\le k}c_iv_i$. Como $\{v_1,\dots,v_n\}$ es linealmente independiente, todos los $b_i$ (y $c_i$) son cero. Esto también muestra que los $T(v_i)$, $i>k$, son distintos: si $T(v_i)=T(v_j)$ con $i\ne j$, tendríamos la relación $T(v_i)-T(v_j)=0$ con coeficientes no nulos.
+
+Por lo tanto $\rango(T)=n-k$, es decir, $\nulidad(T)+\rango(T)=\dim V$. \qed
+\end{solucion}
+
+\begin{solucion}{AL03.06}
+\begin{enumerate}
+  \item $T(aA+B)=aA+B+(aA+B)\transp=a(A+A\transp)+(B+B\transp)=aT(A)+T(B)$.
+  \item $T(A)=0\iff A\transp=-A$, así que $\Nuc(T)$ es el conjunto de antisimétricas. Si $B=A+A\transp$, entonces $B\transp=A\transp+A=B$, así que $\Img(T)\subseteq\{\text{simétricas}\}$. Recíprocamente, si $S\transp=S$, como $2\neq0$ en $\F$, $T\big(\tfrac12S\big)=\tfrac12(S+S\transp)=S$. Luego $\Img(T)$ es el conjunto de simétricas.
+  \item Sea $E_{ij}$ la matriz con $1$ en $(i,j)$ y ceros en lo demás. Una simétrica $S$ se escribe de manera única como $\sum_iS_{ii}E_{ii}+\sum_{i<j}S_{ij}(E_{ij}+E_{ji})$, así que $\{E_{ii}\}\cup\{E_{ij}+E_{ji}: i<j\}$ es base y $\rango(T)=n+\frac{n(n-1)}2=\frac{n(n+1)}2$. Si $A$ es antisimétrica, $A_{ii}=-A_{ii}$ da $2A_{ii}=0$, o sea $A_{ii}=0$, y $A=\sum_{i<j}A_{ij}(E_{ij}-E_{ji})$ de manera única: $\nulidad(T)=\frac{n(n-1)}2$. Se cumple $\frac{n(n-1)}2+\frac{n(n+1)}2=n^2$.
+  \item Toda $A$ es $A=\tfrac12(A+A\transp)+\tfrac12(A-A\transp)$, suma de una simétrica y una antisimétrica. Si $A$ es ambas, $A=A\transp=-A$ implica $2A=0$ y $A=0$. Luego $\Mat{n}{n}=\{\text{simétricas}\}\oplus\{\text{antisimétricas}\}$.
+  \item En $\Z_2$ se tiene $-1=1$, así que $\Nuc(T)=\{A: A\transp=-A\}=\{A:A\transp=A\}$ son las simétricas: $\nulidad(T)=\frac{n(n+1)}2$. Por el teorema de la dimensión, $\rango(T)=\frac{n(n-1)}2$. Toda $A+A\transp$ es simétrica con diagonal $2A_{ii}=0$. El conjunto de simétricas con diagonal cero tiene base $\{E_{ij}+E_{ji}:i<j\}$, de dimensión $\frac{n(n-1)}2$, así que $\Img(T)$ es \textbf{exactamente las simétricas con diagonal cero}. La conclusión de (d) \textbf{falla} para $n\ge1$: las antisimétricas coinciden con las simétricas, así que su intersección no es $\{0\}$ (y su suma tiene dimensión $\frac{n(n+1)}{2}<n^2$ si $n\ge2$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.07}
+\begin{enumerate}
+  \item Por el teorema de la dimensión, $\nulidad(T)=\dim V-\rango(T)\ge\dim V-\dim W>0$ si $\dim V>\dim W$, así que $\Nuc(T)\ne\{0\}$ y $T$ no es inyectiva. Si $\dim V<\dim W$, $\rango(T)\le\dim V<\dim W$, así que $\Img(T)\neq W$.
+  \item $T\colon P_n(\R)\to\R^n$, $T(p)=\big(\int_0^1x^kp(x)\dd x\big)_{k=0}^{n-1}$ es lineal (cada entrada es una integral de algo lineal en $p$) y $\dim P_n(\R)=n+1>n$. Por (a), existe $p\ne0$ en $\Nuc(T)$. Para $n=2$, con $p=a+bx+cx^2$: $a+\frac b2+\frac c3=0$ y $\frac a2+\frac b3+\frac c4=0$ dan $b=-c$, $a=c/6$. Un ejemplo es $\boxed{p(x)=6x^2-6x+1}$.
+  \item $\tr\colon\Mat{n}{n}\to\F$ es lineal y suprayectiva, pues $\tr(aE_{11})=a$. Entonces $\rango(\tr)=1$ y $\dim\Nuc(\tr)=n^2-1$.
+  \item $S\colon P_3(\R)\to\R^2$, $S(p)=(p(1),p(-1))$, es lineal con $\Nuc(S)=W_0$. Es suprayectiva: $S\big(\frac{1+x}2\big)=(1,0)$ y $S\big(\frac{1-x}2\big)=(0,1)$. Luego $\dim W_0=4-2=\boxed{2}$. Como $x^2-1$ y $x^3-x$ están en $W_0$ y son linealmente independientes (grados distintos), $\{x^2-1,\ x^3-x\}$ es base.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.08}
+\emph{Idea:} aplica el teorema de la dimensión a restricciones de $S$ y de $T$.
+\begin{enumerate}
+  \item $\Img(ST)=S(\Img T)\subseteq\Img(S)$, luego $\rango(ST)\le\rango(S)$. Sea $S_1=S|_{\Img T}\colon\Img(T)\to Z$. Su imagen es $S(\Img T)=\Img(ST)$ y su núcleo es $\Nuc(S)\cap\Img(T)$. Por el teorema de la dimensión,
+  \[
+  \rango(ST)=\rango(T)-\dim\big(\Nuc(S)\cap\Img(T)\big)\le\rango(T).\tag{$*$}
+  \]
+  \item Si $x\in\Nuc(ST)$, entonces $S(T(x))=0$, o sea $T(x)\in\Nuc(S)$. Así, $T_1=T|_{\Nuc(ST)}\colon\Nuc(ST)\to\Nuc(S)$. Su núcleo es $\Nuc(T)\cap\Nuc(ST)=\Nuc(T)$ (pues $\Nuc(T)\subseteq\Nuc(ST)$). Por el teorema de la dimensión,
+  \[
+  \nulidad(ST)=\nulidad(T)+\dim T(\Nuc(ST))\le\nulidad(T)+\nulidad(S).
+  \]
+  \item De $(*)$ y $\dim(\Nuc(S)\cap\Img T)\le\nulidad(S)=\dim W-\rango(S)$:
+  \[
+  \rango(ST)\ge\rango(T)-\dim W+\rango(S).
+  \]
+  \item Si $ST=0$, por (c), $0=\rango(ST)\ge\rango(S)+\rango(T)-n$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.09}
+\begin{enumerate}
+  \item ($\Rightarrow$) Si $T(x)=0=T(0)$, la inyectividad da $x=0$. ($\Leftarrow$) Si $T(x)=T(y)$, entonces $T(x-y)=0$, así que $x-y\in\Nuc(T)=\{0\}$ y $x=y$.
+  \item Los $T(x_i)$ son distintos porque $T$ es inyectiva. Si $\sum a_iT(x_i)=0$, entonces $T\big(\sum a_ix_i\big)=0$; por (a), $\sum a_ix_i=0$, y por independencia $a_1=\cdots=a_k=0$.
+  \item Sea $x\neq0$. Entonces $\{x\}$ es linealmente independiente, luego $\{T(x)\}$ también, lo que obliga a $T(x)\neq0$. Así $\Nuc(T)=\{0\}$ y por (a) $T$ es inyectiva. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.10}
+\begin{enumerate}
+  \item \textbf{No.} $(1,1,2)=(1,0,1)+(0,1,1)$, así que cualquier $T$ lineal cumple $T(1,1,2)=(1,2)+(0,1)=(1,3)\neq(2,3)$.
+  \item \textbf{Existe y no es única.} $\{(1,0,1),(0,1,1),(0,0,1)\}$ es base de $\R^3$ (la matriz con esos renglones es triangular con determinante $1$). Por el teorema de valores en una base, para cada $u\in\R^2$ existe una $T$ lineal con $T(1,0,1)=(1,2)$, $T(0,1,1)=(0,1)$, $T(0,0,1)=u$, y la tercera condición se cumple sola por linealidad. Con $u=(0,0)$ se obtiene $T_1(x,y,z)=(x,\,2x+y)$; con $u=(1,0)$ se obtiene $T_2(x,y,z)=(-y+z,\,2x+y)$. Ambas cumplen las tres condiciones: $T_i(1,0,1)=(1,2)$, $T_i(0,1,1)=(0,1)$, $T_i(1,1,2)=(1,3)$.
+  \item $(x,y)=\frac{x+y}2(1,1)+\frac{x-y}2(1,-1)$, así que
+  \[
+  T(x,y)=\tfrac{x+y}2(3,1)+\tfrac{x-y}2(1,-1)=\boxed{(2x+y,\ y)}.
+  \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.11}
+\begin{enumerate}
+  \item \emph{Existencia.} Cada $x\in V$ se escribe de manera única como $x=\sum a_iv_i$. Define $T(x)=\sum a_iw_i$; está bien definida por la unicidad de las coordenadas. Si $y=\sum b_iv_i$ y $c\in\F$, entonces $cx+y=\sum(ca_i+b_i)v_i$ y $T(cx+y)=\sum(ca_i+b_i)w_i=cT(x)+T(y)$. Además $T(v_i)=w_i$.
+  \emph{Unicidad.} Si $U$ es lineal con $U(v_i)=w_i$, entonces $U(\sum a_iv_i)=\sum a_iw_i=T(\sum a_iv_i)$.
+  \item $\Nuc(T)=\{\sum a_iv_i:\sum a_iw_i=0\}$, y $\sum a_iv_i=0$ solo si todos los $a_i$ son $0$. Por lo tanto $\Nuc(T)=\{0\}$ si y solo si $\sum a_iw_i=0$ implica $a_i=0$ para todo $i$. Por otro lado, $\Img(T)=\{\sum a_iw_i\}=\gen\{w_1,\dots,w_n\}$, así que $T$ es suprayectiva si y solo si ese generado es $W$.
+  \item Todo $x\in V$ es combinación lineal finita $x=\sum_{j=1}^ra_js_j$ con $s_j\in S$. Entonces $T(x)=\sum a_jT(s_j)=\sum a_jU(s_j)=U(x)$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.12}
+\begin{enumerate}
+  \item Sea $n=\dim V=\dim W$. Por el teorema de la dimensión y el ejercicio AL03.09,
+  $T$ inyectiva $\iff\nulidad(T)=0\iff\rango(T)=n\iff\Img(T)=W$,
+  donde la última equivalencia usa que un subespacio de $W$ con dimensión $n=\dim W$ es todo $W$. Así inyectiva $\iff$ suprayectiva, y ambas juntas son biyectiva.
+  \item Sea $L_B\colon\F^n\to\F^n$, $L_B(x)=Bx$. Si $Bx=0$, entonces $x=ABx=0$, así que $L_B$ es inyectiva y por (a) biyectiva. Entonces existe $C$ con $BC=CB=\id_n$ (la matriz de $L_B^{-1}$). Luego $A=A(BC)=(AB)C=C$ y $BA=BC=\id_n$.
+  \item Por el teorema fundamental del cálculo, $DJ(p)=\frac{d}{dx}\int_0^xp=p$, o sea $DJ=\id$. Pero $JD(1)=J(0)=0\neq1$.
+  $J$ es inyectiva: si $J(p)=J(q)$, entonces $p=DJ(p)=DJ(q)=q$. No es suprayectiva: todo $J(p)$ se anula en $0$, así que $1\notin\Img(J)$.
+  $D$ es suprayectiva: $q=D(J(q))$. No es inyectiva: $D(1)=0$.
+  Falla la hipótesis de \textbf{dimensión finita}: $P(\R)$ tiene dimensión infinita.
+\end{enumerate}
+
+En (b), $L_A\circ L_B=L_{AB}=I$ porque $A(Bx)=(AB)x$ para todo vector columna $x$. Si $L_Bx=0$, aplicar $L_A$ da $x=0$, por lo que $L_B$ es inyectiva. En dimensión $n$ finita es biyectiva por (a). Componer $L_AL_B=I$ a derecha con $L_B^{-1}$ da $L_A=L_B^{-1}$, y por tanto $L_BL_A=I$. Como la matriz de esa composición en la base estándar es $BA$, resulta $BA=I_n$.
+\end{solucion}
+
+\begin{solucion}{AL03.13}
+\begin{enumerate}
+  \item $T$ es lineal porque la evaluación y la derivada lo son. Si $p=a_0+a_1x+a_2x^2$, entonces $T(p)=(a_0,\,a_1,\,a_0+a_1+a_2)$. Dado $(a,b,c)$, el sistema $a_0=a$, $a_1=b$, $a_0+a_1+a_2=c$ tiene solución única, así que $T$ es biyectiva y
+  \[
+  \boxed{T^{-1}(a,b,c)=a+bx+(c-a-b)x^2}.
+  \]
+  \item $\Phi\begin{pmatrix}a&b\\b&c\end{pmatrix}=(a,b,c)$ es lineal (opera entrada por entrada) y biyectiva, con inversa $(a,b,c)\mapsto\begin{pmatrix}a&b\\b&c\end{pmatrix}$.
+  $\Psi\big(\sum_{k=0}^5a_kx^k\big)=\begin{pmatrix}a_0&a_1&a_2\\a_3&a_4&a_5\end{pmatrix}$ es lineal y biyectiva, con la inversa obvia.
+  \item \textbf{No.} $\dim\Mat[\R]{2}{2}=4>3=\dim P_2(\R)$, y por AL03.07(a) ninguna transformación lineal de $\Mat[\R]{2}{2}$ en $P_2(\R)$ es inyectiva.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.14}
+\begin{enumerate}
+  \item Sean $y_1,y_2\in W$ y $a\in\F$, con $x_i=T^{-1}(y_i)$. Entonces $T(ax_1+x_2)=ay_1+y_2$, y aplicando $T^{-1}$: $T^{-1}(ay_1+y_2)=ax_1+x_2=aT^{-1}(y_1)+T^{-1}(y_2)$.
+  \item Si $x=\sum a_iv_i$ y $y=\sum b_iv_i$, entonces $cx+y=\sum(ca_i+b_i)v_i$, así que $\coord{cx+y}{\beta}=c\coord{x}{\beta}+\coord{y}{\beta}$: $\phi_\beta$ es lineal. Si $\coord{x}{\beta}=0$, entonces $x=\sum0\,v_i=0$: es inyectiva. Dado $(a_1,\dots,a_n)\in\F^n$, $\phi_\beta(\sum a_iv_i)=(a_1,\dots,a_n)$: es suprayectiva.
+  \item ($\Rightarrow$) Sea $T\colon V\to W$ un isomorfismo y $\beta=\{v_1,\dots,v_n\}$ una base de $V$. Por AL03.09(b), $\{T(v_1),\dots,T(v_n)\}$ tiene $n$ elementos y es linealmente independiente; genera $\Img(T)=W$. Luego es base y $\dim W=n$.
+  ($\Leftarrow$) Si $\dim V=\dim W=n$ con bases $\beta,\gamma$, entonces $\phi_\gamma^{-1}\circ\phi_\beta\colon V\to W$ es lineal (por (a) y porque la composición de lineales es lineal) y biyectiva: es un isomorfismo. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.15}
+\begin{enumerate}
+  \item \emph{Lineal:} la columna $j$ de $[aT+U]_\beta^\gamma$ es $\coord{(aT+U)(v_j)}{\gamma}=a\coord{T(v_j)}{\gamma}+\coord{U(v_j)}{\gamma}$, así que $\Phi(aT+U)=a\Phi(T)+\Phi(U)$.
+  \emph{Inyectiva:} si $[T]_\beta^\gamma=0$, entonces $T(v_j)=0$ para todo $j$ y por AL03.11 $T=0$.
+  \emph{Suprayectiva:} dada $A\in\Mat{m}{n}$, por AL03.11 existe $T$ con $T(v_j)=\sum_iA_{ij}w_i$, y entonces $[T]_\beta^\gamma=A$.
+  Como $\{E_{ij}\}$ es base de $\Mat{m}{n}$, $\dim\Lin(V,W)=\dim\Mat{m}{n}=\boxed{mn}$. Una base es $\{T_{ij}=\Phi^{-1}(E_{ij})\}$, es decir, $T_{ij}(v_k)=\delta_{jk}w_i$. Con $W=\F$ ($m=1$) queda $\dim V^*=n$.
+  \item $\mathcal A(U)$ es subespacio: contiene a $0$, y si $T,U'\in\mathcal A(U)$, $(aT+U')(u)=0$ para $u\in U$. Sea $\{v_1',\dots,v_k'\}$ una base de $U$, extendida a una base $\beta'=\{v_1',\dots,v_n'\}$ de $V$. Como $v_1',\dots,v_k'$ generan $U$, $T\in\mathcal A(U)$ si y solo si $T(v_j')=0$ para $j\le k$, es decir, si y solo si las primeras $k$ columnas de $[T]_{\beta'}^\gamma$ son cero. El isomorfismo $\Phi'$ de (a), construido con $\beta'$, manda $\mathcal A(U)$ biyectivamente sobre $\{A\in\Mat{m}{n}: A_{ij}=0\text{ si } j\le k\}$, que tiene base $\{E_{ij}: j>k\}$ con $m(n-k)$ elementos. Luego $\dim\mathcal A(U)=(n-k)m$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.16}
+\begin{enumerate}
+  \item $W$ es el núcleo del funcional no nulo $x+y-z$, así que $\dim W=2$. Si $t(1,1,1)\in W$, entonces $t+t-t=t=0$: $W\cap L=\{0\}$. Luego $\dim(W+L)=2+1-0=3$, $W+L=\R^3$ y la suma es directa.
+  \item Busca $t$ con $(x,y,z)-t(1,1,1)\in W$: $(x-t)+(y-t)-(z-t)=0$ da $t=x+y-z$. Entonces
+  \[
+  T(x,y,z)=(x-t,\,y-t,\,z-t)=\boxed{(-y+z,\ -x+z,\ -x-y+2z)},
+  \]
+  \[
+  [T]_\beta=\begin{pmatrix}0&-1&1\\-1&0&1\\-1&-1&2\end{pmatrix}.
+  \]
+  \item Si $w=(x,y,x+y)\in W$, entonces $T(w)=(x,\,y,\,x+y)=w$. Como $T(v)\in W$ para todo $v$, $T^2(v)=T(v)$; también se verifica multiplicando $[T]_\beta^2=[T]_\beta$. $T(1,1,1)=0$ y $T(v)=0$ implica $v=t(1,1,1)$, así que $\Nuc(T)=L$; como $T$ fija a $W$ y $T(\R^3)\subseteq W$, $\Img(T)=W$. Por último, $\tr[T]_\beta=0+0+2=2=\rango(T)$.
+  \item $(1,0,1),(0,1,1)\in W$ se quedan fijos y $(1,1,1)\mapsto0$, así que $[T]_\alpha=\boxed{\diag(1,1,0)}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.17}
+\begin{enumerate}
+  \item Si $y=T(x)$, entonces $T(y)=T^2(x)=T(x)=y$. Recíprocamente, si $T(x)=x$, entonces $x\in\Img(T)$.
+  \item Para $x\in V$, $x=(x-T(x))+T(x)$, con $T(x-T(x))=T(x)-T^2(x)=0$, así que $V=\Nuc(T)+\Img(T)$. Si $x\in\Nuc(T)\cap\Img(T)$, por (a) $x=T(x)=0$. Luego la suma es directa.
+  \item $(\id-T)^2=\id-2T+T^2=\id-T$. $\Nuc(\id-T)=\{x:T(x)=x\}=\Img(T)$ por (a). Por (b), $(\id-T)(x)=x-T(x)\in\Nuc(T)$; y si $x\in\Nuc(T)$, entonces $x=(\id-T)(x)$. Así $\Img(\id-T)=\Nuc(T)$.
+  \item Sea $r=\rango(T)$. Toma una base $\{u_1,\dots,u_r\}$ de $\Img(T)$ y una base $\{u_{r+1},\dots,u_n\}$ de $\Nuc(T)$ (que tiene dimensión $n-r$). Por (b), $\beta=\{u_1,\dots,u_n\}$ es base de $V$: genera porque $V=\Img T+\Nuc T$, y si $\sum a_iu_i=0$, la unicidad de la descomposición da $\sum_{i\le r}a_iu_i=0=\sum_{i>r}a_iu_i$, luego todos los $a_i$ son cero. Por (a), $T(u_i)=u_i$ para $i\le r$, y $T(u_i)=0$ para $i>r$. Entonces $[T]_\beta=\diag(1,\dots,1,0,\dots,0)$ con $r$ unos y $\tr([T]_\beta)=r=\rango(T)$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.18}
+\begin{enumerate}
+  \item Como $T^2(x)=T(T(x))$, se tiene $\Img(T^2)\subseteq\Img(T)$, y por igualdad de dimensiones $\Img(T^2)=\Img(T)$. Sea $R=T|_{\Img(T)}\colon\Img(T)\to V$. Entonces $\Img(R)=T(\Img T)=\Img(T^2)$ y $\Nuc(R)=\Img(T)\cap\Nuc(T)$. Por el teorema de la dimensión,
+  \[
+  \rango(T)=\dim\big(\Img(T)\cap\Nuc(T)\big)+\rango(T^2),\tag{$*$}
+  \]
+  y la hipótesis da $\dim(\Img T\cap\Nuc T)=0$.
+  \item $\dim(\Img T+\Nuc T)=\rango(T)+\nulidad(T)-0=\dim V$, así que $\Img T+\Nuc T=V$, y por (a) la suma es directa.
+  \item Si $V=\Img(T)\oplus\Nuc(T)$, entonces $\Img(T)\cap\Nuc(T)=\{0\}$ y $(*)$ (que vale siempre) da $\rango(T)=\rango(T^2)$.
+  \item En $\R^2$, $T(x,y)=(y,0)$ cumple $\Img(T)=\Nuc(T)=\gen\{(1,0)\}$, y en efecto $\rango(T)=1\ne0=\rango(T^2)$.
+  En $P(\R)$, $\Img(D)=P(\R)$, pues todo polinomio tiene antiderivada polinomial; también $\Img(D^2)=P(\R)$, pues $q=D^2(J^2q)$, con $J$ la integral de AL03.12(c). Pero $\Nuc(D)=\{\text{constantes}\}\subseteq\Img(D)$, así que $\Img(D)\cap\Nuc(D)=\R\ne\{0\}$. La dimensión finita es esencial.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.19}
+\begin{enumerate}
+  \item Multiplicando,
+  \[
+  A^2=\begin{pmatrix}-1&0&1&-1\\0&0&0&0\\0&0&0&0\\1&0&-1&1\end{pmatrix},\qquad A^3=A\cdot A^2=0.
+  \]
+  En $A$, el renglón 3 es igual al 2, y $R_2-R_1=(0,2,-1,0)=R_4$, así que $A\sim\begin{pmatrix}1&-2&0&1\\0&2&-1&0\end{pmatrix}$. Con $x_2=s$, $x_4=u$: $x_3=2s$, $x_1=2s-u$. Base de $\Nuc(A)$: $\{(2,1,2,0),\,(-1,0,0,1)\}$.
+  $\rango(A^2)=1$ y $A^3=A^4=0$, así que
+  \[
+  \dim\Nuc(A)=2,\quad\dim\Nuc(A^2)=3,\quad\dim\Nuc(A^3)=\dim\Nuc(A^4)=4.
+  \]
+  \item $T$ conmuta con sus potencias y la suma es telescópica: $(\id-T)(\id+T+\cdots+T^{k-1})=\id-T^k=\id$, y lo mismo en el otro orden.
+  \item Sea $m\ge1$ el menor entero con $T^m=0$ (existe, y $m\ge1$ porque $T^0=\id\neq0$ al ser $V\ne\{0\}$). Entonces $T^{m-1}\neq0$: toma $x$ con $y=T^{m-1}(x)\neq0$. Así $T(y)=T^m(x)=0$ y $0\ne y\in\Nuc(T)$.
+  \item $T(T(x))=0$ para todo $x$, luego $\Img(T)\subseteq\Nuc(T)$. Entonces $\rango(T)\le\nulidad(T)=n-\rango(T)$, o sea $\rango(T)\le n/2$.
+  \item $T(x_1,x_2,x_3,x_4)=(x_3,x_4,0,0)$: $T^2(x)=T(x_3,x_4,0,0)=0$ e $\Img(T)=\gen\{e_1,e_2\}$, así que $\rango(T)=2$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.20}
+\begin{enumerate}
+  \item Si $T^k(x)=0$, entonces $T^{k+1}(x)=T(T^k(x))=0$. Si $y=T^{k+1}(x)$, entonces $y=T^k(T(x))\in\Img(T^k)$.
+  \item Basta ver $\Nuc(T^{m+j+1})\subseteq\Nuc(T^{m+j})$ por inducción en $j$; el caso $j=0$ es la hipótesis. Supón $\Nuc(T^{m+j})=\Nuc(T^{m+j+1})$ y sea $x\in\Nuc(T^{m+j+2})$. Entonces $T(x)\in\Nuc(T^{m+j+1})=\Nuc(T^{m+j})$, o sea $T^{m+j+1}(x)=0$. Así $\Nuc(T^{m+j+2})=\Nuc(T^{m+j+1})$ y la cadena se queda igual a partir de $m$.
+  \item Sea $d_k=\dim\Nuc(T^k)$, de modo que $0=d_0\le d_1\le\cdots\le d_n\le n$. Si $d_m=d_{m+1}$ para algún $m<n$, la inclusión $\Nuc(T^m)\subseteq\Nuc(T^{m+1})$ es igualdad (misma dimensión) y por (b) $\Nuc(T^n)=\Nuc(T^k)$ para todo $k\ge m$. Si no, $d_0<d_1<\cdots<d_n$ obliga a $d_k\ge k$, así que $d_n=n$, $\Nuc(T^n)=V$ y entonces $\Nuc(T^k)=V$ para todo $k\ge n$. En ambos casos $\Nuc(T^n)=\Nuc(T^k)$ para todo $k\ge n$.
+  Si $T^k=0$, con $k\le n$ es claro que $T^n=0$. Con $k>n$, $\Nuc(T^n)=\Nuc(T^k)=V$ y de nuevo $T^n=0$.
+  \item Sea $S=T^n$. Si $x\in\Nuc(S)\cap\Img(S)$, $x=S(y)$ y $S^2(y)=S(x)=0$, así que $y\in\Nuc(T^{2n})=\Nuc(T^n)$ por (c) y $x=S(y)=0$. Luego $\dim(\Nuc S+\Img S)=\nulidad(S)+\rango(S)=n$, y $V=\Nuc(T^n)\oplus\Img(T^n)$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.21}
+\begin{enumerate}
+  \item Como $T^{n-1}\neq0$, existe $v$ con $T^{n-1}(v)\neq0$. Supón $\sum_{j=0}^{n-1}a_jT^j(v)=0$ con algún $a_j\ne0$, y sea $s$ el menor índice con $a_s\neq0$. Aplica $T^{n-1-s}$: los términos con $j>s$ tienen exponente $n-1-s+j\ge n$ y se anulan, así que queda $a_sT^{n-1}(v)=0$ y $a_s=0$, una contradicción. Entonces los $n$ vectores son linealmente independientes (en particular distintos) en un espacio de dimensión $n$: son base.
+  \item $T(T^j(v))=T^{j+1}(v)$ para $j<n-1$ y $T(T^{n-1}(v))=0$, así que la columna $j$ tiene un $1$ en el renglón $j+1$:
+  \[
+  [T]_\beta=\begin{pmatrix}0&0&\cdots&0&0\\1&0&\cdots&0&0\\0&1&\cdots&0&0\\\vdots&&\ddots&&\vdots\\0&0&\cdots&1&0\end{pmatrix}.
+  \]
+  \item Si $x=\sum_{j=0}^{n-1}a_jT^j(v)$, entonces $T^k(x)=\sum_{j=0}^{n-1-k}a_jT^{j+k}(v)$, y los vectores $T^{j+k}(v)$ que aparecen son elementos distintos de $\beta$. Luego $T^k(x)=0$ si y solo si $a_j=0$ para $j\le n-1-k$, es decir, $\Nuc(T^k)=\gen\{T^{n-k}(v),\dots,T^{n-1}(v)\}$, de dimensión $k$.
+  \item Escribe $S(v)=\sum_{j=0}^{n-1}a_jT^j(v)$ y sea $p(T)=\sum_ja_jT^j$. Como $S$ conmuta con $T$ y $p(T)$ también,
+  \[
+  S(T^i(v))=T^i(S(v))=T^i\big(p(T)(v)\big)=p(T)\big(T^i(v)\big)\quad(0\le i\le n-1).
+  \]
+  $S$ y $p(T)$ coinciden en la base $\beta$, luego $S=p(T)$ por AL03.11. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.22}
+\begin{enumerate}
+  \item \emph{Bien definida:} si $v+\Nuc(T)=v'+\Nuc(T)$, entonces $v-v'\in\Nuc(T)$ y $T(v)=T(v')$.
+  \emph{Lineal:} $\overline T\big(a(v_1+\Nuc T)+(v_2+\Nuc T)\big)=\overline T\big((av_1+v_2)+\Nuc T\big)=aT(v_1)+T(v_2)$.
+  \emph{Inyectiva:} si $\overline T(v+\Nuc T)=T(v)=0$, entonces $v\in\Nuc(T)$ y $v+\Nuc(T)=0+\Nuc(T)$, el cero de $V/\Nuc(T)$.
+  \emph{Suprayectiva:} todo $T(v)\in\Img(T)$ es $\overline T(v+\Nuc T)$.
+  \item $\pi(av+w)=(av+w)+U=a(v+U)+(w+U)$; es suprayectiva por definición; y $\pi(v)=0+U$ si y solo si $v\in U$. Por el teorema de la dimensión (AL03.05), $V/U=\Img(\pi)$ tiene dimensión finita y $\dim V=\dim U+\dim(V/U)$.
+  \item $\tr\colon\Mat{n}{n}\to\F$ es lineal, suprayectiva ($\tr(aE_{11})=a$) y su núcleo es $\{A:\tr A=0\}$. Por (a), $\Mat{n}{n}/\{\tr=0\}\cong\Img(\tr)=\F$.
+  \item $\mathrm{ev}_0\colon C([0,1])\to\R$, $f\mapsto f(0)$, es lineal y suprayectiva (las funciones constantes) con núcleo $W_0$. Por (a), $C([0,1])/W_0\cong\R$. Además $f+W_0=g+W_0\iff f-g\in W_0\iff f(0)=g(0)$. Aunque $C([0,1])$ tiene dimensión infinita, el cociente tiene dimensión $1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.23}
+\emph{Idea:} construye una transformación suprayectiva con el núcleo adecuado y aplica AL03.22(a).
+\begin{enumerate}
+  \item Sea $\Phi\colon U\to(U+W)/W$, $\Phi(u)=u+W$. Es lineal (es la proyección $\pi$ restringida a $U$). Es suprayectiva: $(u+w)+W=u+W$ para $u\in U$, $w\in W$. $\Phi(u)=0+W\iff u\in W\iff u\in U\cap W$, así que $\Nuc(\Phi)=U\cap W$. Por el primer teorema, $U/(U\cap W)\cong(U+W)/W$.
+  \item Por AL03.22(b) y (a): $\dim U-\dim(U\cap W)=\dim(U+W)-\dim W$, que es la fórmula pedida.
+  \item Sea $\Psi\colon V/W\to V/U$, $\Psi(v+W)=v+U$. Está bien definida: si $v-v'\in W\subseteq U$, entonces $v+U=v'+U$. Es lineal por las definiciones de las operaciones y es claramente suprayectiva. $\Psi(v+W)=0+U\iff v\in U$, así que $\Nuc(\Psi)=\{u+W:u\in U\}=U/W$; en particular $U/W$ es subespacio de $V/W$. Por el primer teorema, $(V/W)/(U/W)\cong V/U$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.24}
+\begin{enumerate}
+  \item La matriz $B$ con columnas $v_1,v_2,v_3$ tiene $\det B=1\ne0$, así que $\beta$ es base. Buscamos $f_i(x,y,z)=ax+by+cz$ con $f_i(v_j)=\delta_{ij}$; los coeficientes de $f_i$ son el renglón $i$ de $B^{-1}$. Por ejemplo, para $f_1$: $a-c=1$, $b+c=0$, $a+b+c=0$, que da $a=0$, $b=1$, $c=-1$. Así
+  \[
+  \boxed{f_1=y-z,\qquad f_2=-x+2y-z,\qquad f_3=x-y+z.}
+  \]
+  Comprobación: $f_1(v_1)=1$, $f_1(v_2)=f_1(v_3)=0$; $f_2(v_1)=0$, $f_2(v_2)=1$, $f_2(v_3)=0$; $f_3(v_1)=f_3(v_2)=0$, $f_3(v_3)=1$.
+  \item $f=\sum f(v_i)f_i$ con $f(v_1)=2$, $f(v_2)=1$, $f(v_3)=2$: $\boxed{f=2f_1+f_2+2f_3}$. Comprobación: $2(y-z)+(-x+2y-z)+2(x-y+z)=x+2y-z$.
+  \item $\coord{x}{\beta}=(f_1(x),f_2(x),f_3(x))$. Para $x=(2,3,1)$: $\boxed{\coord{(2,3,1)}{\beta}=(2,3,0)}$. En efecto, $2(1,0,-1)+3(0,1,1)=(2,3,1)$.
+  \item Con $p=u+vx$: $g_1(p)=u+v$ y $g_2(p)=u+\frac v2$. Para $p_1$: $u+v=1$, $u+\frac v2=0$, que da $p_1=-1+2x$. Para $p_2$: $u+v=0$, $u+\frac v2=1$, que da $p_2=2-2x$. Así $g_i(p_j)=\delta_{ij}$. Esto obliga a que $\{p_1,p_2\}$ sea linealmente independiente (si $ap_1+bp_2=0$, aplicando $g_1$ y $g_2$ sale $a=b=0$), luego es base de $P_1(\R)$, y su base dual es $\{g_1,g_2\}$, que en particular es base de $P_1(\R)^*$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.25}
+\begin{enumerate}
+  \item $L_j(c_j)=\prod_{k\ne j}\frac{c_j-c_k}{c_j-c_k}=1$, y si $i\ne j$, el producto que define $L_j$ contiene el factor $c_i-c_i=0$, así que $f_i(L_j)=L_j(c_i)=\delta_{ij}$. Si $\sum a_jL_j=0$, aplicando $f_i$ queda $a_i=0$: los $n+1$ polinomios son linealmente independientes en $P_n(\R)$, de dimensión $n+1$, así que son base. Las relaciones $f_i(L_j)=\delta_{ij}$ dicen precisamente que $\{f_0,\dots,f_n\}$ es su base dual.
+  \item Para una base $\{L_i\}$ con dual $\{f_i\}$ se tiene $p=\sum f_i(p)L_i$ (aplica $f_j$ a ambos lados: coinciden las coordenadas) y $g=\sum g(L_i)f_i$ (ambos lados coinciden en cada $L_j$). Con $f_i(p)=p(c_i)$ queda la fórmula de interpolación.
+  \item
+  \[
+  L_0=\tfrac{(x-1)(x-2)}2,\qquad L_1=-x(x-2),\qquad L_2=\tfrac{x(x-1)}2.
+  \]
+  $g(p)=\int_0^2p$ es un funcional lineal en $P_2(\R)$, así que $g=\sum g(L_i)f_i$ con
+  $\int_0^2L_0=\frac12\big(\frac83-6+4\big)=\frac13$, $\int_0^2L_1=-\frac83+4=\frac43$, $\int_0^2L_2=\frac12\big(\frac83-2\big)=\frac13$. Esto es exactamente
+  \[
+  \int_0^2p=\tfrac13p(0)+\tfrac43p(1)+\tfrac13p(2).
+  \]
+  \item \textbf{En $P_3(\R)$ sí.} Ambos lados son funcionales lineales en $P_3(\R)$, coinciden en $1,x,x^2$ por (c) y en $x^3$: $\int_0^2x^3=4$ y $\frac13\cdot0+\frac43\cdot1+\frac13\cdot8=4$. Coinciden en la base $\{1,x,x^2,x^3\}$, luego son iguales.
+  \textbf{En $P_4(\R)$ no:} $\int_0^2x^4=\frac{32}5$, pero $\frac43+\frac{16}3=\frac{20}3\ne\frac{32}5$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.26}
+\begin{enumerate}
+  \item $0\in S^0$, y si $f,g\in S^0$, $(af+g)(s)=af(s)+g(s)=0$. Sea $\{v_1,\dots,v_k\}$ una base de $W$, extendida a una base $\beta=\{v_1,\dots,v_n\}$ de $V$, con dual $\{f_1,\dots,f_n\}$. Toda $f\in V^*$ es $f=\sum f(v_i)f_i$. Como $v_1,\dots,v_k$ generan $W$, $f\in W^0\iff f(v_i)=0$ para $i\le k\iff f\in\gen\{f_{k+1},\dots,f_n\}$. Luego $\{f_{k+1},\dots,f_n\}$ es base de $W^0$ y $\dim W^0=n-k$.
+  \item ($\subseteq$) Es la definición de $W^0$. ($\supseteq$) Con la notación de (a), $f_{k+1},\dots,f_n\in W^0$. Si $x$ es anulado por todo $W^0$, entonces $x=\sum_if_i(x)v_i=\sum_{i\le k}f_i(x)v_i\in W$.
+  \item $f\in(W_1+W_2)^0$ si y solo si $f(w_1+w_2)=f(w_1)+f(w_2)=0$ para todos $w_1,w_2$, lo que (tomando $w_2=0$ o $w_1=0$) equivale a $f\in W_1^0\cap W_2^0$.
+  Para la segunda: si $f=g_1+g_2$ con $g_i\in W_i^0$, entonces $f$ se anula en $W_1\cap W_2$, así que $W_1^0+W_2^0\subseteq(W_1\cap W_2)^0$. Con $k_i=\dim W_i$, por (a), la primera identidad y AL03.23(b):
+  \begin{align*}
+  \dim(W_1^0+W_2^0)&=(n-k_1)+(n-k_2)-\big(n-\dim(W_1+W_2)\big)\\
+  &=n-\big(k_1+k_2-\dim(W_1+W_2)\big)=n-\dim(W_1\cap W_2)=\dim(W_1\cap W_2)^0.
+  \end{align*}
+  Luego la inclusión es igualdad.
+  \item $f=ax_1+bx_2+cx_3+dx_4\in W^0$ si y solo si $a+c+d=0$ y $b+c-d=0$. Con $(c,d)=(1,0)$ y $(0,1)$:
+  \[
+  \boxed{W^0=\gen\{-x_1-x_2+x_3,\ -x_1+x_2+x_4\}},\qquad W=\{x\in\R^4: x_3=x_1+x_2,\ x_4=x_1-x_2\}.
+  \]
+  La descripción de $W$ sale de (b). Comprobación: $(1,0,1,1)$ y $(0,1,1,-1)$ cumplen ambas ecuaciones, y el conjunto de soluciones tiene dimensión $2=\dim W$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.27}
+\begin{enumerate}
+  \item $g\circ T$ es lineal, así que $T^{t}(g)\in V^*$, y $T^{t}(ag+h)=(ag+h)\circ T=a\,g\circ T+h\circ T$. Además $(ST)^{t}(h)=h\circ S\circ T=T^{t}(S^{t}(h))$.
+  \item Sean $A=[T]_\beta^\gamma$, es decir, $T(v_j)=\sum_iA_{ij}w_i$, y $\beta^*=\{f_j\}$, $\gamma^*=\{g_i\}$. Entonces
+  \[
+  T^{t}(g_i)=\sum_{j=1}^n(g_i\circ T)(v_j)\,f_j=\sum_{j=1}^n g_i\Big(\sum_kA_{kj}w_k\Big)f_j=\sum_{j=1}^nA_{ij}f_j.
+  \]
+  La columna $i$ de $[T^{t}]_{\gamma^*}^{\beta^*}$ es $(A_{i1},\dots,A_{in})$, o sea la entrada $(j,i)$ es $A_{ij}$: $[T^{t}]_{\gamma^*}^{\beta^*}=A\transp$.
+  \item $g\in\Nuc(T^{t})\iff g(T(x))=0\ \forall x\iff g$ se anula en $\Img(T)\iff g\in(\Img T)^0$.
+  \item Por (c) y AL03.26(a) en $W$, $\nulidad(T^{t})=m-\rango(T)$. Como $\dim W^*=m$, el teorema de la dimensión da $\rango(T^{t})=m-\nulidad(T^{t})=\rango(T)$.
+  Para $A\in\Mat{m}{n}$, sea $L_A\colon\F^n\to\F^m$, $L_A(x)=Ax$, cuya matriz en las bases canónicas es $A$. En general, si $M=[T]_\beta^\gamma$, entonces $\phi_\gamma(\Img T)=\Img(L_M)$ (porque $\phi_\gamma T=L_M\phi_\beta$ y $\phi_\beta$ es suprayectiva), así que $\rango(T)=\rango(L_M)=\dim(\text{espacio de columnas de }M)$. Aplicando esto a $L_A$ y, por (b), a $L_A^{t}$ con matriz $A\transp$: el rango por columnas de $A$ es igual al rango por columnas de $A\transp$, que es el rango por renglones de $A$.
+  \item Si $x\in\Nuc(T)$, $T^{t}(g)(x)=g(0)=0$, así que $\Img(T^{t})\subseteq(\Nuc T)^0$. Por (d) y AL03.26(a), $\dim\Img(T^{t})=\rango(T)=n-\nulidad(T)=\dim(\Nuc T)^0$. Luego hay igualdad. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.28}
+\begin{enumerate}
+  \item Extiende $\{x\}$ a una base $\{x=x_1,x_2,\dots,x_n\}$ de $V$ y toma $f=f_1$ de la base dual: $f(x)=1$.
+  \item $\psi(x)$ está en $V^{**}$ porque $f\mapsto f(x)$ es lineal en $f$. $\psi$ es lineal: $\psi(ax+y)(f)=af(x)+f(y)=\big(a\psi(x)+\psi(y)\big)(f)$. Si $\psi(x)=0$, entonces $f(x)=0$ para toda $f\in V^*$, y por (a) $x=0$: $\psi$ es inyectiva. Como $\dim V^{**}=\dim V^*=\dim V=n$ (AL03.15), por AL03.12(a) $\psi$ es isomorfismo.
+  \item Sea $\{g_1,\dots,g_n\}$ una base de $V^*$ y $\{\Lambda_1,\dots,\Lambda_n\}\subseteq V^{**}$ su base dual. Por (b), $\Lambda_i=\psi(x_i)$ para ciertos $x_i$, y $\{x_1,\dots,x_n\}$ es base de $V$ (un isomorfismo manda bases en bases). Entonces $g_j(x_i)=\psi(x_i)(g_j)=\Lambda_i(g_j)=\delta_{ij}$, así que $\{g_j\}$ es la base dual de $\{x_i\}$.
+  \item ($\Rightarrow$) Si $g=\sum c_if_i$ y $f_i(x)=0$ para todo $i$, entonces $g(x)=0$.
+  ($\Leftarrow$) Sea $L\colon V\to\F^k$, $L(x)=(f_1(x),\dots,f_k(x))$, lineal, con $\Nuc(L)=\bigcap\Nuc(f_i)\subseteq\Nuc(g)$. Define $h\colon\Img(L)\to\F$ por $h(L(x))=g(x)$. Está bien definida: si $L(x)=L(y)$, entonces $x-y\in\Nuc(L)\subseteq\Nuc(g)$ y $g(x)=g(y)$. Es lineal porque $L$ y $g$ lo son. Extiende una base de $\Img(L)$ a una base de $\F^k$ y define $h$ como $0$ en los vectores nuevos; así $h\in(\F^k)^*$, y todo funcional en $\F^k$ es de la forma $h(a_1,\dots,a_k)=\sum c_ia_i$ con $c_i=h(e_i)$. Por lo tanto $g(x)=h(L(x))=\sum_ic_if_i(x)$ para todo $x$: $g=\sum c_if_i$.
+  \item Con $k=1$ y $f_1=f$: $\Nuc(f)\subseteq\Nuc(g)$ implica $g\in\gen\{f\}$, o sea $g=cf$. \qed
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{AL03.29}
+(a) Si $f$ es lineal, $f(0)=0$, así que $(0,0)\in G_f$. Además
+$a(u,f(u))+b(v,f(v))=(au+bv,af(u)+bf(v))=(au+bv,f(au+bv))\in G_f$.
+Recíprocamente, si $G_f$ es subespacio, contiene $(0,0)$ y por ser gráfica $f(0)=0$. La combinación anterior pertenece a la gráfica, cuyo único elemento con primera coordenada $au+bv$ tiene segunda coordenada $f(au+bv)$. Por unicidad de esa segunda coordenada, $f(au+bv)=af(u)+bf(v)$.
+(b) En coordenadas $(x,y,f_1,f_2)$, la gráfica consta de $(x,y,x+y,2x)=x(1,0,1,2)+y(0,1,1,0)$. Los dos generadores son independientes por sus primeras coordenadas: constituyen una base. (c) $g(0)=1$, así su gráfica no contiene al vector $(0,0)$ y falla el primer requisito de subespacio.
+\end{solucion}
+
+\begin{solucion}{AL03.30}
+(a) Como $Tv$ pertenece a la imagen, sus coordenadas en la base $(w_i)$ existen y son únicas; define $\rho_i(v)$ como la coordenada $i$. De $T(av+bz)=aTv+bTz$ y la unicidad de coordenadas se sigue $\rho_i(av+bz)=a\rho_i(v)+b\rho_i(z)$. Así cada $\rho_i$ es lineal y cualquier otra familia que represente a $T$ coincide con ella punto por punto.
+(b) Una combinación de los $w_i$ vale cero exactamente cuando todos sus coeficientes son cero. Por tanto $Tv=0$ equivale a $\rho_i(v)=0$ para todo $i$.
+(c) Escribe
+$\boxed{v=\left(v-\frac{\psi(v)}{\psi(u)}u\right)+\frac{\psi(v)}{\psi(u)}u}$.
+El primer término tiene imagen cero bajo $\psi$; el segundo está en $\gen u$. Si $au$ pertenece también al núcleo, $0=a\psi(u)$ obliga a $a=0$. La intersección es trivial, lo que demuestra suma directa y unicidad.
+\end{solucion}
+
+\begin{solucion}{AL03.31}
+(a) Sí. La representación da $\Img T\subseteq\gen\{w_i\}$; como cada $w_i$ está en la imagen, que es subespacio, también vale la inclusión inversa.
+(b) No. Sea $T\colon\R^2\to\R^2$, $T(x,y)=(x,0)$. Toma $w_1=(1,0)$, $w_2=(2,0)$, $\alpha_1(x,y)=x$, $\alpha_2=0$. Se cumple la representación, ambos vectores están en la imagen y son dependientes, pues $w_2=2w_1$.
+(c) No. En el mismo operador, basta $r=1$, $w_1=(1,0)$, $\alpha_1(x,y)=x$. La imagen es la recta horizontal, que no contiene $(0,1)\in W$. Generar la imagen no equivale a generar el codominio si $T$ no es suprayectiva.
+\end{solucion}

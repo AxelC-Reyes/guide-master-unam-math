@@ -1,0 +1,232 @@
+% Mis respuestas: ED06 --- No homogéneas, Cauchy--Euler y oscilaciones
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED06_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED06_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED06 --- No homogéneas, Cauchy--Euler y oscilaciones}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Coeficientes indeterminados}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.01}{1}
+Para cada ecuación en $\R$ escribe la solución complementaria $y_c$ y la \emph{forma} de la solución particular $y_p$ que propone el método de coeficientes indeterminados (con la regla de modificación cuando haga falta). No calcules los coeficientes, pero justifica en cada caso la potencia de $x$ que multiplica.
+\begin{enumerate}
+  \item $y'' - 4y' + 4y = x e^{2x}$
+  \item $y'' + 9y = x\cos 3x + e^{3x}$
+  \item $y'' - y' = x^2 + 3$
+  \item $y'' + 2y' + 5y = e^{-x}\sin 2x + 4$
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.02}{1}
+Resuelve en $\R$ el problema de valor inicial
+\[
+y'' - 3y' + 2y = 4e^{2x} + 10\sin x, \qquad y(0) = 4,\quad y'(0) = 8.
+\]
+Antes de calcular, explica por qué la propuesta $Ae^{2x}$ para el término $4e^{2x}$ está condenada a fallar y qué se propone en su lugar.
+\end{ejercicio}
+\begin{respuesta}{ED06.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.03}{3}
+Sean $b, c \in \R$, $L[y] = y'' + by' + cy$, $p(r) = r^2 + br + c$ el polinomio auxiliar de $L$ y $\alpha \in \R$. Denota por $\mathcal{P}_m$ al espacio vectorial real de los polinomios de grado a lo más $m$, de dimensión $m+1$. Sea $P_n$ un polinomio de grado exactamente $n \ge 0$. Este ejercicio demuestra que el método de coeficientes indeterminados, con su regla de modificación, \emph{siempre} produce una solución de $L[y] = e^{\alpha x}P_n(x)$.
+\begin{enumerate}
+  \item Demuestra que $y = e^{\alpha x}h(x)$ cumple $L[y] = e^{\alpha x}P_n(x)$ en $\R$ si y solo si
+  \[
+  h'' + p'(\alpha)\,h' + p(\alpha)\,h = P_n(x).
+  \]
+  \item Supón que $p(\alpha) \neq 0$ ($\alpha$ no es raíz de la auxiliar). Demuestra que $T(h) = h'' + p'(\alpha)h' + p(\alpha)h$ es una transformación lineal inyectiva de $\mathcal{P}_n$ en $\mathcal{P}_n$ y concluye que existe un único $Q \in \mathcal{P}_n$ tal que $y_p = e^{\alpha x}Q(x)$ es solución.
+  \item Supón que $p(\alpha) = 0$ y $p'(\alpha) \neq 0$ ($\alpha$ es raíz simple). Demuestra que $T(h) = h'' + p'(\alpha)h'$ manda $\mathcal{P}_{n+1}$ \emph{sobre} $\mathcal{P}_n$ y que su núcleo está formado por las constantes. Concluye que existe un único $Q \in \mathcal{P}_n$ tal que $y_p = x\,Q(x)\,e^{\alpha x}$ es solución, y explica por qué ninguna propuesta $e^{\alpha x}Q(x)$ con $Q \in \mathcal{P}_n$ puede funcionar.
+  \item ¿Qué cambia si $\alpha$ es raíz doble? Enuncia y demuestra el resultado análogo.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Variación de parámetros}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.04}{2}
+Sean $P, Q, g$ continuas en un intervalo abierto $I$ y sea $\{y_1, y_2\}$ un conjunto fundamental de soluciones de $y'' + P(x)y' + Q(x)y = 0$ en $I$. Se busca una solución particular de $y'' + P(x)y' + Q(x)y = g(x)$ de la forma $y_p = u_1(x)y_1(x) + u_2(x)y_2(x)$.
+\begin{enumerate}
+  \item Imponiendo la condición auxiliar $u_1'y_1 + u_2'y_2 = 0$, deduce que se necesita $u_1'y_1' + u_2'y_2' = g$, explica por qué este sistema para $(u_1', u_2')$ tiene solución única en cada punto de $I$ y obtén
+  \[
+  u_1' = -\frac{y_2\, g}{\Wr(y_1,y_2)}, \qquad u_2' = \frac{y_1\, g}{\Wr(y_1,y_2)}.
+  \]
+  \item Aplica el método para hallar la solución general de $y'' + 4y = 4\sec 2x$ en $(-\pi/4, \pi/4)$ y comprueba tu solución particular sustituyéndola en la ecuación.
+  \item ¿Por qué el método de coeficientes indeterminados no sirve para la ecuación del inciso (b)?
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.05}{2}
+Resuelve en $\R$ el problema de valor inicial
+\[
+y'' - 2y' + y = \frac{e^{x}}{1 + x^2}, \qquad y(0) = 1,\quad y'(0) = 0.
+\]
+Indica por qué la solución existe y es única en todo $\R$, y comprueba tu solución particular sustituyéndola en la ecuación.
+\end{ejercicio}
+\begin{respuesta}{ED06.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.06}{3}
+Sean $P, Q, g$ continuas en un intervalo abierto $I$, $x_0 \in I$ y $\{y_1, y_2\}$ un conjunto fundamental de soluciones de $y'' + P(x)y' + Q(x)y = 0$ en $I$, con Wronskiano $W = \Wr(y_1,y_2)$. Define, para $x \in I$,
+\[
+y_p(x) = \int_{x_0}^{x} \frac{y_1(s)\,y_2(x) - y_1(x)\,y_2(s)}{W(s)}\, g(s)\dd s.
+\]
+\begin{enumerate}
+  \item Demuestra que $y_p$ resuelve $y'' + P(x)y' + Q(x)y = g(x)$ en $I$ y que $y_p(x_0) = y_p'(x_0) = 0$.
+  \item Concluye que $y_p$ \emph{no depende} del conjunto fundamental elegido, aunque la fórmula lo mencione.
+  \item Para $y'' + y = g(x)$ con $x_0 = 0$ demuestra que $y_p(x) = \int_0^{x}\sin(x - s)\,g(s)\dd s$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Ecuación de Cauchy--Euler}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.07}{1}
+Trabaja en $(0, \infty)$. En los incisos (a)--(c) halla la solución general de la ecuación de Cauchy--Euler dada.
+\begin{enumerate}
+  \item $x^2y'' - 2xy' - 4y = 0$
+  \item $4x^2y'' + 8xy' + y = 0$
+  \item $x^2y'' + 3xy' + 5y = 0$
+  \item Resuelve el problema de valor inicial $x^2y'' - 2xy' - 4y = 0$, $y(1) = 5$, $y'(1) = 0$, e indica en qué intervalo garantiza el teorema de existencia y unicidad que la solución es única.
+  \item Falso o verdadero, justifica: toda ecuación $x^2y'' + bxy' + cy = 0$ con $b, c \in \R$ tiene al menos una solución no trivial de la forma $y = x^{k}$ con $k \in \R$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.08}{2}
+Sea $x > 0$ y considera el cambio de variable $x = e^{t}$, es decir $t = \ln x$.
+\begin{enumerate}
+  \item Demuestra con la regla de la cadena que, para $y$ dos veces derivable,
+  \[
+  x\dv{y}{x} = \dv{y}{t}, \qquad x^2\ddv{y}{x} = \ddv{y}{t} - \dv{y}{t},
+  \]
+  y deduce que $ax^2y'' + bxy' + cy = g(x)$ se convierte en $a\ddv{y}{t} + (b - a)\dv{y}{t} + cy = g(e^{t})$.
+  \item Usa el cambio para hallar la solución general en $(0,\infty)$ de
+  \[
+  x^2y'' - 3xy' + 4y = x^2\ln x.
+  \]
+  Explica por qué, ya en la variable $t$, el término no homogéneo obliga a usar la regla de modificación.
+  \item Resuelve la ecuación anterior con $y(1) = 1$, $y'(1) = 3$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Oscilaciones mecánicas y circuitos}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.09}{1}
+Un resorte vertical se alarga $50$ cm cuando se le cuelga un peso de $16$ N. Se le cuelga un objeto de $2$ kg, se deja llegar al equilibrio y desde ahí se jala $5$ cm hacia abajo y se le imprime una velocidad inicial de $20\sqrt{3}$ cm/s hacia abajo. No hay amortiguamiento. Mide la posición $x(t)$ en centímetros desde el equilibrio, positiva hacia abajo, con $t$ en segundos.
+\begin{enumerate}
+  \item Plantea el problema de valor inicial y resuélvelo.
+  \item Da la amplitud, el periodo y la frecuencia del movimiento.
+  \item Escribe la solución en la forma $x(t) = A\sin(\omega t + \phi)$ con $\phi \in [0, 2\pi)$.
+  \item Encuentra el primer instante $t > 0$ en que el objeto pasa por la posición de equilibrio y su velocidad en ese instante.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.10}{2}
+Un objeto de masa $1$ kg cuelga de un resorte de constante $k = 5$ N/m dentro de un medio que ejerce una fuerza de amortiguamiento $-\eta\,x'$, con $\eta > 0$. Mide $x(t)$ en metros desde el equilibrio, positiva hacia abajo. El objeto parte del equilibrio con velocidad de $4$ m/s hacia abajo: $x(0) = 0$, $x'(0) = 4$.
+\begin{enumerate}
+  \item ¿Para qué valor de $\eta$ el amortiguamiento es crítico? Clasifica los casos $\eta = 2$, $\eta = 2\sqrt{5}$ y $\eta = 6$.
+  \item Resuelve el problema de valor inicial en los tres casos. Para $\eta = 2$ da la amplitud amortiguada, el cuasiperiodo y los instantes en que el objeto pasa por el equilibrio; para $\eta = 2\sqrt{5}$ encuentra el instante en que el desplazamiento es máximo.
+  \item Falso o verdadero, justifica: si $\rho = \eta/(2m) \ge \omega = \sqrt{k/m}$, entonces toda solución no trivial de $x'' + 2\rho x' + \omega^2 x = 0$ pasa por $x = 0$ a lo más una vez en $t > 0$, sin importar las condiciones iniciales.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.11}{2}
+Un oscilador sin amortiguamiento, inicialmente en reposo en su equilibrio, recibe una fuerza periódica:
+\[
+x'' + 25x = 16\cos(\lambda t), \qquad x(0) = 0,\quad x'(0) = 0, \qquad t \ge 0,
+\]
+con $\lambda > 0$.
+\begin{enumerate}
+  \item Resuelve para $\lambda = 3$ y escribe la solución como producto de dos senos (pulsaciones). Identifica la envolvente y el periodo de la oscilación rápida.
+  \item Resuelve para $\lambda = 5$. Explica por qué la propuesta $A\cos 5t + B\sin 5t$ fracasa y demuestra que la solución no está acotada (resonancia pura).
+  \item Resuelve para $\lambda \neq 5$ arbitraria y verifica que el límite de esa solución cuando $\lambda \to 5$, con $t$ fijo, es la solución del inciso (b).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED06.12}{3}
+Considera el oscilador forzado y amortiguado
+\[
+x'' + 2\rho x' + \omega^2 x = F\cos(\lambda t), \qquad \rho, \omega, F, \lambda > 0.
+\]
+\begin{enumerate}
+  \item Demuestra que toda solución es $x = x_h + x_p$, donde $x_h$ resuelve la homogénea y cumple $x_h(t) \to 0$ cuando $t \to \infty$ (en los tres regímenes de amortiguamiento), y
+  \[
+  x_p(t) = A\cos(\lambda t - \delta), \qquad A = \frac{F}{\sqrt{(\omega^2 - \lambda^2)^2 + 4\rho^2\lambda^2}},
+  \]
+  con $\delta \in (0,\pi)$ determinado por $\cos\delta = (\omega^2 - \lambda^2)/\sqrt{(\omega^2 - \lambda^2)^2 + 4\rho^2\lambda^2}$ y $\sin\delta = 2\rho\lambda/\sqrt{(\omega^2 - \lambda^2)^2 + 4\rho^2\lambda^2}$. Por eso $x_p$ se llama \emph{estado estacionario} y $A = A(\lambda)$ su amplitud.
+  \item Demuestra que si $\omega^2 > 2\rho^2$, la amplitud $A(\lambda)$ alcanza su máximo en $\lambda^{*} = \sqrt{\omega^2 - 2\rho^2}$ y vale $A(\lambda^{*}) = \dfrac{F}{2\rho\sqrt{\omega^2 - \rho^2}}$; y que si $\omega^2 \le 2\rho^2$, $A$ es estrictamente decreciente en $(0,\infty)$ (no hay resonancia práctica).
+  \item Un circuito en serie tiene inductancia $L = 1$ H, resistencia $R = 2\ \Omega$, capacitancia $C = \tfrac{1}{5}$ F y fem $E(t) = 20\cos(\lambda t)$ V; la carga $q(t)$ del capacitor satisface $Lq'' + Rq' + \tfrac{1}{C}q = E(t)$. Escribe la analogía con el sistema masa--resorte, halla la frecuencia $\lambda^{*}$ que maximiza la amplitud de la carga en estado estacionario y calcula esa carga $q_p(t)$ y la corriente $i_p = q_p'$ para $\lambda = \lambda^{*}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED06.12}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

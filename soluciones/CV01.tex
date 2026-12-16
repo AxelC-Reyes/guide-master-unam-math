@@ -1,0 +1,153 @@
+\section*{Soluciones: CV01 --- Topología, límites y continuidad en varias variables}
+
+\begin{solucion}{CV01.01}
+
+Es la bola abierta de radio dos, así que $\boxed{\operatorname{int}A=A}$, $\boxed{\overline A=\{x^2+y^2\le4\}}$ y $\boxed{\partial A=\{x^2+y^2=4\}}$. Con detalle, escribiendo $\norm p$ por la norma euclidiana de $p=(x,y)$:
+
+\emph{Interior.} Si $p\in A$ y $\rho=2-\norm p>0$, todo $q\in B(p,\rho)$ cumple $\norm q\le\norm{q-p}+\norm p<\rho+\norm p=2$. Así $B(p,\rho)\subset A$, el conjunto $A$ es abierto y por tanto coincide con su interior.
+
+\emph{Clausura.} Si $\norm p\le2$, los puntos $(1-1/k)p$ tienen norma $(1-1/k)\norm p<2$, luego están en $A$, y tienden a $p$; así $p\in\overline A$. Recíprocamente, si $\norm p>2$, la bola $B(p,\norm p-2)$ no toca $A$: cada $q$ suyo cumple $\norm q\ge\norm p-\norm{p-q}>2$. Según la caracterización del resumen, un punto así no está en la clausura. Las dos contenciones dan la igualdad.
+
+\emph{Frontera.} Si $\norm p=2$, cada bola $B(p,\eps)$ contiene a $(1-\delta)p\in A$ y a $(1+\delta)p\notin A$ para $\delta>0$ pequeño, así que $p$ es punto frontera. Si $\norm p\ne2$, la bola de radio $|2-\norm p|$ centrada en $p$ queda contenida en $A$ o en su complemento, y entonces $p$ no está en la frontera.
+\end{solucion}
+
+\begin{solucion}{CV01.02}
+
+Ninguna bola plana está contenida en un segmento, así su interior es vacío y no es abierto. Los extremos $(0,0),(1,0)$ son límites de puntos de $B$ que no pertenecen a él, así no es cerrado. Su clausura es $\boxed{[0,1]\times\{0\}}$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.03}
+
+El disco cerrado es cerrado y acotado, luego compacto. El cuadrado abierto no es cerrado. La hipérbola es cerrada como preimagen de $\{1\}$ por el producto, pero no acotada, pues contiene $(n,1/n)$. Los últimos dos no son compactos.
+
+\end{solucion}
+
+\begin{solucion}{CV01.04}
+
+Las tres coordenadas convergen a $0,0,2$, respectivamente. Por convergencia coordenada, el límite vectorial es $\boxed{(0,0,2)}$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.05}
+
+Fuera del origen el valor absoluto es a lo más $x^2+y^2=\norm{(x,y)}^2\to0$. Por sándwich el límite es $\boxed0$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.06}
+
+Por $y=0$ vale cero; por $y=x\ne0$ vale $1/2$. Ambas trayectorias se acercan al origen y dan límites distintos. Por tanto el límite multivariable no existe.
+
+\end{solucion}
+
+\begin{solucion}{CV01.07}
+
+Para $(x,y)\ne0$, $|x^2y/(x^2+y^2)|\le|y|\le\norm{(x,y)}$. La cota tiende a cero, luego el límite es $\boxed0$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.08}
+
+Si $x\in B(a,r)$, toma $\delta=r-\norm{x-a}>0$. Para $\norm{y-x}<\delta$, la desigualdad triangular da $\norm{y-a}\le\norm{y-x}+\norm{x-a}<r$. Así $B(x,\delta)\subset B(a,r)$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.09}
+
+Un punto de la unión pertenece a uno de sus abiertos y hereda una bola contenida. Para una intersección finita, toma el mínimo positivo de los radios de las bolas correspondientes al punto. La intersección $\bigcap_{n\ge1}(-1/n,1/n)=\{0\}$ no es abierta en $\R$, mostrando que finitud importa.
+
+\end{solucion}
+
+\begin{solucion}{CV01.10}
+
+Si $F$ es cerrado y $x_k\in F\to x\notin F$, una bola de su complemento alrededor de $x$ debería contener eventualmente a $x_k$, contradicción. Si $F$ no es cerrado, existe $x\notin F$ que está en su clausura. Elige $x_k\in F\cap B(x,1/k)$; entonces $x_k\to x\notin F$, violando la propiedad secuencial.
+
+\end{solucion}
+
+\begin{solucion}{CV01.11}
+
+Cada $x_i^2\le\sum_jx_j^2$ da $|x_i|\le\norm x_2$ para todo $i$ y, tomando el máximo sobre $i$, $\norm x_\infty\le\norm x_2$. También $\sum_jx_j^2\le n\max_j|x_j|^2$ da $\norm x_2\le\sqrt n\norm x_\infty$.
+
+Para la convergencia por coordenadas, escribe $x^{(k)}$ por el $k$-ésimo término de la sucesión de vectores y $x^{(k)}_i$ por su $i$-ésima coordenada, reservando $x_i$ para las coordenadas del límite $x$. Si $\norm{x^{(k)}-x}_\infty\to0$, cada $|x^{(k)}_i-x_i|\le\norm{x^{(k)}-x}_\infty\to0$. Recíprocamente, si las $n$ sucesiones coordenadas convergen, dado $\eps>0$ toma para cada $i$ un índice $N_i$ con $|x^{(k)}_i-x_i|<\eps$ cuando $k\ge N_i$; como sólo hay $n$ índices, $N=\max_iN_i$ es finito y $\norm{x^{(k)}-x}_\infty<\eps$ para $k\ge N$. Las desigualdades anteriores aplicadas a $x^{(k)}-x$ trasladan esto a la norma euclidiana, pues $\norm{x^{(k)}-x}_\infty\le\norm{x^{(k)}-x}_2\le\sqrt n\norm{x^{(k)}-x}_\infty$: una tiende a cero si y sólo si la otra lo hace. Como complemento, $\norm x_2\le\norm x_1\le\sqrt n\norm x_2$, la primera al expandir el cuadrado de la suma de valores absolutos y la segunda por Cauchy--Schwarz aplicado a $(|x_i|)$ y $(1,\dots,1)$, así que las tres normas usuales son equivalentes con constantes que sólo dependen de $n$.
+
+\end{solucion}
+
+\begin{solucion}{CV01.12}
+
+De una sucesión acotada, extrae una subsucesión cuya primera coordenada converja. De ésta extrae otra cuya segunda coordenada converja, conservando la convergencia de la primera. Repite hasta la coordenada $n$. La subsucesión final converge en cada coordenada y por tanto en norma euclidiana.
+
+\end{solucion}
+
+\begin{solucion}{CV01.13}
+
+Por $y=mx$, si $m\ne0$, la expresión es $mx/(x^2+m^2)\to0$; en los ejes es cero. Sin embargo por $y=x^2\ne0$ vale $1/2$. Así probar todas las rectas no es suficiente para establecer el límite.
+
+\end{solucion}
+
+\begin{solucion}{CV01.14}
+
+De $2|xy|\le x^2+y^2$ resulta $|f(x,y)|\le\sqrt{x^2+y^2}/2$. Esta cota tiende a cero, igual al valor definido. Por tanto sí es continua.
+
+\end{solucion}
+
+\begin{solucion}{CV01.15}
+
+Si $f(x)$ está en el abierto $U$, existe $\eps>0$ con $B(f(x),\eps)\subset U$. La continuidad en $x$ da $\delta>0$ tal que $f(B(x,\delta))\subset B(f(x),\eps)$. Esa bola del dominio queda contenida en $f^{-1}(U)$, probando apertura.
+
+\end{solucion}
+
+\begin{solucion}{CV01.16}
+
+Para una sucesión $y_j\in f(K)$ elige $x_j\in K$ con $f(x_j)=y_j$. Una subsucesión $x_{j_k}$ converge a $x\in K$ por compacidad. La continuidad da $y_{j_k}\to f(x)\in f(K)$. En espacios euclidianos la compacidad secuencial equivale a compacidad, así la imagen es compacta.
+
+\end{solucion}
+
+\begin{solucion}{CV01.17}
+
+Su imagen es un compacto no vacío de $\R$, por lo que es cerrado y acotado. Su supremo e ínfimo existen y son límites de sucesiones de valores; por cerradura pertenecen a la imagen. Los puntos del dominio que producen esos valores realizan máximo y mínimo.
+
+\end{solucion}
+
+\begin{solucion}{CV01.18}
+
+Si fallara, existirían $\eps_0>0$ y $x_j,y_j\in K$ con $\norm{x_j-y_j}\to0$ y $\norm{f(x_j)-f(y_j)}\ge\eps_0$. Extrae $x_{j_k}\to x\in K$; entonces $y_{j_k}\to x$. La continuidad lleva ambas imágenes a $f(x)$, contradiciendo su separación.
+
+\end{solucion}
+
+\begin{solucion}{CV01.19}
+
+Para dos puntos $a,b$ del conjunto, la trayectoria $\gamma(t)=(1-t)a+tb$, $0\le t\le1$, está contenida en él por convexidad. El plano perforado no es convexo porque el segmento de $(1,0)$ a $(-1,0)$ pasa por cero. Sí es conexo por trayectorias: se pueden unir puntos mediante segmentos radiales y arcos de un círculo de radio positivo.
+
+\end{solucion}
+
+\begin{solucion}{CV01.20}
+
+Elige $R>0$ tal que fuera de la bola cerrada $\overline B(0,R)$ se cumpla $f(x)>f(0)+1$. Dentro de esa bola compacta, $f$ alcanza un mínimo $m\le f(0)$. Todos los valores exteriores son mayores que $m$, por lo que el mismo minimizador es global.
+
+\end{solucion}
+
+\begin{solucion}{CV01.21}
+
+Si su distancia fuera cero, existirían $a_j\in A,b_j\in B$ con $\norm{a_j-b_j}\to0$. Extrae una subsucesión de $a_j$ convergente a $a\in A$ y después una de los $b_j$ correspondientes convergente a $b\in B$. Entonces $\norm{a-b}=0$, por lo que $a=b$ pertenece a ambos, contradicción.
+
+\end{solucion}
+
+\begin{solucion}{CV01.22}
+
+Toma $A=\{(x,0):x\in\R\}$ y $B=\{(x,y):xy=1\}$. Son cerrados como preimágenes de cero y uno por funciones continuas, y disjuntos porque $xy=0$ en $A$. Pero $(n,0)\in A$ y $(n,1/n)\in B$ tienen distancia $1/n\to0$. No son compactos.
+
+\end{solucion}
+
+\begin{solucion}{CV01.23}
+
+Si la imagen se separara en dos abiertos relativos disjuntos, no vacíos y que la cubren, sus preimágenes serían una separación del dominio, contradiciendo conexidad. Un subconjunto conexo de $\R$ es un intervalo: si omitiera un valor entre dos suyos, las intersecciones con las dos semirrectas definidas por ese valor lo separarían. Así se alcanza todo valor intermedio.
+
+Si $f(X)=A\cup B$ fuera una separación en abiertos relativos disjuntos y no vacíos, $f^{-1}(A),f^{-1}(B)$ serían abiertos relativos de $X$, disjuntos y cubrirían $X$. Son no vacíos porque cada punto de $A$ o $B$ pertenece por definición a la imagen. Eso contradice que $X$ sea conexo. Para una imagen real con valores $u<v$, si faltara $c\in(u,v)$, los conjuntos $f(X)\cap(-\infty,c)$ y $f(X)\cap(c,\infty)$ formarían precisamente tal separación, así todo valor intermedio debe alcanzarse.
+\end{solucion}
+
+\begin{solucion}{CV01.24}
+
+Con $r=\sqrt{x^2+y^2}>0$, $|x|,|y|\le r$, por lo que $|f(x,y)|\le r^{a+b-2c}$. El exponente es positivo, así la cota tiende a cero y el límite es $\boxed0$. Esta condición es suficiente y evita depender de una elección de trayectoria.
+
+\end{solucion}

@@ -1,0 +1,73 @@
+% Generado por herramientas/armar.py. No editar a mano: edita capitulos/ y vuelve a correr el script.
+\documentclass[11pt]{article}
+\input{preambulo.tex}
+\input{edicion.tex}
+
+\usepackage{multicol}
+\newcommand{\bit}[2]{\makebox[4.8em][l]{\texttt{\footnotesize #1}}\makebox[2.8em][l]{\scriptsize\dificultad{#2}}%
+  \makebox[1.6em]{$\square$}\makebox[1.6em]{$\square$}\makebox[1.6em]{$\square$}\par}
+\newcommand{\bitcap}[1]{\par\medskip{\bfseries\small #1}\par\smallskip}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Guía de ejercicios\par}
+\vspace{0.6cm}
+{\Large Examen de admisión a la Maestría en Ciencias Matemáticas\par}
+{\large Universidad Nacional Autónoma de México\par}
+\vspace{1.2cm}
+{\Large\color{NavyBlue} Álgebra Lineal \quad$\cdot$\quad Cálculo Diferencial e Integral\par}
+\vspace{1.5cm}
+\begin{tabular}{rl}
+Capítulos & 24 \\
+Simulacros de examen & 10 \\
+Ejercicios en total & 676 \\
+Nivel $\bigstar$ / $\bigstar\bigstar$ / $\bigstar\bigstar\bigstar$ & 192 / 392 / 92 \\
+\end{tabular}
+\vfill
+{\large Plan de preparación: septiembre 2026 -- octubre 2027\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\input{orientacion.tex}
+\clearpage
+\tableofcontents
+\clearpage
+\part{Álgebra Lineal}
+\input{capitulos/AL01.tex}
+\input{capitulos/AL02.tex}
+\input{capitulos/AL03.tex}
+\input{capitulos/AL04.tex}
+\input{capitulos/AL05.tex}
+\input{capitulos/AL06.tex}
+\input{capitulos/AL07.tex}
+\input{capitulos/AL08.tex}
+\input{capitulos/AL09.tex}
+\input{capitulos/AL10.tex}
+\clearpage
+\part{Cálculo en una variable}
+\input{capitulos/CA01.tex}
+\input{capitulos/CA02.tex}
+\input{capitulos/CA03.tex}
+\input{capitulos/CA04.tex}
+\input{capitulos/CA05.tex}
+\input{capitulos/CA06.tex}
+\input{capitulos/CA07.tex}
+\input{capitulos/CA08.tex}
+\clearpage
+\part{Cálculo en varias variables}
+\input{capitulos/CV01.tex}
+\input{capitulos/CV02.tex}
+\input{capitulos/CV03.tex}
+\input{capitulos/CV04.tex}
+\input{capitulos/CV05.tex}
+\input{capitulos/CV06.tex}
+\clearpage
+\part{Simulacros de examen}
+\input{capitulos/SAL.tex}
+\input{capitulos/SCA.tex}
+\input{bitacora.tex}
+\end{document}

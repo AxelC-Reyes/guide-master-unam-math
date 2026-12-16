@@ -1,0 +1,347 @@
+\section*{Soluciones: ED02 --- Ecuaciones lineales de primer orden}
+
+\begin{solucion}{ED02.01}
+En los tres casos el método es el mismo: escribir $y' + p(x)y = g(x)$ con $p, g$ continuas en el intervalo, multiplicar por $\mu = e^{\int p}$ (que cumple $\mu' = p\mu$, así que $\mu y' + p\mu y = (\mu y)'$) e integrar.
+
+\textbf{(a)} Ya está en forma estándar con $p(x) = 2$, $g(x) = 4x$, continuas en $\R$. Factor integrante: $\mu = e^{\int 2\dd x} = e^{2x}$. Entonces $(e^{2x}y)' = 4xe^{2x}$. Por partes ($u = 4x$, $\dd v = e^{2x}\dd x$):
+\[
+\int 4xe^{2x}\dd x = 2xe^{2x} - \int 2e^{2x}\dd x = 2xe^{2x} - e^{2x} + c = (2x - 1)e^{2x} + c.
+\]
+Dividiendo entre $e^{2x} > 0$:
+\[
+\boxed{y = 2x - 1 + c\,e^{-2x}, \qquad x \in \R.}
+\]
+Comprobación: $y' + 2y = 2 - 2ce^{-2x} + 4x - 2 + 2ce^{-2x} = 4x$.
+
+\textbf{(b)} En $(-1,\infty)$ se tiene $x + 1 > 0$ y podemos dividir: $y' - \frac{2}{x+1}y = 2(x+1)^{3}$, con $p(x) = -\frac{2}{x+1}$ y $g(x) = 2(x+1)^{3}$ continuas en $(-1,\infty)$. Factor integrante:
+\[
+\mu = e^{-\int \frac{2}{x+1}\dd x} = e^{-2\ln(x+1)} = (x+1)^{-2}
+\]
+(sin valor absoluto porque $x + 1 > 0$). Entonces $\left(\frac{y}{(x+1)^{2}}\right)' = (x+1)^{-2}\cdot 2(x+1)^{3} = 2(x+1)$, e integrando, $\frac{y}{(x+1)^{2}} = (x+1)^{2} + c$:
+\[
+\boxed{y = (x+1)^{4} + c\,(x+1)^{2}, \qquad x > -1.}
+\]
+Comprobación: $(x+1)\big(4(x+1)^{3} + 2c(x+1)\big) - 2(x+1)^{4} - 2c(x+1)^{2} = 2(x+1)^{4}$.
+
+\textbf{(c)} Forma estándar con $p = \tan x$ y $g = \sec x$, continuas en $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$, donde $\cos x > 0$. Como $\int\tan x\dd x = -\ln(\cos x)$ en ese intervalo,
+\[
+\mu = e^{-\ln\cos x} = \frac{1}{\cos x} = \sec x.
+\]
+Multiplicando: $(y\sec x)' = \sec^{2}x$, así que $y\sec x = \tan x + c$ y, multiplicando por $\cos x$,
+\[
+\boxed{y = \sin x + c\cos x, \qquad -\tfrac{\pi}{2} < x < \tfrac{\pi}{2}.}
+\]
+Comprobación: $y' + (\tan x)y = \cos x - c\sin x + \frac{\sin^{2}x}{\cos x} + c\sin x = \frac{\cos^{2}x + \sin^{2}x}{\cos x} = \sec x$.
+\end{solucion}
+
+\begin{solucion}{ED02.02}
+\textbf{(a)} Como $1 + x^{2} > 0$, la forma estándar es $y' + \frac{2x}{1+x^{2}}y = \frac{2x}{1+x^{2}}$, con $p$ y $g$ continuas en todo $\R$; el teorema garantiza solución en $\boxed{I = \R}$. Aquí no hace falta calcular $\mu$ por separado: el lado izquierdo original ya es una derivada exacta, $(1+x^{2})y' + 2xy = \big((1+x^{2})y\big)'$ (de hecho $\mu = e^{\int 2x/(1+x^{2})} = 1 + x^{2}$). Entonces
+\[
+\big((1+x^{2})y\big)' = 2x \implies (1+x^{2})y = x^{2} + c.
+\]
+Con $y(0) = 3$: $c = 3$. Así
+\[
+\boxed{y = \frac{x^{2} + 3}{x^{2} + 1} = 1 + \frac{2}{1 + x^{2}}, \quad x \in \R, \qquad \lim_{x\to\infty}y(x) = 1.}
+\]
+Comprobación: $y' = -\frac{4x}{(1+x^{2})^{2}}$, luego $(1+x^{2})y' + 2xy = -\frac{4x}{1+x^{2}} + 2x + \frac{4x}{1+x^{2}} = 2x$, y $y(0) = 3$.
+
+\textbf{(b)} El coeficiente de $y'$ se anula en $x = 0$. Para $x \neq 0$: $y' - \frac{3}{x}y = x^{3}$, con $p = -3/x$ y $g = x^{3}$ continuas en $(-\infty,0)$ y en $(0,\infty)$. Como $x_0 = 1 > 0$, el intervalo garantizado es $\boxed{(0,\infty)}$. Factor integrante en $x > 0$: $\mu = e^{-3\ln x} = x^{-3}$. Entonces $(x^{-3}y)' = x^{-3}\cdot x^{3} = 1$, de donde $x^{-3}y = x + c$ y $y = x^{4} + cx^{3}$. Con $y(1) = 2$: $1 + c = 2$, $c = 1$:
+\[
+\boxed{y = x^{4} + x^{3}, \qquad x > 0.}
+\]
+Comprobación: $xy' - 3y = x(4x^{3} + 3x^{2}) - 3x^{4} - 3x^{3} = x^{4}$, y $y(1) = 2$. (La fórmula tiene sentido en todo $\R$, pero el teorema solo garantiza la solución, y su unicidad, en $(0,\infty)$.)
+\end{solucion}
+
+\begin{solucion}{ED02.03}
+\textbf{(a)} Despejando, $y' = \frac{1}{x + y^{2}}$: el lado derecho no es de la forma $g(x) - p(x)y$, porque depende de $y$ a través de $y^{2}$ en un denominador. Equivalentemente, en $(x + y^{2})y' = 1$ aparece el producto $y^{2}y'$, que no es lineal en $(y, y')$.
+
+Observa que en toda solución $y' = 1/(x + y^{2}) \neq 0$, así que la hipótesis $y' \neq 0$ se cumple siempre; $y'$ es continua y no se anula en un intervalo, por lo que $y$ es estrictamente monótona y tiene inversa $x = x(y)$, con $\dv{x}{y} = \frac{1}{y'}$ (derivada de la función inversa). Entonces
+\[
+\dv{x}{y} = x + y^{2}, \qquad\text{es decir}\qquad \dv{x}{y} - x = y^{2},
+\]
+que es lineal en la incógnita $x$ con variable independiente $y$, coeficientes $p(y) = -1$ y $g(y) = y^{2}$, continuos en $\R$. Factor integrante: $\mu = e^{-y}$. Entonces $(e^{-y}x)' = y^{2}e^{-y}$. Integrando por partes dos veces,
+\[
+\int y^{2}e^{-y}\dd y = -y^{2}e^{-y} + \int 2ye^{-y}\dd y = -y^{2}e^{-y} - 2ye^{-y} - 2e^{-y} + c = -(y^{2} + 2y + 2)e^{-y} + c,
+\]
+así que
+\[
+\boxed{x = c\,e^{y} - y^{2} - 2y - 2.}
+\]
+Comprobación: $\dv{x}{y} - x = ce^{y} - 2y - 2 - ce^{y} + y^{2} + 2y + 2 = y^{2}$.
+
+\textbf{(b)} El punto inicial es $(x,y) = (-2,0)$: $-2 = c - 2$, luego $c = 0$ y la curva solución es
+\[
+x = -y^{2} - 2y - 2 = -(y+1)^{2} - 1,
+\]
+una parábola que abre hacia la izquierda con vértice en $(-1,-1)$. Despejando, $(y+1)^{2} = -1 - x$, que exige $x \le -1$, y $y + 1 = \pm\sqrt{-1-x}$. En $x = -2$ debe ser $y + 1 = 1 > 0$, así que tomamos la rama positiva:
+\[
+\boxed{y = -1 + \sqrt{-1 - x}, \qquad x < -1.}
+\]
+En $x = -1$ la raíz no es derivable, de modo que el intervalo abierto de definición es $(-\infty,-1)$. Comprobación: $y' = -\frac{1}{2\sqrt{-1-x}}$ y (ver (c)) $x + y^{2} = -2\sqrt{-1-x}$, así que $(x + y^{2})y' = 1$; además $y(-2) = -1 + 1 = 0$.
+
+\textbf{(c)} A lo largo de la solución,
+\[
+x + y^{2} = x + \big(1 - 2\sqrt{-1-x} + (-1-x)\big) = -2\sqrt{-1-x} \xrightarrow[x\to -1^{-}]{} 0,
+\]
+y por lo tanto $y' = \frac{1}{x + y^{2}} = -\frac{1}{2\sqrt{-1-x}} \to -\infty$: la tangente se vuelve vertical en el vértice $(-1,-1)$ de la parábola.
+
+Supón que existiera una solución $z$ en un intervalo abierto $J \ni -1$ que coincide con $y$ en $J \cap (-\infty,-1)$. Como $z$ es derivable, es continua, y $z(-1) = \lim_{x\to -1^{-}}y(x) = -1$. Pero al evaluar la ecuación en $x = -1$:
+\[
+\big(-1 + z(-1)^{2}\big)\,z'(-1) = (-1 + 1)\,z'(-1) = 0 \neq 1,
+\]
+contradicción. Por tanto $\boxed{(-\infty,-1)}$ es el intervalo máximo de la solución. (Del otro lado de la parábola la curva continúa, pero como gráfica de una función de $y$, no de $x$.)
+\end{solucion}
+
+\begin{solucion}{ED02.04}
+\textbf{(a)} La homogénea $y' + y = 0$ tiene $p = 1$; con $\mu = e^{x}$ queda $(e^{x}y)' = 0$, luego $e^{x}y = c$ y
+\[
+\boxed{y_h = c\,e^{-x}.}
+\]
+
+\textbf{(b)} \emph{Idea de Lagrange:} dejar variar la constante de $y_h$. Sea $y_p = k(x)e^{-x}$. Por la regla del producto, $y_p' = k'e^{-x} - ke^{-x}$, y al sustituir
+\[
+y_p' + y_p = k'e^{-x} - ke^{-x} + ke^{-x} = k'(x)e^{-x}.
+\]
+Los términos con $k$ se cancelan precisamente porque $e^{-x}$ resuelve la homogénea. La ecuación exige $k'e^{-x} = 2\sin x$, es decir,
+\[
+k'(x) = 2e^{x}\sin x.
+\]
+Siguiendo la sugerencia, $\big(e^{x}(\sin x - \cos x)\big)' = e^{x}(\sin x - \cos x) + e^{x}(\cos x + \sin x) = 2e^{x}\sin x$. Así que basta $k(x) = e^{x}(\sin x - \cos x)$ (cualquier constante de integración solo reproduce $y_h$), y
+\[
+\boxed{y_p = e^{x}(\sin x - \cos x)\,e^{-x} = \sin x - \cos x.}
+\]
+Comprobación: $y_p' + y_p = \cos x + \sin x + \sin x - \cos x = 2\sin x$.
+
+\textbf{(c)} Por la estructura $y = y_h + y_p$:
+\[
+\boxed{y = \sin x - \cos x + c\,e^{-x}, \qquad x \in \R.}
+\]
+Con el factor integrante $\mu = e^{x}$: $(e^{x}y)' = 2e^{x}\sin x$, luego $e^{x}y = e^{x}(\sin x - \cos x) + c$ y se obtiene la misma familia. No es casualidad: en variación de parámetros $k' = g\,e^{\int p} = \mu g$, que es exactamente la función que se integra con el factor integrante; ambos métodos hacen la misma integral.
+\end{solucion}
+
+\begin{solucion}{ED02.05}
+\textbf{(a)} Sea $w = y - y_p$. Si $y$ es solución, restando $y_p' + py_p = g$ de $y' + py = g$ se obtiene
+\[
+w' + pw = (y' + py) - (y_p' + py_p) = g - g = 0,
+\]
+así que $w$ resuelve la homogénea. Recíprocamente, si $w' + pw = 0$ y $y = y_p + w$, entonces $y' + py = (y_p' + py_p) + (w' + pw) = g + 0 = g$. Esto es la estructura $y = y_p + y_h$.
+
+\textbf{(b)} Como $p$ es continua en $I$, tiene una antiderivada $P$ en $I$ (teorema fundamental del cálculo), con $P' = p$. Si $h$ resuelve $h' + ph = 0$ en $I$,
+\[
+\big(e^{P}h\big)' = e^{P}P'h + e^{P}h' = e^{P}(h' + ph) = 0 \quad\text{en } I.
+\]
+Una función con derivada nula en un intervalo es constante, así que $e^{P}h = c$ y $h = c\,e^{-P}$. Recíprocamente, $(ce^{-P})' + p\,ce^{-P} = -pce^{-P} + pce^{-P} = 0$. Por tanto las soluciones de la homogénea son exactamente $\boxed{c\,e^{-P(x)}}$, $c \in \R$ (se usó que $I$ es un intervalo).
+
+\textbf{(c)} (i) \textbf{Falso.} Sumando las dos ecuaciones, $(y_1 + y_2)' + p(y_1 + y_2) = 2g$, que difiere de $g$ en todo punto donde $g \neq 0$. Contraejemplo explícito: en $y' + y = 1$ (con $I = \R$), $y_1 = y_2 = 1$ son soluciones ($0 + 1 = 1$), pero $y_1 + y_2 = 2$ da $0 + 2 = 2 \neq 1$.
+
+(ii) \textbf{Verdadero.} Por linealidad de la derivada,
+\[
+\Big(\tfrac{y_1 + y_2}{2}\Big)' + p\,\tfrac{y_1 + y_2}{2} = \tfrac{1}{2}(y_1' + py_1) + \tfrac{1}{2}(y_2' + py_2) = \tfrac{1}{2}g + \tfrac{1}{2}g = g.
+\]
+En general, $\alpha y_1 + \beta y_2$ produce $(\alpha + \beta)g$, así que es solución cuando $\alpha + \beta = 1$: las soluciones de la no homogénea forman un espacio afín, no un subespacio.
+
+\textbf{(d)} Por (a), $y_2 - y_1 = e^{-x^{2}}$ resuelve la homogénea: $\big(e^{-x^{2}}\big)' + p(x)e^{-x^{2}} = 0$, es decir, $-2xe^{-x^{2}} + p(x)e^{-x^{2}} = 0$. Como $e^{-x^{2}} \neq 0$, necesariamente $p(x) = 2x$ para todo $x$. Después, de que $y_1 = x$ es solución, $g(x) = y_1' + p\,y_1 = 1 + 2x^{2}$. Esto prueba que los datos determinan $p$ y $g$:
+\[
+\boxed{p(x) = 2x, \qquad g(x) = 1 + 2x^{2}.}
+\]
+Por (a) y (b), con $P = x^{2}$, la solución general es $y = x + c\,e^{-x^{2}}$; con $y(0) = 5$ se tiene $c = 5$:
+\[
+\boxed{y = x + 5e^{-x^{2}}, \qquad x \in \R.}
+\]
+Comprobación: $y' + 2xy = 1 - 10xe^{-x^{2}} + 2x^{2} + 10xe^{-x^{2}} = 1 + 2x^{2}$.
+\end{solucion}
+
+\begin{solucion}{ED02.06}
+\textbf{(a)} El lado izquierdo es una derivada exacta: $(x-1)y' + y = \big((x-1)y\big)'$. En cada intervalo $(-\infty,1)$ y $(1,\infty)$ (donde la forma estándar $y' + \frac{1}{x-1}y = \frac{2x}{x-1}$ tiene coeficientes continuos, y $\mu = \abs{x-1}$, que salvo signo es $x - 1$):
+\[
+\big((x-1)y\big)' = 2x \implies (x-1)y = x^{2} + c \implies y = \frac{x^{2} + c}{x - 1},
+\]
+con una constante $c$ que puede ser distinta en cada intervalo.
+\begin{itemize}
+  \item $y(2) = 5$: $\frac{4 + c}{1} = 5$, $c = 1$: $\boxed{y = \frac{x^{2} + 1}{x - 1},\ x \in (1,\infty).}$
+  \item $y(0) = -3$: $\frac{c}{-1} = -3$, $c = 3$: $\boxed{y = \frac{x^{2} + 3}{x - 1},\ x \in (-\infty,1).}$
+\end{itemize}
+Ninguna de las dos se extiende a $x = 1$: el numerador vale $2$ y $4$ en $x = 1$, así que $\abs{y} \to \infty$ cuando $x \to 1$. En general, si $c \neq -1$ la solución explota en $x = 1$.
+
+\textbf{(b)} Sea $y$ una solución derivable en un intervalo abierto $J \ni 1$. Al evaluar la ecuación en $x = 1$: $0\cdot y'(1) + y(1) = 2$, así que \emph{necesariamente} $y(1) = 2$. Por tanto, si $y_0 \neq 2$ no hay solución.
+
+Sea ahora $y_0 = 2$. En $J \cap (1,\infty)$ la solución es, por (a), $y = \frac{x^{2} + c_{+}}{x - 1}$ para alguna constante $c_{+}$. Como $y$ es continua en $1$, $y$ está acotada cerca de $1$, y entonces $x^{2} + c_{+} = (x-1)y \to 0$ cuando $x \to 1^{+}$; es decir, $1 + c_{+} = 0$, $c_{+} = -1$, y $y = \frac{x^{2}-1}{x-1} = x + 1$. El mismo argumento en $J \cap (-\infty,1)$ da $c_{-} = -1$. Luego $y(x) = x + 1$ en todo $J$. Y $y = x + 1$ sí resuelve la ecuación en todo $\R$: $(x-1)\cdot 1 + x + 1 = 2x$. Conclusión:
+\[
+\boxed{\text{hay solución si y solo si } y_0 = 2, \text{ y es } y = x + 1 \text{ en } \R.}
+\]
+No hay contradicción con el teorema de existencia y unicidad: su hipótesis es que $p = \frac{1}{x-1}$ y $g = \frac{2x}{x-1}$ sean continuas en un intervalo que contenga a $x_0 = 1$, lo cual falla. El teorema da condiciones suficientes; cuando no se cumplen, puede pasar cualquier cosa (aquí: ninguna solución o exactamente una).
+
+\textbf{(c)} Para $x \neq 0$: $y' - \frac{2}{x}y = x^{2}$. En cada uno de los intervalos $x > 0$ y $x < 0$ un factor integrante es $\mu = e^{-2\ln\abs{x}} = x^{-2}$, y
+\[
+\Big(\frac{y}{x^{2}}\Big)' = 1 \implies y = x^{3} + c\,x^{2}.
+\]
+Estas fórmulas tienen sentido en todo $\R$ y resuelven $xy' - 2y = x^{3}$ también en $x = 0$ (donde ambos lados valen $0$): $x(3x^{2} + 2cx) - 2x^{3} - 2cx^{2} = x^{3}$. Toda solución en $\R$ es, en cada lado de $0$, de esa forma, y por continuidad vale $0$ en $x = 0$.
+\begin{itemize}
+  \item $y(0) = 0$: cada $y = x^{3} + cx^{2}$, $c \in \R$, es solución en $\R$ del PVI: hay \textbf{infinitas}. Incluso se pueden pegar constantes distintas, $y = x^{3} + c_1x^{2}$ para $x < 0$ y $y = x^{3} + c_2x^{2}$ para $x \ge 0$: es derivable en $0$ con $y'(0) = \lim_{h\to 0}(h^{2} + c_ih) = 0$, y la ecuación se cumple en $0$.
+  \item $y(0) = 1$: al evaluar la ecuación en $x = 0$ se obtiene $0\cdot y'(0) - 2y(0) = 0$, es decir, $y(0) = 0$. \textbf{Ninguna} solución cumple $y(0) = 1$.
+\end{itemize}
+Otra vez sin contradicción: $p = -2/x$ no es continua en $0$. Juntando (b) y (c): en un punto singular puede haber cero, una o infinitas soluciones.
+\end{solucion}
+
+\begin{solucion}{ED02.07}
+\textbf{(a)} Como $p$ es continua en el intervalo $I$ y $x_0 \in I$, para cada $x \in I$ el intervalo entre $x_0$ y $x$ está contenido en $I$ y $P(x) = \int_{x_0}^{x}p$ existe; por el teorema fundamental del cálculo $P$ es derivable con $P' = p$. La función $s \mapsto e^{P(s)}g(s)$ es continua en $I$, así que $G(x) = \int_{x_0}^{x}e^{P(s)}g(s)\dd s$ existe para todo $x \in I$ y es derivable con $G' = e^{P}g$. Entonces $y = e^{-P}(y_0 + G)$ está definida y es derivable en \emph{todo} $I$, y
+\[
+y' = -P'e^{-P}(y_0 + G) + e^{-P}G' = -p\,y + e^{-P}e^{P}g = -p\,y + g,
+\]
+es decir, $y' + py = g$ en $I$. Además $P(x_0) = 0$ y $G(x_0) = 0$, así que $y(x_0) = e^{0}(y_0 + 0) = y_0$.
+
+\textbf{(b)} Sea $w = z - y$ en $J$. Restando las ecuaciones, $w' + pw = 0$ en $J$ y $w(x_0) = y_0 - y_0 = 0$. Entonces
+\[
+\big(e^{P}w\big)' = e^{P}(w' + pw) = 0 \quad\text{en } J,
+\]
+y como $J$ es un intervalo, $e^{P}w$ es constante en $J$, igual a su valor en $x_0$: $e^{P(x_0)}w(x_0) = 0$. Como $e^{P} > 0$, $w \equiv 0$, es decir, $z = y$ en $J$.
+
+Conclusión (TEU para lineales): si $p, g$ son continuas en el intervalo abierto $I$ y $x_0 \in I$, el PVI $y' + py = g$, $y(x_0) = y_0$ tiene una solución definida en todo $I$ (inciso (a)) y cualquier otra solución, en cualquier subintervalo que contenga a $x_0$, es su restricción (inciso (b)). No se usó el teorema de Picard: el factor integrante basta.
+
+\textbf{(c)} $y = (1-x)^{-1}$ cumple $y' = (1-x)^{-2} = y^{2}$ y $y(0) = 1$. Cuando $x \to 1^{-}$, $y \to +\infty$; una extensión a un intervalo abierto que contenga a $1$ sería continua en $1$, y eso es imposible. Así, aunque $f(x,y) = y^{2}$ es suave en todo el plano, la solución solo vive en $(-\infty,1)$.
+
+Lo que no tiene análogo es la fórmula explícita de (a): en el caso lineal la solución se escribe con integrales de $p$ y $g$ sobre $[x_0,x]$, que son finitas para todo $x \in I$ sin importar el tamaño de $y$. Es decir, el coeficiente que multiplica a $y$ es una función conocida $p(x)$, independiente de la solución. En $y' = y\cdot y$, el ``coeficiente'' es la propia $y$: mientras más grande es la solución, más rápido crece (crecimiento superlineal), y $f$ no es Lipschitz en $y$ de forma global, así que no hay control que impida la explosión.
+
+\textbf{(d)} Aquí $p = 2x$, $g = 1$, continuas en $\R$, $x_0 = 0$, $P(x) = x^{2}$. Por (a),
+\[
+\boxed{y(x) = e^{-x^{2}}\int_{0}^{x}e^{s^{2}}\dd s,}
+\]
+definida en todo $\R$ porque $p$ y $g$ son continuas en $\R$ (la integral de la función continua $e^{s^{2}}$ existe en todo intervalo acotado aunque no tenga antiderivada elemental). Comprobación: $y' = -2xe^{-x^{2}}\int_0^{x}e^{s^{2}}\dd s + e^{-x^{2}}e^{x^{2}} = -2xy + 1$ y $y(0) = 0$.
+
+Sea $x > 0$. Como $e^{s^{2}} > 0$, la integral es positiva y $y(x) > 0$. Además, para $0 \le s < x$ se tiene $s^{2} < x^{2}$ y $e^{s^{2}} < e^{x^{2}}$; como el integrando es continuo y la desigualdad es estricta salvo en un punto,
+\[
+\int_{0}^{x}e^{s^{2}}\dd s < \int_{0}^{x}e^{x^{2}}\dd s = x\,e^{x^{2}},
+\]
+y multiplicando por $e^{-x^{2}} > 0$: $y(x) < x$. Así $\boxed{0 < y(x) < x}$ para $x > 0$.
+\end{solucion}
+
+\begin{solucion}{ED02.08}
+\textbf{(a)} \emph{Idea:} escribir $g = L + h$ con $h \to 0$ y ver que $e^{-ax}$ ``olvida'' el pasado.
+
+Con $\mu = e^{ax}$ y dato en $x_0 = 0$, toda solución es (ED02.07(a))
+\[
+y(x) = e^{-ax}\Big(y(0) + \int_{0}^{x}e^{as}g(s)\dd s\Big).
+\]
+Sea $h = g - L$, continua con $h(s) \to 0$. Como $\int_{0}^{x}e^{as}L\dd s = \frac{L}{a}(e^{ax} - 1)$,
+\[
+y(x) - \frac{L}{a} = e^{-ax}\Big(y(0) - \frac{L}{a}\Big) + e^{-ax}\int_{0}^{x}e^{as}h(s)\dd s.
+\]
+El primer término tiende a $0$ porque $a > 0$. Para el segundo, sea $\eps > 0$ y $x_1 \ge 0$ tal que $\abs{h(s)} < \eps$ para $s \ge x_1$. Para $x > x_1$, con $M = \int_0^{x_1}e^{as}\abs{h(s)}\dd s < \infty$ (integral de una continua en un compacto),
+\[
+\Big|e^{-ax}\int_0^{x}e^{as}h(s)\dd s\Big| \le e^{-ax}M + \eps\,e^{-ax}\int_{x_1}^{x}e^{as}\dd s = e^{-ax}M + \eps\,\frac{1 - e^{-a(x - x_1)}}{a} \le e^{-ax}M + \frac{\eps}{a}.
+\]
+Entonces $\limsup_{x\to\infty}\abs{y(x) - L/a} \le \eps/a$ para todo $\eps > 0$, y así $\boxed{\lim_{x\to\infty}y(x) = L/a}$. La condición inicial no importa: el término $e^{-ax}(\cdots)$ se amortigua.
+
+Ejemplo: $y' + 3y = 6 + e^{-x}$, $a = 3$, $L = 6$. Con $\mu = e^{3x}$: $(e^{3x}y)' = 6e^{3x} + e^{2x}$, luego $e^{3x}y = 2e^{3x} + \frac{1}{2}e^{2x} + c$ y
+\[
+\boxed{y = 2 + \tfrac{1}{2}e^{-x} + c\,e^{-3x} \longrightarrow 2 = \tfrac{6}{3}.}
+\]
+
+\textbf{(b)} Forma estándar con $p = -2$; $\mu = e^{-2x}$: $(e^{-2x}y)' = -4e^{-2x} + 2e^{-3x}$, y
+\[
+e^{-2x}y = 2e^{-2x} - \tfrac{2}{3}e^{-3x} + c \implies \boxed{y = 2 - \tfrac{2}{3}e^{-x} + c\,e^{2x}.}
+\]
+Comprobación: $y' - 2y = \frac{2}{3}e^{-x} + 2ce^{2x} - 4 + \frac{4}{3}e^{-x} - 2ce^{2x} = -4 + 2e^{-x}$.
+
+La parte $2 - \frac{2}{3}e^{-x}$ está entre $\frac{4}{3}$ y $2$ en $[0,\infty)$. Si $c \neq 0$, $\abs{y} \ge \abs{c}e^{2x} - 2 \to \infty$: la solución no está acotada. Luego la única solución acotada es la de $c = 0$:
+\[
+\boxed{y = 2 - \tfrac{2}{3}e^{-x}, \qquad y(0) = \tfrac{4}{3}, \qquad \lim_{x\to\infty}y = 2.}
+\]
+Como $y(0) = \frac{4}{3} + c$: si $y(0) > \frac{4}{3}$ la solución tiende a $+\infty$, y si $y(0) < \frac{4}{3}$ tiende a $-\infty$. Con $a < 0$ el término homogéneo crece en lugar de amortiguarse: la solución acotada es ``inestable''.
+
+\textbf{(c)} \textbf{Falso.} Sea $p(x) = \frac{1}{(1+x)^{2}}$, continua y positiva en $[0,\infty)$. Con $P(x) = \int_0^{x}\frac{\dd s}{(1+s)^{2}} = 1 - \frac{1}{1+x}$, las soluciones son $y = c\,e^{-P(x)}$ (ED02.05(b)), y
+\[
+\lim_{x\to\infty}c\,e^{-P(x)} = c\,e^{-1} \neq 0 \quad\text{si } c \neq 0.
+\]
+Por ejemplo, la solución con $y(0) = 1$ tiende a $1/e$. El problema es que $p$ es positiva pero tan pequeña que $\int_0^{\infty}p = 1 < \infty$.
+
+Con la hipótesis adicional, toda solución es $y(x) = y(0)e^{-P(x)}$ con $P(x) = \int_0^{x}p \to \infty$, así que $e^{-P(x)} \to 0$ y $\boxed{y(x) \to 0}$. (Ni siquiera hace falta $p > 0$.)
+\end{solucion}
+
+\begin{solucion}{ED02.09}
+\textbf{(a)} La ecuación $T' + kT = 20k$ es lineal con coeficientes constantes; $\mu = e^{kt}$ da $(e^{kt}T)' = 20ke^{kt}$, luego $e^{kt}T = 20e^{kt} + c$ y $T = 20 + c\,e^{-kt}$. Con $T(0) = 80$: $c = 60$. Con $T(10) = 50$: $60e^{-10k} = 30$, $e^{-10k} = \frac{1}{2}$, $k = \frac{\ln 2}{10}$ (por minuto). Así
+\[
+\boxed{T(t) = 20 + 60\,e^{-t\ln 2/10} = 20 + 60\cdot 2^{-t/10}.}
+\]
+La diferencia con el ambiente se reduce a la mitad cada $10$ minutos.
+
+\textbf{(b)} $T = 35$ equivale a $60\cdot 2^{-t/10} = 15$, es decir, $2^{-t/10} = \frac{1}{4}$ y $\boxed{t = 20 \text{ min}}$. A los $30$ minutos, $T(30) = 20 + \frac{60}{8} = \boxed{27{,}5\,^{\circ}\mathrm{C}}$.
+
+\textbf{(c)} $\lim_{t\to\infty}T(t) = 20$: el café tiende a la temperatura del cuarto, que es el equilibrio (atractor) de la ecuación; nunca la alcanza en tiempo finito.
+\end{solucion}
+
+\begin{solucion}{ED02.10}
+\textbf{(a)} Balance: $A' = (\text{kg/min que entran}) - (\text{kg/min que salen})$. Entran $5\cdot\frac{1}{5} = 1$ kg/min. El volumen se mantiene en $100$ L, así que la concentración es $A/100$ y salen $5\cdot\frac{A}{100} = \frac{A}{20}$ kg/min:
+\[
+A' + \tfrac{1}{20}A = 1, \qquad A(0) = 10.
+\]
+Con $\mu = e^{t/20}$: $(e^{t/20}A)' = e^{t/20}$, $e^{t/20}A = 20e^{t/20} + c$, $A = 20 + ce^{-t/20}$, y $A(0) = 10$ da $c = -10$:
+\[
+\boxed{A(t) = 20 - 10\,e^{-t/20}, \qquad \lim_{t\to\infty}A(t) = 20 \text{ kg}.}
+\]
+Coincide con lo esperado: a largo plazo el tanque tiene la concentración de entrada, $100\text{ L}\times\frac{1}{5}\text{ kg/L} = 20$ kg. Hay $15$ kg cuando $10e^{-t/20} = 5$, es decir, $\boxed{t = 20\ln 2 \approx 13{,}9 \text{ min}}$.
+
+\textbf{(b)} El volumen crece $2 - 1 = 1$ L/min: $V(t) = 20 + t$, y el tanque se llena cuando $V = 40$, en $t = 20$. Entran $2\cdot 1 = 2$ kg/min y salen $1\cdot\frac{A}{20 + t}$ kg/min:
+\[
+A' + \frac{1}{20 + t}A = 2, \qquad A(0) = 0, \qquad 0 \le t \le 20.
+\]
+El coeficiente es continuo en $t > -20$. Factor integrante: $\mu = e^{\ln(20 + t)} = 20 + t$. Entonces $\big((20+t)A\big)' = 2(20 + t)$, e integrando, $(20 + t)A = 40t + t^{2} + c$; con $A(0) = 0$, $c = 0$:
+\[
+\boxed{A(t) = \frac{t(t + 40)}{t + 20}.}
+\]
+Comprobación: $A' = \frac{(2t + 40)(t + 20) - t(t+40)}{(t+20)^{2}}$ y $A' + \frac{A}{t+20} = \frac{2t^{2} + 80t + 800}{(t+20)^{2}} = 2$. Al llenarse, $A(20) = \frac{20\cdot 60}{40} = \boxed{30 \text{ kg}}$, con concentración $\frac{30}{40} = \boxed{\tfrac{3}{4} \text{ kg/L}}$ (todavía menor que la de entrada, $1$ kg/L).
+\end{solucion}
+
+\begin{solucion}{ED02.11}
+\textbf{(a)} Con $m = 2$ y $g = 10$: $2v' = 20 - 4v$, es decir, $v' + 2v = 10$, lineal con $\mu = e^{2t}$. Entonces $(e^{2t}v)' = 10e^{2t}$, $e^{2t}v = 5e^{2t} + c$, $v = 5 + ce^{-2t}$, y $v(0) = 0$ da $c = -5$:
+\[
+\boxed{v(t) = 5\big(1 - e^{-2t}\big) \text{ m/s}.}
+\]
+Velocidad terminal: $\lim_{t\to\infty}v = \boxed{5 \text{ m/s}}$ (donde el peso $20$ N iguala a la resistencia $4v$). La mitad, $v = \frac{5}{2}$, se alcanza cuando $e^{-2t} = \frac{1}{2}$: $\boxed{t = \tfrac{\ln 2}{2} \approx 0{,}35 \text{ s}}$.
+
+\textbf{(b)} La misma solución general con $v(0) = v_0$ da $c = v_0 - 5$ y $v(t) = 5 + (v_0 - 5)e^{-2t}$. Como $e^{-2t} \to 0$, $v(t) \to 5$ para toda $v_0$: si el objeto se lanza hacia abajo más rápido que $5$ m/s, frena hasta $5$; si se lanza hacia arriba ($v_0 < 0$), sube, se detiene y cae hasta aproximarse a $5$. (Es ED02.08(a) con $a = 2$, $L = 10$.)
+
+\textbf{(c)} $i' + i = 2\sin t$, con $\mu = e^{t}$: $(e^{t}i)' = 2e^{t}\sin t$. Como en ED02.04, $\int 2e^{t}\sin t\dd t = e^{t}(\sin t - \cos t) + c$, luego $i = \sin t - \cos t + ce^{-t}$, y $i(0) = -1 + c = 0$ da $c = 1$:
+\[
+\boxed{i(t) = \sin t - \cos t + e^{-t}.}
+\]
+Parte periódica: $\sin t - \cos t = \sqrt{2}\big(\sin t\cos\frac{\pi}{4} - \cos t\sin\frac{\pi}{4}\big)$, así que
+\[
+\boxed{\sin t - \cos t = \sqrt{2}\,\sin\!\big(t - \tfrac{\pi}{4}\big)}, \qquad A = \sqrt{2},\ \varphi = \tfrac{\pi}{4}.
+\]
+La corriente oscila con amplitud $\sqrt{2}$ y va retrasada $\pi/4$ respecto a la fuerza electromotriz.
+
+\textbf{(d)} Con $i(0) = i_0$ cualquiera, $c = i_0 + 1$ e $i(t) - \sqrt{2}\sin(t - \frac{\pi}{4}) = (i_0 + 1)e^{-t} \to 0$. La parte $ce^{-t}$ (solución de la homogénea) es el \emph{transitorio}; lo que queda a largo plazo es el estado estacionario, independiente de la condición inicial.
+\end{solucion}
+
+\begin{solucion}{ED02.12}
+\textbf{(a)} $A' - \frac{1}{20}A = -10$ es lineal con $\mu = e^{-t/20}$: $(e^{-t/20}A)' = -10e^{-t/20}$, así que $e^{-t/20}A = 200e^{-t/20} + c$, y con $A(0) = A_0$:
+\[
+\boxed{A(t) = 200 + (A_0 - 200)\,e^{t/20}.}
+\]
+El equilibrio es $A = 200$ (mil pesos): el interés $200/20 = 10$ cubre exactamente los retiros. Si $A_0 > 200$, el saldo crece sin cota; si $A_0 = 200$, se mantiene constante; si $A_0 < 200$, decrece y se agota en tiempo finito (el equilibrio es repulsor). Con $A_0 = 100$: $A(t) = 200 - 100e^{t/20} = 0$ cuando $e^{t/20} = 2$:
+\[
+\boxed{T = 20\ln 2 \approx 13{,}8 \text{ años},}
+\]
+contra $100/10 = 10$ años sin interés.
+
+\textbf{(b)} $A' - \frac{1}{20}A = 10$: igual que antes, $A = -200 + ce^{t/20}$, y $A(0) = 0$ da $c = 200$: $A(t) = 200\big(e^{t/20} - 1\big)$. Vale $400$ cuando $e^{t/20} = 3$:
+\[
+\boxed{T = 20\ln 3 \approx 22 \text{ años},}
+\]
+contra $400/10 = 40$ años sin interés.
+
+\textbf{(c)} Forma estándar $A' - rA = d(t)$, con coeficientes continuos en $[0,\infty)$; $\mu = e^{-rt}$:
+\[
+\big(e^{-rt}A\big)' = e^{-rt}(A' - rA) = e^{-rt}d(t).
+\]
+Integrando de $0$ a $t$ (teorema fundamental del cálculo): $e^{-rt}A(t) - A_0 = \int_0^{t}e^{-rs}d(s)\dd s$, que es la fórmula pedida al multiplicar por $e^{rt}$. Por el TEU para lineales es la única solución, y está definida para todo $t \ge 0$.
+
+Interpretación: $e^{-rs}$ es el factor de descuento, así que $e^{-rs}d(s)\dd s$ es el valor presente (en $t = 0$) del flujo entre $s$ y $s + \dd s$. La fórmula dice que el valor presente del saldo, $e^{-rt}A(t)$, es el saldo inicial más el valor presente acumulado de todos los flujos hasta $t$.
+
+\textbf{(d)} Con $d(s) = 10e^{s/20}$ y $r = \frac{1}{20}$, $e^{-rs}d(s) = 10$ y $\int_0^{t}10\dd s = 10t$:
+\[
+\boxed{A(t) = 10\,t\,e^{t/20}.}
+\]
+Comprobación: $A' = 10e^{t/20} + \frac{t}{2}e^{t/20} = \frac{1}{20}A + 10e^{t/20}$, y $A(0) = 0$. El factor $t$ aparece porque el flujo crece a la misma tasa que la solución homogénea $e^{t/20}$ (resonancia).
+\end{solucion}

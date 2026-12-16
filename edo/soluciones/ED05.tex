@@ -1,0 +1,370 @@
+\section*{Soluciones: ED05 --- Ecuaciones lineales de orden superior: teoría y coeficientes constantes}
+
+\begin{solucion}{ED05.01}
+\textbf{(a)} Para $y = e^{ax}$ se tiene $y' = ae^{ax}$, $y'' = a^2e^{ax}$, así que $L[e^{ax}] = (a^2 - 3a + 2)e^{ax}$. Por tanto
+\[
+L[e^{x}] = (1 - 3 + 2)e^{x} = \boxed{0}, \qquad L[e^{2x}] = (4 - 6 + 2)e^{2x} = \boxed{0}, \qquad L[e^{3x}] = (9 - 9 + 2)e^{3x} = \boxed{2e^{3x}}.
+\]
+Para $y = xe^{x}$: $y' = (x+1)e^{x}$, $y'' = (x+2)e^{x}$, y
+\[
+L[xe^{x}] = \big[(x+2) - 3(x+1) + 2x\big]e^{x} = \boxed{-e^{x}}.
+\]
+
+\textbf{(b)} Buscamos una combinación de las funciones del inciso (a) cuya imagen bajo $L$ sea $4e^{3x} + 5e^{x}$. Como $L[e^{3x}] = 2e^{3x}$, se tiene $L[2e^{3x}] = 4e^{3x}$; como $L[xe^{x}] = -e^{x}$, se tiene $L[-5xe^{x}] = 5e^{x}$. Por linealidad,
+\[
+L[2e^{3x} - 5xe^{x}] = 2L[e^{3x}] - 5L[xe^{x}] = 4e^{3x} + 5e^{x},
+\]
+así que $\boxed{y_p = 2e^{3x} - 5xe^{x}}$ es una solución particular. (No sirve buscarla como múltiplo de $e^{x}$, porque $L[e^{x}] = 0$: por eso aparece $xe^{x}$.)
+
+\textbf{(c)} Por linealidad y el inciso (a),
+\[
+L[y_p + c_1e^{x} + c_2e^{2x}] = L[y_p] + c_1L[e^{x}] + c_2L[e^{2x}] = (4e^{3x} + 5e^{x}) + 0 + 0 = 4e^{3x} + 5e^{x}.
+\]
+Sea $g = 4e^{3x} + 5e^{x}$ y sean $u, v$ soluciones de $L[y] = g$. Entonces $L[u + v] = L[u] + L[v] = 2g$, y $2g \neq g$ porque $g$ no es la función cero (de hecho $g(x) > 0$ para todo $x$); así que $u + v$ no es solución. En cambio $L[u - v] = g - g = 0$: la diferencia resuelve la homogénea. La superposición vale para la ecuación homogénea; para la no homogénea lo correcto es ``particular más homogénea''.
+\end{solucion}
+
+\begin{solucion}{ED05.02}
+El TEU pide, en forma $a_n(x)y^{(n)} + \dots + a_0(x)y = g(x)$, que todos los coeficientes y $g$ sean continuos en un intervalo abierto $I$ que contenga a $x_0$ y que $a_n$ no se anule en $I$. El intervalo garantizado es el mayor intervalo abierto con esas propiedades que contiene a $x_0$.
+
+\textbf{(a)(i)} Aquí $a_2(x) = x - 2$, $a_1(x) = \sqrt{x}$, $a_0 = 3$, $g(x) = 1/(x-5)$. Las restricciones son: $\sqrt{x}$ está definida y es continua solo para $x \ge 0$ (en un intervalo abierto: $x > 0$); $a_2(x) \neq 0$ exige $x \neq 2$; $g$ es continua para $x \neq 5$. Los puntos $0, 2, 5$ parten la recta en $(0,2)$, $(2,5)$ y $(5,\infty)$. Como $x_0 = 3 \in (2,5)$, el intervalo es $\boxed{I = (2,5)}$.
+
+\textbf{(ii)} Misma ecuación, $x_0 = 1 \in (0,2)$: $\boxed{I = (0,2)}$. (El $0$ se excluye porque a la izquierda de $0$ el coeficiente $\sqrt{x}$ no está definido.)
+
+\textbf{(iii)} $a_3(x) = x$, $a_1(x) = -\cos x$, $a_0(x) = x^2$, $g(x) = \ln(4-x)$. Hay que evitar $x = 0$ (coeficiente principal nulo) y se necesita $4 - x > 0$, es decir $x < 4$. Los intervalos candidatos son $(-\infty,0)$ y $(0,4)$; como $x_0 = -1 < 0$, el intervalo es $\boxed{I = (-\infty,0)}$.
+
+\textbf{(b)} \textbf{Falso.} Las condiciones están dadas en dos puntos distintos ($0$ y $\pi$): es un problema de valores en la frontera, no un PVI, y el TEU no dice nada. De hecho la solución general de $y'' + y = 0$ es $y = c_1\cos x + c_2\sin x$ (se comprueba sustituyendo). La condición $y(0) = 0$ da $c_1 = 0$, y entonces $y(\pi) = c_2\sin\pi = 0$ se cumple para \emph{todo} $c_2$. Hay infinitas soluciones: $y = c_2\sin x$, $c_2 \in \R$.
+\end{solucion}
+
+\begin{solucion}{ED05.03}
+\textbf{(a)} La ecuación está en forma estándar (coeficiente principal $1$, que no se anula) con $p, q$ continuas en $I$, así que el TEU garantiza que el PVI $L[y] = 0$, $y(x_0) = 0$, $y'(x_0) = 0$ tiene \emph{exactamente una} solución en $I$. La función cero es solución de ese PVI ($L[0] = 0$ y cumple los datos). Como $y$ también lo es, por unicidad $y(x) = 0$ para todo $x \in I$.
+
+\textbf{(b)} Es la contrapositiva de (a): si $y$ no es idénticamente cero y $y(x_1) = 0$, no puede ocurrir $y'(x_1) = 0$, porque entonces (a) con $x_0 = x_1$ daría $y \equiv 0$. Luego $y'(x_1) \neq 0$ y $y$ cambia de signo en $x_1$: la gráfica cruza el eje.
+
+\textbf{(c)} Sea $y$ solución no trivial y supón, por contradicción, que tiene infinitos ceros en $[a,b] \subset I$. Escoge una sucesión $(x_k)$ de ceros distintos en $[a,b]$. Por Bolzano--Weierstrass tiene una subsucesión convergente; como toda sucesión real tiene una subsucesión monótona y los términos son distintos, podemos suponer (renombrando) que $(x_k)$ es estrictamente monótona y $x_k \to x^{*}$. Como $[a,b]$ es cerrado, $x^{*} \in [a,b] \subset I$.
+\begin{itemize}
+  \item Por continuidad de $y$: $y(x^{*}) = \lim y(x_k) = 0$.
+  \item $y$ es derivable (de clase $C^2$) y $y(x_k) = y(x_{k+1}) = 0$, así que por el teorema de Rolle existe $\xi_k$ estrictamente entre $x_k$ y $x_{k+1}$ con $y'(\xi_k) = 0$. Como $x_k, x_{k+1} \to x^{*}$, también $\xi_k \to x^{*}$, y por continuidad de $y'$: $y'(x^{*}) = \lim y'(\xi_k) = 0$.
+\end{itemize}
+Entonces $y(x^{*}) = y'(x^{*}) = 0$ con $x^{*} \in I$, y por (a) $y \equiv 0$, contra la hipótesis. Por tanto el número de ceros en $[a,b]$ es finito.
+
+\textbf{(d)} Toda solución de $y'' + y = 0$ es $y = c_1\cos x + c_2\sin x$. Si no es trivial, $A = \sqrt{c_1^2 + c_2^2} > 0$ y existe $\varphi$ con $c_1 = A\sin\varphi$, $c_2 = A\cos\varphi$, de modo que $y = A\sin(x + \varphi)$. Sus ceros son $x = n\pi - \varphi$, $n \in \Z$, y ahí $y'(x) = A\cos(n\pi) = \pm A \neq 0$: ceros simples, como dice (b). Consecutivos distan $\pi$, así que en $[a,b]$ hay a lo más $\frac{b-a}{\pi} + 1$ ceros: una cantidad finita, como dice (c).
+\end{solucion}
+
+\begin{solucion}{ED05.04}
+\textbf{(a)} Para $y_1 = x$: $y_1' = 1$, $y_1'' = 0$ y $x^2\cdot 0 - x\cdot 1 + x = 0$. Para $y_2 = x\ln x$: $y_2' = \ln x + 1$, $y_2'' = 1/x$ y
+\[
+x^2\cdot\frac1x - x(\ln x + 1) + x\ln x = x - x\ln x - x + x\ln x = 0.
+\]
+Wronskiano:
+\[
+\Wr(x, x\ln x) = \begin{vmatrix} x & x\ln x \\ 1 & \ln x + 1\end{vmatrix} = x\ln x + x - x\ln x = x \neq 0 \quad \text{en } (0,\infty).
+\]
+Son dos soluciones de una ecuación de orden 2 con $a_2 = x^2 \neq 0$ en $(0,\infty)$ y Wronskiano no nulo: forman un conjunto fundamental, y la solución general es $y = c_1x + c_2x\ln x$, $x > 0$.
+
+PVI: $y(1) = c_1 = 2$; $y' = c_1 + c_2(\ln x + 1)$, así que $y'(1) = c_1 + c_2 = 5$ y $c_2 = 3$:
+\[
+\boxed{y = 2x + 3x\ln x, \qquad x > 0.}
+\]
+
+\textbf{(b)} $(1)''' + 4(1)' = 0$. Para $\cos 2x$: $y' = -2\sin 2x$, $y''' = 8\sin 2x$ y $8\sin 2x + 4(-2\sin 2x) = 0$. Para $\sin 2x$: $y' = 2\cos 2x$, $y''' = -8\cos 2x$ y $-8\cos 2x + 8\cos 2x = 0$. Wronskiano (desarrollando por la primera columna):
+\[
+\Wr(1,\cos 2x,\sin 2x) = \begin{vmatrix} 1 & \cos 2x & \sin 2x \\ 0 & -2\sin 2x & 2\cos 2x \\ 0 & -4\cos 2x & -4\sin 2x \end{vmatrix} = 8\sin^2 2x + 8\cos^2 2x = \boxed{8} \neq 0.
+\]
+Tres soluciones de una ecuación de orden 3 (coeficientes constantes, $I = \R$) con Wronskiano no nulo: conjunto fundamental. Solución general: $\boxed{y = c_1 + c_2\cos 2x + c_3\sin 2x}$.
+
+\textbf{(c)} Con $(\sin^2x)' = \sin 2x$, $(\sin^2 x)'' = 2\cos 2x$, $(\cos^2 x)' = -\sin 2x$, $(\cos^2 x)'' = -2\cos 2x$:
+\[
+\Wr(\sin^2x,\cos^2x,\cos 2x) = \begin{vmatrix} \sin^2x & \cos^2x & \cos 2x \\ \sin 2x & -\sin 2x & -2\sin 2x \\ 2\cos 2x & -2\cos 2x & -4\cos 2x \end{vmatrix} = \boxed{0}
+\]
+para todo $x$, porque la tercera columna es la segunda menos la primera. Un Wronskiano idénticamente cero, \emph{por sí solo}, no permite concluir dependencia: para funciones cualesquiera el recíproco del criterio es falso (ejercicio ED05.05). Aquí sí son dependientes, y lo mostramos con una relación explícita:
+\[
+\cos 2x = \cos^2x - \sin^2x \quad\Longrightarrow\quad 1\cdot\sin^2x - 1\cdot\cos^2x + 1\cdot\cos 2x = 0 \ \text{ para todo } x,
+\]
+con coeficientes no todos nulos: son \textbf{linealmente dependientes}. Otra forma: las tres son soluciones de $y''' + 4y' = 0$ (son combinaciones de $1, \cos 2x, \sin 2x$, pues $\sin^2x = \frac{1 - \cos 2x}{2}$ y $\cos^2x = \frac{1 + \cos 2x}{2}$), y para \emph{soluciones} de una misma ecuación lineal homogénea, $\Wr \equiv 0$ sí implica dependencia.
+\end{solucion}
+
+\begin{solucion}{ED05.05}
+\textbf{(a)} $f_2(x) = x^2$ si $x \ge 0$ y $f_2(x) = -x^2$ si $x < 0$. Para $x \neq 0$ es un polinomio cerca de $x$: $f_2'(x) = 2x$ si $x > 0$ y $f_2'(x) = -2x$ si $x < 0$. En $x = 0$, por definición,
+\[
+f_2'(0) = \lim_{h \to 0}\frac{h\abs{h} - 0}{h} = \lim_{h\to 0}\abs{h} = 0.
+\]
+Entonces $f_2$ es derivable en todo $I$ y $\boxed{f_2'(x) = 2\abs{x}}$.
+
+\textbf{(b)} Con $f_1' = 2x$:
+\[
+\Wr(f_1,f_2)(x) = x^2\cdot 2\abs{x} - 2x\cdot x\abs{x} = 2x^2\abs{x} - 2x^2\abs{x} = 0 \quad\text{para todo } x \in I.
+\]
+Independencia: si $c_1x^2 + c_2x\abs{x} = 0$ para todo $x \in I$, evaluando en $x = \tfrac12$ queda $\tfrac14(c_1 + c_2) = 0$ y en $x = -\tfrac12$ queda $\tfrac14(c_1 - c_2) = 0$. Luego $c_1 = c_2 = 0$ y $f_1, f_2$ son \textbf{l.i.} en $I$. (En $(0,1)$ sí son proporcionales, $f_2 = f_1$, y en $(-1,0)$ también, $f_2 = -f_1$; pero con \emph{constantes distintas}, y la independencia se decide en todo $I$.)
+
+\textbf{(c)} No hay contradicción: el teorema habla de \emph{soluciones} de una ecuación $y'' + p(x)y' + q(x)y = 0$ con $p, q$ continuas en $I$, y $f_1$ no puede ser solución de ninguna. En efecto, si lo fuera, como $f_1(0) = 0$ y $f_1'(0) = 0$ con $0 \in I$, el ejercicio ED05.03(a) (unicidad del TEU) daría $f_1 \equiv 0$ en $I$, pero $f_1(\tfrac12) = \tfrac14 \neq 0$. Contradicción. (El mismo argumento vale para $f_2$, pues $f_2(0) = f_2'(0) = 0$.)
+
+\textbf{(d)} \textbf{Verdadero.} Supón $c_1f_1 + c_2f_2 = 0$ en todo $I$. Como ambas son derivables, derivando la identidad se obtiene $c_1f_1' + c_2f_2' = 0$ en $I$. En $x_0$:
+\[
+\begin{pmatrix} f_1(x_0) & f_2(x_0) \\ f_1'(x_0) & f_2'(x_0)\end{pmatrix}\begin{pmatrix} c_1\\ c_2\end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix},
+\]
+un sistema homogéneo cuyo determinante es $\Wr(f_1,f_2)(x_0) \neq 0$. Su única solución es $c_1 = c_2 = 0$, así que $f_1, f_2$ son l.i. en $I$. (Es la dirección del criterio que vale para funciones cualesquiera; la otra dirección es la que falla, como en (b).)
+\end{solucion}
+
+\begin{solucion}{ED05.06}
+\textbf{(a)} $W = y_1y_2' - y_1'y_2$. Derivando, los términos $y_1'y_2'$ se cancelan:
+\[
+W' = y_1'y_2' + y_1y_2'' - y_1''y_2 - y_1'y_2' = y_1y_2'' - y_1''y_2.
+\]
+Como $y_i'' = -py_i' - qy_i$,
+\[
+W' = y_1(-py_2' - qy_2) - y_2(-py_1' - qy_1) = -p\,(y_1y_2' - y_1'y_2) = -p(x)W.
+\]
+Es una ecuación lineal de primer orden en $W$. Sea $P(x) = \int_{x_0}^{x}p(s)\dd s$, derivable en $I$ con $P' = p$ (porque $p$ es continua). Entonces $\big(e^{P}W\big)' = e^{P}(W' + pW) = 0$ en $I$, y como $I$ es un intervalo, $e^{P(x)}W(x)$ es constante; evaluando en $x_0$ (donde $P(x_0) = 0$) la constante es $W(x_0)$. Así
+\[
+W(x) = W(x_0)\exp\!\left(-\int_{x_0}^{x}p(s)\dd s\right), \qquad x \in I.
+\]
+
+\textbf{(b)} La exponencial es siempre positiva. Si $W(x_0) = 0$, la fórmula da $W \equiv 0$ en $I$; si $W(x_0) \neq 0$, entonces $W(x) \neq 0$ para todo $x \in I$. Como $x_0$ era arbitrario, no hay término medio: o $W$ se anula en todo $I$ o en ningún punto.
+
+\textbf{(c)} En $(-1,1)$, $1 - x^2 > 0$, así que dividimos: $y'' - \frac{2x}{1-x^2}y' + \frac{2}{1-x^2}y = 0$, con $p(x) = -\frac{2x}{1-x^2}$ y $q(x) = \frac{2}{1-x^2}$ continuas en $(-1,1)$. En $x_0 = 0$: $W(0) = y_1(0)y_2'(0) - y_1'(0)y_2(0) = 1\cdot 1 - 0\cdot 0 = 1$. Además
+\[
+-\int_0^x p(s)\dd s = \int_0^x\frac{2s}{1-s^2}\dd s = \Big[-\ln(1-s^2)\Big]_0^x = -\ln(1-x^2),
+\]
+así que, por Abel,
+\[
+\boxed{\Wr(y_1,y_2)(x) = \frac{1}{1-x^2}, \qquad -1 < x < 1.}
+\]
+(Comprobación: $y_2 = x$ resuelve la ecuación, pues $-2x + 2x = 0$, y cumple $y_2(0) = 0$, $y_2'(0) = 1$; con $y_1 = 1 - \frac{x}{2}\ln\frac{1+x}{1-x}$ se verifica directamente que $y_1 - xy_1' = \frac{1}{1-x^2}$.)
+
+\textbf{(d)} \textbf{Verdadero.} $W(x_1) = y_1(x_1)y_2'(x_1) - y_1'(x_1)y_2(x_1) = 0\cdot y_2'(x_1) - y_1'(x_1)\cdot 0 = 0$. Por (b), $W \equiv 0$ en $I$. Falta ver que eso da dependencia (para soluciones). El sistema
+\[
+c_1y_1(x_1) + c_2y_2(x_1) = 0, \qquad c_1y_1'(x_1) + c_2y_2'(x_1) = 0
+\]
+tiene determinante $W(x_1) = 0$, luego tiene una solución $(c_1,c_2) \neq (0,0)$. Entonces $y = c_1y_1 + c_2y_2$ es solución (superposición) con $y(x_1) = y'(x_1) = 0$, y por ED05.03(a), $y \equiv 0$ en $I$: una relación lineal no trivial. Así $y_1, y_2$ son l.d. en $I$.
+\end{solucion}
+
+\begin{solucion}{ED05.07}
+\textbf{(a)} Con $y = uy_1$: $y' = u'y_1 + uy_1'$, $y'' = u''y_1 + 2u'y_1' + uy_1''$. Sustituyendo y agrupando por $u, u', u''$:
+\[
+y'' + py' + qy = u\underbrace{(y_1'' + py_1' + qy_1)}_{=\,0} + u''y_1 + u'(2y_1' + py_1).
+\]
+Así $y = uy_1$ es solución si y solo si $w = u'$ cumple
+\[
+y_1w' + (2y_1' + py_1)w = 0.
+\]
+Como $y_1 \neq 0$ en $I$, se puede dividir: $w' + \left(\frac{2y_1'}{y_1} + p\right)w = 0$, lineal de primer orden (con coeficiente continuo). Un factor integrante es $\mu = e^{\int(2y_1'/y_1 + p)} = y_1^2\,e^{\int p\dd x}$ (pues $e^{2\ln\abs{y_1}} = y_1^2$), así que $(y_1^2e^{\int p}w)' = 0$ y
+\[
+w = \frac{C\,e^{-\int p(x)\dd x}}{y_1^2}.
+\]
+Con $C = 1$ y $u = \int w\dd x$ se obtiene $y_2 = uy_1 = y_1\int\frac{e^{-\int p\dd x}}{y_1^2}\dd x$, que es solución por construcción. Es un conjunto fundamental porque
+\[
+\Wr(y_1,y_2) = y_1(u'y_1 + uy_1') - y_1'uy_1 = y_1^2u' = e^{-\int p(x)\dd x} \neq 0 \quad\text{en } I.
+\]
+
+\textbf{(b)} Para cualquier solución $y_2$, por la regla del cociente y Abel (con $x_0 \in I$ fijo),
+\[
+\left(\frac{y_2}{y_1}\right)' = \frac{y_1y_2' - y_1'y_2}{y_1^2} = \frac{\Wr(y_1,y_2)}{y_1^2} = \frac{\Wr(y_1,y_2)(x_0)\,e^{-\int_{x_0}^{x}p(s)\dd s}}{y_1^2}.
+\]
+Integrando y multiplicando por $y_1$ se recupera la fórmula (salvo la constante $\Wr(x_0)$ y un múltiplo de $y_1$, que no cambian el conjunto fundamental). Escoger $\Wr(y_1,y_2)(x_0) = 1$ da exactamente la fórmula de (a).
+
+\textbf{(c)} En $(0,\infty)$ dividimos entre $x$: $y'' - \frac{x+1}{x}y' + \frac1x y = 0$, con $p(x) = -1 - \frac1x$ y $q(x) = \frac1x$ continuas. Verificación de $y_1 = e^{x}$: $xe^{x} - (x+1)e^{x} + e^{x} = 0$. Ahora
+\[
+e^{-\int p\dd x} = e^{x + \ln x} = xe^{x}, \qquad y_2 = e^{x}\int\frac{xe^{x}}{e^{2x}}\dd x = e^{x}\int xe^{-x}\dd x = e^{x}\cdot\big(-(x+1)e^{-x}\big) = -(x+1).
+\]
+Quitando el signo (cualquier múltiplo de una solución es solución), $y_2 = x + 1$. Comprobación: $x\cdot 0 - (x+1)\cdot 1 + (x+1) = 0$. Solución general:
+\[
+\boxed{y = c_1e^{x} + c_2(x+1), \qquad x > 0.}
+\]
+Wronskiano: $\Wr(e^{x}, x+1) = e^{x}\cdot 1 - e^{x}(x+1) = -xe^{x}$. Abel predice $\Wr = C\,e^{-\int p} = C\,xe^{x}$; coincide con $C = -1$, y en particular no se anula en $(0,\infty)$.
+
+\textbf{(d)} $p = -2k$ (constante), $e^{-\int p} = e^{2kx}$ y $y_1^2 = e^{2kx}$ (que no se anula en $\R$). Entonces
+\[
+y_2 = e^{kx}\int\frac{e^{2kx}}{e^{2kx}}\dd x = e^{kx}\int 1\dd x = xe^{kx}.
+\]
+Esto justifica que, cuando la ecuación auxiliar $\lambda^2 - 2k\lambda + k^2 = (\lambda - k)^2 = 0$ tiene raíz doble $\lambda = k$, la segunda solución es $xe^{kx}$ y la general es $(c_1 + c_2x)e^{kx}$, con $\Wr(e^{kx}, xe^{kx}) = e^{2kx} \neq 0$.
+\end{solucion}
+
+\begin{solucion}{ED05.08}
+\emph{Idea:} el TEU dice exactamente que ``evaluar las condiciones iniciales en $x_0$'' es un isomorfismo entre $S$ y $\R^n$.
+
+\textbf{(a)} $S \neq \varnothing$ porque $0 \in S$. Si $y, z \in S$ y $\alpha, \beta \in \R$, entonces $\alpha y + \beta z \in C^{n}(I)$ y, como la derivada es lineal,
+\[
+L[\alpha y + \beta z] = \sum_{j=0}^{n}a_j(\alpha y + \beta z)^{(j)} = \alpha\sum_{j=0}^n a_jy^{(j)} + \beta\sum_{j=0}^n a_jz^{(j)} = \alpha\cdot 0 + \beta\cdot 0 = 0.
+\]
+Así $S$ es cerrado bajo combinaciones lineales: es subespacio de $C^n(I)$.
+
+\textbf{(b)} \emph{Lineal:} cada coordenada $y \mapsto y^{(j)}(x_0)$ es lineal (derivar y evaluar son lineales).
+
+\emph{Inyectiva:} si $T(y) = 0$, $y$ resuelve el PVI $L[y] = 0$, $y^{(j)}(x_0) = 0$ ($0 \le j \le n-1$). La función cero también lo resuelve. Las hipótesis del TEU se cumplen ($a_j$ continuas, $a_n \neq 0$ en $I$, $g = 0$), así que por unicidad $y = 0$. El núcleo es $\{0\}$.
+
+\emph{Suprayectiva:} dado $(b_0,\dots,b_{n-1}) \in \R^n$, el TEU da una solución de $L[y] = 0$ en todo $I$ con $y^{(j)}(x_0) = b_j$; esa $y$ está en $S$ y $T(y) = (b_0,\dots,b_{n-1})$.
+
+Luego $T$ es un isomorfismo y $\dim S = \dim\R^n = n$.
+
+\textbf{(c)} \emph{Existencia de conjunto fundamental:} sean $e_1,\dots,e_n$ la base canónica de $\R^n$ y $y_i = T^{-1}(e_i)$. Un isomorfismo manda bases en bases, así que $y_1,\dots,y_n$ son $n$ soluciones l.i.
+
+\emph{Criterio del Wronskiano:} la matriz cuyas columnas son $T(y_1),\dots,T(y_n)$ es precisamente la matriz del Wronskiano en $x_0$. Como $T$ es isomorfismo, $y_1,\dots,y_n$ son l.i. en $S$ (es decir, en $I$) si y solo si $T(y_1),\dots,T(y_n)$ son l.i. en $\R^n$, si y solo si esa matriz es invertible, si y solo si $\Wr(y_1,\dots,y_n)(x_0) \neq 0$. Como $x_0 \in I$ era arbitrario, al aplicar lo mismo en cualquier otro punto $x$ se obtiene: si las $y_i$ son l.i., entonces $\Wr(x) \neq 0$ para \emph{todo} $x \in I$.
+
+\emph{$n+1$ soluciones:} en un espacio de dimensión $n$, cualesquiera $n+1$ vectores son l.d.; hay constantes no todas nulas con $c_1y_1 + \dots + c_{n+1}y_{n+1} = 0$ como elemento de $S$, o sea, idénticamente en $I$.
+
+\textbf{(d)} La ecuación es de Cauchy--Euler: para $y = x^m$, $x^2y'' - 4xy' + 6y = (m^2 - 5m + 6)x^m = (m-2)(m-3)x^m$, que se anula para $m = 2, 3$. Así $x^2$ y $x^3$ son soluciones en todo $\R$ (son polinomios, de clase $C^\infty$).
+
+Para $f$: si $x > 0$, $f = x^3$ es solución; si $x < 0$, $f = 0$ es solución. En $x = 0$ calculamos por definición: $f'(0) = \lim_{h\to0}\frac{f(h)}{h}$, que vale $\lim h^2 = 0$ por la derecha y $0$ por la izquierda; así
+\[
+f'(x) = \begin{cases} 3x^2 & x > 0\\ 0 & x \le 0\end{cases}, \qquad f''(x) = \begin{cases} 6x & x > 0\\ 0 & x \le 0\end{cases},
+\]
+donde $f''(0) = \lim_{h\to0}\frac{f'(h)}{h} = 0$ por el mismo argumento. Ambas son continuas en $0$ (tienden a $0$ por los dos lados), luego $f \in C^2(\R)$; y en $x = 0$ la ecuación da $0 - 0 + 6\cdot 0 = 0$. Así $f$ es solución en todo $\R$.
+
+Independencia: si $c_1x^2 + c_2x^3 + c_3f(x) = 0$ para todo $x$, para $x < 0$ queda $c_1x^2 + c_2x^3 = 0$; evaluando en $x = -1$ y $x = -2$: $c_1 - c_2 = 0$ y $4c_1 - 8c_2 = 0$, luego $c_1 = c_2 = 0$. Entonces $c_3f(1) = c_3 = 0$. Son \textbf{l.i.}: tres soluciones independientes de una ecuación de orden $2$, lo que es imposible bajo las hipótesis de (b).
+
+Qué falla: $a_2(x) = x^2$ se anula en $0 \in I$, así que el TEU no se aplica en $I = \R$ y la \textbf{inyectividad} de $T$ se pierde. Si $x_0 = 0$: $T(x^2) = T(x^3) = T(f) = (0,0)$ (y además $T$ no es suprayectiva: toda solución cumple $6y(0) = 0$). Si $x_0 \neq 0$, digamos $x_0 > 0$: $g = f - x^3$ vale $-x^3$ para $x < 0$ y $0$ para $x \ge 0$; es una solución no nula con $T(g) = (g(x_0), g'(x_0)) = (0,0)$. (Por $x_0 < 0$ sirve $f$ misma.) En cualquier caso $T$ tiene núcleo no trivial y $\dim S \ge 3 > 2$.
+\end{solucion}
+
+\begin{solucion}{ED05.09}
+Método: con coeficientes constantes se prueba $y = e^{kx}$; como $L[e^{kx}] = (ak^2 + bk + c)e^{kx}$ y $e^{kx} \neq 0$, $e^{kx}$ es solución si y solo si $k$ es raíz de la ecuación auxiliar. Según el tipo de raíces se usa el caso correspondiente; en todos, la solución vale en $\R$.
+
+\textbf{(a)} $k^2 + 2k - 8 = (k+4)(k-2) = 0$: raíces reales distintas $2, -4$.
+\[
+\boxed{y = c_1e^{2x} + c_2e^{-4x}.}
+\]
+
+\textbf{(b)} $4k^2 + 12k + 9 = (2k+3)^2 = 0$: raíz doble $k = -\tfrac32$ (discriminante $144 - 144 = 0$).
+\[
+\boxed{y = (c_1 + c_2x)\,e^{-3x/2}.}
+\]
+
+\textbf{(c)} $k^2 - 6k + 25 = 0$: $k = \frac{6 \pm\sqrt{36 - 100}}{2} = 3 \pm 4i$.
+\[
+\boxed{y = e^{3x}(c_1\cos 4x + c_2\sin 4x).}
+\]
+
+\textbf{(d)} $k^2 + 4k + 13 = 0$: $k = \frac{-4\pm\sqrt{16 - 52}}{2} = -2 \pm 3i$, así que $y = e^{-2x}(c_1\cos 3x + c_2\sin 3x)$ y
+\[
+y' = e^{-2x}\big[(-2c_1 + 3c_2)\cos 3x + (-3c_1 - 2c_2)\sin 3x\big].
+\]
+$y(0) = c_1 = 1$; $y'(0) = -2c_1 + 3c_2 = -5$, de donde $c_2 = -1$:
+\[
+\boxed{y = e^{-2x}(\cos 3x - \sin 3x).}
+\]
+Como $\abs{\cos 3x - \sin 3x} \le 2$ y $e^{-2x} \to 0$, por el teorema del sándwich $\boxed{\lim_{x\to\infty}y(x) = 0}$ (oscilación amortiguada; la parte real $-2$ de las raíces es negativa).
+\end{solucion}
+
+\begin{solucion}{ED05.10}
+\textbf{(a)} $k^3 - 3k^2 + 3k - 1 = (k-1)^3$: raíz $1$ de multiplicidad $3$, que aporta $e^{x}, xe^{x}, x^2e^{x}$.
+\[
+\boxed{y = (c_1 + c_2x + c_3x^2)\,e^{x}.}
+\]
+
+\textbf{(b)} $k^4 + 8k^2 + 16 = (k^2 + 4)^2$: raíces $\pm 2i$, cada una doble ($\alpha = 0$, $\beta = 2$, $m = 2$).
+\[
+\boxed{y = (c_1 + c_2x)\cos 2x + (c_3 + c_4x)\sin 2x.}
+\]
+
+\textbf{(c)} $P(k) = k^3 + k^2 - 2$ tiene $P(1) = 0$; dividiendo, $P(k) = (k-1)(k^2 + 2k + 2)$, y $k^2 + 2k + 2 = 0$ da $k = -1 \pm i$.
+\[
+\boxed{y = c_1e^{x} + e^{-x}(c_2\cos x + c_3\sin x).}
+\]
+
+\textbf{(d)} $k^3 - 2k^2 - k + 2 = k^2(k - 2) - (k - 2) = (k-2)(k-1)(k+1)$. Entonces $y = c_1e^{2x} + c_2e^{x} + c_3e^{-x}$ y las condiciones dan el sistema
+\[
+\begin{aligned}
+y(0) &= c_1 + c_2 + c_3 = 1,\\
+y'(0) &= 2c_1 + c_2 - c_3 = 0,\\
+y''(0) &= 4c_1 + c_2 + c_3 = 4.
+\end{aligned}
+\]
+Restando la primera de la tercera: $3c_1 = 3$, $c_1 = 1$. Queda $c_2 + c_3 = 0$ y $c_2 - c_3 = -2$, así que $c_2 = -1$, $c_3 = 1$:
+\[
+\boxed{y = e^{2x} - e^{x} + e^{-x}.}
+\]
+Comprobación: $y(0) = 1$, $y'(0) = 2 - 1 - 1 = 0$, $y''(0) = 4 - 1 + 1 = 4$.
+
+\textbf{(e)} Para que $x^2e^{-x}$ sea solución de $P(D)y = 0$, por ED05.12(b) (con $m = 2$, $k = -1$) hace falta $P(-1) = P'(-1) = P''(-1) = 0$: $-1$ es raíz de multiplicidad al menos $3$, así que $(k+1)^3$ divide a $P$. Para $\sin 2x$: como $P(D)e^{2ix} = P(2i)e^{2ix}$ y $P$ tiene coeficientes reales, $P(D)[\sin 2x] = \operatorname{Im}\big(P(2i)e^{2ix}\big)$; escribiendo $P(2i) = a + ib$ esto es $a\sin 2x + b\cos 2x$, que es idénticamente cero solo si $a = b = 0$. Luego $P(2i) = 0$ y, por ser $P$ real, también $P(-2i) = 0$: $k^2 + 4$ divide a $P$. Como $(k+1)^3$ y $k^2 + 4$ no tienen raíces comunes, $(k+1)^3(k^2+4)$ divide a $P$ y $\deg P \ge 5$. El orden mínimo es $5$ y se alcanza con
+\[
+(k+1)^3(k^2+4) = k^5 + 3k^4 + 7k^3 + 13k^2 + 12k + 4,
+\]
+es decir, con la ecuación
+\[
+\boxed{y^{(5)} + 3y^{(4)} + 7y''' + 13y'' + 12y' + 4y = 0,}
+\]
+cuya solución general es $y = (c_1 + c_2x + c_3x^2)e^{-x} + c_4\cos 2x + c_5\sin 2x$.
+\end{solucion}
+
+\begin{solucion}{ED05.11}
+\textbf{(a)} Derivando $K' = rK + D_0e^{gt}$: $K'' = rK' + gD_0e^{gt}$. De la ecuación original, $D_0e^{gt} = K' - rK$; sustituyendo,
+\[
+K'' = rK' + g(K' - rK) \quad\Longrightarrow\quad K'' - (r+g)K' + rgK = 0.
+\]
+La ecuación de segundo orden tiene un espacio de soluciones de dimensión $2$ y necesita dos condiciones; además \emph{no} es equivalente a la original: por ejemplo $e^{gt}$ resuelve la de segundo orden, pero $(e^{gt})' - re^{gt} = (g - r)e^{gt} \neq D_0e^{gt}$ en general. La información que se perdió al derivar es el valor de $K' - rK$ en un instante; como $K' - rK - D$ cumple $(K' - rK - D)' = g(K' - rK - D)$ para toda solución de la de segundo orden (se comprueba igual que arriba), si se anula en $t = 0$ se anula siempre. Por eso se impone $K'(0) = rK(0) + D(0) = rK_0 + D_0$, que se lee de la ecuación original en $t = 0$.
+
+\textbf{(b)} Ecuación auxiliar: $\lambda^2 - (r+g)\lambda + rg = (\lambda - r)(\lambda - g) = 0$, raíces $r \neq g$. Entonces $K = Ae^{rt} + Be^{gt}$ con
+\[
+A + B = K_0, \qquad rA + gB = rK_0 + D_0.
+\]
+Restando $r$ veces la primera de la segunda: $(g - r)B = D_0$, $B = \frac{D_0}{g-r}$, y $A = K_0 - \frac{D_0}{g-r}$. Así
+\[
+\boxed{K(t) = K_0e^{rt} + D_0\,\frac{e^{gt} - e^{rt}}{g - r}, \qquad t \ge 0.}
+\]
+
+\textbf{(c)} Si $g = r$, la raíz $r$ es doble y $K = (A + Bt)e^{rt}$, $K' = (rA + B + rBt)e^{rt}$. Con $K(0) = A = K_0$ y $K'(0) = rK_0 + B = rK_0 + D_0$ sale $B = D_0$:
+\[
+\boxed{K(t) = (K_0 + D_0t)\,e^{rt}.}
+\]
+
+\textbf{(d)} Con $t$ fijo, $\frac{e^{gt} - e^{rt}}{g - r}$ es el cociente de diferencias de $h(g) = e^{gt}$ en $g = r$, así que tiende a $h'(r) = te^{rt}$ cuando $g \to r$. Entonces la fórmula de (b) tiende a $K_0e^{rt} + D_0te^{rt}$, la de (c).
+
+Sustitución en $K' = rK + D$. Para (b):
+\[
+K' - rK = rK_0e^{rt} + D_0\frac{ge^{gt} - re^{rt}}{g-r} - rK_0e^{rt} - D_0\frac{re^{gt} - re^{rt}}{g-r} = D_0\frac{(g - r)e^{gt}}{g-r} = D_0e^{gt},
+\]
+y $K(0) = K_0$. Para (c): $K' - rK = D_0e^{rt} + r(K_0 + D_0t)e^{rt} - r(K_0 + D_0t)e^{rt} = D_0e^{rt}$, y $K(0) = K_0$.
+
+\textbf{(e)} Con $K_0 = 0$ y $r = g = 0.05$, la fórmula (c) da, a los $20$ años ($rt = 1$),
+\[
+K(20) = 20D_0\,e^{1} = \boxed{20e\,D_0} \approx 54.4\,D_0.
+\]
+Sin interés ($r = 0$, $g = 0.05 \neq r$), la fórmula (b) da $K(t) = D_0\frac{e^{gt} - 1}{g}$, y a los $20$ años
+\[
+K(20) = D_0\,\frac{e - 1}{0.05} = \boxed{20(e-1)\,D_0} \approx 34.4\,D_0,
+\]
+que es simplemente el total depositado, $\int_0^{20}D_0e^{0.05t}\dd t$. El interés aporta exactamente $20e D_0 - 20(e-1)D_0 = 20D_0$ adicionales: el saldo es $\frac{e}{e-1} \approx 1.58$ veces lo depositado.
+\end{solucion}
+
+\begin{solucion}{ED05.12}
+\textbf{(a)} Por la regla del producto (válida también para $k$ complejo, pues $(e^{kx})' = ke^{kx}$):
+\[
+D[e^{kx}f] = ke^{kx}f + e^{kx}f' = e^{kx}(f' + kf) = e^{kx}(D + k)[f].
+\]
+Inducción sobre $j$: el caso $j = 0$ es trivial y $j = 1$ es lo anterior. Si $D^{j}[e^{kx}f] = e^{kx}(D+k)^{j}[f]$, aplicando el caso $j = 1$ a la función $(D+k)^j[f]$:
+\[
+D^{j+1}[e^{kx}f] = D\big[e^{kx}(D+k)^j[f]\big] = e^{kx}(D+k)(D+k)^j[f] = e^{kx}(D+k)^{j+1}[f].
+\]
+Finalmente, por linealidad,
+\[
+P(D)[e^{kx}f] = \sum_{j=0}^{n}a_jD^{j}[e^{kx}f] = e^{kx}\sum_{j=0}^n a_j(D+k)^j[f] = e^{kx}P(D+k)[f],
+\]
+donde se usó que $D$ y la multiplicación por la constante $k$ conmutan, de modo que $\sum_j a_j(D+k)^j$, desarrollado con el binomio, es el operador obtenido de $P(t+k) = \sum_j a_j(t+k)^j$ con $t = D$.
+
+\textbf{(b)} Por (a) con $f = x^m$ y el desarrollo de Taylor:
+\[
+P(D)[x^me^{kx}] = e^{kx}\sum_{j=0}^{n}\frac{P^{(j)}(k)}{j!}D^j[x^m].
+\]
+Como $D^j[x^m] = \frac{m!}{(m-j)!}x^{m-j}$ para $j \le m$ y $D^j[x^m] = 0$ para $j > m$, y $\frac{1}{j!}\cdot\frac{m!}{(m-j)!} = \binom{m}{j}$,
+\[
+P(D)[x^me^{kx}] = e^{kx}\sum_{j=0}^{m}\binom{m}{j}P^{(j)}(k)\,x^{m-j}.
+\]
+(Si $m > n$, los términos con $j > n$ valen $0$ porque $P^{(j)} \equiv 0$.) Como $e^{kx} \neq 0$, $x^me^{kx}$ es solución si y solo si el polinomio $\sum_{j=0}^m\binom{m}{j}P^{(j)}(k)x^{m-j}$ es idénticamente cero, es decir, si y solo si todos sus coeficientes se anulan. El coeficiente de $x^{m-j}$ es $\binom{m}{j}P^{(j)}(k)$ con $\binom{m}{j} \neq 0$, así que la condición es $P(k) = P'(k) = \dots = P^{(m)}(k) = 0$.
+
+Esto equivale a multiplicidad $\ge m+1$: por Taylor, $P(t) = \sum_{j=0}^n\frac{P^{(j)}(k)}{j!}(t-k)^j$. Si $P^{(j)}(k) = 0$ para $j \le m$, todos los términos restantes tienen el factor $(t-k)^{m+1}$. Recíprocamente, si $P(t) = (t-k)^{m+1}Q(t)$, al derivar $j \le m$ veces cada término conserva un factor $(t-k)$, luego $P^{(j)}(k) = 0$.
+
+\textbf{(c)} Si $k$ es raíz real de multiplicidad exactamente $m$, para $0 \le j \le m-1$ la multiplicidad es $\ge m \ge j+1$, y por (b) $x^je^{kx}$ es solución. En cambio $x^me^{kx}$ requeriría multiplicidad $\ge m+1$, que no se tiene (equivalentemente, $P^{(m)}(k) \neq 0$ y el término constante $P^{(m)}(k)e^{kx}$ no se cancela): no es solución.
+
+Independencia: si $\sum_{j=0}^{m-1}c_jx^je^{kx} = 0$ para todo $x \in \R$, dividiendo entre $e^{kx} > 0$ el polinomio $\sum_j c_jx^j$ tiene infinitas raíces, luego es el polinomio cero y $c_0 = \dots = c_{m-1} = 0$.
+
+\textbf{(d)} Como $P(D)$ es lineal (también con escalares complejos) y sus coeficientes son reales, $P(D)[u]$ y $P(D)[v]$ son funciones reales y
+\[
+0 = P(D)[u + iv] = P(D)[u] + i\,P(D)[v].
+\]
+Una función compleja es cero si y solo si sus partes real e imaginaria lo son: $P(D)[u] = P(D)[v] = 0$.
+
+Si $\alpha + i\beta$ ($\beta \neq 0$) es raíz de multiplicidad $m$, por (b) (que vale para $k \in \C$) las funciones complejas $x^je^{(\alpha + i\beta)x}$, $0 \le j \le m-1$, son soluciones. Por la fórmula de Euler,
+\[
+x^je^{(\alpha + i\beta)x} = x^je^{\alpha x}\cos\beta x + i\,x^je^{\alpha x}\sin\beta x,
+\]
+y por lo anterior sus partes real e imaginaria, $x^je^{\alpha x}\cos\beta x$ y $x^je^{\alpha x}\sin\beta x$ ($0 \le j \le m-1$), son $2m$ soluciones reales. La raíz conjugada $\alpha - i\beta$ (también de multiplicidad $m$, porque $P$ es real) no da nada nuevo: sus funciones son las conjugadas, con las mismas partes real e imaginaria salvo signo. Así el par conjugado aporta exactamente las $2m$ soluciones reales que corresponden a sus $2m$ raíces contadas con multiplicidad.
+\end{solucion}

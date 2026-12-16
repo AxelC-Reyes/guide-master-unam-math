@@ -1,0 +1,328 @@
+\capitulo{AL06}{Eigenvalores, eigenvectores y diagonalización}
+
+\begin{dominar}
+\begin{itemize}
+  \item Convenciones: $V$ es de dimensión finita $n\ge 1$ sobre $F$; el polinomio característico es $f(t)=\det(A-t\id_n)$ (o $\det([T]_\beta-t\id_n)$, que no depende de $\beta$); $E_\lambda=\Nuc(T-\lambda \id)$.
+  \item $\lambda$ es eigenvalor de $T$ $\iff$ $T-\lambda\id$ no es invertible $\iff$ $f(\lambda)=0$. En particular $T$ es invertible $\iff$ $0$ no es eigenvalor.
+  \item $f$ tiene grado $n$, coeficiente principal $(-1)^n$, coeficiente de $t^{n-1}$ igual a $(-1)^{n-1}\tr(A)$ y $f(0)=\det(A)$. Si $f$ se descompone, $\tr(A)$ es la suma y $\det(A)$ el producto de los eigenvalores (con multiplicidad). Matrices semejantes tienen el mismo $f$.
+  \item Eigenvectores de eigenvalores distintos son linealmente independientes; la suma $E_{\lambda_1}+\cdots+E_{\lambda_k}$ es directa. Si $T$ tiene $n$ eigenvalores distintos, es diagonalizable.
+  \item Multiplicidad algebraica de $\lambda$: el mayor $m$ con $(t-\lambda)^m \mid f(t)$. Siempre $1\le \dim(E_\lambda)\le m$.
+  \item Criterio: $T$ es diagonalizable $\iff$ $f$ se descompone en factores lineales sobre $F$ y $\dim(E_\lambda)$ es la multiplicidad algebraica de cada $\lambda$ $\iff$ $\sum_\lambda \dim(E_\lambda)=n$.
+  \item Estilo examen: si $A\in\Mat{n}{n}$ tiene dos eigenvalores distintos y $\dim(E_{\lambda_1})=n-1$, entonces $A$ es diagonalizable.
+  \item Si $A=QDQ^{-1}$ con $D$ diagonal: $A^m=QD^mQ^{-1}$ y $g(A)=Q\,g(D)\,Q^{-1}$. Las recurrencias lineales se resuelven con la matriz compañera.
+  \item Si $Av=\lambda v$: $g(A)v=g(\lambda)v$ y, si $A$ es invertible, $A^{-1}v=\lambda^{-1}v$. $A$ y $A\transp$ tienen el mismo polinomio característico; $AB$ y $BA$ tienen los mismos eigenvalores.
+  \item Rango 1: $A=uv\transp$ tiene eigenvalores $0$ (con $\dim E_0=n-1$) y $\tr(A)=v\transp u$; es diagonalizable $\iff$ $\tr(A)\neq 0$.
+  \item Sobre $\R$ los eigenvalores no reales aparecen en pares conjugados; la rotación $R_\theta$ ($\theta\notin\pi\Z$) no es diagonalizable sobre $\R$ pero sí sobre $\C$.
+  \item Matriz estocástica (entradas $\ge 0$, columnas que suman 1): $1$ es eigenvalor y todo eigenvalor cumple $\abs{\lambda}\le 1$.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Eigenvalores y polinomio característico}
+
+\begin{ejercicio}{AL06.01}{1}
+Sea
+$A=\begin{pmatrix} 1 & -1 & -1\\ -2 & 1 & 0\\ 0 & -1 & 0\end{pmatrix}\in\Mat[\R]{3}{3}$.
+\begin{enumerate}
+  \item Calcula el polinomio característico $f(t)=\det(A-t\id)$ y los eigenvalores de $A$.
+  \item Para cada eigenvalor $\lambda$ encuentra una base de $E_\lambda$.
+  \item Verifica que la suma y el producto de los eigenvalores son $\tr(A)$ y $\det(A)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.02}{1}
+Sea $A\in\Mat[\R]{2}{2}$ y sea $\Delta=\tr(A)^2-4\det(A)$.
+\begin{enumerate}
+  \item Demuestra que $\det(A-t\id)=t^2-\tr(A)\,t+\det(A)$.
+  \item Demuestra que $A$ tiene dos eigenvalores reales distintos si y solo si $\Delta>0$.
+  \item Demuestra que si $\Delta<0$, entonces $A$ no tiene eigenvalores reales, pero vista en $\Mat[\C]{2}{2}$ tiene dos eigenvalores distintos $\lambda$ y $\overline{\lambda}$, con $\tr(A)=2\operatorname{Re}\lambda$ y $\det(A)=\abs{\lambda}^2>0$.
+  \item Da una matriz $A\in\Mat[\R]{2}{2}$ con $\tr(A)=4$ y $\det(A)=13$, y calcula sus eigenvalores en $\C$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.03}{2}
+Sean $A\in\Mat{n}{n}$ y $f(t)=\det(A-t\id_n)$.
+\begin{enumerate}
+  \item Demuestra que $f$ es un polinomio de grado $n$ con coeficiente principal $(-1)^n$, que el coeficiente de $t^{n-1}$ es $(-1)^{n-1}\tr(A)$ y que $f(0)=\det(A)$.
+  \item Deduce que $A$ tiene a lo más $n$ eigenvalores distintos.
+  \item Si $f(t)=(\lambda_1-t)(\lambda_2-t)\cdots(\lambda_n-t)$ con $\lambda_i\in F$ (no necesariamente distintos), demuestra que $\tr(A)=\lambda_1+\cdots+\lambda_n$ y $\det(A)=\lambda_1\cdots\lambda_n$.
+  \item Demuestra que si $B=Q^{-1}AQ$ con $Q$ invertible, entonces $A$ y $B$ tienen el mismo polinomio característico. ¿Es cierto el recíproco? Justifica.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Eigenespacios y multiplicidades}
+
+\begin{ejercicio}{AL06.04}{1}
+Considera
+$A=\begin{pmatrix} 0 & 1 & 1\\ 0 & 2 & 0\\ -1 & 1 & 2\end{pmatrix}$ y
+$B=\begin{pmatrix} 0 & 0 & -1\\ 0 & 1 & 0\\ 2 & 0 & 3\end{pmatrix}$ en $\Mat[\R]{3}{3}$.
+\begin{enumerate}
+  \item Demuestra que $A$ y $B$ tienen el mismo polinomio característico.
+  \item Para cada eigenvalor calcula su multiplicidad algebraica y su multiplicidad geométrica ($\dim E_\lambda$), tanto para $A$ como para $B$.
+  \item Decide cuál de las dos es diagonalizable y concluye que $A$ y $B$ no son semejantes.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.05}{2}
+Sean $V$ un espacio vectorial sobre $F$, $T\in\Lin(V)$ y $\lambda_1,\dots,\lambda_k$ eigenvalores \emph{distintos} de $T$.
+\begin{enumerate}
+  \item Si $v_i$ es un eigenvector correspondiente a $\lambda_i$ ($1\le i\le k$), demuestra que $\{v_1,\dots,v_k\}$ es linealmente independiente.
+  \item Demuestra que si $w_i\in E_{\lambda_i}$ y $w_1+\cdots+w_k=0$, entonces $w_i=0$ para toda $i$.
+  \item Si $\beta_i$ es un subconjunto linealmente independiente de $E_{\lambda_i}$ para cada $i$, demuestra que $\beta_1\cup\cdots\cup\beta_k$ es linealmente independiente.
+  \item Demuestra que si $\dim(V)=n$ y $T$ tiene $n$ eigenvalores distintos, entonces $T$ es diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.06}{2}
+Sean $V$ de dimensión finita $n$, $T\in\Lin(V)$ y $\lambda$ un eigenvalor de $T$ con multiplicidad algebraica $m$. Demuestra que
+\[
+1\le \dim(E_\lambda)\le m.
+\]
+\end{ejercicio}
+
+\subsection*{Criterios de diagonalizabilidad}
+
+\begin{ejercicio}{AL06.07}{1}
+Sea $T\colon\R^3\to\R^3$ el operador lineal
+\[
+T(a,b,c)=(a+2c,\; a-b+c,\; 2a+c).
+\]
+\begin{enumerate}
+  \item Encuentra los eigenvalores de $T$ y una base de cada eigenespacio.
+  \item Encuentra una base ordenada $\beta$ de $\R^3$ formada por eigenvectores de $T$ y escribe $[T]_\beta$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.08}{2}
+Para $a\in\R$ considera
+$A_a=\begin{pmatrix} 1 & a & 0\\ 0 & 2 & 0\\ 0 & 1 & a\end{pmatrix}\in\Mat[\R]{3}{3}$.
+\begin{enumerate}
+  \item Calcula los eigenvalores de $A_a$.
+  \item Determina todos los valores de $a$ para los que $A_a$ es diagonalizable.
+  \item Para $a=1$ encuentra $Q$ invertible y $D$ diagonal tales que $Q^{-1}A_1Q=D$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.09}{2}
+Sean $V$ de dimensión finita $n$ sobre $F$ y $T\in\Lin(V)$. Demuestra que $T$ es diagonalizable si y solo si
+\begin{enumerate}[label=(\roman*)]
+  \item el polinomio característico de $T$ se descompone en factores lineales sobre $F$, y
+  \item para cada eigenvalor $\lambda$ de $T$, $\dim(E_\lambda)$ es igual a la multiplicidad algebraica de $\lambda$.
+\end{enumerate}
+Deduce que $T$ es diagonalizable si y solo si la suma de las dimensiones de sus eigenespacios es $n$.
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.10}{2}
+Sea $A\in\Mat{n}{n}$, con $n\ge 2$, y supón que $A$ tiene dos eigenvalores distintos $\lambda_1\neq\lambda_2$ con $\dim(E_{\lambda_1})=n-1$.
+\begin{enumerate}
+  \item Demuestra que $A$ es diagonalizable.
+  \item Demuestra que $\lambda_1$ y $\lambda_2$ son los únicos eigenvalores de $A$, que $\dim(E_{\lambda_2})=1$ y que $\det(A-t\id)=(\lambda_1-t)^{n-1}(\lambda_2-t)$. Calcula $\tr(A)$ y $\det(A)$.
+  \item Da un ejemplo de $A\in\Mat[\R]{3}{3}$ con dos eigenvalores distintos y $\dim(E_{\lambda_1})=1$ que no sea diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.11}{2}
+Sean $V$ de dimensión finita sobre $F$ y $T\in\Lin(V)$.
+\begin{enumerate}
+  \item Si $T^2=T$, demuestra que $T$ es diagonalizable.
+  \item Si $1+1\neq 0$ en $F$ y $T^2=\id$, demuestra que $T$ es diagonalizable.
+  \item Muestra que la hipótesis $1+1\ne 0$ es necesaria en (b): en $F=\Z_2$ considera $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+  \item Si $T^k=T_0$ (la transformación cero) para algún $k\ge 1$ y $T\neq T_0$, demuestra que $T$ no es diagonalizable.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.12}{3}
+Sean $n\ge 2$, $a_0,\dots,a_{n-1}\in F$, $p(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$ y
+\[
+C=\begin{pmatrix}
+0 & 0 & \cdots & 0 & -a_0\\
+1 & 0 & \cdots & 0 & -a_1\\
+0 & 1 & \cdots & 0 & -a_2\\
+\vdots & \vdots & \ddots & \vdots & \vdots\\
+0 & 0 & \cdots & 1 & -a_{n-1}
+\end{pmatrix}\in\Mat{n}{n}
+\]
+(la \emph{matriz compañera} de $p$).
+\begin{enumerate}
+  \item Demuestra que $\det(t\id_n-C)=p(t)$.
+  \item Demuestra que $\rango(C-\lambda\id)\ge n-1$ para todo $\lambda\in F$. Concluye que todo eigenvalor de $C$ tiene multiplicidad geométrica $1$.
+  \item Demuestra que $C$ es diagonalizable si y solo si $p$ tiene $n$ raíces distintas en $F$.
+  \item ¿Es diagonalizable la matriz compañera de $t^3-3t+2$ en $\Mat[\R]{3}{3}$?
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.13}{3}
+Sean $A,B\in\Mat{n}{n}$ con $AB=BA$, y supón que $A$ tiene $n$ eigenvalores distintos $\lambda_1,\dots,\lambda_n$.
+\begin{enumerate}
+  \item Demuestra que todo eigenvector de $A$ es eigenvector de $B$.
+  \item Demuestra que existe $Q$ invertible tal que $Q^{-1}AQ$ y $Q^{-1}BQ$ son ambas diagonales.
+  \item Demuestra que existe un polinomio $g\in P_{n-1}(F)$ tal que $B=g(A)$.
+  \item Muestra con un ejemplo que (a) y (b) pueden fallar si $A$ no tiene $n$ eigenvalores distintos.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Potencias de matrices y recurrencias lineales}
+
+\begin{ejercicio}{AL06.14}{1}
+Sea $A=\begin{pmatrix} 4 & -2\\ 1 & 1\end{pmatrix}\in\Mat[\R]{2}{2}$.
+\begin{enumerate}
+  \item Encuentra $Q$ invertible y $D$ diagonal con $A=QDQ^{-1}$.
+  \item Calcula $A^m$ para todo entero $m\ge 0$.
+  \item Calcula $\tr(A^m)$ y $\det(A^m)$ y comprueba que coinciden con lo que predicen los eigenvalores de $A^m$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.15}{2}
+La sucesión de Fibonacci $(F_m)_{m\ge 0}$ está dada por $F_0=0$, $F_1=1$ y $F_{m+2}=F_{m+1}+F_m$. Sea $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$.
+\begin{enumerate}
+  \item Demuestra por inducción que $A^m=\begin{pmatrix}F_{m+1}&F_m\\F_m&F_{m-1}\end{pmatrix}$ para todo $m\ge 1$.
+  \item Diagonaliza $A$ sobre $\R$.
+  \item Deduce la fórmula de Binet: $F_m=\dfrac{\varphi^m-\psi^m}{\sqrt5}$, donde $\varphi=\frac{1+\sqrt5}{2}$ y $\psi=\frac{1-\sqrt5}{2}$.
+  \item Demuestra la identidad de Cassini $F_{m+1}F_{m-1}-F_m^2=(-1)^m$ para $m\ge1$.
+  \item Demuestra que $\displaystyle\lim_{m\to\infty}\frac{F_{m+1}}{F_m}=\varphi$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.16}{2}
+Considera la sucesión definida por $a_0=3$, $a_1=2$, $a_2=6$ y
+\[
+a_{m+3}=2a_{m+2}+a_{m+1}-2a_m\qquad(m\ge 0).
+\]
+\begin{enumerate}
+  \item Encuentra $A\in\Mat[\R]{3}{3}$ tal que $x_{m+1}=Ax_m$, donde $x_m=(a_m,a_{m+1},a_{m+2})\transp$.
+  \item Calcula los eigenvalores de $A$ y un eigenvector para cada uno. ¿Es $A$ diagonalizable?
+  \item Escribe $x_0$ como combinación lineal de esos eigenvectores y deduce una fórmula cerrada para $a_m$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Eigenvalores de $g(A)$, $A^{-1}$, $A\transp$, $AB$ y $BA$}
+
+\begin{ejercicio}{AL06.17}{1}
+Sean $A\in\Mat{n}{n}$ y $v$ un eigenvector de $A$ con eigenvalor $\lambda$.
+\begin{enumerate}
+  \item Demuestra que para todo polinomio $g(t)=c_0+c_1t+\cdots+c_kt^k$ con coeficientes en $F$, $v$ es eigenvector de $g(A)=c_0\id+c_1A+\cdots+c_kA^k$ con eigenvalor $g(\lambda)$.
+  \item Demuestra que si $A$ es invertible, entonces $\lambda\neq 0$ y $v$ es eigenvector de $A^{-1}$ con eigenvalor $\lambda^{-1}$.
+  \item Demuestra que $A$ y $A\transp$ tienen el mismo polinomio característico. Con $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ muestra que $E_1(A)\neq E_1(A\transp)$.
+  \item Sea $B\in\Mat[\R]{3}{3}$ con eigenvalores $1,-1,2$. Calcula $\det(B^2-3B+\id)$, $\tr(B^{-1})$, $\det(B+2\id)$ y $\tr(B^4)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.18}{2}
+Sean $A,B\in\Mat{n}{n}$.
+\begin{enumerate}
+  \item Sea $\lambda\neq 0$ un eigenvalor de $AB$. Demuestra que $\lambda$ es eigenvalor de $BA$ y que $x\mapsto Bx$ es una transformación lineal inyectiva de $E_\lambda(AB)$ en $E_\lambda(BA)$. Concluye que $\dim E_\lambda(AB)=\dim E_\lambda(BA)$.
+  \item Demuestra que $0$ es eigenvalor de $AB$ si y solo si lo es de $BA$. Concluye que $AB$ y $BA$ tienen los mismos eigenvalores.
+  \item Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ y $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ muestra que $AB$ y $BA$ no son necesariamente semejantes.
+  \item Da $A\in\Mat[\R]{1}{2}$ y $B\in\Mat[\R]{2}{1}$ tales que $0$ es eigenvalor de $BA$ pero no de $AB$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.19}{3}
+Sean $F=\R$ o $F=\C$, $A\in\Mat{m}{n}$ y $B\in\Mat{n}{m}$.
+\begin{enumerate}
+  \item Demuestra que para todo $t\in F$,
+  \[
+  t^n\det(t\id_m-AB)=t^m\det(t\id_n-BA).
+  \]
+  \emph{Sugerencia:} multiplica $M=\begin{pmatrix}\id_m & A\\ B & t\id_n\end{pmatrix}$ por la izquierda por matrices triangulares por bloques adecuadas.
+  \item Deduce que si $m=n$, entonces $AB$ y $BA$ tienen el mismo polinomio característico.
+  \item Deduce que para $u,v\in F^n$ (vectores columna) se tiene $\det(t\id_n-uv\transp)=t^{n-1}(t-v\transp u)$ y $\det(\id_n+uv\transp)=1+v\transp u$.
+  \item Demuestra que si $m<n$, entonces $0$ es eigenvalor de $BA$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Operadores en espacios de polinomios y de matrices}
+
+\begin{ejercicio}{AL06.20}{1}
+Sea $T\colon P_2(\R)\to P_2(\R)$ dado por $T(f)(x)=f(x)+(x+1)f'(x)$.
+\begin{enumerate}
+  \item Calcula $[T]_\beta$, donde $\beta=\{1,x,x^2\}$.
+  \item Encuentra los eigenvalores de $T$ y un polinomio eigenvector para cada uno.
+  \item Encuentra una base ordenada $\gamma$ de $P_2(\R)$ tal que $[T]_\gamma$ sea diagonal.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.21}{2}
+Sea $n\ge 1$.
+\begin{enumerate}
+  \item Sea $D\colon P_n(\R)\to P_n(\R)$, $D(f)=f'$. Demuestra que $0$ es el único eigenvalor de $D$, que $E_0$ es el subespacio de polinomios constantes y que $D$ no es diagonalizable.
+  \item Sea $S\colon P_n(\R)\to P_n(\R)$, $S(f)(x)=f(x+1)$. Demuestra que $1$ es el único eigenvalor de $S$ y que $S$ no es diagonalizable.
+  \item Sea $U\colon P_n(\R)\to P_n(\R)$, $U(f)(x)=xf'(x)$. Demuestra que $U$ es diagonalizable y encuentra sus eigenvalores.
+  \item Sea $C^\infty(\R)$ el espacio de funciones infinitamente diferenciables $\R\to\R$ y $D(f)=f'$. Demuestra que todo $\lambda\in\R$ es eigenvalor de $D$ y que $E_\lambda=\gen\{e^{\lambda x}\}$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.22}{2}
+Sea $F$ un campo con $1+1\ne 0$, sea $n\ge 2$ y sea $T\colon\Mat{n}{n}\to\Mat{n}{n}$ dada por $T(A)=A\transp$.
+\begin{enumerate}
+  \item Demuestra que los eigenvalores de $T$ son exactamente $1$ y $-1$, y que $E_1$ y $E_{-1}$ son los subespacios de matrices simétricas y antisimétricas, respectivamente.
+  \item Demuestra que $T$ es diagonalizable y calcula $\dim E_1$ y $\dim E_{-1}$.
+  \item Calcula el polinomio característico de $T$, $\tr(T)$ y $\det(T)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.23}{3}
+Sea $A\in\Mat{n}{n}$ diagonalizable, con $Q^{-1}AQ=\diag(\lambda_1,\dots,\lambda_n)$, y sea $L\colon\Mat{n}{n}\to\Mat{n}{n}$ dada por $L(X)=AX-XA$. Denota por $E_{ij}$ la matriz con $1$ en la entrada $(i,j)$ y $0$ en las demás.
+\begin{enumerate}
+  \item Demuestra que las matrices $X_{ij}=QE_{ij}Q^{-1}$ ($1\le i,j\le n$) forman una base de $\Mat{n}{n}$ y que $L(X_{ij})=(\lambda_i-\lambda_j)X_{ij}$. Concluye que $L$ es diagonalizable.
+  \item Calcula el polinomio característico y la traza de $L$.
+  \item Sea $\mathcal{C}(A)=\{X\in\Mat{n}{n}: AX=XA\}$. Demuestra que $\dim\mathcal{C}(A)=\sum_\mu(\dim E_\mu)^2$, donde la suma recorre los eigenvalores distintos $\mu$ de $A$. Deduce que $\dim\mathcal{C}(A)\ge n$, con igualdad si y solo si $A$ tiene $n$ eigenvalores distintos.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Matrices de rango 1}
+
+\begin{ejercicio}{AL06.24}{2}
+Sean $n\ge 2$, $u,v\in F^n$ vectores columna no nulos y $A=uv\transp\in\Mat{n}{n}$.
+\begin{enumerate}
+  \item Demuestra que $\rango(A)=1$ y que toda matriz de $\Mat{n}{n}$ de rango $1$ es de esta forma.
+  \item Demuestra que $A^2=(v\transp u)A$ y que $\tr(A)=v\transp u$.
+  \item Demuestra que $\dim E_0=n-1$ y que $\det(A-t\id)=(-1)^n t^{n-1}\bigl(t-\tr(A)\bigr)$.
+  \item Demuestra que $A$ es diagonalizable si y solo si $\tr(A)\neq 0$.
+  \item Sea $J\in\Mat[\R]{n}{n}$ la matriz con todas sus entradas iguales a $1$ y sean $a,b\in\R$. Calcula los eigenvalores de $a\id+bJ$ y demuestra que $\det(a\id+bJ)=a^{n-1}(a+nb)$. Usa esto para calcular el determinante de la matriz de $4\times 4$ con $3$ en la diagonal y $1$ en las demás entradas.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Diagonalización sobre $\R$ y sobre $\C$}
+
+\begin{ejercicio}{AL06.25}{1}
+Para $\theta\in\R$ sea $R_\theta=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$.
+\begin{enumerate}
+  \item Calcula el polinomio característico de $R_\theta$ y demuestra que si $\theta\notin\pi\Z$, entonces $R_\theta$ no tiene eigenvalores reales. Interpreta geométricamente.
+  \item Vista en $\Mat[\C]{2}{2}$, demuestra que $R_\theta$ tiene eigenvalores $e^{i\theta}$ y $e^{-i\theta}$ con eigenvectores $(1,-i)\transp$ y $(1,i)\transp$.
+  \item Encuentra $Q\in\Mat[\C]{2}{2}$ invertible con $Q^{-1}R_\theta Q$ diagonal y deduce que $R_\theta^m=R_{m\theta}$ para todo entero $m\ge 1$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.26}{2}
+Sea $A\in\Mat[\R]{n}{n}$, que también vemos como elemento de $\Mat[\C]{n}{n}$.
+\begin{enumerate}
+  \item Demuestra que si $\lambda\in\C$ es eigenvalor de $A$ con eigenvector $v\in\C^n$, entonces $\overline{\lambda}$ es eigenvalor de $A$ con eigenvector $\overline{v}$ (conjugado entrada por entrada).
+  \item Demuestra que si $n$ es impar, entonces $A$ tiene al menos un eigenvalor real.
+  \item Supón que $A^2=-\id_n$. Demuestra que $A$ no es diagonalizable sobre $\R$, que $A$ es diagonalizable sobre $\C$ con eigenvalores $i$ y $-i$, que $\dim_\C E_i=\dim_\C E_{-i}$ y, en consecuencia, que $n$ es par.
+  \item Da un ejemplo de $A\in\Mat[\R]{2}{2}$ con $A^2=-\id$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Matrices estocásticas y límites}
+
+Una matriz $A\in\Mat[\R]{n}{n}$ es \emph{estocástica} si todas sus entradas son $\ge 0$ y cada una de sus columnas suma $1$. Un límite de matrices se entiende entrada por entrada.
+
+\begin{ejercicio}{AL06.27}{2}
+Sea $A=\dfrac14\begin{pmatrix}1&1&1\\1&2&1\\2&1&2\end{pmatrix}$.
+\begin{enumerate}
+  \item Verifica que $A$ es estocástica y calcula sus eigenvalores.
+  \item Encuentra $Q$ invertible y $D$ diagonal con $A=QDQ^{-1}$.
+  \item Calcula $A^m$ para todo $m\ge 1$ y $\displaystyle L=\lim_{m\to\infty}A^m$.
+  \item Demuestra que si $x\in\R^3$ tiene entradas $\ge0$ que suman $1$, entonces $\displaystyle\lim_{m\to\infty}A^mx=\tfrac1{12}(3,4,5)\transp$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{AL06.28}{3}
+Sea $A\in\Mat[\R]{n}{n}$ estocástica y sea $\mathbf{1}=(1,\dots,1)\transp\in\R^n$.
+\begin{enumerate}
+  \item Demuestra que $1$ es eigenvalor de $A$.
+  \item Demuestra que todo eigenvalor $\lambda\in\C$ de $A$ cumple $\abs{\lambda}\le 1$.
+  \item Supón además que todas las entradas de $A$ son positivas. Demuestra que $\dim_\C E_1(A)=1$ y que si $\lambda\in\C$ es eigenvalor de $A$ con $\abs{\lambda}=1$, entonces $\lambda=1$.
+  \item Con las hipótesis de (c), supón además que $A$ es diagonalizable sobre $\C$. Demuestra que $\lim_{m\to\infty}A^m$ existe y es igual a $p\,\mathbf{1}\transp$, donde $p$ es el único vector con $Ap=p$ cuyas entradas suman $1$.
+\end{enumerate}
+\end{ejercicio}

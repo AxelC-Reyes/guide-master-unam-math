@@ -1,0 +1,442 @@
+\section*{Soluciones: ED07 --- Soluciones en series de potencias}
+
+\begin{solucion}{ED07.01}
+\textbf{(a)} En forma estándar, $y'' + P(x)y' + Q(x)y = 0$ con
+\[
+P(x) = \frac{2x}{1+x^{2}}, \qquad Q(x) = \frac{-2}{1+x^{2}}.
+\]
+Son cocientes de polinomios cuyo denominador $1+x^{2}$ no se anula en ningún real, así que son analíticas en todo $x_0 \in \R$: todo real es punto ordinario. Los puntos singulares son los ceros complejos de $1 + x^{2}$, es decir, $x = \pm i$. El teorema garantiza convergencia al menos hasta el punto singular más cercano:
+\[
+\text{centro } 0:\ R \ge \abs{0 - (\pm i)} = 1; \qquad \text{centro } 1:\ R \ge \abs{1 - i} = \sqrt{2}.
+\]
+
+\textbf{(b)} Con $y = \sum c_nx^n$, $y' = \sum nc_nx^{n-1}$, $y'' = \sum n(n-1)c_nx^{n-2}$:
+\[
+(1+x^{2})y'' + 2xy' - 2y = \sum_{n\ge2}n(n-1)c_nx^{n-2} + \sum_{n\ge0}\big[n(n-1) + 2n - 2\big]c_nx^{n}.
+\]
+En la primera serie ponemos $k = n-2$ (queda $\sum_{k\ge0}(k+2)(k+1)c_{k+2}x^k$); en la segunda $k = n$ (puede empezar en $0$ porque los factores $n(n-1)$ y $2n$ no estorban). Como $k(k-1) + 2k - 2 = k^{2} + k - 2 = (k+2)(k-1)$, el coeficiente de $x^k$ es
+\[
+(k+2)(k+1)c_{k+2} + (k+2)(k-1)c_k = 0 \quad\Longrightarrow\quad \boxed{c_{k+2} = -\frac{k-1}{k+1}\,c_k,\quad k \ge 0,}
+\]
+por el principio de identidad (una serie que vale cero en un intervalo tiene todos sus coeficientes nulos).
+
+Coeficientes: $k=0$: $c_2 = c_0$; $k=1$: $c_3 = 0\cdot c_1 = 0$; $k=2$: $c_4 = -\frac13c_2 = -\frac{c_0}{3}$; $k=3$: $c_5 = -\frac24c_3 = 0$; $k=4$: $c_6 = -\frac35c_4 = \frac{c_0}{5}$. Como $c_3 = 0$, todos los impares desde $c_3$ son cero. Para los pares, la fórmula $c_{2m} = \frac{(-1)^{m+1}}{2m-1}c_0$ ($m \ge 1$) vale para $m = 1$ y, si vale para $m$,
+\[
+c_{2m+2} = -\frac{2m-1}{2m+1}\cdot\frac{(-1)^{m+1}}{2m-1}c_0 = \frac{(-1)^{m+2}}{2m+1}c_0,
+\]
+que es la fórmula para $m+1$. Por tanto
+\[
+\boxed{y = c_0y_1 + c_1y_2,\qquad y_1 = 1 + \sum_{m\ge1}\frac{(-1)^{m+1}}{2m-1}x^{2m} = 1 + x^{2} - \frac{x^{4}}{3} + \frac{x^{6}}{5} - \cdots,\qquad y_2 = x.}
+\]
+
+\textbf{(c)} Multiplicando la serie de $\arctan x$ por $x$ y poniendo $j = m+1$:
+\[
+x\arctan x = \sum_{m\ge0}\frac{(-1)^m}{2m+1}x^{2m+2} = \sum_{j\ge1}\frac{(-1)^{j-1}}{2j-1}x^{2j} = y_1 - 1,
+\]
+así que $\boxed{y_1 = 1 + x\arctan x}$. Comprobación: $y_1' = \arctan x + \frac{x}{1+x^{2}}$, $y_1'' = \frac{2}{(1+x^{2})^{2}}$, y
+\[
+(1+x^{2})y_1'' + 2xy_1' - 2y_1 = \frac{2}{1+x^{2}} + 2x\arctan x + \frac{2x^{2}}{1+x^{2}} - 2 - 2x\arctan x = 0.
+\]
+Radio de $y_1$: por el criterio del cociente, $\abs{c_{2m+2}x^{2m+2}/(c_{2m}x^{2m})} = \frac{2m-1}{2m+1}x^{2} \to x^{2}$, así que la serie converge si $\abs{x} < 1$ y diverge si $\abs{x} > 1$: $\boxed{R = 1}$, exactamente la cota. (Aunque $1 + x\arctan x$ está definida en todo $\R$, su serie en $0$ no pasa de $\abs{x} = 1$: el obstáculo son los puntos $\pm i$ del plano complejo.) La serie de $y_2 = x$ es un polinomio: $\boxed{R = \infty}$. Además $\Wr(y_1,y_2)(0) = y_1(0)y_2'(0) - y_1'(0)y_2(0) = 1\cdot1 - 0\cdot0 = 1 \neq 0$.
+
+\textbf{(d)} \textbf{Falso.} El teorema solo da una cota inferior. En esta misma ecuación, $x_0 = 0$ es ordinario, el punto singular más cercano está a distancia $R = 1$ y, sin embargo, la solución $y_2 = x$ tiene radio de convergencia infinito.
+\end{solucion}
+
+\begin{solucion}{ED07.02}
+\textbf{(a)} En forma estándar $x'' + P(t)x' + Q(t)x = 0$ con $P = 0$ y $Q = 1 + t$, polinomios: son analíticas en todo punto (reales y complejos), la ecuación no tiene puntos singulares y el teorema garantiza que la serie centrada en $0$ converge en $\abs{t} < R$ para todo $R$, es decir, en todo $\R$.
+
+\textbf{(b)} Con $x = \sum c_nt^n$: $x'' = \sum_{k\ge0}(k+2)(k+1)c_{k+2}t^k$ y
+\[
+(1+t)x = \sum_{k\ge0}c_kt^k + \sum_{n\ge0}c_nt^{n+1} = \sum_{k\ge0}c_kt^k + \sum_{k\ge1}c_{k-1}t^k.
+\]
+El coeficiente de $t^0$ es $2c_2 + c_0$ y el de $t^k$ ($k \ge 1$) es $(k+2)(k+1)c_{k+2} + c_k + c_{k-1}$. Igualando a cero:
+\[
+\boxed{2c_2 + c_0 = 0, \qquad (k+2)(k+1)c_{k+2} = -c_k - c_{k-1}\ (k \ge 1).}
+\]
+Es una recurrencia de tres términos: no se separa en pares e impares como la de $y'' + y = 0$.
+
+\textbf{(c)} Las condiciones iniciales dan $c_0 = x(0) = 1$ y $c_1 = x'(0) = 0$. Entonces
+\begin{align*}
+c_2 &= -\tfrac12, &
+c_3 &= \tfrac{-c_1 - c_0}{6} = -\tfrac16, &
+c_4 &= \tfrac{-c_2 - c_1}{12} = \tfrac{1}{24}, &
+c_5 &= \tfrac{-c_3 - c_2}{20} = \tfrac{1/6 + 1/2}{20} = \tfrac{1}{30}.
+\end{align*}
+\[
+\boxed{x(t) = 1 - \frac{t^{2}}{2} - \frac{t^{3}}{6} + \frac{t^{4}}{24} + \frac{t^{5}}{30} + \cdots}
+\]
+
+\textbf{(d)} $\cos t = 1 - \frac{t^{2}}{2} + \frac{t^{4}}{24} - \cdots$ no tiene término cúbico, de modo que
+\[
+x(t) - \cos t = -\frac{t^{3}}{6} + \frac{t^{5}}{30} + O(t^{6}).
+\]
+El primer término distinto es $-\frac{t^{3}}{6} < 0$ para $t > 0$, así que para $t > 0$ pequeño $\boxed{x(t) < \cos t}$. Interpretación: con $x > 0$ la fuerza restauradora $-(1+t)x$ es mayor en magnitud que $-x$, y el efecto aparece en cuanto la rigidez empieza a crecer: el carrito regresa hacia el equilibrio más rápido que con el resorte de rigidez constante.
+
+\textbf{(e)} Sea $x(t) = w(s)$ con $s = -(1+t)$, de modo que $\dv{s}{t} = -1$. Por la regla de la cadena, $x'(t) = -w'(s)$ y $x''(t) = w''(s)$. Como $1 + t = -s$,
+\[
+0 = x'' + (1+t)x = w''(s) - s\,w(s),
+\]
+que es la ecuación de Airy. (Por eso la solución se escribe con las funciones de Airy: $x(t) = a\operatorname{Ai}(-1-t) + b\operatorname{Bi}(-1-t)$.)
+\end{solucion}
+
+\begin{solucion}{ED07.03}
+Recuerda: se escribe la ecuación como $y'' + Py' + Qy = 0$; en un punto singular $x_0$ se revisan $p = (x-x_0)P$ y $q = (x-x_0)^2Q$; si son analíticas, $p_0 = p(x_0)$, $q_0 = q(x_0)$ y la ecuación indicial es $r(r-1) + p_0r + q_0 = 0$.
+
+\textbf{(a)} $P = \dfrac{3}{x(x-2)^{2}}$, $Q = \dfrac{x-2}{x(x-2)^{2}} = \dfrac{1}{x(x-2)}$. Puntos singulares reales: $0$ y $2$.
+\begin{itemize}
+  \item $x_0 = 0$: $p = xP = \frac{3}{(x-2)^{2}}$, $q = x^{2}Q = \frac{x}{x-2}$, ambas analíticas en $0$ (denominadores no nulos): \textbf{singular regular}, con $p_0 = \frac34$, $q_0 = 0$. Indicial: $r(r-1) + \frac34r = r^{2} - \frac14r = 0$, raíces $r = \frac14,\ 0$. Diferencia $\frac14 \notin \Z$: \textbf{caso 1} (dos series de Frobenius sin logaritmo).
+  \item $x_0 = 2$: $(x-2)P = \frac{3}{x(x-2)}$ no está acotada cerca de $2$, luego no es analítica ahí: \textbf{singular irregular} (basta con que falle $p$; de hecho $(x-2)^{2}Q = \frac{x-2}{x}$ sí es analítica).
+\end{itemize}
+
+\textbf{(b)} $P = \frac{\cos x}{x}$, $Q = \frac{\sin x}{x^{2}}$; el único punto singular real es $0$ ($P$ no está acotada ahí). $xP = \cos x$ y $x^{2}Q = \sin x$ son analíticas: \textbf{singular regular}, $p_0 = 1$, $q_0 = 0$. Indicial $r(r-1) + r = r^{2} = 0$: raíz doble $r = 0$, \textbf{caso 2} (la segunda solución lleva $y_1\ln x$).
+
+\textbf{(c)} $P = \dfrac{-2}{x(1-x)}$, $Q = \dfrac{2}{x^{2}(1-x)}$. Singulares reales: $0$ y $1$.
+\begin{itemize}
+  \item $x_0 = 0$: $xP = \frac{-2}{1-x}$, $x^{2}Q = \frac{2}{1-x}$, analíticas: \textbf{regular}, $p_0 = -2$, $q_0 = 2$. Indicial $r(r-1) - 2r + 2 = r^{2} - 3r + 2 = (r-1)(r-2)$: $r_1 = 2$, $r_2 = 1$, diferencia $1$: \textbf{caso 3}.
+  \item $x_0 = 1$: $(x-1)P = \frac{2}{x}$ y $(x-1)^{2}Q = -\frac{2(x-1)}{x^{2}}$, analíticas en $1$: \textbf{regular}, $p_0 = 2$, $q_0 = 0$. Indicial $r(r-1) + 2r = r^{2} + r = 0$: $r_1 = 0$, $r_2 = -1$: \textbf{caso 3}.
+\end{itemize}
+
+\textbf{(d)} $P = \frac{1}{x^{2}}$, $Q = -\frac{1}{x^{3}}$. Singular: $0$. $xP = \frac1x$ no es analítica en $0$: \textbf{singular irregular} (también $x^{2}Q = -\frac1x$ falla). Para $y = x$: $x^{3}\cdot 0 + x\cdot 1 - x = 0$, así que $y = x$ es solución.
+
+Qué dice la teoría: el teorema de Frobenius solo se aplica en puntos singulares regulares; en uno irregular puede haber o no soluciones en serie, y no hay ecuación indicial que lo decida. Aquí hay una (incluso analítica), pero la otra no tiene forma de Frobenius: por reducción de orden, con $e^{-\int P} = e^{1/x}$,
+\[
+y_2 = x\int\frac{e^{1/x}}{x^{2}}\dd x = -x\,e^{1/x},
+\]
+que tiene una singularidad esencial en $0$ ($e^{1/x}$ crece más rápido que cualquier potencia $x^{-m}$ cuando $x \to 0^{+}$) y no puede escribirse como $\sum c_nx^{n+r}$.
+\end{solucion}
+
+\begin{solucion}{ED07.04}
+\textbf{(a)} $P = \frac{1}{3x}$, $Q = -\frac{1}{3x}$: $x = 0$ es singular. $xP = \frac13$ y $x^{2}Q = -\frac{x}{3}$ son analíticas, así que es \textbf{singular regular} con $p_0 = \frac13$, $q_0 = 0$. Ecuación indicial:
+\[
+r(r-1) + \tfrac13r = r^{2} - \tfrac23r = 0 \quad\Longrightarrow\quad r_1 = \tfrac23,\ r_2 = 0.
+\]
+$r_1 - r_2 = \frac23 \notin \Z$: \textbf{caso 1}, dos soluciones de Frobenius, una por cada raíz.
+
+\textbf{(b)} Con $y = \sum_{n\ge0}c_nx^{n+r}$:
+\[
+3xy'' + y' = \sum_{n\ge0}\big[3(n+r)(n+r-1) + (n+r)\big]c_nx^{n+r-1} = \sum_{n\ge0}(n+r)(3n+3r-2)\,c_nx^{n+r-1},
+\]
+y $-y = -\sum_{n\ge0}c_nx^{n+r} = -\sum_{n\ge1}c_{n-1}x^{n+r-1}$. El coeficiente de $x^{r-1}$ es $r(3r-2)c_0$ (con $c_0 \neq 0$ da otra vez la ecuación indicial, multiplicada por $3$) y, para $n \ge 1$,
+\[
+\boxed{(n+r)(3n+3r-2)\,c_n = c_{n-1}.}
+\]
+
+\textbf{(c)} \emph{Raíz $r = 0$:} $n(3n-2)c_n = c_{n-1}$, y $n(3n-2) \neq 0$ para $n \ge 1$. Con $c_0 = 1$:
+\[
+c_1 = \frac{1}{1\cdot1} = 1, \qquad c_2 = \frac{c_1}{2\cdot4} = \frac18, \qquad c_3 = \frac{c_2}{3\cdot7} = \frac{1}{168}.
+\]
+Afirmación: $c_n = \dfrac{1}{n!\cdot1\cdot4\cdot7\cdots(3n-2)}$. Vale para $n = 0$ (producto vacío). Si vale para $n-1$, entonces $c_n = \frac{c_{n-1}}{n(3n-2)} = \frac{1}{(n-1)!\,n\cdot 1\cdot4\cdots(3n-5)(3n-2)}$, que es la fórmula para $n$.
+
+\emph{Raíz $r = \frac23$:} $(n+\frac23)(3n) = n(3n+2)$, así que $c_n = \frac{c_{n-1}}{n(3n+2)}$. Con $c_0 = 1$:
+\[
+c_1 = \frac15, \qquad c_2 = \frac{c_1}{2\cdot 8} = \frac{1}{80}, \qquad c_3 = \frac{c_2}{3\cdot11} = \frac{1}{2640},
+\]
+y la misma inducción da $c_n = \dfrac{1}{n!\cdot5\cdot8\cdots(3n+2)}$.
+
+\textbf{(d)} Para ambas, $\abs{\frac{c_nx^{n}}{c_{n-1}x^{n-1}}} = \frac{\abs{x}}{n(3n\mp2)} \to 0$ para cada $x$, así que las series de potencias $\sum c_nx^n$ convergen en todo $\R$ (radio infinito) y las soluciones están definidas para todo $x > 0$ (el factor $x^{2/3}$ solo pide $x > 0$ por convención de Frobenius). Solución general en $(0,\infty)$:
+\[
+\boxed{y = C_1\sum_{n\ge0}\frac{x^{n}}{n!\,\prod_{k=1}^{n}(3k-2)} + C_2\,x^{2/3}\sum_{n\ge0}\frac{x^{n}}{n!\,\prod_{k=1}^{n}(3k+2)}.}
+\]
+Son linealmente independientes: si $ay_1 + by_2 = 0$ en $(0,\infty)$, al hacer $x \to 0^{+}$ se obtiene $a\cdot1 + b\cdot0 = 0$, luego $a = 0$, y como $y_2 \not\equiv 0$, $b = 0$.
+\end{solucion}
+
+\begin{solucion}{ED07.05}
+\textbf{(a)} $P = \frac{1-x}{x}$, $Q = -\frac1x$; $xP = 1 - x$ y $x^{2}Q = -x$ son polinomios: $x = 0$ es \textbf{singular regular}, con $p_0 = 1$, $q_0 = 0$. Indicial: $r(r-1) + r = r^{2} = 0$, raíz doble $r = 0$ (caso 2: la segunda solución lleva logaritmo).
+
+\textbf{(b)} Con $y = \sum c_nx^{n+r}$: $xy'' + y' = \sum_{n\ge0}(n+r)^{2}c_nx^{n+r-1}$ y $-xy' - y = -\sum_{n\ge0}(n+r+1)c_nx^{n+r} = -\sum_{n\ge1}(n+r)c_{n-1}x^{n+r-1}$. Entonces $(n+r)^{2}c_n = (n+r)c_{n-1}$ para $n \ge 1$. Con $r = 0$: $n^{2}c_n = nc_{n-1}$, es decir, $c_n = c_{n-1}/n$, y con $c_0 = 1$, $c_n = 1/n!$:
+\[
+\boxed{y_1 = \sum_{n\ge0}\frac{x^{n}}{n!} = e^{x}.}
+\]
+Comprobación: $xe^{x} + (1-x)e^{x} - e^{x} = 0$.
+
+\textbf{(c)} Reducción de orden con $y_1 = e^{x}$ (no se anula): $\int P\dd x = \ln x - x$, así que $e^{-\int P} = \frac{e^{x}}{x}$ y
+\[
+y_2 = y_1\int\frac{e^{-\int P}}{y_1^{2}}\dd x = e^{x}\int\frac{e^{-x}}{x}\dd x.
+\]
+Desarrollamos el integrando: $\frac{e^{-x}}{x} = \frac1x + \sum_{n\ge1}\frac{(-1)^n x^{n-1}}{n!}$, e integramos término a término (radio infinito):
+\[
+\int\frac{e^{-x}}{x}\dd x = \ln x + \sum_{n\ge1}\frac{(-1)^n}{n\cdot n!}x^{n}
+\quad\Longrightarrow\quad
+y_2 = e^{x}\ln x + e^{x}\sum_{n\ge1}\frac{(-1)^n}{n\cdot n!}x^{n}.
+\]
+(La constante de integración solo suma un múltiplo de $y_1$.) Para la parte sin logaritmo multiplicamos las series $\left(1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6} + \cdots\right)\left(-x + \frac{x^{2}}{4} - \frac{x^{3}}{18} + \cdots\right)$:
+\[
+x:\ -1; \qquad x^{2}:\ \tfrac14 - 1 = -\tfrac34; \qquad x^{3}:\ -\tfrac{1}{18} + \tfrac14 - \tfrac12 = -\tfrac{11}{36}.
+\]
+\[
+\boxed{y_2 = e^{x}\ln x - x - \frac34x^{2} - \frac{11}{36}x^{3} - \cdots}
+\]
+Independencia: $\Wr(y_1,y_2) = y_1^{2}\left(\frac{y_2}{y_1}\right)' = e^{2x}\cdot\frac{e^{-x}}{x} = \frac{e^{x}}{x} \neq 0$ en $(0,\infty)$ (coincide con Abel: $Ce^{-\int P} = Ce^{x}/x$).
+
+\textbf{(d)} Sea $y = y_1\ln x + u$ con $y_1 = e^{x}$. Entonces
+\[
+y' = y_1'\ln x + \frac{y_1}{x} + u', \qquad y'' = y_1''\ln x + \frac{2y_1'}{x} - \frac{y_1}{x^{2}} + u'',
+\]
+y al sustituir, los términos con $\ln x$ forman $\ln x\cdot L[y_1] = 0$; lo demás es
+\[
+L[y] = x\left(\frac{2y_1'}{x} - \frac{y_1}{x^{2}}\right) + (1-x)\frac{y_1}{x} + L[u] = 2y_1' - y_1 + L[u] = e^{x} + L[u].
+\]
+Así, $y$ es solución si y solo si $L[u] = -e^{x}$. Con $u = \sum_{n\ge1}\hat c_nx^{n}$ y $\hat c_0 = 0$, el cálculo de (b) con $r = 0$ da $L[u] = \sum_{n\ge1}(n^{2}\hat c_n - n\hat c_{n-1})x^{n-1}$, mientras que $-e^{x} = -\sum_{n\ge1}\frac{x^{n-1}}{(n-1)!}$. Igualando coeficientes y dividiendo entre $n$:
+\[
+n\hat c_n - \hat c_{n-1} = -\frac{1}{n!}, \qquad n \ge 1.
+\]
+Multiplicando por $(n-1)!$ y poniendo $d_n = n!\,\hat c_n$: $d_n - d_{n-1} = -\frac1n$, con $d_0 = 0$. Sumando (telescópica), $d_n = -\left(1 + \frac12 + \dots + \frac1n\right) = -H_n$:
+\[
+\boxed{\hat c_n = -\frac{H_n}{n!}:\qquad \hat c_1 = -1,\ \hat c_2 = -\frac{3/2}{2} = -\frac34,\ \hat c_3 = -\frac{11/6}{6} = -\frac{11}{36},}
+\]
+exactamente lo obtenido en (c). (Si se toma $\hat c_0 = a \neq 0$, sale $d_n = a - H_n$, es decir, se suma $a\,e^{x}$: otra vez un múltiplo de $y_1$.)
+
+\textbf{(e)} \textbf{Falso.} En esta ecuación, $0$ es singular regular, pero toda solución de la forma $\sum c_nx^{n+r}$ con $c_0 \neq 0$ es múltiplo de $e^{x}$: al sustituir, el coeficiente de $x^{r-1}$ obliga a $r^{2}c_0 = 0$, luego $r = 0$, y la recurrencia $n^{2}c_n = nc_{n-1}$ determina todos los coeficientes, $c_n = c_0/n!$. Dos soluciones así son proporcionales, así que no hay dos linealmente independientes de esa forma. La segunda solución, $y_2$, contiene $e^{x}\ln x$.
+\end{solucion}
+
+\begin{solucion}{ED07.06}
+\emph{Idea:} al dejar $r$ libre, la ecuación no se cumple exactamente, pero el error es $r^{2}x^{r}$; como tiene un cero doble en $r = 0$, también su derivada respecto a $r$ se anula ahí, y esa derivada produce el logaritmo.
+
+\textbf{(a)} Para cualquier exponente $m$, $L[x^{m}] = m(m-1)x^{m} + mx^{m} + x^{m+2} = m^{2}x^{m} + x^{m+2}$. Sumando término a término,
+\begin{align*}
+L[y(x,r)] &= \sum_{n\ge0}(n+r)^{2}c_n(r)x^{n+r} + \sum_{n\ge0}c_n(r)x^{n+r+2}\\
+&= r^{2}c_0x^{r} + (1+r)^{2}c_1x^{1+r} + \sum_{n\ge2}\big[(n+r)^{2}c_n(r) + c_{n-2}(r)\big]x^{n+r}.
+\end{align*}
+Con $c_0 = 1$, $c_1 = 0$ y la recurrencia (bien definida porque $n + r > 0$ para $n \ge 2$ y $\abs{r} < 1$), cada corchete es cero: $\boxed{L[y(x,r)] = r^{2}x^{r}}$.
+
+\textbf{(b)} Con $r = 0$, $L[y(x,0)] = 0$. Los impares son cero ($c_1 = 0$) y $c_{2m}(0) = -\frac{c_{2m-2}(0)}{(2m)^{2}}$, de donde $c_{2m}(0) = \frac{(-1)^m}{2^{2m}(m!)^{2}} = \frac{(-1)^m}{4^m(m!)^2}$: la serie es $J_0$. La ecuación indicial es $r(r-1) + r = r^{2} = 0$ ($p_0 = 1$, $q_0 = 0$), con raíz doble, así que estamos en el caso 2: la segunda solución lleva $J_0\ln x$. El factor $r^{2}$ de (a) es justamente esa raíz doble.
+
+\textbf{(c)} $L$ solo deriva respecto a $x$ y sus coeficientes no dependen de $r$, así que (con la derivación término a término permitida) $\pd{}{r}L[y] = L\left[\pd{y}{r}\right]$. Entonces
+\[
+L\!\left[\pd{y}{r}(x,r)\right] = \pd{}{r}\left(r^{2}x^{r}\right) = 2rx^{r} + r^{2}x^{r}\ln x \xrightarrow[r=0]{} 0,
+\]
+así que $y_2 = \pd{y}{r}(x,0)$ es solución. Como $\pd{}{r}\big(c_n(r)x^{n+r}\big) = c_n'(r)x^{n+r} + c_n(r)x^{n+r}\ln x$,
+\[
+y_2 = \ln x\sum_{n\ge0}c_n(0)x^{n} + \sum_{n\ge1}c_n'(0)x^{n} = J_0(x)\ln x + \sum_{n\ge1}c_n'(0)x^{n}
+\]
+($c_0 \equiv 1$ tiene derivada $0$; y $c_{2m+1} \equiv 0$).
+
+\textbf{(d)} Por inducción: $c_0 = 1$ y $c_{2m} = -\frac{c_{2m-2}}{(2m+r)^{2}}$ da $c_{2m}(r) = (-1)^m\prod_{k=1}^{m}(2k+r)^{-2}$. Como $2k + r > 0$, $\ln\abs{c_{2m}(r)} = -2\sum_{k=1}^{m}\ln(2k+r)$ y
+\[
+\frac{c_{2m}'(r)}{c_{2m}(r)} = -2\sum_{k=1}^{m}\frac{1}{2k+r} \xrightarrow[r=0]{} -\sum_{k=1}^{m}\frac1k = -H_m.
+\]
+Por tanto $c_{2m}'(0) = -H_m\,c_{2m}(0) = \dfrac{(-1)^{m+1}H_m}{4^m(m!)^2}$. Valores: $m = 1$: $\frac{1}{4}$; $m = 2$: $-\frac{3/2}{16\cdot4} = -\frac{3}{128}$; $m = 3$: $\frac{11/6}{64\cdot36} = \frac{11}{13824}$.
+\[
+\boxed{y_2(x) = J_0(x)\ln x + \frac{x^{2}}{4} - \frac{3x^{4}}{128} + \frac{11x^{6}}{13824} - \cdots}
+\]
+(Para comparar con libros: la función de Bessel de segunda clase es $Y_0 = \frac{2}{\pi}\big[y_2 - (\ln 2 - \gamma)J_0\big]$, con $\gamma$ la constante de Euler.)
+
+\textbf{(e)} Sea $S(x) = \sum_{m\ge1}c_{2m}'(0)x^{2m}$. Su cociente $\abs{c_{2m+2}'(0)/c_{2m}'(0)} = \frac{H_{m+1}}{4(m+1)^{2}H_m} \to 0$, así que $S$ tiene radio infinito, es continua y $S(0) = 0$. También $J_0$ es continua en $\R$ con $J_0(0) = 1$. Cuando $x \to 0^{+}$: $J_0(x)\ln x \to -\infty$ y $S(x) \to 0$, luego $y_2(x) \to -\infty$: \textbf{$y_2$ no está acotada en $(0,1]$}, mientras que $J_0$ sí lo está (es continua en $[0,1]$).
+
+Independencia: si $aJ_0 + by_2 = 0$ en $(0,\infty)$ con $b \neq 0$, entonces $y_2 = -\frac{a}{b}J_0$ estaría acotada en $(0,1]$: contradicción. Así $b = 0$, y $aJ_0 \equiv 0$ con $J_0(x) \to 1$ obliga a $a = 0$. Como el espacio de soluciones en $(0,\infty)$ (donde el coeficiente principal $x^{2}$ no se anula) tiene dimensión $2$, $\{J_0, y_2\}$ es un \textbf{conjunto fundamental}. Toda solución es $y = aJ_0 + by_2$; si $b \neq 0$, $y = b\left(y_2 + \frac{a}{b}J_0\right)$ no está acotada cerca de $0$ (el paréntesis tiende a $-\infty$). Por tanto las soluciones acotadas en $(0,1]$ son exactamente $\boxed{y = aJ_0}$.
+\end{solucion}
+
+\begin{solucion}{ED07.07}
+\textbf{(a)} $x_0 = 0$ es ordinario ($1 - x^{2} \neq 0$ en $0$). Con $y = \sum c_kx^k$:
+\[
+(1-x^{2})y'' - 2xy' + n(n+1)y = \sum_{k\ge0}(k+2)(k+1)c_{k+2}x^{k} - \sum_{k\ge0}\big[k(k-1) + 2k - n(n+1)\big]c_kx^{k}.
+\]
+Como $k(k-1) + 2k - n(n+1) = k^{2} + k - n^{2} - n = (k-n)(k+n+1)$, al igualar coeficientes a cero
+\[
+\boxed{c_{k+2} = -\frac{(n-k)(n+k+1)}{(k+2)(k+1)}\,c_k.}
+\]
+Con $k = n$ el factor $n - k$ se anula: $c_{n+2} = 0$ y entonces $c_{n+4} = c_{n+6} = \dots = 0$. La solución básica de la misma paridad que $n$ (la de $c_0 = 1, c_1 = 0$ si $n$ es par; la de $c_0 = 0, c_1 = 1$ si $n$ es impar) es un polinomio, y tiene grado exactamente $n$ porque para $k < n$ de esa paridad los factores $(n-k)$ y $(n+k+1)$ no son cero, así que $c_n \neq 0$.
+
+\textbf{(b)}
+\begin{itemize}
+  \item $n = 0$: $c_2 = -\frac{0\cdot1}{2}c_0 = 0$: $y = 1$. $\boxed{P_0 = 1}$.
+  \item $n = 1$: $c_3 = -\frac{0\cdot 3}{6}c_1 = 0$: $y = x$. $\boxed{P_1 = x}$.
+  \item $n = 2$: $c_2 = -\frac{2\cdot3}{2}c_0 = -3c_0$, $c_4 = 0$: $y = 1 - 3x^{2}$, que vale $-2$ en $1$. $\boxed{P_2 = \tfrac12(3x^{2} - 1)}$.
+  \item $n = 3$: $c_3 = -\frac{2\cdot5}{6}c_1 = -\frac53c_1$, $c_5 = 0$: $y = x - \frac53x^{3}$, que vale $-\frac23$ en $1$. $\boxed{P_3 = \tfrac12(5x^{3} - 3x)}$.
+\end{itemize}
+
+\textbf{(c)}
+\begin{align*}
+n = 0&:\quad \tfrac{1}{1}(x^{2}-1)^{0} = 1,\\
+n = 1&:\quad \tfrac12\,\dv{}{x}(x^{2}-1) = x,\\
+n = 2&:\quad \tfrac18\,\ddv{}{x}(x^{4} - 2x^{2} + 1) = \tfrac18(12x^{2} - 4) = \tfrac12(3x^{2}-1),\\
+n = 3&:\quad \tfrac{1}{48}\,\dv{^3}{x^3}(x^{6} - 3x^{4} + 3x^{2} - 1) = \tfrac{120x^{3} - 72x}{48} = \tfrac12(5x^{3} - 3x).
+\end{align*}
+Las cuatro coinciden con (b).
+
+\textbf{(d)} Integrando polinomios (las potencias impares integran $0$ en $[-1,1]$ y $\int_{-1}^{1}x^{2j}\dd x = \frac{2}{2j+1}$):
+\begin{align*}
+\int_{-1}^{1}P_1P_3\dd x &= \tfrac12\int_{-1}^{1}(5x^{4} - 3x^{2})\dd x = \tfrac12(2 - 2) = \boxed{0},\qquad
+\int_{-1}^{1}P_0P_2\dd x = \tfrac12\left(3\cdot\tfrac23 - 2\right) = \boxed{0},\\
+\int_{-1}^{1}P_2^{2}\dd x &= \tfrac14\int_{-1}^{1}(9x^{4} - 6x^{2} + 1)\dd x = \tfrac14\left(\tfrac{18}{5} - 4 + 2\right) = \boxed{\tfrac25}.
+\end{align*}
+Los dos ceros son casos de la ortogonalidad que se demuestra en general en ED07.09.
+\end{solucion}
+
+\begin{solucion}{ED07.08}
+\textbf{(a)} Con $\lambda = 8$ la parte par ($c_1 = 0$) da
+\[
+c_2 = \frac{0 - 8}{2}c_0 = -4c_0, \qquad c_4 = \frac{4-8}{12}c_2 = \frac43c_0, \qquad c_6 = \frac{8-8}{30}c_4 = 0,
+\]
+y a partir de ahí todos los pares son cero: $y = c_0\left(1 - 4x^{2} + \frac43x^{4}\right)$. Coeficiente principal $2^{4} = 16$ exige $\frac43c_0 = 16$, $c_0 = 12$:
+\[
+\boxed{H_4(x) = 16x^{4} - 48x^{2} + 12.}
+\]
+
+\textbf{(b)} Sea $y = a_dx^{d} + (\text{grado} < d)$ con $a_d \neq 0$. En $y'' - 2xy' + \lambda y$, $y''$ tiene grado $\le d - 2$, $-2xy' = -2da_dx^{d} + \dots$ y $\lambda y = \lambda a_dx^{d} + \dots$. El coeficiente de $x^{d}$ es $(\lambda - 2d)a_d$, que debe ser cero: $\boxed{\lambda = 2d}$.
+
+Si $\lambda = 2n$ y $p, q$ son soluciones polinomiales no nulas, ambas tienen grado $n$ (acabamos de verlo); sean $a, b$ sus coeficientes principales. $w = q - \frac{b}{a}p$ es solución (linealidad) y es un polinomio de grado $< n$. Si $w \neq 0$, su grado $d$ cumpliría $2d = 2n$, imposible; luego $w = 0$ y $q = \frac{b}{a}p$.
+
+\textbf{(c)} Derivando $y'' - 2xy' + 2ny = 0$:
+\[
+y''' - 2y' - 2xy'' + 2ny' = 0 \iff (y')'' - 2x(y')' + 2(n-1)\,y' = 0,
+\]
+que es la ecuación con $\lambda = 2(n-1)$ para $y'$. Aplicado a $H_n$ (grado $n \ge 1$, coeficiente principal $2^n$): $H_n'$ es un polinomio no nulo de grado $n-1$ con coeficiente principal $n2^{n}$ que resuelve la ecuación con $\lambda = 2(n-1)$. Por (b) es proporcional a $H_{n-1}$ (coeficiente principal $2^{n-1}$): $H_n' = kH_{n-1}$ con $k2^{n-1} = n2^{n}$, es decir, $\boxed{H_n' = 2nH_{n-1}}$. Comprobación: $H_4' = 64x^{3} - 96x = 8(8x^{3} - 12x) = 8H_3$.
+
+\textbf{(d)} $x = 0$ es singular regular con $r = 0$ doble (se vio en ED07.05 con $\lambda = -1$). Con $y = \sum c_nx^{n}$: $xy'' + y' = \sum_{n\ge1}n^{2}c_nx^{n-1}$ y $-xy' + \lambda y = \sum_{n\ge0}(\lambda - n)c_nx^{n} = \sum_{n\ge1}(\lambda - n + 1)c_{n-1}x^{n-1}$. Igualando a cero, $\boxed{n^{2}c_n = (n-1-\lambda)c_{n-1}}$. Con $\lambda = 3$, $c_0 = 1$:
+\[
+c_1 = \frac{-3}{1} = -3, \quad c_2 = \frac{-2}{4}c_1 = \frac32, \quad c_3 = \frac{-1}{9}c_2 = -\frac16, \quad c_4 = \frac{0}{16}c_3 = 0,
+\]
+y todos los siguientes son cero: $\boxed{L_3(x) = 1 - 3x + \frac32x^{2} - \frac16x^{3}}$.
+
+Rodrigues: como $\dv{}{x}\big(e^{-x}f\big) = e^{-x}(f' - f)$, aplicando tres veces, $\dv{^3}{x^3}(x^{3}e^{-x}) = e^{-x}(D-1)^{3}x^{3}$, con
+\[
+(D-1)^{3}x^{3} = (D^{3} - 3D^{2} + 3D - 1)x^{3} = 6 - 18x + 9x^{2} - x^{3}.
+\]
+Entonces $\frac{e^{x}}{3!}\dv{^3}{x^3}(x^{3}e^{-x}) = \frac{6 - 18x + 9x^{2} - x^{3}}{6} = L_3(x)$.
+\end{solucion}
+
+\begin{solucion}{ED07.09}
+\textbf{(a)} $u' = n(x^{2}-1)^{n-1}\cdot 2x$, así que $(x^{2}-1)u' = 2nx(x^{2}-1)^{n} = 2nx\,u$.
+
+\textbf{(b)} Regla de Leibniz, $D^{m}(fg) = \sum_{j}\binom{m}{j}f^{(j)}g^{(m-j)}$, con $m = n+1$. Como $x^{2} - 1$ tiene derivadas $2x$, $2$ y luego $0$, y $x$ tiene derivada $1$ y luego $0$:
+\begin{align*}
+D^{n+1}\big[(x^{2}-1)u'\big] &= (x^{2}-1)u^{(n+2)} + (n+1)\,2x\,u^{(n+1)} + \binom{n+1}{2}\,2\,u^{(n)},\\
+D^{n+1}\big[2nx\,u\big] &= 2n\big[x\,u^{(n+1)} + (n+1)\,u^{(n)}\big].
+\end{align*}
+Con $v = u^{(n)}$ y $\binom{n+1}{2}\cdot2 = n(n+1)$, igualando y pasando todo a un lado:
+\[
+(x^{2}-1)v'' + \big[2(n+1) - 2n\big]x\,v' + \big[n(n+1) - 2n(n+1)\big]v = (x^{2}-1)v'' + 2xv' - n(n+1)v = 0.
+\]
+Multiplicando por $-1$: $\boxed{(1-x^{2})v'' - 2xv' + n(n+1)v = 0}$.
+
+\textbf{(c)} $u = x^{2n} + (\text{grado menor})$, así que $v = u^{(n)}$ tiene grado $n$ con coeficiente principal $\frac{(2n)!}{n!} \neq 0$. Para $v(1)$ escribimos $u = (x-1)^{n}(x+1)^{n}$ y usamos Leibniz:
+\[
+v = \sum_{j=0}^{n}\binom{n}{j}\,D^{j}\big[(x-1)^{n}\big]\,D^{n-j}\big[(x+1)^{n}\big].
+\]
+Para $j < n$, $D^{j}(x-1)^{n}$ contiene el factor $(x-1)^{n-j}$ y se anula en $x = 1$; para $j = n$ vale $n!$. Así $v(1) = n!\,(1+1)^{n} = \boxed{2^{n}n!}$.
+
+Unicidad: si $y = a_dx^{d} + \dots$ ($a_d \neq 0$) es solución polinomial, el coeficiente de $x^{d}$ en $(1-x^{2})y'' - 2xy' + n(n+1)y$ es $\big[-d(d-1) - 2d + n(n+1)\big]a_d = (n-d)(n+d+1)a_d$, que se anula solo si $d = n$ (pues $n + d + 1 > 0$). Como en ED07.08(b): si $q$ es otra solución polinomial no nula y $a, b$ son los coeficientes principales de $v$ y $q$, entonces $q - \frac{b}{a}v$ es solución polinomial de grado $< n$, luego es cero. Toda solución polinomial es $kv$, y $kv(1) = 1$ exige $k = \frac{1}{2^{n}n!}$: $P_n = \frac{1}{2^nn!}v$ es la única, que es la fórmula de Rodrigues (y coincide con ED07.07 para $n \le 3$).
+
+\textbf{(d)} $\pm1$ son raíces de multiplicidad $n$ de $u$, así que $u^{(j)}(\pm1) = 0$ para $0 \le j \le n-1$ (cada derivada de orden $j < n$ conserva los factores $(x\mp1)^{n-j}$). Sea $q$ un polinomio de grado $< n$. Integrando por partes,
+\[
+\int_{-1}^{1}q\,u^{(n)}\dd x = \Big[q\,u^{(n-1)}\Big]_{-1}^{1} - \int_{-1}^{1}q'\,u^{(n-1)}\dd x = -\int_{-1}^{1}q'\,u^{(n-1)}\dd x,
+\]
+y repitiendo (cada vez el término de frontera tiene $u^{(n-j)}(\pm1) = 0$ con $j \ge 1$) se llega, tras $n$ pasos, a
+\[
+\int_{-1}^{1}q\,u^{(n)}\dd x = (-1)^{n}\int_{-1}^{1}q^{(n)}\,u\dd x = 0,
+\]
+porque $q^{(n)} = 0$ al tener $q$ grado $< n$. Dividiendo entre $2^{n}n!$: $\boxed{\int_{-1}^{1}q\,P_n\dd x = 0}$. Si $m < n$, tomamos $q = P_m$ (grado $m < n$) y $\int_{-1}^{1}P_mP_n\dd x = 0$; si $m > n$, se intercambian los papeles.
+\end{solucion}
+
+\begin{solucion}{ED07.10}
+\textbf{(a)} Comparando con $x(1-x)y'' + [\gamma - (\alpha+\beta+1)x]y' - \alpha\beta y = 0$: $\gamma = 1$, $\alpha + \beta + 1 = 4$ y $\alpha\beta = 2$. Entonces $\alpha, \beta$ son las raíces de $z^{2} - 3z + 2 = 0$: $\boxed{\alpha = 1,\ \beta = 2,\ \gamma = 1}$ (el orden de $\alpha, \beta$ no importa). Como $(1)_n = n!$ y $(2)_n = (n+1)!$,
+\[
+{}_2F_1(1,2;1;x) = \sum_{n\ge0}\frac{(1)_n(2)_n}{n!\,(1)_n}x^{n} = \sum_{n\ge0}(n+1)x^{n} = \boxed{\frac{1}{(1-x)^{2}}}, \qquad \abs{x} < 1,
+\]
+porque, derivando término a término la serie geométrica, $\sum_{n\ge0}(n+1)x^{n} = \dv{}{x}\sum_{n\ge0}x^{n+1} = \dv{}{x}\frac{x}{1-x} = \frac{1}{(1-x)^{2}}$. Comprobación con $y = (1-x)^{-2}$, $y' = 2(1-x)^{-3}$, $y'' = 6(1-x)^{-4}$; multiplicando la ecuación por $(1-x)^{3}$:
+\[
+6x + 2(1-4x) - 2(1-x) = 6x + 2 - 8x - 2 + 2x = 0.
+\]
+
+\textbf{(b)} $(1)_n = n!$ y $(2)_n = (n+1)!$, así que $\frac{(1)_n(1)_n}{n!\,(2)_n} = \frac{n!\,n!}{n!\,(n+1)!} = \frac{1}{n+1}$. Para $\abs{x} < 1$:
+\[
+x\;{}_2F_1(1,1;2;-x) = x\sum_{n\ge0}\frac{(-x)^{n}}{n+1} = \sum_{n\ge0}\frac{(-1)^{n}x^{n+1}}{n+1} = \int_0^{x}\sum_{n\ge0}(-t)^{n}\dd t = \int_0^{x}\frac{\dd t}{1+t} = \boxed{\ln(1+x)}.
+\]
+
+\textbf{(c)} Dividiendo entre $2$: $x(1-x)y'' + \left(\frac12 - \frac52x\right)y' - \frac12y = 0$. Así $\gamma = \frac12$, $\alpha + \beta = \frac32$, $\alpha\beta = \frac12$: raíces de $z^{2} - \frac32z + \frac12 = (z-1)(z-\frac12)$, es decir, $\boxed{\alpha = \frac12,\ \beta = 1,\ \gamma = \frac12}$. Como $(\alpha)_n = (\gamma)_n$ se cancelan y $(1)_n = n!$:
+\[
+{}_2F_1\!\left(\tfrac12,1;\tfrac12;x\right) = \sum_{n\ge0}x^{n} = \boxed{\frac{1}{1-x}}.
+\]
+Raíces indiciales en $0$: $xP = \frac{\frac12 - \frac52x}{1-x} \to \frac12 = p_0$ y $x^{2}Q = \frac{-x/2}{1-x} \to 0 = q_0$; $r(r-1) + \frac12r = r\left(r - \frac12\right) = 0$, así que $r = 0$ y $r = \frac12 = 1 - \gamma$, caso 1.
+
+Comprobación de $y = x^{1/2}(1-x)^{-1}$:
+\begin{align*}
+y' &= \tfrac12x^{-1/2}(1-x)^{-1} + x^{1/2}(1-x)^{-2},\\
+y'' &= -\tfrac14x^{-3/2}(1-x)^{-1} + x^{-1/2}(1-x)^{-2} + 2x^{1/2}(1-x)^{-3}.
+\end{align*}
+Multiplicando cada término de la ecuación por $x^{1/2}(1-x)^{2}$:
+\begin{align*}
+2x(1-x)y''\ &\to\ -\tfrac12(1-x)^{2} + 2x(1-x) + 4x^{2},\\
+(1-5x)y'\ &\to\ \tfrac12(1-5x)(1+x),\\
+-y\ &\to\ -x(1-x).
+\end{align*}
+Suma: término constante $-\frac12 + \frac12 = 0$; en $x$: $1 + 2 - 2 - 1 = 0$; en $x^{2}$: $-\frac12 - 2 + 4 - \frac52 + 1 = 0$. Es solución en $(0,1)$. Como $\frac{\sqrt{x}/(1-x)}{1/(1-x)} = \sqrt{x}$ no es constante, son independientes:
+\[
+\boxed{y = \frac{c_1 + c_2\sqrt{x}}{1-x}, \qquad 0 < x < 1.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED07.11}
+\textbf{(a)} $xP = 1$, $x^{2}Q = x^{2} - \frac14$: $0$ es singular regular con $p_0 = 1$, $q_0 = -\frac14$. Indicial: $r(r-1) + r - \frac14 = r^{2} - \frac14 = 0$, $\boxed{r = \pm\frac12}$. La diferencia $r_1 - r_2 = 1$ es entera positiva: caso 3, donde la segunda solución tiene la forma $Cy_1\ln x + \sum\hat c_nx^{n-1/2}$ y $C$ podría no ser cero. Hay que hacer la cuenta para saberlo.
+
+\textbf{(b)} Para todo exponente $m$, $L[x^{m}] = \left(m^{2} - \frac14\right)x^{m} + x^{m+2}$. Con $y = \sum c_nx^{n+r}$:
+\[
+L[y] = \left(r^{2} - \tfrac14\right)c_0x^{r} + \left((1+r)^{2} - \tfrac14\right)c_1x^{r+1} + \sum_{n\ge2}\left[\left((n+r)^{2} - \tfrac14\right)c_n + c_{n-2}\right]x^{n+r},
+\]
+lo que da las relaciones pedidas. Con $r = \frac12$: $(n + \frac12)^{2} - \frac14 = n(n+1)$. Para $n = 1$: $2c_1 = 0$, así que todos los impares son cero; para los pares, $c_{2m} = -\frac{c_{2m-2}}{2m(2m+1)}$ y, por inducción, $c_{2m} = \frac{(-1)^m}{(2m+1)!}$. Luego
+\[
+y_1 = x^{1/2}\sum_{m\ge0}\frac{(-1)^m x^{2m}}{(2m+1)!} = x^{-1/2}\sum_{m\ge0}\frac{(-1)^m x^{2m+1}}{(2m+1)!} = \boxed{x^{-1/2}\sin x.}
+\]
+
+\textbf{(c)} Con $r = -\frac12$: $(n - \frac12)^{2} - \frac14 = n(n-1)$. Para $n = 1$ la relación es $0\cdot c_1 = 0$: se cumple para cualquier $c_1$, así que $c_1$ queda \textbf{libre} (no hay obstrucción; en otros ejemplos de caso 3 la relación es $0\cdot c_k = (\text{algo} \neq 0)$ y ahí es donde se necesita el logaritmo). Para $n \ge 2$, $c_n = -\frac{c_{n-2}}{n(n-1)}$, que da $c_{2m} = \frac{(-1)^m}{(2m)!}c_0$ y $c_{2m+1} = \frac{(-1)^m}{(2m+1)!}c_1$. Entonces
+\[
+y = x^{-1/2}\left(c_0\sum_{m\ge0}\frac{(-1)^mx^{2m}}{(2m)!} + c_1\sum_{m\ge0}\frac{(-1)^mx^{2m+1}}{(2m+1)!}\right) = c_0x^{-1/2}\cos x + c_1x^{-1/2}\sin x.
+\]
+La raíz menor ya da dos soluciones independientes (su cociente es $\tan x$, no constante): $C = 0$, no hay logaritmo, y
+\[
+\boxed{y = \frac{c_1\cos x + c_2\sin x}{\sqrt{x}}, \qquad x > 0.}
+\]
+
+\textbf{(d)} De $\Gamma(s+1) = s\Gamma(s)$ y $\Gamma(\frac12) = \sqrt\pi$:
+\[
+\Gamma\!\left(n + \tfrac32\right) = \left(n+\tfrac12\right)\left(n - \tfrac12\right)\cdots\tfrac12\,\sqrt{\pi} = \frac{(2n+1)(2n-1)\cdots 1}{2^{n+1}}\sqrt{\pi} = \frac{(2n+1)!}{2^{2n+1}\,n!}\sqrt{\pi},
+\]
+usando $1\cdot3\cdots(2n+1) = \frac{(2n+1)!}{2\cdot4\cdots2n} = \frac{(2n+1)!}{2^{n}n!}$. Por tanto $n!\,\Gamma(n + \frac32) = \frac{(2n+1)!\sqrt\pi}{2^{2n+1}}$ y el término general de $J_{1/2}$ es
+\[
+\frac{(-1)^n}{n!\,\Gamma(n+\frac32)}\left(\frac{x}{2}\right)^{2n+\frac12} = \frac{(-1)^n\,2^{2n+1}}{(2n+1)!\sqrt\pi}\cdot\frac{x^{2n+\frac12}}{2^{2n+\frac12}} = \sqrt{\frac{2}{\pi x}}\cdot\frac{(-1)^nx^{2n+1}}{(2n+1)!}.
+\]
+Sumando, $\boxed{J_{1/2}(x) = \sqrt{\dfrac{2}{\pi x}}\,\sin x}$, múltiplo de $y_1$.
+
+\textbf{(e)} Con $y = x^{-1/2}u$:
+\[
+y' = x^{-1/2}u' - \tfrac12x^{-3/2}u, \qquad y'' = x^{-1/2}u'' - x^{-3/2}u' + \tfrac34x^{-5/2}u.
+\]
+Entonces
+\begin{align*}
+x^{2}y'' + xy' + (x^{2} - \nu^{2})y &= x^{3/2}u'' - x^{1/2}u' + \tfrac34x^{-1/2}u + x^{1/2}u' - \tfrac12x^{-1/2}u + x^{3/2}u - \nu^{2}x^{-1/2}u\\
+&= x^{3/2}\left[u'' + \left(1 - \frac{\nu^{2} - \frac14}{x^{2}}\right)u\right],
+\end{align*}
+y como $x^{3/2} \neq 0$ en $x > 0$, $y$ resuelve Bessel si y solo si $u$ resuelve la ecuación indicada. Con $\nu = \frac12$ queda $u'' + u = 0$, cuya solución general es $u = c_1\cos x + c_2\sin x$: de una línea sale $y = x^{-1/2}(c_1\cos x + c_2\sin x)$, lo mismo que en (b) y (c).
+\end{solucion}
+
+\begin{solucion}{ED07.12}
+\textbf{(a)} $\theta \mapsto \cos\theta$ es una biyección derivable de $(0,\pi)$ en $(-1,1)$ con inversa $\theta = \arccos x$ derivable, así que $y(x)$ resuelve la ecuación en $(-1,1)$ si y solo si $Y(\theta) = y(\cos\theta)$ resuelve la transformada en $(0,\pi)$. Con $\dv{\theta}{x} = -\frac{1}{\sin\theta}$ (y $\sin\theta = \sqrt{1-x^{2}} > 0$):
+\[
+y' = -\frac{Y_\theta}{\sin\theta}, \qquad y'' = -\frac{1}{\sin\theta}\,\dv{}{\theta}\!\left(-\frac{Y_\theta}{\sin\theta}\right) = \frac{Y_{\theta\theta}}{\sin^{2}\theta} - \frac{\cos\theta\,Y_\theta}{\sin^{3}\theta}.
+\]
+Con $1 - x^{2} = \sin^{2}\theta$ y $x = \cos\theta$:
+\[
+(1-x^{2})y'' - xy' = Y_{\theta\theta} - \frac{\cos\theta}{\sin\theta}Y_\theta + \frac{\cos\theta}{\sin\theta}Y_\theta = Y_{\theta\theta},
+\]
+así que la ecuación es $\boxed{\ddv{Y}{\theta} + \lambda^{2}Y = 0}$. Para $\lambda > 0$: $Y = c_1\cos\lambda\theta + c_2\sin\lambda\theta$, es decir, $y = c_1\cos(\lambda\arccos x) + c_2\sin(\lambda\arccos x)$. Para $\lambda = 0$: $Y = c_1 + c_2\theta$, es decir, $\boxed{y = c_1 + c_2\arccos x}$ (la fórmula con senos daría la función cero).
+
+\textbf{(b)} De $\cos(a \pm b) = \cos a\cos b \mp \sin a\sin b$, sumando: $\cos((n+1)\theta) + \cos((n-1)\theta) = 2\cos\theta\cos(n\theta)$. Con $\theta = \arccos x$ esto es $T_{n+1} + T_{n-1} = 2xT_n$, o sea, $\boxed{T_{n+1} = 2xT_n - T_{n-1}}$.
+
+Inducción: $T_0 = 1$ y $T_1 = x$ son polinomios; $T_1$ tiene grado $1$ y coeficiente principal $1 = 2^{0}$. Si $T_n$ tiene grado $n$ con coeficiente principal $2^{n-1}$ y $T_{n-1}$ grado $n-1$, entonces $2xT_n$ tiene grado $n+1$ con coeficiente principal $2^{n}$, y restar $T_{n-1}$ no lo altera. Cálculo:
+\[
+T_2 = 2x^{2} - 1, \qquad T_3 = 2x(2x^{2}-1) - x = 4x^{3} - 3x, \qquad T_4 = 2x(4x^{3} - 3x) - (2x^{2}-1) = 8x^{4} - 8x^{2} + 1.
+\]
+
+\textbf{(c)} $x_0 = 0$ es ordinario. Con $y = \sum c_kx^k$:
+\[
+(1-x^{2})y'' - xy' + \lambda^{2}y = \sum_{k\ge0}\Big[(k+2)(k+1)c_{k+2} - \big(k(k-1) + k - \lambda^{2}\big)c_k\Big]x^{k},
+\]
+y como $k(k-1) + k = k^{2}$, $\boxed{c_{k+2} = \frac{k^{2} - \lambda^{2}}{(k+2)(k+1)}c_k}$. Con $\lambda = 3$, serie impar ($c_0 = 0$): $c_3 = \frac{1-9}{6}c_1 = -\frac43c_1$ y $c_5 = \frac{9-9}{20}c_3 = 0$, así que $y = c_1\left(x - \frac43x^{3}\right)$. Con $c_1 = -3$: $y = 4x^{3} - 3x = T_3$.
+
+\textbf{(d)} \textbf{Falso.} Por (a), $f(x) = \sin(3\arccos x)$ es solución. Con $\theta = \arccos x$, $\sin3\theta = 3\sin\theta - 4\sin^{3}\theta = \sin\theta\,(4\cos^{2}\theta - 1)$, así que
+\[
+f(x) = \sqrt{1-x^{2}}\,(4x^{2} - 1).
+\]
+No es un polinomio: $f'(x) = -\dfrac{x(4x^{2}-1)}{\sqrt{1-x^{2}}} + 8x\sqrt{1-x^{2}} \to -\infty$ cuando $x \to 1^{-}$, mientras que la derivada de un polinomio está acotada en $(-1,1)$. Se ve también en la serie: la solución par con $c_0 = -1$ tiene $c_2 = \frac92$, y $c_{2m+2} = \frac{(2m)^{2} - 9}{(2m+2)(2m+1)}c_{2m}$ nunca se anula porque $(2m)^{2} \neq 9$; esa serie (que es la de $f$) no termina. Solo las soluciones proporcionales a $T_3$ son polinomios.
+\end{solucion}

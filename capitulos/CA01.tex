@@ -1,0 +1,168 @@
+\capitulo{CA01}{Números reales, supremo e inducción}
+
+\begin{dominar}
+
+\begin{itemize}
+
+\item En este bloque $\N=\{1,2,\ldots\}$; un índice cero se indicará explícitamente.
+
+\item Un campo ordenado conserva desigualdades al sumar y al multiplicar por positivos.
+
+\item $|x|=\max\{x,-x\}$; $|x+y|\le|x|+|y|$ y $||x|-|y||\le|x-y|$.
+
+\item Una cota superior mayor o igual que todos los elementos no necesita pertenecer al conjunto.
+
+\item El supremo es la menor cota superior; todo conjunto real no vacío acotado superiormente lo tiene.
+
+\item $s=\sup A$ equivale a ser cota superior y a que para cada $\eps>0$ exista $a\in A$ con $s-\eps<a$.
+
+\item La propiedad arquimediana afirma que para todo $x\in\R$ existe $n\in\N$ con $n>x$.
+
+\item Todo intervalo abierto no vacío contiene racionales e irracionales.
+
+\item Inducción: prueba el caso inicial y que la validez en $n$ implica la validez en $n+1$.
+
+\end{itemize}
+
+\end{dominar}
+
+\begin{ejercicio}{CA01.01}{1}
+
+Resuelve por separado las inecuaciones (a) $|2x-1|<3$ y (b) $|x+1|\ge2$. Escribe cada conjunto solución como intervalos.
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.02}{1}
+
+Calcula supremo, ínfimo, máximo y mínimo de $A=\{1-1/n:n\in\N\}$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.03}{1}
+
+Haz lo mismo para $B=\{(-1)^n/n:n\in\N\}$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.04}{1}
+
+Demuestra por inducción $\sum_{k=1}^n(2k-1)=n^2$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.05}{1}
+
+Demuestra por inducción $\sum_{k=1}^nk=n(n+1)/2$ y $\sum_{k=1}^nk^2=n(n+1)(2n+1)/6$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.06}{1}
+
+Para $a,b>0$ demuestra $(a+b)/2\ge\sqrt{ab}$ y determina la igualdad.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.07}{1}
+
+Encuentra $\sup\{x\in\R:x^2<5\}$ y justifica por qué no hay máximo.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.08}{2}
+
+Demuestra la desigualdad triangular y la desigualdad triangular inversa para números reales.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.09}{2}
+
+Demuestra Bernoulli: si $x\ge-1$ y $n\ge1$, $(1+x)^n\ge1+nx$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.10}{1}
+
+Demuestra que $n<2^n$ para todo $n\ge1$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.11}{1}
+
+Demuestra que $3$ divide a $4^n-1$ para todo $n\ge1$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.12}{2}
+
+Demuestra la caracterización del supremo mediante $\eps$ indicada en el resumen.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.13}{2}
+
+Sean $A,B\subset\R$ no vacíos y acotados. Demuestra $\sup(A+B)=\sup A+\sup B$, donde $A+B=\{a+b:a\in A,b\in B\}$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.14}{2}
+
+Para $A$ no vacío y acotado y $c\in\R$, calcula $\sup(cA)$ en los casos $c>0,c=0,c<0$ y demuéstralo.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.15}{2}
+
+Demuestra la propiedad arquimediana a partir del axioma del supremo.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.16}{2}
+
+Demuestra que entre cualesquiera $a<b$ hay un número racional.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.17}{2}
+
+Demuestra que $\sqrt3$ es irracional y deduce que los irracionales son densos en $\R$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.18}{2}
+
+Sean $n\ge1$ entero y $a_1,\ldots,a_n,b_1,\ldots,b_n\in\R$. Demuestra $\left(\sum_{i=1}^na_ib_i\right)^2\le\left(\sum_{i=1}^na_i^2\right)\left(\sum_{i=1}^nb_i^2\right)$.
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.19}{2}
+
+Verdadero o falso: (a) todo conjunto real acotado y no vacío tiene máximo; (b) si $s=\sup A$ y $s\in A$, entonces $s=\max A$; (c) $\sup(A\cap B)=\min(\sup A,\sup B)$ cuando la intersección no es vacía.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.20}{3}
+
+Construye $\sqrt a$ para $a>0$ como supremo de $S=\{x\ge0:x^2\le a\}$ y demuestra que su cuadrado vale $a$.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.21}{3}
+
+Sean $[a_n,b_n]$ intervalos no vacíos anidados y $b_n-a_n\to0$. Demuestra que su intersección contiene exactamente un punto.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.22}{2}
+
+Explica por qué $\Q$, con sus operaciones y orden usuales, es un campo ordenado arquimediano. Demuestra que no satisface el axioma del supremo: $S=\{q\in\Q:q\ge0,\ q^2<3\}$ es no vacío y acotado, pero no tiene supremo racional.
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.23}{3}
+
+Sean $A,B\subset[0,\infty)$ no vacíos y acotados. Demuestra $\sup(AB)=(\sup A)(\sup B)$, con $AB=\{ab\}$. Da un contraejemplo al quitar la no negatividad.
+
+\end{ejercicio}
+
+\begin{ejercicio}{CA01.24}{2}
+
+Demuestra por inducción fuerte que todo entero $n\ge2$ es producto de números primos, sin suponer unicidad.
+
+\end{ejercicio}

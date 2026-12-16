@@ -1,0 +1,169 @@
+\capitulo{ED07}{Soluciones en series de potencias}
+
+\begin{dominar}
+\begin{itemize}
+  \item $f$ es analítica en $x_0$ si $f(x) = \sum_{n\ge 0} c_n(x-x_0)^n$ con radio de convergencia $R > 0$; dentro del intervalo $\abs{x-x_0} < R$ la serie se deriva e integra término a término, y si $\sum c_n(x-x_0)^n = 0$ en ese intervalo entonces todos los $c_n$ son cero (principio de identidad, base de toda relación de recurrencia).
+  \item Para $y'' + P(x)y' + Q(x)y = 0$, $x_0$ es punto ordinario si $P$ y $Q$ son analíticas en $x_0$, y singular en caso contrario. Si $a_2(x)y'' + a_1(x)y' + a_0(x)y = 0$ tiene coeficientes polinomiales sin factores comunes, $x_0$ es ordinario si y solo si $a_2(x_0) \neq 0$; los ceros complejos de $a_2$ también cuentan como puntos singulares.
+  \item Teorema (punto ordinario): si $x_0$ es ordinario hay dos soluciones linealmente independientes de la forma $\sum_{n\ge0}c_n(x-x_0)^n$, con $c_0 = y(x_0)$ y $c_1 = y'(x_0)$ arbitrarios; cada una converge al menos en $\abs{x-x_0} < R$, donde $R$ es la distancia (en $\C$) de $x_0$ al punto singular más cercano. $R$ es una cota inferior: una solución concreta puede converger en un intervalo mayor.
+  \item Punto singular regular: $x_0$ singular con $p(x) = (x-x_0)P(x)$ y $q(x) = (x-x_0)^2Q(x)$ analíticas en $x_0$; si alguna no lo es, $x_0$ es singular irregular.
+  \item Teorema de Frobenius ($x_0 = 0$ singular regular): hay al menos una solución $y = \sum_{n\ge0}c_nx^{n+r}$, $c_0 \neq 0$, que converge en $0 < x < R$. El exponente $r$ es raíz de la ecuación indicial $r(r-1) + p_0r + q_0 = 0$, con $p_0 = p(0)$, $q_0 = q(0)$.
+  \item Raíces indiciales reales $r_1 \ge r_2$. Caso 1, $r_1 - r_2 \notin \Z$: dos soluciones $\sum c_nx^{n+r_1}$ y $\sum \hat c_nx^{n+r_2}$. Caso 2, $r_1 = r_2$: $y_2 = y_1\ln x + \sum \hat c_nx^{n+r_1}$ (siempre hay logaritmo). Caso 3, $r_1 - r_2 \in \Z^{+}$: $y_2 = C\,y_1\ln x + \sum\hat c_nx^{n+r_2}$, $\hat c_0 \neq 0$, con $C$ posiblemente cero.
+  \item Si ya se conoce $y_1$, la segunda solución sale por reducción de orden: $y_2 = y_1\int e^{-\int P\dd x}/y_1^{2}\dd x$.
+  \item Hermite $y'' - 2xy' + \lambda y = 0$: $c_{k+2} = \frac{2k-\lambda}{(k+2)(k+1)}c_k$; con $\lambda = 2n$ hay una solución polinomial de grado $n$; $H_n$ es la de coeficiente principal $2^n$ ($H_2 = 4x^2-2$, $H_3 = 8x^3-12x$). Laguerre $xy'' + (1-x)y' + \lambda y = 0$: $0$ es singular regular con $r = 0$ doble; con $\lambda = n$ hay un polinomio $L_n$ con $L_n(0) = 1$ ($L_1 = 1-x$, $L_2 = 1 - 2x + \frac12x^2$).
+  \item Legendre $(1-x^2)y'' - 2xy' + n(n+1)y = 0$: $c_{k+2} = -\frac{(n-k)(n+k+1)}{(k+2)(k+1)}c_k$; $P_n$ es la solución polinomial con $P_n(1) = 1$, y cumple la fórmula de Rodrigues $P_n(x) = \frac{1}{2^nn!}\dv{^n}{x^n}(x^2-1)^n$.
+  \item Bessel de orden $\nu \ge 0$: $x^2y'' + xy' + (x^2-\nu^2)y = 0$, raíces indiciales $\pm\nu$, $J_\nu(x) = \sum_{n\ge0}\frac{(-1)^n}{n!\,\Gamma(n+\nu+1)}\left(\frac{x}{2}\right)^{2n+\nu}$, con $\Gamma(s+1) = s\,\Gamma(s)$ y $\Gamma(\frac12) = \sqrt{\pi}$.
+  \item Chebyshev $(1-x^2)y'' - xy' + \lambda^2y = 0$ en $(-1,1)$; con $\lambda = n$ tiene la solución polinomial $T_n(x) = \cos(n\arccos x)$.
+  \item Hipergeométrica $x(1-x)y'' + [\gamma - (\alpha+\beta+1)x]y' - \alpha\beta y = 0$: raíces indiciales en $0$: $0$ y $1-\gamma$. Con el símbolo de Pochhammer $(a)_0 = 1$, $(a)_n = a(a+1)\cdots(a+n-1)$ y $\gamma \notin \{0,-1,-2,\dots\}$, la solución con $r = 0$ es ${}_2F_1(\alpha,\beta;\gamma;x) = \sum_{n\ge0}\frac{(\alpha)_n(\beta)_n}{n!\,(\gamma)_n}x^n$, convergente en $\abs{x} < 1$.
+\end{itemize}
+\end{dominar}
+
+\subsection*{Soluciones en torno a puntos ordinarios}
+
+\begin{ejercicio}{ED07.01}{1}
+Considera la ecuación $(1+x^{2})\,y'' + 2x\,y' - 2y = 0$.
+\begin{enumerate}
+  \item Demuestra que todo $x_0 \in \R$ es punto ordinario y usa el teorema de existencia de soluciones en serie para dar una cota inferior del radio de convergencia de las soluciones en serie centradas en $x_0 = 0$ y de las centradas en $x_0 = 1$.
+  \item Sustituye $y = \sum_{n\ge0}c_nx^n$ y demuestra que la relación de recurrencia es
+  \[
+  c_{k+2} = -\frac{k-1}{k+1}\,c_k, \qquad k = 0, 1, 2, \dots
+  \]
+  Calcula $c_2, c_3, c_4, c_5, c_6$ en términos de $c_0$ y $c_1$, encuentra una fórmula para $c_{2m}$ y escribe la solución general como $c_0y_1 + c_1y_2$, donde $y_1$ es la solución con $y(0) = 1$, $y'(0) = 0$ y $y_2$ la solución con $y(0) = 0$, $y'(0) = 1$.
+  \item Usando $\arctan x = \sum_{m\ge0}\frac{(-1)^m}{2m+1}x^{2m+1}$ para $\abs{x} < 1$, identifica $y_1$ en forma cerrada. Calcula el radio de convergencia exacto de la serie de $y_1$ y el de la de $y_2$, y comprueba que $\Wr(y_1,y_2)(0) \neq 0$.
+  \item Falso o verdadero, justifica: si $x_0$ es un punto ordinario de $y'' + P(x)y' + Q(x)y = 0$ y el punto singular más cercano a $x_0$ está a distancia $R$, entonces toda solución en serie centrada en $x_0$ tiene radio de convergencia exactamente $R$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.02}{2}
+Un carrito de masa $1$ está unido a un resorte cuyo material se endurece con el uso: su rigidez crece linealmente, $k(t) = 1 + t$ (unidades adimensionales, $t \ge 0$), y no hay fricción. Si el carrito se suelta desde el reposo en $x = 1$, su posición cumple
+\[
+x''(t) + (1+t)\,x(t) = 0, \qquad x(0) = 1, \quad x'(0) = 0.
+\]
+\begin{enumerate}
+  \item Justifica que $t_0 = 0$ es un punto ordinario y que la serie de potencias de la solución centrada en $0$ converge para todo $t \in \R$.
+  \item Sustituye $x(t) = \sum_{n\ge0}c_nt^n$ y demuestra que $2c_2 + c_0 = 0$ y que
+  \[
+  (k+2)(k+1)\,c_{k+2} = -c_k - c_{k-1}, \qquad k \ge 1.
+  \]
+  \item Calcula $c_0, \dots, c_5$ y escribe $x(t)$ hasta el término en $t^5$.
+  \item Con rigidez constante $k = 1$ la solución sería $\cos t$. Encuentra el primer término en que difieren las dos series y usa su signo para decidir cuál de las dos posiciones es menor para $t > 0$ pequeño. Interpreta el resultado físicamente.
+  \item Demuestra que si $w(s) = x(t)$ con $s = -(1+t)$, entonces $w$ satisface la ecuación de Airy $w''(s) - s\,w(s) = 0$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Puntos singulares y método de Frobenius}
+
+\begin{ejercicio}{ED07.03}{1}
+Para cada ecuación encuentra sus puntos singulares reales y clasifícalos en regulares o irregulares. En cada punto singular regular escribe la ecuación indicial, calcula sus raíces e indica cuál de los tres casos del método de Frobenius se presenta.
+\begin{enumerate}
+  \item $x(x-2)^{2}\,y'' + 3y' + (x-2)\,y = 0$.
+  \item $x^{2}y'' + (x\cos x)\,y' + (\sin x)\,y = 0$.
+  \item $x^{2}(1-x)\,y'' - 2x\,y' + 2y = 0$.
+  \item $x^{3}y'' + x\,y' - y = 0$. Comprueba además que $y = x$ es solución y comenta qué dice (y qué no dice) la teoría sobre las soluciones en serie en un punto singular irregular.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.04}{2}
+Considera $3x\,y'' + y' - y = 0$ en $x > 0$.
+\begin{enumerate}
+  \item Verifica que $x = 0$ es un punto singular regular, obtén la ecuación indicial y sus raíces, e indica qué caso de Frobenius se presenta.
+  \item Sustituye $y = \sum_{n\ge0}c_nx^{n+r}$ y demuestra que, para $n \ge 1$,
+  \[
+  (n+r)(3n+3r-2)\,c_n = c_{n-1}.
+  \]
+  \item Para cada raíz indicial calcula $c_1, c_2, c_3$ (con $c_0 = 1$) y demuestra por inducción una fórmula cerrada para $c_n$.
+  \item Demuestra que ambas series convergen para todo $x > 0$ y escribe la solución general en $(0,\infty)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.05}{2}
+Considera $L[y] = x\,y'' + (1-x)\,y' - y = 0$ en $x > 0$.
+\begin{enumerate}
+  \item Verifica que $x = 0$ es un punto singular regular y que la ecuación indicial tiene la raíz doble $r = 0$.
+  \item Con $r = 0$ obtén la recurrencia de los coeficientes y demuestra que la solución de Frobenius con $c_0 = 1$ es $y_1 = e^{x}$.
+  \item Obtén una segunda solución por reducción de orden, en la forma
+  \[
+  y_2(x) = e^{x}\ln x + e^{x}\sum_{n\ge1}\frac{(-1)^n}{n\cdot n!}\,x^n,
+  \]
+  y desarrolla la parte sin logaritmo hasta el término en $x^3$.
+  \item Sustituye $y = e^{x}\ln x + u(x)$ y demuestra que $L[y] = e^{x} + L[u]$. Con $u = \sum_{n\ge1}\hat c_nx^n$ deduce que $n\hat c_n - \hat c_{n-1} = -\frac{1}{n!}$ para $n \ge 1$ (con $\hat c_0 = 0$) y concluye que $\hat c_n = -\frac{H_n}{n!}$, donde $H_n = 1 + \frac12 + \dots + \frac1n$. Compara con el inciso anterior.
+  \item Falso o verdadero, justifica: si $x = 0$ es un punto singular regular, la ecuación tiene dos soluciones linealmente independientes en $(0,R)$ de la forma $\sum_{n\ge0}c_nx^{n+r}$ con $c_0 \neq 0$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.06}{3}
+(Bessel de orden cero y el método de derivar respecto a $r$.) Sea $L[y] = x^{2}y'' + x\,y' + x^{2}y$ en $x > 0$. Para $\abs{r} < 1$ define $c_0(r) = 1$, $c_1(r) = 0$ y $c_n(r) = -\dfrac{c_{n-2}(r)}{(n+r)^{2}}$ para $n \ge 2$, y sea $y(x,r) = \sum_{n\ge0}c_n(r)\,x^{n+r}$. Puedes suponer que estas series convergen para todo $x > 0$ y que se permite derivarlas término a término respecto a $x$ y respecto a $r$.
+\begin{enumerate}
+  \item Demuestra que $L[y(x,r)] = r^{2}x^{r}$.
+  \item Concluye que $y(x,0) = J_0(x) = \sum_{m\ge0}\dfrac{(-1)^m}{4^m(m!)^2}\,x^{2m}$ es solución y explica por qué la ecuación indicial anuncia un logaritmo en la segunda solución.
+  \item Demuestra que $y_2(x) = \pd{y}{r}(x,0)$ es solución y que tiene la forma $y_2 = J_0(x)\ln x + \sum_{n\ge1}c_n'(0)\,x^n$.
+  \item Demuestra que $c_{2m}(r) = (-1)^m\prod_{k=1}^{m}(2k+r)^{-2}$ y, derivando $\ln\abs{c_{2m}(r)}$, que
+  \[
+  c_{2m}'(0) = \frac{(-1)^{m+1}H_m}{4^m(m!)^2}, \qquad H_m = 1 + \tfrac12 + \dots + \tfrac1m.
+  \]
+  Escribe $y_2$ hasta el término en $x^6$.
+  \item Demuestra que $J_0$ y $y_2$ forman un conjunto fundamental en $(0,\infty)$ y que las únicas soluciones acotadas en $(0,1]$ son los múltiplos de $J_0$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Legendre, Hermite y Laguerre}
+
+\begin{ejercicio}{ED07.07}{1}
+Sea $n \ge 0$ entero y considera la ecuación de Legendre $(1-x^{2})\,y'' - 2x\,y' + n(n+1)\,y = 0$ en torno a $x_0 = 0$.
+\begin{enumerate}
+  \item Sustituye $y = \sum_{k\ge0}c_kx^k$ y demuestra que $c_{k+2} = -\dfrac{(n-k)(n+k+1)}{(k+2)(k+1)}\,c_k$ para $k \ge 0$. Explica por qué, para cada $n$, una de las dos soluciones básicas es un polinomio de grado $n$.
+  \item Para $n = 0, 1, 2, 3$ encuentra esa solución polinomial y normalízala para que valga $1$ en $x = 1$; llámala $P_n$.
+  \item Comprueba la fórmula de Rodrigues $P_n(x) = \dfrac{1}{2^nn!}\dv{^n}{x^n}(x^{2}-1)^{n}$ para $n = 0, 1, 2, 3$.
+  \item Calcula $\int_{-1}^{1}P_1P_3\dd x$, $\int_{-1}^{1}P_0P_2\dd x$ y $\int_{-1}^{1}P_2^{2}\dd x$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.08}{2}
+Considera la ecuación de Hermite $y'' - 2xy' + \lambda y = 0$ en $\R$, cuya recurrencia es $c_{k+2} = \frac{2k-\lambda}{(k+2)(k+1)}c_k$. Para $n \ge 0$ entero, $H_n$ denota la solución polinomial de grado $n$ con $\lambda = 2n$ y coeficiente principal $2^n$.
+\begin{enumerate}
+  \item Con $\lambda = 8$ obtén la solución polinomial par a partir de la recurrencia y normalízala para obtener $H_4$.
+  \item Demuestra que si la ecuación con parámetro $\lambda$ tiene una solución polinomial no nula de grado $d$, entonces $\lambda = 2d$. Demuestra también que, con $\lambda = 2n$, dos soluciones polinomiales cualesquiera son proporcionales.
+  \item Demuestra que si $y$ resuelve la ecuación con $\lambda = 2n$ ($n \ge 1$), entonces $y'$ la resuelve con $\lambda = 2(n-1)$. Concluye que $H_n' = 2n\,H_{n-1}$ y compruébalo con $H_4$ y $H_3 = 8x^3 - 12x$.
+  \item Para la ecuación de Laguerre $x\,y'' + (1-x)\,y' + \lambda y = 0$ con $r = 0$, deduce la recurrencia $n^{2}c_n = (n-1-\lambda)\,c_{n-1}$ ($n \ge 1$). Con $\lambda = 3$ y $c_0 = 1$ obtén el polinomio $L_3$ y comprueba que $L_3(x) = \dfrac{e^{x}}{3!}\dv{^3}{x^3}\left(x^{3}e^{-x}\right)$.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.09}{3}
+(Demostración de la fórmula de Rodrigues.) Sea $n \ge 1$ entero, $u(x) = (x^{2}-1)^{n}$ y $v = u^{(n)}$.
+\begin{enumerate}
+  \item Demuestra que $(x^{2}-1)\,u' = 2nx\,u$.
+  \item Deriva esa identidad $n+1$ veces con la regla de Leibniz y demuestra que $v$ satisface la ecuación de Legendre $(1-x^{2})\,v'' - 2x\,v' + n(n+1)\,v = 0$.
+  \item Demuestra que $v$ es un polinomio de grado exactamente $n$, que $v(1) = 2^{n}n!$ y que toda solución polinomial de la ecuación de Legendre con parámetro $n(n+1)$ es múltiplo de $v$. Concluye que $P_n = \frac{1}{2^nn!}\,v$ es el único polinomio que resuelve la ecuación y vale $1$ en $x = 1$.
+  \item Demuestra que $\int_{-1}^{1}q(x)\,P_n(x)\dd x = 0$ para todo polinomio $q$ de grado menor que $n$, y deduce que $\int_{-1}^{1}P_mP_n\dd x = 0$ si $m \neq n$.
+\end{enumerate}
+\end{ejercicio}
+
+\subsection*{Hipergeométrica, Bessel y Chebyshev}
+
+\begin{ejercicio}{ED07.10}{1}
+\begin{enumerate}
+  \item Identifica $\alpha, \beta, \gamma$ para la ecuación $x(1-x)\,y'' + (1-4x)\,y' - 2y = 0$, escribe la serie ${}_2F_1(\alpha,\beta;\gamma;x)$, súmala en forma cerrada y comprueba por sustitución que la función obtenida es solución en $(-1,1)$.
+  \item Demuestra que $x\;{}_2F_1(1,1;2;-x) = \ln(1+x)$ para $\abs{x} < 1$.
+  \item Considera $2x(1-x)\,y'' + (1-5x)\,y' - y = 0$. Llévala a la forma hipergeométrica, identifica $\alpha, \beta, \gamma$ y suma ${}_2F_1(\alpha,\beta;\gamma;x)$. Calcula las raíces indiciales en $x = 0$, comprueba que $\sqrt{x}/(1-x)$ también es solución en $(0,1)$ y escribe la solución general en ese intervalo.
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.11}{2}
+Considera la ecuación de Bessel de orden $\frac12$: $x^{2}y'' + x\,y' + \left(x^{2} - \frac14\right)y = 0$ en $x > 0$.
+\begin{enumerate}
+  \item Calcula las raíces indiciales y explica por qué, según la teoría, podría aparecer un logaritmo en la segunda solución.
+  \item Sustituye $y = \sum_{n\ge0}c_nx^{n+r}$ y demuestra que $\left((1+r)^{2} - \frac14\right)c_1 = 0$ y $\left((n+r)^{2} - \frac14\right)c_n = -c_{n-2}$ para $n \ge 2$. Con $r = \frac12$ y $c_0 = 1$ obtén $y_1 = x^{-1/2}\sin x$.
+  \item Con $r = -\frac12$ demuestra que $c_1$ queda libre y que la serie de Frobenius correspondiente es $c_0\,x^{-1/2}\cos x + c_1\,x^{-1/2}\sin x$. Concluye que en este ejemplo no hay logaritmo ($C = 0$ en el caso 3) y escribe la solución general.
+  \item Usa $\Gamma(\frac12) = \sqrt{\pi}$ y $\Gamma(s+1) = s\,\Gamma(s)$ para demostrar que $J_{1/2}(x) = \sqrt{\dfrac{2}{\pi x}}\,\sin x$.
+  \item Demuestra que el cambio $y = u/\sqrt{x}$ transforma la ecuación de Bessel de orden $\nu$ en $u'' + \left(1 - \dfrac{\nu^{2} - 1/4}{x^{2}}\right)u = 0$, y obtén de ahí, en una línea, los resultados de (b) y (c).
+\end{enumerate}
+\end{ejercicio}
+
+\begin{ejercicio}{ED07.12}{2}
+Considera la ecuación de Chebyshev $(1-x^{2})\,y'' - x\,y' + \lambda^{2}y = 0$ en $(-1,1)$, con $\lambda \ge 0$.
+\begin{enumerate}
+  \item Demuestra que el cambio $x = \cos\theta$, $\theta \in (0,\pi)$, la transforma en $\ddv{y}{\theta} + \lambda^{2}y = 0$ y concluye que, si $\lambda > 0$, su solución general en $(-1,1)$ es $c_1\cos(\lambda\arccos x) + c_2\sin(\lambda\arccos x)$. ¿Cuál es la solución general si $\lambda = 0$?
+  \item Sea $T_n(x) = \cos(n\arccos x)$ con $n \ge 0$ entero. Demuestra que $T_{n+1} = 2x\,T_n - T_{n-1}$ para $n \ge 1$ y concluye que $T_n$ es un polinomio de grado $n$ con coeficiente principal $2^{n-1}$ si $n \ge 1$. Calcula $T_2, T_3, T_4$.
+  \item Sustituye $y = \sum_{k\ge0}c_kx^k$, obtén la recurrencia $c_{k+2} = \dfrac{k^{2} - \lambda^{2}}{(k+2)(k+1)}\,c_k$ y, con $\lambda = 3$, recupera $T_3$ a partir de la serie impar.
+  \item Falso o verdadero, justifica: con $\lambda = 3$, toda solución de la ecuación de Chebyshev en $(-1,1)$ es un polinomio.
+\end{enumerate}
+\end{ejercicio}

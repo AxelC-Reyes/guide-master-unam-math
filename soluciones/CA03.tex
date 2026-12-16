@@ -1,0 +1,156 @@
+\section*{Soluciones: CA03 --- Límites, continuidad y sucesiones de funciones}
+
+\begin{solucion}{CA03.01}
+
+$|(3x-1)-5|=3|x-2|$. Para $\eps>0$ basta tomar $\delta=\eps/3$; si $0<|x-2|<\delta$, el error es menor que $\eps$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.02}
+
+Si $|x-a|<1$, entonces $|x+a|\le2|a|+1$. Toma $\delta=\min(1,\eps/(2|a|+1))$. Así $|x^2-a^2|=|x-a||x+a|<\eps$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.03}
+
+Para $x\ne4$, racionalizar da $1/(\sqrt x+2)$. Por continuidad de la raíz y del cociente con denominador no nulo, el límite es $\boxed{1/4}$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.04}
+
+Si $x>0$, $f(x)=1$; si $x<0$, $f(x)=-1$. Los límites laterales son $1$ y $-1$, respectivamente. Al ser distintos, el límite bilateral no existe.
+
+\end{solucion}
+
+\begin{solucion}{CA03.05}
+
+En los empalmes se exige $a+b=1$ y $2a+b=3$. Restar da $\boxed{a=2,b=-1}$. Con esos valores ambos límites laterales coinciden con los valores definidos en cada empalme; en los intervalos las fórmulas son continuas.
+
+\end{solucion}
+
+\begin{solucion}{CA03.06}
+
+Los valores en $0,1$ son $-1,1$; por continuidad y valor intermedio hay una raíz. Si $y>x$, entonces $(y^3+y)-(x^3+x)=(y-x)(y^2+xy+x^2+1)>0$. La función es estrictamente creciente y sólo puede anularse una vez.
+
+\end{solucion}
+
+\begin{solucion}{CA03.07}
+
+Si la constante $C>0$, toma $\delta=\eps/C$ en la cota Lipschitz. Este $\delta$ no depende de los puntos elegidos. Si $C=0$, la función es constante y cualquier $\delta>0$ sirve.
+
+\end{solucion}
+
+\begin{solucion}{CA03.08}
+
+Si $f$ es continua, dado $\eps$ usa su $\delta$ y luego que $x_n\to a$ para obtener $f(x_n)\to f(a)$. Si no es continua, existe $\eps_0>0$ tal que para todo $n$ se puede elegir $x_n\in D$ con $|x_n-a|<1/n$ y $|f(x_n)-f(a)|\ge\eps_0$. Esta sucesión converge a $a$ pero sus imágenes no a $f(a)$, contradiciendo el criterio.
+
+\end{solucion}
+
+\begin{solucion}{CA03.09}
+
+Para cualquier $x_n\to a$ dentro del dominio, la continuidad da $f(x_n)\to f(a)$ y $g(x_n)\to g(a)$. El álgebra de límites da el límite del producto; el criterio secuencial concluye. Para el cociente se requiere $g(a)\ne0$; la continuidad asegura además que $g$ permanece no nula en una vecindad de $a$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.10}
+
+Sea $S=\{x\in[a,b]:f(x)\le c\}$. Contiene $a$, así es no vacío, y está acotado por $b$; el axioma del supremo da $s=\sup S$. Como $f(a)<c$, la continuidad en $a$ asegura puntos a su derecha con valores menores que $c$, de modo que $s>a$. Como $f(b)>c$, hay una vecindad izquierda de $b$ sin elementos de $S$, así $s<b$.
+
+Si $f(s)<c$, por continuidad existe una vecindad de $s$ con $f<c$. Como $s<b$, esa vecindad contiene algún punto mayor que $s$ dentro de $[a,b]$, que pertenecería a $S$, contradiciendo que $s$ es cota superior. Si $f(s)>c$, existe $\delta>0$ con $f>c$ para $|x-s|<\delta$. Elige $0<\eta<\min(\delta,s-a)$. Por la caracterización del supremo hay $x\in S$ con $s-\eta<x\le s$, pero allí $f(x)>c$, contradicción. Ambas alternativas son imposibles, luego $\boxed{f(s)=c}$ con $s\in(a,b)$.
+\end{solucion}
+
+\begin{solucion}{CA03.11}
+
+Define $g(x)=f(x)-x$, continua en $[-2,3]$ por ser diferencia de funciones continuas. Como $f$ toma valores en $[-2,3]$, $g(-2)=f(-2)+2\ge0$ y $g(3)=f(3)-3\le0$. Si $g(-2)=0$ o $g(3)=0$, el extremo correspondiente ya es un punto fijo. En otro caso $g(-2)>0>g(3)$ y el teorema del valor intermedio produce $c\in(-2,3)$ con $g(c)=0$. En todos los casos $f(c)-c=0$, es decir $\boxed{f(c)=c}$. Que el codominio esté contenido en el mismo intervalo garantiza los signos en sus extremos.
+\end{solucion}
+
+\begin{solucion}{CA03.12}
+
+Para $x\in[0,1]$, tanto $x$ como $x+1$ están en $[0,2]$, así $g(x)=f(x+1)-f(x)$ está bien definida y es continua. Usando $f(2)=f(0)$,
+$g(1)=f(2)-f(1)=f(0)-f(1)=-g(0)$.
+Si $g(0)=0$, elige $x=0$. Si no, $g(0)$ y $g(1)$ tienen signos opuestos; el valor intermedio da $x\in(0,1)$ con $g(x)=0$. En cualquiera de los casos $f(x+1)=f(x)$, como se pedía.
+\end{solucion}
+
+\begin{solucion}{CA03.13}
+
+Primero demostramos acotación. Si fallara, para cada $n$ podríamos elegir $x_n\in[a,b]$ con $|f(x_n)|>n$. Por Bolzano--Weierstrass, una subsucesión $x_{n_k}$ converge a algún $x\in[a,b]$; el límite queda en el intervalo porque éste es cerrado. La continuidad implica $f(x_{n_k})\to f(x)$, mientras que $|f(x_{n_k})|>n_k\to\infty$, contradicción.
+
+El conjunto de valores es no vacío y acotado, así tiene un supremo real $M$. Para cada $n$ elige $y_n\in[a,b]$ tal que $M-1/n<f(y_n)\le M$. Una subsucesión $y_{n_k}$ converge a $c\in[a,b]$. El sándwich da $f(y_{n_k})\to M$ y la continuidad da $f(y_{n_k})\to f(c)$. Por unicidad de límite $f(c)=M$, de modo que el máximo se alcanza.
+\end{solucion}
+
+\begin{solucion}{CA03.14}
+
+Supón que $f(x)=x^2$ fuera uniformemente continua en $\R$. Para $\eps=1$ habría un $\delta>0$ válido para todos los puntos del dominio. Elige $n$ con $1/n<\delta$ y toma $x=n$, $y=n+1/n$. Entonces $|x-y|<\delta$, pero
+$|y^2-x^2|=2+1/n^2>1$, contradicción.
+En cambio, dado un intervalo cerrado y acotado $[a,b]$, toma $M\ge1$ con $[a,b]\subset[-M,M]$. Para $x,y\in[a,b]$,
+$|x^2-y^2|=|x-y||x+y|\le2M|x-y|$.
+Dado $\eps>0$, $\delta=\eps/(2M)$ hace que $|x-y|<\delta$ implique $|x^2-y^2|<\eps$. Este $\delta$ no depende de $x,y$, por lo que la continuidad es uniforme en el intervalo.
+\end{solucion}
+
+\begin{solucion}{CA03.15}
+
+Sea $f$ continua en $[a,b]$. Si no fuera uniformemente continua, existiría $\eps_0>0$ tal que para cada $n$ se pueden elegir $x_n,y_n\in[a,b]$ con $|x_n-y_n|<1/n$ y $|f(x_n)-f(y_n)|\ge\eps_0$. Por compacidad, una subsucesión $x_{n_k}$ converge a $c\in[a,b]$. Además,
+$|y_{n_k}-c|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-c|\to0$,
+así $y_{n_k}\to c$. La continuidad en $c$ implica
+\[
+|f(x_{n_k})-f(y_{n_k})|\le|f(x_{n_k})-f(c)|+|f(c)-f(y_{n_k})|\to0.
+\]
+Esto contradice que esas diferencias sean al menos $\eps_0>0$. Concluimos que $f$ es uniformemente continua.
+\end{solucion}
+
+\begin{solucion}{CA03.16}
+
+Para $x\ge y\ge0$, $(\sqrt x-\sqrt y)^2\le(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y$. Intercambiar los puntos cubre el otro orden. Así $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$ y $\delta=\eps^2$ sirve para todo el dominio.
+
+\end{solucion}
+
+\begin{solucion}{CA03.17}
+
+La ecuación da $f(0)=0$, $f(-x)=-f(x)$ y $f(nx)=nf(x)$ para enteros. Con $c=f(1)$ se deduce $f(p/q)=cp/q$ para racionales. Para cada real $x$, elige racionales $r_n\to x$; por continuidad $f(x)=\lim cr_n=cx$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.18}
+
+En cualquier vecindad de cualquier punto hay racionales e irracionales. Si $d(a)=0$, existen puntos arbitrariamente próximos con diferencia uno; si $d(a)=1$, ocurre lo mismo usando irracionales. En ambos casos falla la definición de continuidad con $\eps=1/2$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.19}
+
+La inyectividad viene de la monotonía y la suprayectividad sobre ese intervalo del valor intermedio. Si $y_n\to y$ y $x_n=f^{-1}(y_n)$, cualquier subsucesión de $x_n$ admite otra convergente por compacidad. Su límite $c$ cumple $f(c)=y$, luego $c=f^{-1}(y)$ por inyectividad. Si $x_n$ no convergiera a ese valor habría una subsucesión separada de él, contradiciendo lo anterior.
+
+\end{solucion}
+
+\begin{solucion}{CA03.20}
+
+Para $x<1$ el límite es cero y en $x=1$ vale uno. No es uniforme en $[0,1]$: el supremo de $x^n$ para $x<1$ es uno para todo $n$. En $[0,r]$, $\sup|f_n|=r^n\to0$, por lo que sí es uniforme.
+
+\end{solucion}
+
+\begin{solucion}{CA03.21}
+
+Fija $a\in D$ y $\eps>0$. Elige un índice $N$ tal que $|f_N(x)-f(x)|<\eps/3$ para todo $x\in D$. Por continuidad de $f_N$ en $a$, existe $\delta$ con $|f_N(x)-f_N(a)|<\eps/3$ si $|x-a|<\delta$. La desigualdad triangular con esos tres errores da $|f(x)-f(a)|<\eps$.
+
+\end{solucion}
+
+\begin{solucion}{CA03.22}
+
+El límite puntual es cero, incluido $x=0$. Para $u=\sqrt n|x|$, $|f_n(x)|=u/(\sqrt n(1+u^2))\le1/(2\sqrt n)$ porque $(u-1)^2\ge0$. Hay igualdad en $|x|=1/\sqrt n$. Por tanto el supremo es $1/(2\sqrt n)\to0$: convergencia uniforme.
+
+\end{solucion}
+
+\begin{solucion}{CA03.23}
+
+$f$ es continua por el ejercicio CA03.21, así que es integrable. La cota
+$|\int(f_n-f)|\le(b-a)\sup|f_n-f|\to0$ prueba el resultado. En $[0,1]$, $g_n(x)=n x(1-x^2)^n$ converge puntualmente a cero, pero $\int_0^1g_n=n/(2(n+1))\to1/2$ por sustitución $u=1-x^2$. Por tanto convergencia puntual no basta.
+
+\end{solucion}
+
+\begin{solucion}{CA03.24}
+
+$|f_n(x)|\le1/n$ uniformemente, así que $f_n\to0$. Pero $f_n'(x)=\cos(nx)$, y en $x=0$ todas las derivadas valen uno, mientras la derivada de la función límite es cero. La convergencia uniforme de las funciones por sí sola no autoriza intercambiar derivación y límite.
+
+\end{solucion}

@@ -1,0 +1,213 @@
+% Mis respuestas: ED09 --- Sistemas lineales de primer orden
+% 1. Escribe cada respuesta dentro de su caja \begin{respuesta} ... \end{respuesta}.
+% 2. Compila:   ./compilar.sh respuestas/ED09_ed20260924.tex
+% 3. Para revisión:   revisa respuestas/ED09_ed20260924.tex
+\documentclass[11pt]{article}
+\input{../preambulo.tex}
+\input{../edicion.tex}
+\newcommand{\reservarespuesta}{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8cm\relax\newpage\fi}
+\begin{document}
+\section*{Mis respuestas: ED09 --- Sistemas lineales de primer orden}
+Intento 1 \hfill Fecha: \underline{\hspace{4cm}}
+
+\subsection*{Reducción a sistemas, Wronskiano y matriz fundamental}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.01}{1}
+\begin{enumerate}
+  \item Escribe la ecuación $x'' + 4x' + 3x = 2\cos t$ como un sistema $\vect{Y}' = A\vect{Y} + \vect{G}(t)$ usando $y_1 = x$, $y_2 = x'$.
+  \item Escribe $(t - 1)\,y''' + y' - t\,y = e^{t}$ como un sistema $\vect{Y}' = A(t)\vect{Y} + \vect{G}(t)$ de tres ecuaciones. Si se imponen $y(3) = 1$, $y'(3) = 0$, $y''(3) = 2$, indica el intervalo abierto más grande en el que el TEU para sistemas lineales garantiza una única solución.
+  \item Dos masas acopladas por resortes satisfacen $x'' = -2x + y$, $y'' = x - 2y$. Escribe el sistema como uno de primer orden $\vect{Y}' = A\vect{Y}$ con $\vect{Y} = (x, x', y, y')\transp$.
+  \item Sea $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -a_0 & -a_1 & -a_2 \end{pmatrix}$ la matriz compañera de $y''' + a_2y'' + a_1y' + a_0y = 0$ ($a_0,a_1,a_2 \in \R$). Demuestra que $\det(\lambda\id - A) = \lambda^{3} + a_2\lambda^{2} + a_1\lambda + a_0$: los valores propios de $A$ son las raíces de la ecuación auxiliar.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.01}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.02}{1}
+Sea $A = \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix}$, $\ \vect{Y}_1(t) = \begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{t}$ y $\vect{Y}_2(t) = \begin{pmatrix} 1 \\ 2 \end{pmatrix}e^{4t}$.
+\begin{enumerate}
+  \item Verifica que $\vect{Y}_1$ y $\vect{Y}_2$ son soluciones de $\vect{Y}' = A\vect{Y}$ en $\R$.
+  \item Calcula $\Wr(\vect{Y}_1,\vect{Y}_2)(t)$, concluye que $\{\vect{Y}_1,\vect{Y}_2\}$ es un conjunto fundamental en $\R$ y escribe la solución general. Comprueba que tu Wronskiano cumple la fórmula de Abel--Liouville.
+  \item Con $\Phi(t) = (\vect{Y}_1\ \vect{Y}_2)$, resuelve el PVI $\vect{Y}(0) = (3, 0)\transp$ mediante $\vect{Y}(t) = \Phi(t)\Phi(0)^{-1}\vect{Y}_0$.
+  \item Calcula $e^{At} = \Phi(t)\Phi(0)^{-1}$ y verifica que en $t = 0$ da la identidad.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.02}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.03}{3}
+Sea $A(t) = (a_{ij}(t))$ una matriz de $n\times n$ continua en un intervalo abierto $I$, sean $\vect{Y}_1,\dots,\vect{Y}_n$ soluciones de $\vect{Y}' = A(t)\vect{Y}$ en $I$, $\Phi = (\vect{Y}_1\ \cdots\ \vect{Y}_n)$ y $W(t) = \det\Phi(t)$.
+\begin{enumerate}
+  \item Usa la fórmula $\det M = \sum_{\sigma} \sgn(\sigma)\, m_{1\sigma(1)}\cdots m_{n\sigma(n)}$ para justificar que $W'(t) = \sum_{i=1}^{n} \det \Phi_i(t)$, donde $\Phi_i$ es $\Phi$ con su renglón $i$ reemplazado por su derivada. Usa $\Phi' = A(t)\Phi$ para demostrar que $\det\Phi_i = a_{ii}(t)\,W$ y concluye la fórmula de Abel--Liouville $W(t) = W(t_0)\exp\big(\int_{t_0}^{t}\tr A(s)\dd s\big)$.
+  \item Deduce que $W$ es idénticamente cero o no se anula en ningún punto de $I$. Demuestra además, usando el TEU, que si $W(t_1) = 0$ para algún $t_1 \in I$, entonces $\vect{Y}_1,\dots,\vect{Y}_n$ son linealmente dependientes en $I$.
+  \item Falso o verdadero, justifica: existe una matriz $A(t)$ de $2\times 2$ continua en todo $\R$ para la cual $\vect{Y}_1 = (t, 1)\transp$ y $\vect{Y}_2 = (t^{2}, 2t)\transp$ son soluciones de $\vect{Y}' = A(t)\vect{Y}$.
+  \item En $I = (0,\infty)$ sí existe: encuentra la única $A(t)$ continua en $(0,\infty)$ con $\Phi' = A(t)\Phi$ para $\Phi = (\vect{Y}_1\ \vect{Y}_2)$, identifica la ecuación de segundo orden de la que proviene y comprueba la fórmula de Abel--Liouville.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.03}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{La exponencial de una matriz}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.04}{1}
+\begin{enumerate}
+  \item Calcula $e^{Dt}$ con $D = \diag(2, -1, 0)$ directamente de la serie.
+  \item Sea $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. Calcula $N^{2}$ y $N^{3}$ y, con ellos, $e^{Nt}$.
+  \item Sea $A = \begin{pmatrix} 3 & 1 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3 \end{pmatrix}$. Escribe $A = 3\id + N$, explica por qué $e^{At} = e^{3t}e^{Nt}$ y resuelve $\vect{Y}' = A\vect{Y}$, $\vect{Y}(0) = (0, 0, 1)\transp$.
+  \item Falso o verdadero, justifica: para cualesquiera matrices $B, C$ de $2\times 2$ se cumple $e^{B + C} = e^{B}e^{C}$. \emph{Sugerencia:} prueba con $B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ y $C = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.04}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.05}{2}
+Sean $A, B$ matrices constantes de $n\times n$. Acepta que la serie de $e^{At}$ converge para todo $t$ y que se puede derivar término a término, y acepta el TEU para sistemas lineales (también para incógnitas matriciales $X' = MX$, $X(0) = X_0$, que son $n$ sistemas, uno por columna).
+\begin{enumerate}
+  \item Demuestra que $\frac{\mathrm d}{\mathrm dt}e^{At} = Ae^{At} = e^{At}A$.
+  \item Demuestra que si $AB = BA$, entonces $Be^{At} = e^{At}B$ y $e^{(A+B)t} = e^{At}e^{Bt}$ para todo $t$. \emph{Sugerencia:} ambos lados resuelven $X' = (A + B)X$, $X(0) = \id$.
+  \item Deduce que $e^{At}$ es invertible con inversa $e^{-At}$, que es una matriz fundamental de $\vect{Y}' = A\vect{Y}$ y que, para cualquier matriz fundamental $\Phi$ y cualquier $t_0$, $e^{A(t - t_0)} = \Phi(t)\Phi(t_0)^{-1}$.
+  \item Sean $\alpha, \beta \in \R$ y $A = \begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}$. Escribe $A = \alpha\id + \beta J$ con $J^{2} = -\id$ y demuestra que
+  \[
+  e^{At} = e^{\alpha t}\begin{pmatrix} \cos\beta t & -\sin\beta t \\ \sin\beta t & \cos\beta t \end{pmatrix}.
+  \]
+  Describe las trayectorias de $\vect{Y}' = A\vect{Y}$ según el signo de $\alpha$ cuando $\beta \neq 0$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.05}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Valores propios y eliminación de variables}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.06}{1}
+\begin{enumerate}
+  \item Resuelve el PVI
+  \[
+  \vect{Y}' = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 1 \end{pmatrix}\vect{Y}, \qquad \vect{Y}(0) = \begin{pmatrix} 2 \\ 0 \\ 4 \end{pmatrix}.
+  \]
+  \item Resuelve por eliminación de variables el sistema $x' = 4x - y$, $y' = 2x + y$: despeja $y$ de la primera ecuación, sustituye en la segunda y obtén una ecuación de segundo orden para $x$. Comprueba después que tu resultado coincide con el del método de valores y vectores propios.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.06}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.07}{2}
+Sea $A$ una matriz real de $n\times n$.
+\begin{enumerate}
+  \item Demuestra que si $\vect{Z}(t) = \vect{U}(t) + i\vect{V}(t)$ (con $\vect{U},\vect{V}$ reales) resuelve $\vect{Z}' = A\vect{Z}$, entonces $\vect{U}$ y $\vect{V}$ resuelven $\vect{Y}' = A\vect{Y}$. Demuestra además que si $\lambda = \alpha + i\beta$ con $\beta \neq 0$ es valor propio con vector propio $\vect{K} = \vect{a} + i\vect{b}$ ($\vect{a},\vect{b} \in \R^{n}$), entonces $\vect{a}$ y $\vect{b}$ son linealmente independientes, y concluye que $\operatorname{Re}(\vect{K}e^{\lambda t})$ e $\operatorname{Im}(\vect{K}e^{\lambda t})$ son soluciones reales linealmente independientes.
+  \item Resuelve el PVI $\vect{Y}' = \begin{pmatrix} 1 & -5 \\ 1 & -3 \end{pmatrix}\vect{Y}$, $\vect{Y}(0) = (1, 1)\transp$, con valores y vectores propios, y calcula $\lim_{t\to\infty}\vect{Y}(t)$.
+  \item Sea ahora $A$ de $2\times 2$ con valores propios $\alpha \pm i\beta$, $\beta \neq 0$. Usa el teorema de Cayley--Hamilton para demostrar que $(A - \alpha\id)^{2} = -\beta^{2}\id$ y deduce
+  \[
+  e^{At} = e^{\alpha t}\Big[\cos\beta t\;\id + \frac{\sin\beta t}{\beta}\,(A - \alpha\id)\Big].
+  \]
+  Usa esta fórmula para comprobar tu respuesta del inciso (b).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.07}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.08}{2}
+\begin{enumerate}
+  \item Sea $A = \begin{pmatrix} 3 & -1 \\ 1 & 1 \end{pmatrix}$. Demuestra que $\lambda = 2$ es el único valor propio y que su espacio propio tiene dimensión $1$, generado por $\vect{K}$. Encuentra $\vect{P}$ con $(A - 2\id)\vect{P} = \vect{K}$, verifica que $\vect{Y}_2 = (t\vect{K} + \vect{P})e^{2t}$ es solución, que $\{\vect{K}e^{2t}, \vect{Y}_2\}$ es un conjunto fundamental, y escribe la solución general.
+  \item Falso o verdadero, justifica: si $A$ es de $2\times 2$ y tiene un único valor propio $\lambda$ (doble), entonces $e^{At} = e^{\lambda t}\big(\id + t(A - \lambda\id)\big)$. Si es verdadero, aplícalo a la matriz de (a).
+  \item Sea $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & -3 & 3 \end{pmatrix}$. Demuestra que $\lambda = 1$ es valor propio triple con un solo vector propio independiente $\vect{K}$, construye la cadena $(A - \id)\vect{P} = \vect{K}$, $(A - \id)\vect{Q} = \vect{P}$ y escribe tres soluciones linealmente independientes (comprueba su Wronskiano en $t = 0$). Explica por qué las primeras componentes de tus soluciones son $e^{t}$, $te^{t}$ y $\tfrac{t^{2}}{2}e^{t}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.08}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Sistemas no homogéneos y un modelo de tanques}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.09}{2}
+\begin{enumerate}
+  \item Sean $A(t)$, $\vect{G}(t)$ continuas en un intervalo $I$ y $\Phi$ una matriz fundamental de $\vect{Y}' = A(t)\vect{Y}$ en $I$. Busca una solución de la forma $\vect{Y}_p = \Phi(t)\vect{U}(t)$ y demuestra que basta con $\Phi\vect{U}' = \vect{G}$. Justifica que $\Phi(t)$ es invertible para cada $t \in I$ y deduce que
+  \[
+  \vect{Y}(t) = \Phi(t)\Phi(t_0)^{-1}\vect{Y}_0 + \Phi(t)\int_{t_0}^{t}\Phi(s)^{-1}\vect{G}(s)\dd s
+  \]
+  resuelve el PVI con $\vect{Y}(t_0) = \vect{Y}_0$.
+  \item Sea $A = \begin{pmatrix} 2 & -1 \\ 3 & -2 \end{pmatrix}$ y $\vect{G}(t) = \begin{pmatrix} e^{t} \\ 0 \end{pmatrix}$. Encuentra una matriz fundamental y resuelve el PVI $\vect{Y}' = A\vect{Y} + \vect{G}(t)$, $\vect{Y}(0) = \vect{0}$, con la fórmula de (a).
+  \item Explica por qué el intento de coeficientes indeterminados $\vect{Y}_p = \vect{a}e^{t}$ (con $\vect{a}$ constante) no puede funcionar para el sistema de (b), y por qué en la respuesta aparece $te^{t}$.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.09}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.10}{2}
+Dos tanques contienen cada uno $20$ litros de salmuera y se mantienen bien mezclados. Al tanque 1 entra agua pura a $3$ L/min; del tanque 1 pasan $4$ L/min al tanque 2; del tanque 2 regresa $1$ L/min al tanque 1 y salen $3$ L/min al exterior. Sean $x_1(t), x_2(t)$ los kilogramos de sal en cada tanque al tiempo $t$ (minutos). Al inicio el tanque 1 tiene $20$ kg de sal y el tanque 2 solo agua.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) rectangle (1.6,1.6) node[midway] {$1$};
+\draw (3.2,0) rectangle (4.8,1.6) node[midway] {$2$};
+\draw[-{Stealth}] (-1.2,1.3) -- (0,1.3) node[midway,above] {\small $3$};
+\draw[-{Stealth}] (1.6,1.1) -- (3.2,1.1) node[midway,above] {\small $4$};
+\draw[-{Stealth}] (3.2,0.4) -- (1.6,0.4) node[midway,below] {\small $1$};
+\draw[-{Stealth}] (4.8,0.4) -- (6.0,0.4) node[midway,below] {\small $3$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item Verifica que los volúmenes permanecen constantes y plantea el sistema $\vect{X}' = A\vect{X}$ para $\vect{X} = (x_1,x_2)\transp$.
+  \item Resuelve el PVI.
+  \item Encuentra el instante en que el tanque 2 tiene la mayor cantidad de sal y esa cantidad máxima.
+  \item Supón ahora que lo que entra al tanque 1 es salmuera con $2$ kg de sal por litro (mismos flujos y mismos datos iniciales). Plantea el sistema no homogéneo, encuentra su solución de equilibrio, resuelve el PVI y calcula $\lim_{t\to\infty}\vect{X}(t)$. Interpreta el límite.
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.10}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\subsection*{Existencia y unicidad}
+
+\reservarespuesta
+\begin{ejercicio}{ED09.11}{3}
+Usa en $\R^{n}$ la norma euclidiana $\norm{\cdot}$ y, para una matriz $M = (m_{ij})$, $\norm{M}_F = \big(\sum_{i,j}m_{ij}^{2}\big)^{1/2}$. Sean $A(t)$, $\vect{G}(t)$ continuas en un intervalo abierto $I$ y $t_0 \in I$.
+\begin{enumerate}
+  \item Demuestra que $\norm{M\vect{Y}} \le \norm{M}_F\norm{\vect{Y}}$ y deduce que, en cada $[a,b] \subset I$, $\vect{F}(t,\vect{Y}) = A(t)\vect{Y} + \vect{G}(t)$ cumple $\norm{\vect{F}(t,\vect{Y}) - \vect{F}(t,\vect{Z})} \le L\norm{\vect{Y} - \vect{Z}}$ para todos $t \in [a,b]$ y $\vect{Y},\vect{Z} \in \R^{n}$, con $L = \max_{[a,b]}\norm{A(t)}_F$. ¿Por qué existe ese máximo?
+  \item Demuestra la unicidad: si $\vect{Y}$ y $\vect{Z}$ resuelven $\vect{Y}' = A(t)\vect{Y} + \vect{G}(t)$ en $I$ con $\vect{Y}(t_0) = \vect{Z}(t_0)$, entonces $\vect{Y} = \vect{Z}$ en $I$. Puedes usar el lema de Gronwall en la forma: si $u \ge 0$ es continua en $[t_0,b]$ y $u(t) \le L\int_{t_0}^{t}u(s)\dd s$ para todo $t \in [t_0,b]$, entonces $u \equiv 0$; demuestra también este lema (estudia $e^{-L(t - t_0)}\int_{t_0}^{t}u$).
+  \item Considera el sistema no lineal $x' = x^{2}$, $y' = xy$ con $x(0) = 1$, $y(0) = 2$. Demuestra que $\vect{F}(x,y) = (x^{2}, xy)$ es Lipschitz en cada cuadrado $[-R,R]^{2}$, pero no es Lipschitz en todo $\R^{2}$. Resuelve el PVI, da su intervalo maximal de existencia y compara con la conclusión del TEU lineal (solución definida en todo $I$).
+\end{enumerate}
+\end{ejercicio}
+\begin{respuesta}{ED09.11}
+% Escribe aquí; elimina el espacio vertical al responder en LaTeX.
+\vspace{5cm}
+
+\end{respuesta}
+
+\end{document}

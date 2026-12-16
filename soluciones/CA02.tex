@@ -1,0 +1,181 @@
+\section*{Soluciones: CA02 --- Sucesiones y completitud}
+
+\begin{solucion}{CA02.01}
+
+$|(3n+1)/(n+2)-3|=5/(n+2)$. Dado $\eps>0$, toma un entero $N>5/\eps$. Para $n\ge N$, la diferencia es menor que $\eps$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.02}
+
+Racionalizar da $\sqrt{n^2+2n}-n=2n/(\sqrt{n^2+2n}+n)=2/(\sqrt{1+2/n}+1)\to\boxed1$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.03}
+
+El valor absoluto del primero está acotado por $(2n+1)/n^2=2/n+1/n^2\to0$. El del segundo es $1/n\to0$. Por sándwich, ambos límites son $\boxed0$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.04}
+
+$a_{2k}=1+1/(2k)\to1$ y $a_{2k-1}=-1+1/(2k-1)\to-1$. Como son límites distintos, la sucesión no converge.
+
+\end{solucion}
+
+\begin{solucion}{CA02.05}
+
+$a_{n+1}-a_n=1/((n+1)(n+2))>0$, y $0<a_n<1$. Es creciente y acotada. Además $a_n=1-1/(n+1)\to\boxed1$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.06}
+
+Si $|a_n|\le M$, entonces $|a_n/n|\le M/n\to0$. La segunda afirmación falla con $a_n=1$, que es acotada pero $na_n=n\to+\infty$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.07}
+
+(a) Falso: $a_n=1/n>0$ converge a cero. (b) Verdadero: si $L<2$, para $\eps=(2-L)/2$ los términos suficientemente avanzados serían menores que $L+\eps<2$, contradicción.
+
+\end{solucion}
+
+\begin{solucion}{CA02.08}
+
+Si $L\ne M$ fueran límites, usa $\eps=|L-M|/3$. Para $n$ suficientemente grande, $|L-M|\le|L-a_n|+|a_n-M|<2|L-M|/3$, contradicción.
+
+Para hacer explícita la elección de índices, la convergencia a $L$ proporciona $N_L$ con $|a_n-L|<\eps$ para $n\ge N_L$, y la convergencia a $M$ proporciona $N_M$ para la otra desigualdad. Toma $N=\max(N_L,N_M)$; entonces ambas cotas valen simultáneamente. La contradicción con $\eps=|L-M|/3>0$ demuestra que no pueden existir dos límites distintos.
+\end{solucion}
+
+\begin{solucion}{CA02.09}
+
+Supón $a_n\to L$. Con $\eps=1$, existe $N$ tal que $|a_n-L|<1$ para $n\ge N$, luego $|a_n|\le|a_n-L|+|L|<1+|L|$. Define
+$M=\max\{1+|L|,|a_1|,\ldots,|a_N|\}$.
+Para $n<N$ la definición de $M$ da $|a_n|\le M$; para $n\ge N$ lo da la cota anterior. Así toda la sucesión está acotada.
+El recíproco es falso: $a_n=(-1)^n$ cumple $|a_n|=1$, pero $a_{2n}=1$ y $a_{2n-1}=-1$. Si convergiera, ambas subsucesiones tendrían su mismo límite, lo que exigiría $1=-1$.
+\end{solucion}
+
+\begin{solucion}{CA02.10}
+
+Como $(a_n)$ converge, existe $M>0$ con $|a_n|\le M$ para todo $n$. Sumamos y restamos $a_nb$:
+\[
+|a_nb_n-ab|=|a_n(b_n-b)+b(a_n-a)|\le M|b_n-b|+|b||a_n-a|.
+\]
+Dado $\eps>0$, la convergencia de $b_n$ da $N_1$ con $|b_n-b|<\eps/(2M)$ para $n\ge N_1$. La de $a_n$ da $N_2$ con $|a_n-a|<\eps/[2(|b|+1)]$ para $n\ge N_2$. Para $n\ge\max(N_1,N_2)$ la cota anterior es menor que $\eps/2+\eps/2=\eps$. Los denominadores son positivos incluso si $b=0$. Esto prueba $a_nb_n\to ab$.
+\end{solucion}
+
+\begin{solucion}{CA02.11}
+
+Fija $\eps>0$. Existen $N_1,N_2$ tales que $|a_n-L|<\eps$ para $n\ge N_1$ y $|c_n-L|<\eps$ para $n\ge N_2$. Para $n\ge N=\max(N_1,N_2)$ se cumplen simultáneamente
+\[
+L-\eps<a_n\le b_n\le c_n<L+\eps.
+\]
+Restar $L$ da $-\eps<b_n-L<\eps$, o $|b_n-L|<\eps$. Hemos elegido un $N$ para cada tolerancia positiva, que es la definición de $b_n\to L$.
+\end{solucion}
+
+\begin{solucion}{CA02.12}
+
+El teorema afirma que una sucesión monótona y acotada converge. Supón primero que es no decreciente y acotada superiormente. El conjunto no vacío $A=\{a_n:n\ge1\}$ tiene un supremo real $s$. Dado $\eps>0$, $s-\eps$ no puede ser cota superior de $A$, así existe $N$ con $a_N>s-\eps$. Por monotonía, para todo $n\ge N$,
+\[
+s-\eps<a_N\le a_n\le s,
+\]
+luego $|a_n-s|<\eps$. Por tanto $a_n\to s$. Si $(a_n)$ es no creciente y acotada inferiormente, $(-a_n)$ es no decreciente y acotada superiormente; el caso anterior prueba $a_n\to\inf A$. La acotación es indispensable: $(n)$ es creciente y no converge a un número real.
+\end{solucion}
+
+\begin{solucion}{CA02.13}
+
+La recurrencia está bien definida: $a_1=0$ y, si $a_n\ge0$, entonces $3+a_n>0$ y $a_{n+1}\ge0$. Sea $L=(1+\sqrt{13})/2$, de modo que $L>0$ y $L^2=3+L$. Por inducción, $a_1\le L$ y
+$a_n\le L\Rightarrow a_{n+1}=\sqrt{3+a_n}\le\sqrt{3+L}=L$.
+También $a_2=\sqrt3>a_1$; si $a_{n+1}\ge a_n$, la monotonía de la raíz da $a_{n+2}\ge a_{n+1}$. Así $(a_n)$ es creciente y está acotada por $L$. El teorema de convergencia monótona da un límite $l\ge0$. Por continuidad de la raíz, $l=\sqrt{3+l}$ y $l^2-l-3=0$. De las dos raíces, sólo $(1+\sqrt{13})/2$ es no negativa. Por ello $\boxed{l=(1+\sqrt{13})/2}$. Resolver la ecuación del límite fue el último paso, después de demostrar su existencia.
+\end{solucion}
+
+\begin{solucion}{CA02.14}
+
+Como $x_1=2>0$ y $x>0$ implica $(x+3/x)/2>0$, todos los términos existen y son positivos. Para $x>0$,
+\[
+\frac{x+3/x}{2}-\sqrt3=\frac{(x-\sqrt3)^2}{2x}\ge0.
+\]
+Junto con $x_1\ge\sqrt3$, esto prueba $x_n\ge\sqrt3$ para todo $n$. Entonces
+$x_{n+1}-x_n=(3-x_n^2)/(2x_n)\le0$.
+La sucesión es no creciente y acotada inferiormente, así converge a un $l\ge\sqrt3>0$. Puesto que el límite no es cero, podemos pasar al límite en $3/x_n$: $2l=l+3/l$. Multiplicando por $l$ obtenemos $l^2=3$. La positividad selecciona $\boxed{l=\sqrt3}$.
+\end{solucion}
+
+\begin{solucion}{CA02.15}
+
+Sea $a_n\to L$ y sea $(a_{n_k})$ una subsucesión, con $n_1<n_2<\cdots$ enteros positivos. Por inducción $n_k\ge k$: vale para $k=1$ y $n_{k+1}\ge n_k+1\ge k+1$. Fija $\eps>0$ y elige $N$ tal que $|a_n-L|<\eps$ para todo $n\ge N$. Si $k\ge N$, también $n_k\ge k\ge N$, por lo que $|a_{n_k}-L|<\eps$. El mismo $N$ sirve como umbral para la subsucesión. Así $a_{n_k}\to L$.
+\end{solucion}
+
+\begin{solucion}{CA02.16}
+
+Fija $\eps>0$. La convergencia de los términos pares da $K_1$ con $|a_{2k}-L|<\eps$ para $k\ge K_1$, y la de los impares da $K_2$ con $|a_{2k-1}-L|<\eps$ para $k\ge K_2$. Toma $K=\max(K_1,K_2)$ y $N=2K$. Todo $n\ge N$ es par o impar. Si $n=2k$, entonces $k\ge K$ y aplica la primera cota. Si $n=2k-1$, entonces $k=(n+1)/2\ge K$ y aplica la segunda. Por tanto $|a_n-L|<\eps$ para todos los $n\ge N$, lo que prueba la convergencia de la sucesión completa.
+\end{solucion}
+
+\begin{solucion}{CA02.17}
+
+Sea $(a_n)$ una sucesión real acotada y elige un intervalo cerrado $I_0=[A,B]$ que contenga todos sus términos. Si $A=B$ la sucesión es constante. Si $A<B$, divide $I_0$ en dos mitades cerradas: al menos una contiene $a_n$ para infinitos índices, pues la unión de dos conjuntos finitos de índices sería finita. Llámala $I_1$ y repite el procedimiento dentro de ella. Así se construyen intervalos cerrados anidados $I_k$ de longitud $(B-A)/2^k$, cada uno con infinitos índices.
+
+Por el teorema de intervalos anidados existe un único $L$ en todos ellos. Elige $n_1$ con $a_{n_1}\in I_1$ y, una vez elegido $n_k$, elige $n_{k+1}>n_k$ con $a_{n_{k+1}}\in I_{k+1}$; esto es posible porque allí hay infinitos índices. Como $a_{n_k},L\in I_k$, se tiene $|a_{n_k}-L|\le(B-A)/2^k\to0$. Hemos construido una subsucesión convergente, que es la conclusión de Bolzano--Weierstrass.
+\end{solucion}
+
+\begin{solucion}{CA02.18}
+
+Sea $(a_n)$ de Cauchy. Con tolerancia uno, existe $N_0$ tal que $|a_n-a_m|<1$ si $n,m\ge N_0$. Fijando $m=N_0$ resulta $|a_n|\le|a_{N_0}|+1$ en la cola. El máximo de esta cota y los valores absolutos del prefijo acota toda la sucesión. Por Bolzano--Weierstrass existe una subsucesión $a_{n_k}\to L\in\R$.
+
+Fija ahora $\eps>0$. Elige $N$ de Cauchy para tolerancia $\eps/2$. Elige un solo $k$ suficientemente grande para que $n_k\ge N$ y $|a_{n_k}-L|<\eps/2$. Entonces, para todo $n\ge N$,
+\[
+|a_n-L|\le|a_n-a_{n_k}|+|a_{n_k}-L|<\eps/2+\eps/2=\eps.
+\]
+Por tanto la sucesión completa converge a $L$. El término de la subsucesión se fija después de $\eps$ y sirve para comparar todos los términos de la cola.
+\end{solucion}
+
+\begin{solucion}{CA02.19}
+
+Para $n\ge2$, el binomio da $2^n=(1+1)^n\ge\binom n2=n(n-1)/2$. Así $0\le n/2^n\le2/(n-1)\to0$ por sándwich.
+
+\end{solucion}
+
+\begin{solucion}{CA02.20}
+
+Fija $N$ con $|a_k-L|<\eps/2$ para $k\ge N$ y sea $C=\sum_{k<N}|a_k-L|$. Para $n\ge N$, el error del promedio es a lo más $C/n+\eps/2$. Al elegir además $n>2C/\eps$, resulta menor que $\eps$. El prefijo finito pierde peso en el promedio.
+
+\end{solucion}
+
+\begin{solucion}{CA02.21}
+
+Fija $\eps>0$. Para $n\ge2$, $(1+\eps)^n\ge\binom n2\eps^2$. Si $(n-1)\eps^2/2>1$, esto supera $n$. Por tanto $1\le n^{1/n}<1+\eps$ para todos los $n$ suficientemente grandes, demostrando el límite.
+
+\end{solucion}
+
+\begin{solucion}{CA02.22}
+
+Elige un entero $N$ con $N+1\ge2a$. Para $n\ge N$, el cociente entre términos consecutivos es $a/(n+1)\le1/2$. Iterar da $0\le a^{N+k}/(N+k)!\le(a^N/N!)2^{-k}\to0$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.23}
+
+Los supremos de colas $s_N=\sup_{n\ge N}a_n$ son decrecientes y acotados; los ínfimos $i_N$ son crecientes y acotados. Ambos convergen por convergencia monótona y definen los límites superior e inferior. Para la sucesión dada, las colas tienen valores pares acercándose a $1$ e impares acercándose a $-1$; sus cotas se acercan a esos valores. Así $\boxed{\limsup a_n=1,\ \liminf a_n=-1}$.
+
+Para $a_n=(-1)^n+1/n$, en toda cola hay índices pares con valores mayores que uno y los valores pares están acotados por $1+1/N$ cuando $n\ge N$. Como los impares son menores que uno, $1\le s_N\le1+1/N$. Todos los términos son mayores que $-1$, y hay impares que se aproximan arbitrariamente a $-1$, por lo que $i_N=-1$ para toda cola. El sándwich da los límites de ambas secuencias de cotas. Sus valores no tienen que pertenecer a la cola: se trata de supremos e ínfimos.
+\end{solucion}
+
+\begin{solucion}{CA02.24}
+
+El término de orden $k\le n$ en la expansión es $\frac1{k!}\prod_{j=0}^{k-1}(1-j/n)$. Para $k$ fijo los factores no decrecen al aumentar $n$, y además aparece un nuevo término positivo, por lo que $u_{n+1}>u_n$. Cada producto es a lo más uno, así que $u_n\le\sum_{k=0}^n1/k!\le3$, pues $k!\ge2^{k-1}$ para $k\ge1$. Converge por monotonía y acotación, definiendo $e$.
+
+\end{solucion}
+
+\begin{solucion}{CA02.25}
+(a) $4(3n+1)<3(4n+2)$, pues $12n+4<12n+6$, de modo que la base está entre cero y $3/4$. Así $0<a_n<(3/4)^n$.
+(b) La sucesión geométrica de razón $3/4$ tiende a cero y el sándwich da $\boxed{a_n\to0}$.
+(c) Las bases $1$ y $1+1/n$ tienden ambas a uno, pero sus potencias $n$-ésimas tienden a $1$ y $e$, respectivamente. Incluso $b_n=e^{-1/\sqrt n}\to1$ tiene $b_n^n=e^{-\sqrt n}\to0$. Se necesita controlar a qué velocidad la base se aproxima a uno.
+\end{solucion}
+
+\begin{solucion}{CA02.26}
+(a) Verdadero: $|b_n|\le M$ implica $|a_nb_n|\le M|a_n|\to0$.
+(b) Falso: $a_n=1/n$ y $b_n=n$ dan producto uno.
+(c) Verdadero. Fijado $n$, para índices de la subsucesión mayores que $n$ se tiene $a_n\le a_{n_k}$; al tomar límite, $a_n\le L$. Dado $\eps>0$, elige $k$ con $a_{n_k}>L-\eps$. Para $n\ge n_k$, monotonía da $L-\eps<a_n\le L$, probando el límite.
+(d) Falso: $a_n=(-1)^n$ tiene cuadrados idénticamente uno pero sus subsucesiones pares e impares tienden a límites distintos.
+\end{solucion}

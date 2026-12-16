@@ -1,0 +1,366 @@
+\section*{Soluciones: ED06 --- No homogéneas, Cauchy--Euler y oscilaciones}
+
+\begin{solucion}{ED06.01}
+Regla general: si $g = e^{\alpha x}[P_n\cos\beta x + Q_m\sin\beta x]$, se mira el número $\alpha + i\beta$ y se cuenta cuántas veces es raíz de la ecuación auxiliar; esa multiplicidad $s \in \{0,1,2\}$ es la potencia $x^{s}$. El motivo: sin ese factor, parte de la propuesta (o toda) resuelve la homogénea y al sustituir se pierde justo el término que hay que igualar.
+
+\begin{enumerate}
+  \item Auxiliar $r^2 - 4r + 4 = (r-2)^2$, raíz doble $r = 2$: $y_c = (c_1 + c_2 x)e^{2x}$. El término $xe^{2x}$ tiene $\alpha = 2$, $\beta = 0$, $n = 1$. Como $2$ es raíz \emph{doble}, $s = 2$:
+  \[
+  \boxed{y_p = x^2(Ax + B)e^{2x}.}
+  \]
+  La propuesta ingenua $(Ax+B)e^{2x}$ es \emph{toda} solución de la homogénea (es $c_1e^{2x} + c_2xe^{2x}$), y multiplicar solo por $x$ deja todavía el término $Bxe^{2x}$ dentro de $y_c$; por eso hace falta $x^2$.
+  \item Auxiliar $r^2 + 9 = 0$, raíces $\pm 3i$: $y_c = c_1\cos 3x + c_2\sin 3x$. Por superposición se trata cada sumando por separado.
+  \begin{itemize}
+    \item $x\cos 3x$: $\alpha + i\beta = 3i$, raíz simple, $s = 1$; el polinomio es de grado $1$, y aunque solo aparece coseno, la propuesta lleva seno y coseno con polinomios completos de grado $1$: $x[(Ax+B)\cos 3x + (Cx+D)\sin 3x]$.
+    \item $e^{3x}$: $\alpha = 3$ no es raíz ($9 + 9 \neq 0$), $s = 0$: $Ee^{3x}$.
+  \end{itemize}
+  \[
+  \boxed{y_p = x[(Ax+B)\cos 3x + (Cx+D)\sin 3x] + Ee^{3x}.}
+  \]
+  \item Auxiliar $r^2 - r = r(r-1)$, raíces $0$ y $1$: $y_c = c_1 + c_2 e^{x}$. El término $x^2 + 3 = e^{0x}P_2(x)$ tiene $\alpha = 0$, que es raíz simple, así que $s = 1$:
+  \[
+  \boxed{y_p = x(Ax^2 + Bx + C).}
+  \]
+  Sin la $x$ fallaría: si $y = Ax^2 + Bx + C$, entonces $y'' - y' = 2A - 2Ax - B$ tiene grado a lo más $1$ y no puede igualar a $x^2 + 3$.
+  \item Auxiliar $r^2 + 2r + 5 = (r+1)^2 + 4$, raíces $-1 \pm 2i$: $y_c = e^{-x}(c_1\cos 2x + c_2\sin 2x)$.
+  \begin{itemize}
+    \item $e^{-x}\sin 2x$: $\alpha + i\beta = -1 + 2i$, raíz simple, $s = 1$: $xe^{-x}(A\cos 2x + B\sin 2x)$.
+    \item $4 = 4e^{0x}$: $0$ no es raíz ($5 \neq 0$), $s = 0$: una constante $C$.
+  \end{itemize}
+  \[
+  \boxed{y_p = xe^{-x}(A\cos 2x + B\sin 2x) + C.}
+  \]
+\end{enumerate}
+(Para control: los coeficientes resultan (a) $A = \tfrac16$, $B = 0$; (b) $A = 0$, $B = \tfrac1{36}$, $C = \tfrac1{12}$, $D = 0$, $E = \tfrac1{18}$; (c) $A = -\tfrac13$, $B = -1$, $C = -5$; (d) $A = -\tfrac14$, $B = 0$, $C = \tfrac45$.)
+\end{solucion}
+
+\begin{solucion}{ED06.02}
+\emph{Homogénea.} $r^2 - 3r + 2 = (r-1)(r-2)$, raíces $1$ y $2$: $y_c = c_1e^{x} + c_2e^{2x}$.
+
+\emph{Por qué falla $Ae^{2x}$.} $e^{2x}$ es solución de la homogénea, así que $L[Ae^{2x}] = A(4 - 6 + 2)e^{2x} = 0$ para todo $A$, y la ecuación $0 = 4e^{2x}$ no tiene solución. Como $2$ es raíz simple de la auxiliar, la regla de modificación propone $Axe^{2x}$.
+
+\emph{Primer sumando.} Con $y = Axe^{2x}$: $y' = A(1 + 2x)e^{2x}$, $y'' = A(4 + 4x)e^{2x}$, y
+\[
+y'' - 3y' + 2y = Ae^{2x}\bigl[(4 + 4x) - 3(1 + 2x) + 2x\bigr] = Ae^{2x}.
+\]
+Entonces $A = 4$ y $y_{p1} = 4xe^{2x}$.
+
+\emph{Segundo sumando.} $\pm i$ no son raíces, se propone $y = C\cos x + D\sin x$, con $y'' = -y$:
+\[
+y'' - 3y' + 2y = (C - 3D)\cos x + (3C + D)\sin x = 10\sin x .
+\]
+El sistema $C - 3D = 0$, $3C + D = 10$ da $D = 1$, $C = 3$: $y_{p2} = 3\cos x + \sin x$.
+
+\emph{Solución general} (superposición): $y = c_1e^{x} + c_2e^{2x} + 4xe^{2x} + 3\cos x + \sin x$.
+
+\emph{Condiciones iniciales.} $y(0) = c_1 + c_2 + 3 = 4$, y como $y' = c_1e^{x} + 2c_2e^{2x} + 4(1+2x)e^{2x} - 3\sin x + \cos x$, $y'(0) = c_1 + 2c_2 + 5 = 8$. Así $c_1 + c_2 = 1$, $c_1 + 2c_2 = 3$, de donde $c_2 = 2$, $c_1 = -1$:
+\[
+\boxed{y(x) = -e^{x} + 2e^{2x} + 4xe^{2x} + 3\cos x + \sin x, \qquad x \in \R.}
+\]
+Los coeficientes son constantes y $g$ es continua en $\R$, así que la solución es única en todo $\R$.
+\end{solucion}
+
+\begin{solucion}{ED06.03}
+\begin{enumerate}
+  \item Si $y = e^{\alpha x}h$, entonces $y' = e^{\alpha x}(h' + \alpha h)$ y $y'' = e^{\alpha x}(h'' + 2\alpha h' + \alpha^2 h)$. Sustituyendo,
+  \[
+  L[y] = e^{\alpha x}\bigl[h'' + (2\alpha + b)h' + (\alpha^2 + b\alpha + c)h\bigr] = e^{\alpha x}\bigl[h'' + p'(\alpha)h' + p(\alpha)h\bigr],
+  \]
+  porque $p(\alpha) = \alpha^2 + b\alpha + c$ y $p'(\alpha) = 2\alpha + b$. Como $e^{\alpha x} \neq 0$, $L[y] = e^{\alpha x}P_n$ equivale a $h'' + p'(\alpha)h' + p(\alpha)h = P_n$.
+  \item $T$ es lineal porque la derivación lo es, y manda $\mathcal{P}_n$ en $\mathcal{P}_n$ porque derivar no sube el grado. \emph{Inyectividad:} si $h \neq 0$ tiene grado $k$ y coeficiente principal $a_k \neq 0$, entonces $h'$ y $h''$ tienen grado $< k$, así que $T(h)$ tiene grado $k$ con coeficiente principal $p(\alpha)a_k \neq 0$; en particular $T(h) \neq 0$. Luego $\Nuc(T) = \{0\}$. Un operador lineal inyectivo de un espacio de dimensión finita ($n+1$) en sí mismo es suprayectivo, así que existe un único $Q \in \mathcal{P}_n$ con $T(Q) = P_n$, y por (a) $y_p = e^{\alpha x}Q$ resuelve $L[y] = e^{\alpha x}P_n$. Además $Q$ tiene grado exactamente $n$, como $P_n$.
+  \item Ahora $p(\alpha) = 0$ y $T(h) = h'' + p'(\alpha)h'$. Si $h \in \mathcal{P}_{n+1}$, $h''$ y $h'$ están en $\mathcal{P}_n$, así que $T\colon \mathcal{P}_{n+1} \to \mathcal{P}_n$ está bien definida y es lineal.
+
+  \emph{Núcleo.} Las constantes están en él. Si $h' \neq 0$ tiene grado $j \ge 0$ y coeficiente principal $d \neq 0$, entonces $h''$ tiene grado $< j$ y $T(h)$ tiene grado $j$ con coeficiente principal $p'(\alpha)d \neq 0$, así que $T(h) \neq 0$. Por tanto $\Nuc(T) = \{\text{constantes}\}$, de dimensión $1$.
+
+  \emph{Suprayectividad.} Por rango--nulidad, $\dim \Img(T) = (n + 2) - 1 = n + 1 = \dim\mathcal{P}_n$, así que $\Img(T) = \mathcal{P}_n$.
+
+  \emph{Existencia y unicidad de $Q$.} Existe $h_0 \in \mathcal{P}_{n+1}$ con $T(h_0) = P_n$, y todas las soluciones en $\mathcal{P}_{n+1}$ son $h_0 + c$. Exactamente una tiene término independiente cero: $h = h_0 - h_0(0)$, y un polinomio de grado $\le n+1$ con $h(0) = 0$ se escribe $h = xQ$ con $Q \in \mathcal{P}_n$. Si $xQ_1$ y $xQ_2$ funcionan, su diferencia $x(Q_1 - Q_2)$ es una constante que se anula en $0$, luego $Q_1 = Q_2$. Por (a), $y_p = xQ(x)e^{\alpha x}$ es solución.
+
+  \emph{Por qué falla $e^{\alpha x}Q$ con $Q \in \mathcal{P}_n$.} $T(Q) = Q'' + p'(\alpha)Q'$ tiene grado $\le n - 1$ (o es $0$ si $n = 0$), y no puede igualar a $P_n$, que tiene grado exactamente $n$. En la práctica, al igualar coeficientes aparece $0 = $ coeficiente principal de $P_n$.
+  \item \emph{Raíz doble:} $p(r) = (r - \alpha)^2$, así que $p(\alpha) = p'(\alpha) = 0$ y $T(h) = h''$.
+
+  \emph{Resultado:} existe un único $Q \in \mathcal{P}_n$ tal que $y_p = x^2Q(x)e^{\alpha x}$ resuelve $L[y] = e^{\alpha x}P_n$; ninguna propuesta $e^{\alpha x}Q$ ni $xe^{\alpha x}Q$ con $Q \in \mathcal{P}_n$ funciona.
+
+  \emph{Demostración.} Sea $S\colon \mathcal{P}_n \to \mathcal{P}_n$, $S(Q) = (x^2Q)''$, que es lineal y queda en $\mathcal{P}_n$ porque $x^2Q$ tiene grado $\le n + 2$. Si $S(Q) = 0$, entonces $x^2Q$ es un polinomio de grado $\le 1$; como es divisible entre $x^2$, es $0$, y $Q = 0$. Así $S$ es inyectiva y, por dimensión, biyectiva: hay un único $Q$ con $(x^2Q)'' = P_n$, y por (a) $y_p = x^2Qe^{\alpha x}$ es solución. (Concretamente, $x^2Q$ es la segunda antiderivada de $P_n$ que se anula junto con su derivada en $0$.) Para las otras propuestas, $Q''$ y $(xQ)''$ tienen grado $\le n - 1$ y no pueden igualar a $P_n$.
+\end{enumerate}
+En conjunto: la potencia $x^{s}$ es la multiplicidad de $\alpha$ como raíz de $p$, que es justo la regla de modificación.
+\end{solucion}
+
+\begin{solucion}{ED06.04}
+\begin{enumerate}
+  \item Con $y_p = u_1y_1 + u_2y_2$,
+  \[
+  y_p' = u_1y_1' + u_2y_2' + (u_1'y_1 + u_2'y_2) = u_1y_1' + u_2y_2'
+  \]
+  gracias a la condición auxiliar. Derivando otra vez, $y_p'' = u_1y_1'' + u_2y_2'' + u_1'y_1' + u_2'y_2'$. Sustituyendo y agrupando,
+  \[
+  y_p'' + Py_p' + Qy_p = u_1\underbrace{(y_1'' + Py_1' + Qy_1)}_{=0} + u_2\underbrace{(y_2'' + Py_2' + Qy_2)}_{=0} + u_1'y_1' + u_2'y_2',
+  \]
+  así que $y_p$ resuelve la ecuación si y solo si $u_1'y_1' + u_2'y_2' = g$. El sistema en cada $x \in I$ es
+  \[
+  \begin{pmatrix} y_1 & y_2 \\ y_1' & y_2' \end{pmatrix}\begin{pmatrix} u_1' \\ u_2' \end{pmatrix} = \begin{pmatrix} 0 \\ g \end{pmatrix},
+  \]
+  cuyo determinante es $\Wr(y_1,y_2)(x)$. Como $\{y_1,y_2\}$ es fundamental en $I$ y los coeficientes son continuos, el Wronskiano no se anula en ningún punto de $I$ (Abel: $W(x) = W(x_0)e^{-\int_{x_0}^{x}P}$). Por la regla de Cramer,
+  \[
+  u_1' = \frac{\begin{vmatrix} 0 & y_2 \\ g & y_2' \end{vmatrix}}{W} = -\frac{y_2 g}{W}, \qquad u_2' = \frac{\begin{vmatrix} y_1 & 0 \\ y_1' & g \end{vmatrix}}{W} = \frac{y_1 g}{W}.
+  \]
+  Estas funciones son continuas en $I$, así que tienen antiderivadas $u_1, u_2$ en $I$.
+  \item La ecuación ya está en forma estándar, con $g(x) = 4\sec 2x$ continua en $(-\pi/4,\pi/4)$ (ahí $\cos 2x > 0$). Homogénea: $r^2 + 4 = 0$, $y_1 = \cos 2x$, $y_2 = \sin 2x$, con
+  \[
+  W = \cos 2x\cdot 2\cos 2x - \sin 2x\cdot(-2\sin 2x) = 2.
+  \]
+  Entonces
+  \[
+  u_1' = -\frac{\sin 2x\cdot 4\sec 2x}{2} = -2\tan 2x, \qquad u_2' = \frac{\cos 2x\cdot 4\sec 2x}{2} = 2,
+  \]
+  y se toman $u_1 = \ln(\cos 2x)$ (sin valor absoluto porque $\cos 2x > 0$) y $u_2 = 2x$. Así $y_p = \cos 2x\,\ln(\cos 2x) + 2x\sin 2x$ y
+  \[
+  \boxed{y = c_1\cos 2x + c_2\sin 2x + \cos 2x\,\ln(\cos 2x) + 2x\sin 2x, \qquad x \in (-\tfrac{\pi}{4}, \tfrac{\pi}{4}).}
+  \]
+  \emph{Comprobación.} $y_p' = -2\sin 2x\ln(\cos 2x) - 2\sin 2x + 2\sin 2x + 4x\cos 2x = -2\sin 2x\ln(\cos 2x) + 4x\cos 2x$, y
+  \[
+  y_p'' = -4\cos 2x\ln(\cos 2x) + \frac{4\sin^2 2x}{\cos 2x} + 4\cos 2x - 8x\sin 2x .
+  \]
+  Sumando $4y_p$ se cancelan los logaritmos y los términos con $x$: $y_p'' + 4y_p = \dfrac{4\sin^2 2x + 4\cos^2 2x}{\cos 2x} = 4\sec 2x$.
+  \item Coeficientes indeterminados necesita que las derivadas de $g$ generen un espacio de dimensión finita (formado por funciones $x^{k}e^{\alpha x}\cos\beta x$, $x^{k}e^{\alpha x}\sin\beta x$), para proponer una combinación finita que se cierre al derivar. Con $\sec 2x$ no pasa: $(\sec 2x)' = 2\sec 2x\tan 2x$, $(\sec 2x)'' = 4\sec 2x\tan^2 2x + 4\sec^3 2x, \dots$ van apareciendo potencias cada vez mayores de $\sec 2x$. De hecho, si $\sec 2x$ resolviera una ecuación lineal homogénea con coeficientes constantes, sería restricción de una función definida en todo $\R$ (esas soluciones son combinaciones de $x^{k}e^{\alpha x}\cos\beta x$, $x^{k}e^{\alpha x}\sin\beta x$), y en particular sería acotada cerca de $x = \pi/4$; pero $\sec 2x \to \infty$ cuando $x \to \pi/4^{-}$. Ninguna propuesta finita funciona.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.05}
+\emph{Existencia y unicidad.} La ecuación es lineal y está en forma estándar, con coeficientes constantes $-2$, $1$ y $g(x) = e^{x}/(1+x^2)$ continua en todo $\R$ (el denominador nunca se anula). El teorema de existencia y unicidad para ecuaciones lineales da una única solución definida en todo $\R$.
+
+\emph{Homogénea.} $r^2 - 2r + 1 = (r-1)^2$: $y_1 = e^{x}$, $y_2 = xe^{x}$, con
+\[
+W = e^{x}\cdot(1 + x)e^{x} - xe^{x}\cdot e^{x} = e^{2x}.
+\]
+\emph{Variación de parámetros.} $g$ no es de la forma que admite coeficientes indeterminados (por el factor $1/(1+x^2)$), así que se usa variación de parámetros:
+\[
+u_1' = -\frac{xe^{x}\cdot e^{x}/(1+x^2)}{e^{2x}} = -\frac{x}{1+x^2}, \qquad u_2' = \frac{e^{x}\cdot e^{x}/(1+x^2)}{e^{2x}} = \frac{1}{1+x^2}.
+\]
+Se toman $u_1 = -\tfrac12\ln(1+x^2)$ y $u_2 = \arctan x$, y así
+\[
+y_p = e^{x}\left(x\arctan x - \tfrac12\ln(1+x^2)\right).
+\]
+\emph{Comprobación.} Escribe $y_p = e^{x}h$ con $h = x\arctan x - \tfrac12\ln(1+x^2)$. Por el ejercicio ED06.03(a), con $p(r) = (r-1)^2$ y $p(1) = p'(1) = 0$, se tiene $L[e^{x}h] = e^{x}h''$. Además
+\[
+h' = \arctan x + \frac{x}{1+x^2} - \frac{x}{1+x^2} = \arctan x, \qquad h'' = \frac{1}{1+x^2},
+\]
+así que $L[y_p] = e^{x}/(1+x^2)$, como se quería.
+
+\emph{Condiciones iniciales.} $y = c_1e^{x} + c_2xe^{x} + y_p$. Como $h(0) = 0$ y $h'(0) = 0$, $y_p(0) = 0$ y $y_p'(0) = e^{0}(h(0) + h'(0)) = 0$. Entonces $y(0) = c_1 = 1$ y $y'(0) = c_1 + c_2 = 0$, de donde $c_2 = -1$:
+\[
+\boxed{y(x) = e^{x}\left(1 - x + x\arctan x - \tfrac12\ln(1+x^2)\right), \qquad x \in \R.}
+\]
+\end{solucion}
+
+\begin{solucion}{ED06.06}
+\emph{Idea:} la fórmula es la variación de parámetros con las integrales tomadas desde $x_0$; la unicidad del problema de valor inicial hace el resto.
+
+\begin{enumerate}
+  \item Como $y_1, y_2, g$ son continuas y $W$ es continua y no se anula en $I$, las funciones $y_1g/W$ y $y_2g/W$ son continuas en $I$. Separando el integrando,
+  \[
+  y_p(x) = y_2(x)\,U_1(x) - y_1(x)\,U_2(x), \qquad U_1(x) = \int_{x_0}^{x}\frac{y_1 g}{W}\dd s,\quad U_2(x) = \int_{x_0}^{x}\frac{y_2 g}{W}\dd s .
+  \]
+  Por el teorema fundamental del cálculo, $U_1' = y_1g/W$ y $U_2' = y_2g/W$. Entonces
+  \[
+  y_p' = y_2'U_1 - y_1'U_2 + \underbrace{\frac{y_2y_1g - y_1y_2g}{W}}_{=0} = y_2'U_1 - y_1'U_2,
+  \]
+  \[
+  y_p'' = y_2''U_1 - y_1''U_2 + \frac{(y_1y_2' - y_1'y_2)g}{W} = y_2''U_1 - y_1''U_2 + g .
+  \]
+  Por tanto
+  \[
+  y_p'' + Py_p' + Qy_p = U_1\,(y_2'' + Py_2' + Qy_2) - U_2\,(y_1'' + Py_1' + Qy_1) + g = g .
+  \]
+  Además $U_1(x_0) = U_2(x_0) = 0$, así que $y_p(x_0) = 0$ y $y_p'(x_0) = y_2'(x_0)\cdot 0 - y_1'(x_0)\cdot 0 = 0$.
+  \item Sea $\{z_1,z_2\}$ otro conjunto fundamental y $\tilde y_p$ la función que da la fórmula con él. Por (a), $y_p$ y $\tilde y_p$ resuelven $y'' + Py' + Qy = g$ en $I$ con $y(x_0) = y'(x_0) = 0$. Como $P, Q, g$ son continuas en $I$, ese problema de valor inicial tiene una única solución en $I$, así que $\tilde y_p = y_p$. La fórmula sí depende de $x_0$, pero no del conjunto fundamental.
+  \item Para $y'' + y = g$ se puede tomar $y_1 = \cos x$, $y_2 = \sin x$, con $W = \cos^2 x + \sin^2 x = 1$. El núcleo del integrando es
+  \[
+  y_1(s)y_2(x) - y_1(x)y_2(s) = \cos s\sin x - \cos x\sin s = \sin(x - s),
+  \]
+  así que $y_p(x) = \int_0^{x}\sin(x-s)\,g(s)\dd s$. Por (b), cualquier otro conjunto fundamental da la misma función. Ejemplo: con $g \equiv 1$, $\int_0^{x}\sin(x-s)\dd s = 1 - \cos x$, que cumple $y'' + y = \cos x + 1 - \cos x = 1$ y $y(0) = y'(0) = 0$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.07}
+Con $y = x^{k}$ ($x > 0$), $xy' = kx^{k}$ y $x^2y'' = k(k-1)x^{k}$, así que $ax^2y'' + bxy' + cy = x^{k}[ak(k-1) + bk + c]$, y como $x^{k} \neq 0$ la condición es la ecuación auxiliar $ak(k-1) + bk + c = 0$.
+\begin{enumerate}
+  \item $k(k-1) - 2k - 4 = k^2 - 3k - 4 = (k-4)(k+1)$, raíces reales distintas $4$ y $-1$:
+  \[
+  \boxed{y = c_1x^{4} + c_2x^{-1}.}
+  \]
+  \item $4k(k-1) + 8k + 1 = 4k^2 + 4k + 1 = (2k+1)^2$, raíz doble $k = -\tfrac12$:
+  \[
+  \boxed{y = x^{-1/2}(c_1 + c_2\ln x).}
+  \]
+  \item $k(k-1) + 3k + 5 = k^2 + 2k + 5$, raíces $k = -1 \pm 2i$ ($\alpha = -1$, $\beta = 2$):
+  \[
+  \boxed{y = x^{-1}\bigl[c_1\cos(2\ln x) + c_2\sin(2\ln x)\bigr].}
+  \]
+  \item Por (a), $y = c_1x^4 + c_2x^{-1}$ y $y' = 4c_1x^3 - c_2x^{-2}$. Las condiciones dan $c_1 + c_2 = 5$ y $4c_1 - c_2 = 0$, así que $c_1 = 1$, $c_2 = 4$:
+  \[
+  \boxed{y = x^{4} + \frac{4}{x}.}
+  \]
+  Comprobación: $x^2(12x^2 + 8x^{-3}) - 2x(4x^3 - 4x^{-2}) - 4(x^4 + 4x^{-1}) = (12 - 8 - 4)x^4 + (8 + 8 - 16)x^{-1} = 0$. En forma estándar la ecuación es $y'' - \frac{2}{x}y' - \frac{4}{x^2}y = 0$, con coeficientes continuos en $(0,\infty)$ y discontinuos en $0$; como $x_0 = 1 \in (0,\infty)$, el teorema garantiza unicidad en $\boxed{(0,\infty)}$ (y la solución, en efecto, explota en $x = 0$).
+  \item \textbf{Falso.} Contraejemplo: la ecuación del inciso (c), $x^2y'' + 3xy' + 5y = 0$. Si $y = x^{k}$ con $k \in \R$ fuera solución, por el cálculo del principio $x^{k}(k^2 + 2k + 5) = 0$ para $x > 0$, es decir $(k+1)^2 + 4 = 0$, imposible para $k$ real. Las soluciones que ofrecen las raíces complejas, $x^{-1}\cos(2\ln x)$ y $x^{-1}\sin(2\ln x)$, no son potencias reales de $x$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.08}
+\begin{enumerate}
+  \item Sea $Y(t) = y(e^{t})$, es decir $y(x) = Y(\ln x)$. Por la regla de la cadena, con $\dv{t}{x} = \frac1x$,
+  \[
+  \dv{y}{x} = \frac{1}{x}\dv{Y}{t} \quad\Longrightarrow\quad x\dv{y}{x} = \dv{Y}{t}.
+  \]
+  Derivando otra vez (producto y cadena),
+  \[
+  \ddv{y}{x} = -\frac{1}{x^2}\dv{Y}{t} + \frac{1}{x}\cdot\frac{1}{x}\ddv{Y}{t} \quad\Longrightarrow\quad x^2\ddv{y}{x} = \ddv{Y}{t} - \dv{Y}{t}.
+  \]
+  Sustituyendo en $ax^2y'' + bxy' + cy = g(x)$ y usando $x = e^{t}$:
+  \[
+  a\left(\ddv{Y}{t} - \dv{Y}{t}\right) + b\dv{Y}{t} + cY = a\ddv{Y}{t} + (b - a)\dv{Y}{t} + cY = g(e^{t}).
+  \]
+  \item Aquí $a = 1$, $b = -3$, $c = 4$ y $g(x) = x^2\ln x$, así que $g(e^{t}) = te^{2t}$ y la ecuación se vuelve
+  \[
+  Y'' - 4Y' + 4Y = te^{2t}.
+  \]
+  Auxiliar $r^2 - 4r + 4 = (r-2)^2$, raíz doble $2$: $Y_c = (c_1 + c_2t)e^{2t}$. \emph{Regla de modificación:} el término $te^{2t}$ tiene $\alpha = 2$, raíz doble, así que la propuesta ingenua $(At + B)e^{2t}$ está completa dentro de $Y_c$ y hay que multiplicar por $t^2$: $Y_p = t^2(At + B)e^{2t}$.
+
+  Por ED06.03(a) con $p(2) = p'(2) = 0$: si $Y_p = e^{2t}h$, entonces $L[Y_p] = e^{2t}h''$. Con $h = At^3 + Bt^2$, $h'' = 6At + 2B = t$, así que $A = \tfrac16$, $B = 0$ y $Y_p = \tfrac16t^3e^{2t}$. Regresando a $x$ ($t = \ln x$, $e^{2t} = x^2$):
+  \[
+  \boxed{y = x^2\left(c_1 + c_2\ln x + \tfrac16(\ln x)^3\right), \qquad x > 0.}
+  \]
+  \item Con $\ell = \ln x$: $y = x^2(c_1 + c_2\ell + \ell^3/6)$ y
+  \[
+  y' = 2x\left(c_1 + c_2\ell + \tfrac{\ell^3}{6}\right) + x^2\cdot\frac{1}{x}\left(c_2 + \tfrac{\ell^2}{2}\right).
+  \]
+  En $x = 1$ ($\ell = 0$): $y(1) = c_1 = 1$ y $y'(1) = 2c_1 + c_2 = 3$, así que $c_2 = 1$:
+  \[
+  \boxed{y = x^2\left(1 + \ln x + \tfrac16(\ln x)^3\right), \qquad x > 0.}
+  \]
+  En forma estándar los coeficientes $-3/x$, $4/x^2$ y $g/x^2 = \ln x$ son continuos en $(0,\infty)$, así que esta es la única solución ahí.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.09}
+\begin{enumerate}
+  \item \emph{Constante del resorte.} Por la ley de Hooke, $16 = k\cdot 0.5$, así que $k = 32$ N/m. Con $x$ medida desde el equilibrio, el peso $mg$ se cancela con el alargamiento estático y queda $2x'' = -32x$:
+  \[
+  x'' + 16x = 0, \qquad x(0) = 5,\quad x'(0) = 20\sqrt{3}.
+  \]
+  (La ecuación es lineal y homogénea, así que medir $x$ en centímetros no cambia los coeficientes.) Con $\omega = 4$, $x = c_1\cos 4t + c_2\sin 4t$; $x(0) = c_1 = 5$ y $x'(0) = 4c_2 = 20\sqrt3$, así que $c_2 = 5\sqrt3$:
+  \[
+  \boxed{x(t) = 5\cos 4t + 5\sqrt{3}\sin 4t \ \text{(cm)}.}
+  \]
+  \item Amplitud $A = \sqrt{25 + 75} = \boxed{10\ \text{cm}}$; periodo $T = 2\pi/4 = \boxed{\pi/2\ \text{s}}$; frecuencia $1/T = \boxed{2/\pi\ \text{oscilaciones por segundo}}$.
+  \item $\sin\phi = c_1/A = \tfrac12$ y $\cos\phi = c_2/A = \tfrac{\sqrt3}{2}$, con ambos positivos: $\phi = \pi/6$. Así
+  \[
+  \boxed{x(t) = 10\sin\left(4t + \tfrac{\pi}{6}\right).}
+  \]
+  \item $x(t) = 0$ cuando $4t + \pi/6 = n\pi$. Para $t > 0$ hace falta $n \ge 1$, y el primero es $n = 1$: $\boxed{t = 5\pi/24\ \text{s}}$. La velocidad es $x'(t) = 40\cos(4t + \pi/6)$, y en ese instante $x' = 40\cos\pi = \boxed{-40\ \text{cm/s}}$: pasa por el equilibrio a $40$ cm/s hacia arriba (rapidez máxima $A\omega$, como debe ser en el equilibrio).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.10}
+La ecuación es $x'' + \eta x' + 5x = 0$, es decir $2\rho = \eta$ y $\omega^2 = 5$.
+\begin{enumerate}
+  \item Auxiliar $r^2 + \eta r + 5 = 0$, con discriminante $\eta^2 - 20$. El amortiguamiento es crítico cuando $\eta^2 = 20$, o sea $\boxed{\eta = 2\sqrt5}$ ($\rho = \omega = \sqrt5$). Si $\eta = 2$, $\eta^2 - 20 < 0$: \textbf{subamortiguado}. Si $\eta = 2\sqrt5$: \textbf{crítico}. Si $\eta = 6$, $\eta^2 - 20 = 16 > 0$: \textbf{sobreamortiguado}.
+  \item \emph{$\eta = 2$.} $r^2 + 2r + 5 = 0$, $r = -1 \pm 2i$: $x = e^{-t}(c_1\cos 2t + c_2\sin 2t)$. $x(0) = c_1 = 0$ y $x'(0) = 2c_2 = 4$:
+  \[
+  \boxed{x(t) = 2e^{-t}\sin 2t.}
+  \]
+  Amplitud amortiguada $2e^{-t}$, cuasiperiodo $2\pi/2 = \pi$ s, y pasa por el equilibrio cuando $\sin 2t = 0$: $t = n\pi/2$, $n = 1, 2, 3, \dots$ (además de $t = 0$).
+
+  \emph{$\eta = 2\sqrt5$.} $r = -\sqrt5$ doble: $x = (c_1 + c_2t)e^{-\sqrt5 t}$. $x(0) = c_1 = 0$, $x'(0) = c_2 = 4$:
+  \[
+  \boxed{x(t) = 4te^{-\sqrt5 t}.}
+  \]
+  $x'(t) = 4e^{-\sqrt5 t}(1 - \sqrt5 t)$ es positiva para $t < 1/\sqrt5$ y negativa después, así que el desplazamiento máximo ocurre en $\boxed{t = 1/\sqrt5 = \sqrt5/5\ \text{s}}$ y vale $x = \dfrac{4}{\sqrt5\,e}$ m.
+
+  \emph{$\eta = 6$.} $r^2 + 6r + 5 = (r+1)(r+5)$: $x = c_1e^{-t} + c_2e^{-5t}$. $c_1 + c_2 = 0$ y $-c_1 - 5c_2 = 4$ dan $c_2 = -1$, $c_1 = 1$:
+  \[
+  \boxed{x(t) = e^{-t} - e^{-5t}.}
+  \]
+  \item \textbf{Verdadero.} \emph{Sobreamortiguado} ($\rho > \omega$): raíces reales distintas $r_1 > r_2$ y $x = c_1e^{r_1t} + c_2e^{r_2t}$ con $(c_1,c_2) \neq (0,0)$. Si $c_1 = 0$ o $c_2 = 0$, $x$ nunca se anula. Si ambos son no nulos, $x(t) = 0$ equivale a $e^{(r_1 - r_2)t} = -c_2/c_1$; el lado izquierdo es estrictamente creciente en $t$, así que hay a lo más un $t$ (ninguno si $-c_2/c_1 \le 0$). \emph{Crítico} ($\rho = \omega$): $x = (c_1 + c_2t)e^{-\rho t}$ se anula donde $c_1 + c_2t = 0$, que es un polinomio no nulo de grado $\le 1$: a lo más un cero. En ambos casos hay a lo más un cruce en $t > 0$. (En el subamortiguado, en cambio, hay infinitos cruces.)
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.11}
+Homogénea: $r^2 + 25 = 0$, $x_c = c_1\cos 5t + c_2\sin 5t$.
+\begin{enumerate}
+  \item $\lambda = 3$: $\pm 3i$ no son raíces, se propone $x_p = A\cos 3t + B\sin 3t$, y $x_p'' + 25x_p = 16A\cos 3t + 16B\sin 3t = 16\cos 3t$ da $A = 1$, $B = 0$. Con $x = c_1\cos 5t + c_2\sin 5t + \cos 3t$: $x(0) = c_1 + 1 = 0$ y $x'(0) = 5c_2 = 0$. Así $x = \cos 3t - \cos 5t$ y, por $\cos u - \cos v = 2\sin\frac{v+u}{2}\sin\frac{v-u}{2}$,
+  \[
+  \boxed{x(t) = 2\sin t\,\sin 4t.}
+  \]
+  Es una oscilación rápida $\sin 4t$, de periodo $2\pi/4 = \pi/2$, modulada por la envolvente lenta $\pm 2\sin t$ (curvas $x = \pm 2\sin t$, periodo $2\pi$): son las pulsaciones.
+  \item $\lambda = 5$: $\cos 5t$ y $\sin 5t$ resuelven la homogénea, así que $A\cos 5t + B\sin 5t$ da $x_p'' + 25x_p = 0 \neq 16\cos 5t$ para todos $A, B$. Como $5i$ es raíz simple, se propone $x_p = t(A\cos 5t + B\sin 5t) = tu$. Si $u'' + 25u = 0$, entonces $(tu)'' + 25tu = 2u' + t(u'' + 25u) = 2u'$, y
+  \[
+  2u' = -10A\sin 5t + 10B\cos 5t = 16\cos 5t \quad\Longrightarrow\quad A = 0,\ B = \tfrac85 .
+  \]
+  Con $x = c_1\cos 5t + c_2\sin 5t + \tfrac85t\sin 5t$: $x(0) = c_1 = 0$ y $x'(0) = 5c_2 + 0 = 0$:
+  \[
+  \boxed{x(t) = \tfrac85\,t\sin 5t.}
+  \]
+  No está acotada: en $t_n = \frac{1}{5}\left(\frac{\pi}{2} + 2n\pi\right)$, $n \in \N$, vale $x(t_n) = \frac85t_n \to \infty$. Es la resonancia pura.
+  \item $\lambda \neq 5$: $x_p = \frac{16}{25 - \lambda^2}\cos\lambda t$ (mismo cálculo que en (a)), y las condiciones dan $c_1 = -\frac{16}{25-\lambda^2}$, $c_2 = 0$:
+  \[
+  \boxed{x_\lambda(t) = \frac{16}{25 - \lambda^2}\bigl(\cos\lambda t - \cos 5t\bigr).}
+  \]
+  Con $t$ fijo, numerador y denominador tienden a $0$ cuando $\lambda \to 5$. Por la regla de L'Hôpital en la variable $\lambda$,
+  \[
+  \lim_{\lambda\to 5}x_\lambda(t) = 16\lim_{\lambda\to5}\frac{-t\sin\lambda t}{-2\lambda} = \frac{16\,t\sin 5t}{10} = \frac85t\sin 5t,
+  \]
+  que es la solución del inciso (b).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{ED06.12}
+\begin{enumerate}
+  \item \emph{Estructura.} La ecuación es lineal con coeficientes constantes y forzamiento continuo, así que toda solución es $x = x_h + x_p$ con $x_p$ una particular cualquiera y $x_h$ solución de la homogénea.
+
+  \emph{Transitorio.} Las raíces de $r^2 + 2\rho r + \omega^2$ son $-\rho \pm \sqrt{\rho^2 - \omega^2}$.
+  \begin{itemize}
+    \item Si $\rho > \omega$: ambas son reales y negativas, porque $\sqrt{\rho^2 - \omega^2} < \rho$ (ya que $\omega > 0$). $x_h = c_1e^{r_1t} + c_2e^{r_2t} \to 0$.
+    \item Si $\rho = \omega$: $x_h = (c_1 + c_2t)e^{-\rho t} \to 0$, porque $te^{-\rho t} \to 0$ para $\rho > 0$.
+    \item Si $\rho < \omega$: $|x_h| = e^{-\rho t}|c_1\cos\mu t + c_2\sin\mu t| \le (|c_1| + |c_2|)e^{-\rho t} \to 0$, con $\mu = \sqrt{\omega^2 - \rho^2}$.
+  \end{itemize}
+  \emph{Estado estacionario.} $i\lambda$ no es raíz de la auxiliar (en todos los casos las raíces tienen parte real negativa), así que se propone $x_p = a\cos\lambda t + b\sin\lambda t$. Sustituyendo e igualando coeficientes de $\cos\lambda t$ y $\sin\lambda t$:
+  \[
+  (\omega^2 - \lambda^2)a + 2\rho\lambda b = F, \qquad -2\rho\lambda a + (\omega^2 - \lambda^2)b = 0 .
+  \]
+  El determinante es $D^2 = (\omega^2 - \lambda^2)^2 + 4\rho^2\lambda^2 > 0$ (porque $\rho\lambda > 0$), y por Cramer
+  \[
+  a = \frac{F(\omega^2 - \lambda^2)}{D^2}, \qquad b = \frac{2\rho\lambda F}{D^2}.
+  \]
+  Sea $A = F/D$ y $\delta$ el ángulo con $\cos\delta = (\omega^2 - \lambda^2)/D$ y $\sin\delta = 2\rho\lambda/D$: existe porque la suma de los cuadrados es $1$, y es único en $(0,\pi)$ porque $\sin\delta > 0$. Entonces
+  \[
+  A\cos(\lambda t - \delta) = A\cos\delta\cos\lambda t + A\sin\delta\sin\lambda t = a\cos\lambda t + b\sin\lambda t = x_p .
+  \]
+  Así $x(t) - x_p(t) = x_h(t) \to 0$: a la larga toda solución se parece a $x_p$, sin importar las condiciones iniciales.
+  \item Sea $u = \lambda^2 > 0$ y $f(u) = (\omega^2 - u)^2 + 4\rho^2u$, de modo que $A = F/\sqrt{f(u)}$; maximizar $A$ equivale a minimizar $f$, y $u \mapsto \sqrt u$ es una biyección creciente de $(0,\infty)$ en sí mismo. Se tiene $f'(u) = 2(u - \omega^2 + 2\rho^2)$ y $f'' = 2 > 0$.
+
+  \emph{Caso $\omega^2 > 2\rho^2$.} $u^{*} = \omega^2 - 2\rho^2 > 0$; $f' < 0$ en $(0,u^{*})$ y $f' > 0$ en $(u^{*},\infty)$, así que $u^{*}$ es el mínimo global de $f$ en $(0,\infty)$ y $A$ es máxima en $\lambda^{*} = \sqrt{\omega^2 - 2\rho^2}$. Además
+  \[
+  f(u^{*}) = (2\rho^2)^2 + 4\rho^2(\omega^2 - 2\rho^2) = 4\rho^2(\omega^2 - \rho^2),
+  \]
+  que es positivo porque $\omega^2 > 2\rho^2 > \rho^2$, así que $A(\lambda^{*}) = \dfrac{F}{2\rho\sqrt{\omega^2 - \rho^2}}$.
+
+  \emph{Caso $\omega^2 \le 2\rho^2$.} Para $u > 0$, $f'(u) = 2u + 2(2\rho^2 - \omega^2) > 0$, así que $f$ es estrictamente creciente en $(0,\infty)$; entonces $A$ es estrictamente decreciente en $u$, y como $u = \lambda^2$ es creciente en $\lambda > 0$, también en $\lambda$. No hay pico de resonancia.
+  \item \emph{Analogía:} $m \leftrightarrow L = 1$, $\eta \leftrightarrow R = 2$, $k \leftrightarrow 1/C = 5$, fuerza $\leftrightarrow E(t)$. La ecuación es
+  \[
+  q'' + 2q' + 5q = 20\cos\lambda t,
+  \]
+  así que $2\rho = 2$, $\rho = 1$, $\omega^2 = 5$, $F = 20$. Como $\omega^2 = 5 > 2 = 2\rho^2$, por (b) la amplitud es máxima en
+  \[
+  \boxed{\lambda^{*} = \sqrt{5 - 2} = \sqrt3\ \text{rad/s}}, \qquad A(\lambda^{*}) = \frac{20}{2\cdot1\cdot\sqrt{5 - 1}} = 5\ \text{C}.
+  \]
+  Fase: $D = \sqrt{(5 - 3)^2 + 4\cdot 3} = 4$, $\cos\delta = \tfrac24 = \tfrac12$ y $\sin\delta = \tfrac{2\sqrt3}{4} = \tfrac{\sqrt3}{2}$, así que $\delta = \pi/3$. Por lo tanto
+  \[
+  \boxed{q_p(t) = 5\cos\left(\sqrt3\,t - \tfrac{\pi}{3}\right) = \tfrac52\cos\sqrt3\,t + \tfrac{5\sqrt3}{2}\sin\sqrt3\,t}
+  \]
+  \[
+  \boxed{i_p(t) = q_p'(t) = -5\sqrt3\,\sin\left(\sqrt3\,t - \tfrac{\pi}{3}\right)\ \text{A}.}
+  \]
+  Comprobación: con $q_p = \tfrac52\cos\sqrt3 t + \tfrac{5\sqrt3}{2}\sin\sqrt3 t$, $q_p'' + 5q_p = 2q_p$ y $2q_p' = -5\sqrt3\sin\sqrt3t + 15\cos\sqrt3t$, así que $q_p'' + 2q_p' + 5q_p = (5 + 15)\cos\sqrt3 t + (5\sqrt3 - 5\sqrt3)\sin\sqrt3 t = 20\cos\sqrt3 t$.
+\end{enumerate}
+\end{solucion}

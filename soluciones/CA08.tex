@@ -1,0 +1,193 @@
+\section*{Soluciones: CA08 --- Series numéricas, potencias y Taylor}
+
+\begin{solucion}{CA08.01}
+
+$S_N=(1-(2/3)^{N+1})/(1-2/3)$. Como $(2/3)^{N+1}\to0$, la suma es $\boxed3$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.02}
+
+$1/(n(n+2))=\frac12(1/n-1/(n+2))$. Por telescopaje, $S_N=\frac12(1+1/2-1/(N+1)-1/(N+2))\to\boxed{3/4}$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.03}
+
+Sus términos tienden a uno, no a cero. Si las sumas parciales convergieran, su diferencia $a_n=S_n-S_{n-1}$ tendería a cero. Por tanto la serie diverge.
+
+\end{solucion}
+
+\begin{solucion}{CA08.04}
+
+Para $n\ge1$, $0<1/(n^2+1)\le1/n^2$. La serie de comparación converge por el criterio integral, pues $\int_1^\infty x^{-2}\dd x=1$. Así la serie dada converge.
+
+\end{solucion}
+
+\begin{solucion}{CA08.05}
+
+El cociente entre términos consecutivos es $3/(n+1)\to0<1$. El criterio del cociente demuestra convergencia. Su suma es $e^3-1$ una vez establecida la expansión de la exponencial.
+
+\end{solucion}
+
+\begin{solucion}{CA08.06}
+
+El cociente absoluto tiende a $|x|$, luego $R=1$. En $x=1$ es la armónica divergente; en $x=-1$ converge por Leibniz. El intervalo es $\boxed{[-1,1)}$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.07}
+
+Todas las derivadas de $e^x$ valen uno en cero. Por tanto $\boxed{P_3(x)=1+x+x^2/2+x^3/6}$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.08}
+
+$\cos x=1-x^2/2+x^4/24+o(x^4)$. Al cancelar y dividir, queda $1/24+o(1)$, de modo que el límite es $\boxed{1/24}$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.09}
+
+Entre $n=2^{k-1}+1$ y $2^k$ hay $2^{k-1}$ términos, cada uno al menos $1/2^k$. Cada bloque suma al menos $1/2$. Las sumas hasta $2^m$ son por tanto al menos $1+m/2$, sin cota superior.
+
+\end{solucion}
+
+\begin{solucion}{CA08.10}
+
+Supón $0\le a_n\le b_n$ para todo $n$ y define $A_N=\sum_{n=1}^Na_n$, $B_N=\sum_{n=1}^Nb_n$. Si $\sum b_n=B<\infty$, la no negatividad da $0\le A_N\le B_N\le B$. Además $A_{N+1}-A_N=a_{N+1}\ge0$, por lo que $(A_N)$ es creciente y acotada. El teorema de convergencia monótona prueba que converge, es decir $\sum a_n$ converge.
+Si $\sum a_n$ diverge, sus sumas parciales crecientes no pueden estar acotadas, pues entonces convergerían. Dado $K$, hay $N_0$ con $A_{N_0}>K$, y para $N\ge N_0$, $B_N\ge A_N\ge A_{N_0}>K$. Así $\sum b_n$ diverge a $+\infty$. Si la comparación sólo vale desde cierto índice, se aplica a las colas: un prefijo finito no altera la convergencia.
+\end{solucion}
+
+\begin{solucion}{CA08.11}
+
+Sea $\sum|a_n|$ convergente. Sus sumas parciales son de Cauchy: dado $\eps>0$, hay $N$ tal que $\sum_{k=p+1}^q|a_k|<\eps$ siempre que $q>p\ge N$. Define $s_n=\sum_{k=1}^na_k$. Para esos mismos índices, la desigualdad triangular da
+\[
+|s_q-s_p|=\Big|\sum_{k=p+1}^qa_k\Big|\le\sum_{k=p+1}^q|a_k|<\eps.
+\]
+También vale si intercambiamos $p,q$, y si coinciden la diferencia es cero. Por tanto $(s_n)$ es de Cauchy y converge por completitud de $\R$. Para términos complejos, sus partes real e imaginaria son de Cauchy y convergen en $\R$, lo que da convergencia en $\C$. Por definición de suma de una serie, $\sum a_n$ converge.
+\end{solucion}
+
+\begin{solucion}{CA08.12}
+
+Sea $b_n=1/\sqrt n$. Se tiene $b_n>0$, $b_{n+1}\le b_n$ y $b_n\to0$. Son las tres hipótesis del criterio de Leibniz, por lo que $\sum(-1)^{n-1}b_n$ converge.
+Para decidir si es absoluta, considera $g(x)=x^{-1/2}$ en $[1,\infty)$: es continua, positiva y decreciente porque $g'(x)=-1/(2x^{3/2})<0$. El criterio integral se aplica, y
+\[
+\int_1^R g(x)\,\dd x=2(\sqrt R-1)\longrightarrow+\infty.
+\]
+Así $\sum b_n$ diverge. La serie original converge, pero la de valores absolutos no: su convergencia es \textbf{condicional}.
+\end{solucion}
+
+\begin{solucion}{CA08.13}
+
+En cada $[n,n+1]$, $f(n+1)\le f(x)\le f(n)$. Integrar y sumar da
+$\sum_{n=2}^{N+1}f(n)\le\int_1^{N+1}f\le\sum_{n=1}^Nf(n)$.
+La monotonía de sumas e integrales positivas hace equivalentes sus acotaciones, por tanto su convergencia.
+
+Si la serie converge a $S$, la desigualdad superior acota todas las integrales $\int_1^{N+1}f$ por $S$. Como el integrando es no negativo, estas integrales crecen y tienen límite finito. Para un extremo real $R$, encierra $R$ entre dos enteros y usa monotonía para obtener el mismo límite impropio. Recíprocamente, si $\int_1^\infty f=I<\infty$, la desigualdad inferior da $\sum_{n=2}^{N+1}f(n)\le I$, así las sumas de la serie están acotadas por $f(1)+I$. Son crecientes, por lo que convergen. El argumento prueba ambas direcciones y no requiere que $f$ sea estrictamente decreciente.
+\end{solucion}
+
+\begin{solucion}{CA08.14}
+
+La función positiva es decreciente para $x\ge2$. Con $u=\log x$, su integral impropia es $\int_{\log2}^\infty u^{-p}\dd u$, que converge exactamente para $\boxed{p>1}$. El criterio integral transfiere el resultado a la serie.
+
+La monotonía requerida por el criterio integral se comprueba derivando $g(x)=1/(x(\log x)^p)$ para $x\ge2$:
+$g'(x)=-\frac{\log x+p}{x^2(\log x)^{p+1}}<0$.
+Es continua y positiva allí. Para $p\ne1$, la integral transformada hasta $U$ es $[u^{1-p}/(1-p)]_{\log2}^U$, finita al pasar a infinito exactamente cuando $p>1$. Si $p=1$, es $\log U-\log\log2$ y diverge. Así están comprobadas las hipótesis y también el caso frontera.
+\end{solucion}
+
+\begin{solucion}{CA08.15}
+
+Como los cocientes absolutos son no negativos, $0\le L<1$. Elige $r=(L+1)/2$, de modo que $L<r<1$. Por convergencia del cociente y no anulación eventual, existe $N$ tal que $a_n\ne0$ y $|a_{n+1}/a_n|<r$ para todo $n\ge N$. De aquí $|a_{n+1}|\le r|a_n|$. Por inducción en $k$, el caso $k=0$ es inmediato y
+$|a_{N+k}|\le|a_N|r^k\Rightarrow|a_{N+k+1}|\le|a_N|r^{k+1}$.
+Por comparación,
+$\sum_{k=0}^{\infty}|a_{N+k}|\le|a_N|\sum_{k=0}^{\infty}r^k=|a_N|/(1-r)<\infty$.
+Añadir los primeros $N-1$ valores absolutos conserva la convergencia. Por tanto $\sum a_n$ converge absolutamente, y en particular converge.
+\end{solucion}
+
+\begin{solucion}{CA08.16}
+
+Para $a_n=1/n$ el cociente es $n/(n+1)\to1$ y la serie diverge. Para $b_n=1/n^2$ el cociente es $(n/(n+1))^2\to1$ y la serie converge. Por tanto ese valor del criterio es inconcluso.
+
+\end{solucion}
+
+\begin{solucion}{CA08.17}
+
+Derivar la serie geométrica dentro de su radio da $\sum_{n=1}^\infty nx^{n-1}=1/(1-x)^2$. Multiplicar por $x$ produce $\boxed{x/(1-x)^2}$. En $x=1/2$ la suma es $\boxed2$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.18}
+
+Integra desde cero hasta $x$ la serie $\sum_{n=0}^\infty t^n=1/(1-t)$. En el segmento entre cero y $x$ converge uniformemente por comparación con una geométrica de razón menor que uno, justificando integrar término a término. El lado izquierdo resulta $\sum_{n=1}^\infty x^n/n$ y el derecho $-\log(1-x)$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.19}
+
+El cociente absoluto tiende a $|x-2|/3$, luego $R=3$. En $x=-1,5$ los valores absolutos son $1/n^2$, sumables. El intervalo es $\boxed{[-1,5]}$, con convergencia absoluta incluso en sus extremos.
+
+\end{solucion}
+
+\begin{solucion}{CA08.20}
+
+El polinomio es $x-x^3/6$, que en $1/2$ vale $\boxed{23/48}$. El polinomio de grado cuatro es el mismo, y el residuo de Lagrange de orden cuatro tiene valor absoluto a lo más $|x|^5/120$. El error es por tanto a lo más $\boxed{1/3840}$.
+
+\end{solucion}
+
+\begin{solucion}{CA08.21}
+
+En el segmento entre cero y $x$, las derivadas de la exponencial están acotadas por $e^{|x|}$. El residuo cumple $|R_n(x)|\le e^{|x|}|x|^{n+1}/(n+1)!\to0$ por el cociente de términos. Por tanto el límite de los polinomios es la función.
+
+\end{solucion}
+
+\begin{solucion}{CA08.22}
+
+En el bloque desde $\lfloor n/2\rfloor+1$ hasta $n$ hay al menos $n/2$ términos, todos mayores o iguales a $a_n$. Así $(n/2)a_n\le\sum_{k=\lfloor n/2\rfloor+1}^na_k$. El lado derecho tiende a cero por convergencia de las colas; multiplicar por dos prueba la conclusión.
+
+La convergencia de la serie significa que para todo $\eps>0$ existe $N$ con $\sum_{k=p}^qa_k<\eps/2$ si $q\ge p\ge N$. Cuando $n$ es suficientemente grande, $\lfloor n/2\rfloor+1\ge N$ y el bloque usado en la desigualdad está en esa cola. De $na_n\le2\sum_{k=\lfloor n/2\rfloor+1}^na_k$ resulta $0\le na_n<\eps$, que prueba el límite por definición. La monotonía se usa para comparar cada término del bloque con $a_n$; sin ella, la conclusión no se sigue de la convergencia de la serie.
+\end{solucion}
+
+\begin{solucion}{CA08.23}
+
+Las sumas parciales pares de $a_1-a_2+a_3-\cdots$ son crecientes porque sus incrementos son $a_{2k+1}-a_{2k+2}\ge0$. Las impares son decrecientes y dominan a las pares. Su diferencia es un término $a_n\to0$, así convergen al mismo límite. Éste queda entre dos sumas consecutivas, por lo que $|S-S_N|\le a_{N+1}$.
+
+Denota las sumas por $S_N$. Las pares satisfacen $S_{2k+2}-S_{2k}=a_{2k+1}-a_{2k+2}\ge0$, y las impares $S_{2k+3}-S_{2k+1}=-a_{2k+2}+a_{2k+3}\le0$. Cada suma par está por debajo de toda suma impar suficientemente avanzada, y ambas familias están acotadas entre cero y $a_1$. Sus límites $p,q$ existen; de $S_{2k+1}-S_{2k}=a_{2k+1}\to0$ se deduce $p=q=S$. Para cualquier $N$, $S$ está entre $S_N$ y $S_{N+1}$, de donde $|S-S_N|\le|S_{N+1}-S_N|=a_{N+1}$.
+\end{solucion}
+
+\begin{solucion}{CA08.24}
+
+Elige $r<1$ estrictamente mayor que ese límite superior. Desde cierto índice $|a_n|^{1/n}\le r$, así $|a_n|\le r^n$. Comparación con la geométrica prueba convergencia absoluta.
+
+\end{solucion}
+
+\begin{solucion}{CA08.25}
+
+Cada derivada fuera de cero tiene forma $P(1/x)e^{-1/x^2}$, con $P$ polinomio, por inducción usando producto y cadena. Para todo $m$, $|x|^{-m}e^{-1/x^2}\to0$, pues una exponencial domina cualquier potencia. Inductivamente los cocientes que definen cada derivada en cero tienden a cero y las derivadas resultantes son continuas. Todas valen cero allí; su serie de Taylor es cero, pero $f(x)>0$ para $x\ne0$.
+
+Para justificar que la exponencial domina a la potencia, pon $u=1/x^2\to\infty$. Para un entero $k>m/2$, $e^u\ge u^k/k!$, y por tanto $|x|^{-m}e^{-1/x^2}=u^{m/2}e^{-u}\le k!u^{m/2-k}\to0$. Ahora inicia con $f(0)=0$. Si la derivada de orden $j$ fuera de cero es $P_j(1/x)e^{-1/x^2}$ y vale cero en el origen, el cociente incremental para su derivada en cero añade sólo una potencia de $1/x$, así también tiende a cero. Fuera de cero, producto y cadena dan otro polinomio $P_{j+1}$; la cota anterior prueba su continuidad en cero. Esto cierra simultáneamente la inducción de existencia y continuidad de todas las derivadas.
+\end{solucion}
+
+\begin{solucion}{CA08.26}
+
+Si $e=p/q$, elige $N\ge\max(q,2)$. El número $N!(e-\sum_{k=0}^N1/k!)$ sería entero. Es positivo y es menor que $\sum_{j=1}^\infty1/(N+1)^j=1/N<1$, porque los factores de cada denominador de la cola son al menos $N+1$, con desigualdad estricta para $j\ge2$. No hay un entero entre cero y uno: contradicción.
+
+\end{solucion}
+
+\begin{solucion}{CA08.27}
+
+\emph{Idea:} alterna bloques de términos no negativos y negativos; conservar los ceros es indispensable para permutar todos los índices.
+
+Sean $P=\{n:a_n\ge0\}$ y $M=\{n:a_n<0\}$, ambos enumerados en orden creciente. La convergencia condicional implica $a_n\to0$ y que las sumas de los términos positivos y de los valores absolutos de los negativos son infinitas: si una fuera finita, al restar de las sumas parciales convergentes la otra también sería finita y habría convergencia absoluta. Añadir los ceros a $P$ no cambia su suma.
+
+Partiendo de suma cero, toma términos de $P$ en su orden hasta obtener una suma estrictamente mayor que $L$ (si ya lo es, el primer bloque puede ser vacío). Luego toma términos de $M$ hasta bajar estrictamente de $L$. Repite. Cada bloque termina tras un número finito de términos, porque toda cola de cada subserie tiene suma infinita con el signo correspondiente. Después del primer cruce, cada bloque usa al menos un término. Así los contadores de ambas listas crecen sin límite: todo índice, incluidos los de términos cero, aparece exactamente una vez.
+
+En cada cruce el exceso sobre $L$, o el defecto bajo $L$, es menor o igual al valor absoluto del último término usado. Los índices originales de esos términos tienden a infinito, pues cada lista se consume en orden; por ello esos errores tienden a cero. Entre dos cruces consecutivos las sumas parciales son monótonas y quedan entre las sumas de ambos cruces. Dado $\eps>0$, desde que todos los cruces distan menos de $\eps$ de $L$, también lo hacen todas las sumas intermedias. El reordenamiento converge, por tanto, a $L$.
+\end{solucion}
+
+\begin{solucion}{CA08.28}
+
+El límite $g$ es continuo por convergencia uniforme. Sea $c=\lim f_n(a)$ y $f(x)=c+\int_a^xg(t)\dd t$. El teorema fundamental da $f'=g$, y también $f_n(x)=f_n(a)+\int_a^xf_n'$. Por tanto $\sup|f_n-f|\le|f_n(a)-c|+(b-a)\sup|f_n'-g|\to0$.
+
+\end{solucion}

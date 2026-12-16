@@ -1,0 +1,170 @@
+\section*{Soluciones: CA06 --- Integral de Riemann y teorema fundamental}
+
+\begin{solucion}{CA06.01}
+
+Con $n$ intervalos, $L_n=\sum_{k=0}^{n-1}k/n^2=(n-1)/(2n)$ y $U_n=\sum_{k=1}^nk/n^2=(n+1)/(2n)$. Ambos tienden a $\boxed{1/2}$ y $U_n-L_n=1/n\to0$, probando integrabilidad y valor.
+
+\end{solucion}
+
+\begin{solucion}{CA06.02}
+
+Las sumas derechas son $\sum_{k=1}^nk^2/n^3=(n+1)(2n+1)/(6n^2)\to1/3$. Las sumas izquierdas difieren de ellas en $1/n$, que tiende a cero. Por el criterio de Darboux, la integral existe y es $\boxed{1/3}$.
+
+La suma inferior uniforme es $L_n=\sum_{k=0}^{n-1}k^2/n^3=(n-1)n(2n-1)/(6n^3)$. La superior es $U_n=n(n+1)(2n+1)/(6n^3)$. Al restar se cancelan todos los términos salvo la contribución de los extremos, dando $U_n-L_n=n^2/n^3=1/n$. Ambas convergen a $1/3$. El criterio de Darboux prueba primero que la función es integrable; después, como toda integral queda entre $L_n$ y $U_n$, el sándwich identifica su valor.
+\end{solucion}
+
+\begin{solucion}{CA06.03}
+
+La suma es $\frac1n\sum_{k=1}^n(1+k/n)^{-1}$, una suma de Riemann de la función continua $1/(1+x)$ en $[0,1]$. El límite es $\int_0^1\frac{\dd x}{1+x}=\boxed{\log2}$.
+
+\end{solucion}
+
+\begin{solucion}{CA06.04}
+
+El integrando es continuo en todo $\R$. El teorema fundamental y la cadena dan $\boxed{F'(x)=2xe^{-x^4}}$ para todo real.
+
+\end{solucion}
+
+\begin{solucion}{CA06.05}
+
+La regla de los dos extremos da
+$\boxed{G'(x)=-(1+\cos^2x)\sin x-(1+\sin^2x)\cos x}$.
+El signo menos del segundo término corresponde al extremo inferior.
+
+\end{solucion}
+
+\begin{solucion}{CA06.06}
+
+Las primitivas son $2\sqrt x$ y $\sin x$. Evaluar extremos da $\boxed2$ y $\boxed1$, respectivamente. Los integrandos son continuos en sus intervalos, así que aplica el teorema fundamental.
+
+\end{solucion}
+
+\begin{solucion}{CA06.07}
+
+Si $p\ne1$, la integral hasta $R$ es $(R^{1-p}-1)/(1-p)$. Tiene límite finito exactamente si $p>1$, con valor $\boxed{1/(p-1)}$. Para $p=1$ es $\log R\to\infty$; para $p<1$ también diverge.
+
+\end{solucion}
+
+\begin{solucion}{CA06.08}
+
+Basta insertar un punto. El ínfimo en cada nuevo subintervalo es al menos el ínfimo en el intervalo original; al multiplicar por longitudes y sumar se obtiene una contribución inferior no menor. Los supremos nuevos son a lo más el original, dando la desigualdad opuesta para sumas superiores. Repite por cada punto añadido.
+
+Si $f$ es constante, todas las sumas inferiores y superiores son iguales, antes y después del refinamiento. Por ello las desigualdades son no estrictas.
+\end{solucion}
+
+\begin{solucion}{CA06.09}
+
+Dado $\eps>0$ y $a<b$, la continuidad uniforme da $\delta$ para que la oscilación en cualquier intervalo de longitud menor que $\delta$ sea menor que $\eps/(b-a)$. Elige una partición con esa malla. Entonces $U-L$ es menor que $\sum\eps\Delta x/(b-a)=\eps$. La función es acotada por compacidad, así se cumplen todas las hipótesis del criterio.
+
+\end{solucion}
+
+\begin{solucion}{CA06.10}
+
+Está acotada por sus valores extremos. En una partición uniforme de longitud $h=(b-a)/n$, las diferencias entre supremo e ínfimo en cada subintervalo son $f(x_k)-f(x_{k-1})$. Por telescopaje $U-L=h(f(b)-f(a))\to0$. El criterio de Darboux demuestra integrabilidad.
+
+\end{solucion}
+
+\begin{solucion}{CA06.11}
+
+Todo subintervalo de longitud positiva contiene racionales e irracionales, así que su supremo es uno y su ínfimo cero. Cualquier partición tiene suma superior uno e inferior cero. La diferencia nunca puede hacerse arbitrariamente pequeña, por lo que no es integrable.
+
+\end{solucion}
+
+\begin{solucion}{CA06.12}
+
+Si $|f|\le M$ y hay $k$ puntos excepcionales, elige intervalos alrededor de ellos cuya longitud total sea menor que $\eps/(2M+1)$. Una partición que incluya sus extremos tiene oscilación cero fuera de esos intervalos y a lo más $2M$ dentro. Así $U-L<\eps$ y tanto las sumas como su integral están arbitrariamente próximas a cero.
+
+Si no hay puntos excepcionales o $M=0$, la función es cero y termina. De otro modo, rodea cada punto excepcional por un intervalo de longitud tan pequeña que la suma total sea menor que $\eps/(2M+1)$; si está en un extremo, usa un intervalo unilateral. Elige los extremos interiores de esos intervalos fuera del conjunto excepcional e inclúyelos en una partición. En los subintervalos restantes la función es idénticamente cero. Las sumas inferior y superior están entre $-M\ell$ y $M\ell$, donde $\ell$ es la longitud total cubierta, además de diferir en a lo más $2M\ell$. Hacer $\ell$ arbitrariamente pequeña prueba que la integral es cero.
+\end{solucion}
+
+\begin{solucion}{CA06.13}
+
+Cada suma inferior de $f$ es a lo más la correspondiente de $g$; usando particiones comunes con errores arbitrariamente pequeños se obtiene el orden entre integrales. La función $|f|$ es integrable porque su oscilación en cada subintervalo no supera la de $f$. Aplicar el orden a $-|f|\le f\le|f|$ da la cota absoluta.
+
+Para explicar el paso al orden de las integrales sin intercambiar supremos indebidamente, toma una partición común donde los errores de Darboux de ambas funciones sean menores que $\eps$. Cada suma de Riemann de $f$ es menor o igual que la de $g$ si se usan los mismos puntos; esas sumas difieren de sus respectivas integrales en menos de $\eps$. Se obtiene $\int f\le\int g+2\eps$ para todo $\eps>0$, luego $\int f\le\int g$. La integrabilidad de $|f|$ sigue de $||f(x)|-|f(y)||\le|f(x)-f(y)|$, que acota sus oscilaciones subintervalo por subintervalo.
+\end{solucion}
+
+\begin{solucion}{CA06.14}
+
+Por no negatividad, basta descartar que $f(c)>0$ en algún $c\in[a,b]$. Si ocurriera, la continuidad relativa al intervalo, con tolerancia $f(c)/2$, daría $\delta>0$ tal que $f(x)>f(c)/2$ para $x\in[a,b]$ y $|x-c|<\delta$. Como $a<b$, podemos elegir dentro de esa vecindad un subintervalo cerrado $[u,v]$ de longitud positiva, incluso si $c$ es un extremo. La monotonía y aditividad de la integral dan
+\[
+\int_a^bf\ge\int_u^vf\ge\frac{f(c)}2(v-u)>0,
+\]
+pues la integral en el resto es no negativa. Esto contradice la hipótesis. Por tanto $f(c)=0$ para todo $c\in[a,b]$.
+\end{solucion}
+
+\begin{solucion}{CA06.15}
+
+Por continuidad en el intervalo compacto $[a,b]$, existen puntos donde $f$ alcanza su mínimo $m$ y su máximo $M$. De $m\le f(x)\le M$, el orden de la integral da
+$m(b-a)\le\int_a^bf\le M(b-a)$.
+Como $b-a>0$, el promedio $A=(b-a)^{-1}\int_a^bf$ pertenece a $[m,M]$. Si $m=M$, la función es constante y cualquier $c$ sirve. Si $m<M$, aplica el valor intermedio entre un punto donde se alcanza $m$ y otro donde se alcanza $M$; si $A$ es un extremo, usa directamente ese punto. Así existe $c\in[a,b]$ con $f(c)=A$, y al multiplicar por $b-a$ obtenemos $\boxed{\int_a^bf=f(c)(b-a)}$.
+\end{solucion}
+
+\begin{solucion}{CA06.16}
+
+Fija $x\in(a,b)$ y $h\ne0$ suficientemente pequeño para que $x+h\in[a,b]$. Por aditividad y orientación de la integral,
+\[
+\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}(f(t)-f(x))\,\dd t.
+\]
+Dado $\eps>0$, la continuidad de $f$ en $x$ da $\delta>0$ tal que $|f(t)-f(x)|<\eps/2$ cuando $|t-x|<\delta$. Si $0<|h|<\min(\delta,x-a,b-x)$, todo punto entre $x$ y $x+h$ cumple esa cota. Por tanto el valor absoluto de la expresión es a lo más $|h|\eps/(2|h|)=\eps/2<\eps$, tanto para $h>0$ como para $h<0$. Así el cociente incremental tiende a $f(x)$ y $\boxed{F'(x)=f(x)}$.
+\end{solucion}
+
+\begin{solucion}{CA06.17}
+
+Define $F(x)=\int_a^xf(t)\dd t$. El primer teorema fundamental asegura que $F$ es continua en $[a,b]$ y $F'=f$ en $(a,b)$. Por las hipótesis sobre $G$, $H=G-F$ es continua en $[a,b]$, derivable en $(a,b)$ y tiene derivada cero. El teorema del valor medio aplicado entre cualesquiera dos puntos del intervalo implica que $H$ es constante. En particular $G(b)-F(b)=G(a)-F(a)$. Como $F(a)=0$ y $F(b)=\int_a^bf$, despejar prueba la identidad.
+\end{solucion}
+
+\begin{solucion}{CA06.18}
+
+El lado derecho es derivable, luego $f'=f$ y $f(0)=2$. Derivar $e^{-x}f(x)$ da cero, de modo que es constante igual a dos. Por tanto $\boxed{f(x)=2e^x}$. Sustituir en la integral verifica la ecuación original y demuestra existencia además de unicidad.
+
+\end{solucion}
+
+\begin{solucion}{CA06.19}
+
+Integrar desde $\delta>0$ y tomar $\delta\downarrow0$ da convergencia exactamente para $p<1$, con valor $1/(1-p)$. En la segunda integral, la singularidad en cero exige separar $\int_{-1}^0$ y $\int_0^1$; ambas divergen logarítmicamente. Cancelar simétricamente da un valor principal, que no es convergencia impropia ordinaria.
+
+\end{solucion}
+
+\begin{solucion}{CA06.20}
+
+Si $\int g^2=0$, la no negatividad y continuidad implican $g=0$ y termina. En otro caso integra $(f-tg)^2\ge0$ con $t=(\int fg)/(\int g^2)$. Al expandir resulta $0\le\int f^2-(\int fg)^2/(\int g^2)$. Multiplicar por el denominador positivo da $\boxed{(\int fg)^2\le(\int f^2)(\int g^2)}$.
+
+\end{solucion}
+
+\begin{solucion}{CA06.21}
+
+Para $B>A\ge1$, integración por partes da
+$\int_A^B\sin x/x\dd x=[-\cos x/x]_A^B-\int_A^B\cos x/x^2\dd x$.
+El valor absoluto está acotado por $1/A+1/B+\int_A^Bx^{-2}\dd x\le3/A$, que tiende a cero. El criterio de Cauchy para el límite impropio prueba convergencia.
+
+\end{solucion}
+
+\begin{solucion}{CA06.22}
+
+En $[0,1]$ el integrando es continuo. Para $x\ge1$, $x^2\ge x$ implica $0\le e^{-x^2}\le e^{-x}$. La integral de $e^{-x}$ desde uno a infinito vale $e^{-1}$ y es finita, así la comparación de integrales positivas demuestra convergencia.
+
+\end{solucion}
+
+\begin{solucion}{CA06.23}
+
+Fija $y>0$ y deriva $H(x)=L(xy)-L(x)$. Por el teorema fundamental y la cadena, $H'(x)=y/(xy)-1/x=0$. En el intervalo $(0,\infty)$ la función es constante. Evaluar en $x=1$ da $H(x)=L(y)$, obteniendo la identidad.
+
+\end{solucion}
+
+\begin{solucion}{CA06.24}
+
+$|F(y)-F(x)|=|\int_x^yf|\le M|y-x|$, probando la cota Lipschitz. No se garantiza la igualdad derivativa en discontinuidades: toma $f=0$ salvo $f(c)=1$ en un punto interior. Es integrable con integral cero, así $F=0$ y $F'(c)=0\ne f(c)$. La continuidad del integrando es suficiente para el teorema puntual.
+
+\end{solucion}
+
+\begin{solucion}{CA06.25}
+(a) La integral representa litros perdidos hasta el tiempo $u$. (b) La pérdida acumulada es $C(u)=M(1-e^{-3u})$, así quedan $m(u)=Me^{-3u}$. Se cumple $m(0)=M$ y $m'(u)=-3Me^{-3u}=-R(u)$.
+(c) Resolver $Me^{-3u}=2$ da $u_*=\frac13\log(M/2)>0$. La función restante es estrictamente decreciente, luego quedan menos de dos litros exactamente para $u>u_*$. (d) Para todo tiempo finito la exponencial es positiva, así $m(u)>0$. Sólo tiende a cero cuando $u\to\infty$; el modelo no predice vaciado completo en tiempo finito.
+\end{solucion}
+
+\begin{solucion}{CA06.26}
+(a) $s(t)=3+\int_0^t(2u-4)\dd u=3+t^2-4t$. (b) El desplazamiento es $s(4)-s(0)=0$. La distancia es
+$\int_0^2(4-2t)\dd t+\int_2^4(2t-4)\dd t=4+4=\boxed8$ m.
+(c) La integral de $v$ cuenta áreas con signo: el movimiento hacia atrás cancela el avance posterior. La integral de $|v|$ suma ambas longitudes, sin cancelación. (d) $v(2)=0$, con velocidad negativa antes y positiva después, así cambia de sentido en $t=2$ s. Allí $s(2)=-1$ m y luego regresa a $3$ m.
+\end{solucion}

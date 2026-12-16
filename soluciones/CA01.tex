@@ -1,0 +1,147 @@
+\section*{Soluciones: CA01 --- Números reales, supremo e inducción}
+
+\begin{solucion}{CA01.01}
+
+La primera equivale a $-3<2x-1<3$, de donde $\boxed{(-1,2)}$. La segunda equivale a $x+1\le-2$ o $x+1\ge2$, dando $\boxed{(-\infty,-3]\cup[1,\infty)}$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.02}
+
+$0\in A$, todos los elementos son no negativos y menores que $1$. Así $\inf A=\min A=0$. Si $\eps>0$, elige $n>1/\eps$: $1-1/n>1-\eps$, por lo que $\sup A=1$. No tiene máximo, ya que $1-1/(n+1)>1-1/n$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.03}
+
+Para índices impares los valores son negativos y al menos $-1$, alcanzado en $n=1$. Para pares son positivos y a lo más $1/2$, alcanzado en $n=2$. Por tanto $\boxed{\inf B=\min B=-1,\ \sup B=\max B=1/2}$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.04}
+
+Para $n=1$, ambos lados son uno. Suponiendo la fórmula en $n$, al añadir $2(n+1)-1$ resulta $n^2+2n+1=(n+1)^2$. Por inducción vale para todo $n\ge1$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.05}
+
+Ambas son ciertas en $n=1$. Para la primera, sumar $n+1$ al lado derecho da $(n+1)(n+2)/2$. Para la segunda, sumar $(n+1)^2$ y factorizar da $(n+1)(n+2)(2n+3)/6$. Éstos son exactamente los lados derechos con $n$ sustituido por $n+1$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.06}
+
+$0\le(\sqrt a-\sqrt b)^2=a+b-2\sqrt{ab}$. Dividir entre dos prueba la desigualdad. La igualdad equivale a $\sqrt a=\sqrt b$, es decir, $a=b$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.07}
+
+El conjunto es $(-\sqrt5,\sqrt5)$. Su supremo es $\sqrt5$: es cota superior y hay elementos arbitrariamente cercanos por debajo. Ningún elemento es máximo, pues entre cualquier $x<\sqrt5$ del intervalo y $\sqrt5$ se encuentra $(x+\sqrt5)/2$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.08}
+
+De $-|a|\le a\le|a|$ y su análoga para $b$ se obtiene $-(|a|+|b|)\le a+b\le|a|+|b|$. Así $|a+b|\le|a|+|b|$. Aplicarla a $a=(a-b)+b$ da $|a|-|b|\le|a-b|$. Intercambiar $a,b$ y juntar ambas desigualdades prueba $||a|-|b||\le|a-b|$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.09}
+
+Para $n=1$ es igualdad. Multiplicar la hipótesis inductiva por $1+x\ge0$ conserva la desigualdad y da $(1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$. No se necesita que $1+nx$ sea positivo.
+
+\end{solucion}
+
+\begin{solucion}{CA01.10}
+
+Para $n=1$, $1<2$. Si $n<2^n$, entonces $n+1\le2n<2^{n+1}$ porque $n\ge1$. Esto completa la inducción.
+
+\end{solucion}
+
+\begin{solucion}{CA01.11}
+
+El caso inicial es $4-1=3$. Si $4^n-1=3k$, entonces $4^{n+1}-1=4(4^n-1)+3=3(4k+1)$. Por inducción el cociente siempre es entero.
+
+\end{solucion}
+
+\begin{solucion}{CA01.12}
+
+Si $s=\sup A$ y ningún elemento superara $s-\eps$, éste sería una cota superior menor que $s$, contradicción. Recíprocamente, si $s$ es cota y satisface la aproximación, ninguna $b<s$ es cota: toma $\eps=s-b$ y obtiene $a>b$. Por tanto $s$ es la menor cota superior.
+
+\end{solucion}
+
+\begin{solucion}{CA01.13}
+
+Sea $s=\sup A,t=\sup B$. Todo $a+b\le s+t$, por lo que es cota. Dado $\eps>0$, elige $a>s-\eps/2$ y $b>t-\eps/2$ por la caracterización del supremo. Entonces $a+b>s+t-\eps$. La misma caracterización prueba el resultado.
+
+\end{solucion}
+
+\begin{solucion}{CA01.14}
+
+Si $c>0$, multiplicar cotas y aproximaciones al supremo da $\sup(cA)=c\sup A$. Si $c=0$, $cA=\{0\}$. Si $c<0$, de $a\ge\inf A$ resulta $ca\le c\inf A$; eligiendo $a<\inf A+\eps/|c|$ resulta $ca>c\inf A-\eps$. Así $\boxed{\sup(cA)=c\inf A}$ en este caso.
+
+En el caso $c<0$, sea $m=\inf A$. Como $a\ge m$, multiplicar invierte el orden y $ca\le cm$, luego $cm$ es cota superior de $cA$. Dado $\eps>0$, la caracterización del ínfimo da $a\in A$ con $m\le a<m+\eps/|c|$. Entonces $ca>cm-\eps$. Así ningún número menor que $cm$ puede ser cota superior, completando la prueba del supremo, no sólo la identificación de una cota.
+\end{solucion}
+
+\begin{solucion}{CA01.15}
+
+Si $\N$ estuviera acotado, tendría supremo $s$. Como $s-1$ no sería cota, existiría $n\in\N$ con $n>s-1$. Entonces $n+1\in\N$ y $n+1>s$, contradicción. Por tanto $\N$ no está acotado superiormente, que es la propiedad buscada.
+
+\end{solucion}
+
+\begin{solucion}{CA01.16}
+
+Elige $n\in\N$ con $n(b-a)>1$. Existe un entero $m$ mínimo estrictamente mayor que $na$ (por la propiedad arquimediana y buen orden tras trasladar a enteros positivos). Entonces $na<m\le na+1<nb$. Dividir entre $n$ da $a<m/n<b$.
+
+La existencia del entero mínimo puede justificarse con buen orden: elige un entero positivo $K$ con $na+K>0$. El conjunto de naturales estrictamente mayores que $na+K$ es no vacío por la propiedad arquimediana y tiene un mínimo $j$. Entonces $m=j-K$ es un entero con $m>na$. Si $m-1>na$, tendríamos $j-1>na+K>0$, contradiciendo la minimalidad de $j$. Por tanto $m-1\le na<m$, que da la cota $m\le na+1$ usada en la prueba.
+\end{solucion}
+
+\begin{solucion}{CA01.17}
+
+Si $\sqrt3=p/q$ en términos coprimos, $p^2=3q^2$. Los cuadrados módulo $3$ son $0,1$, luego $3\mid p$. Escribir $p=3r$ da $q^2=3r^2$, por lo que también $3\mid q$, contradicción. Para $a<b$, elige racional $r$ entre $a-\sqrt3$ y $b-\sqrt3$. Entonces $r+\sqrt3$ está entre $a,b$ y es irracional.
+
+\end{solucion}
+
+\begin{solucion}{CA01.18}
+
+Si $\sum b_i^2=0$, todos los $b_i$ son cero. En otro caso toma $t=(\sum a_ib_i)/(\sum b_i^2)$ y expande $0\le\sum(a_i-tb_i)^2$. Se obtiene $0\le\sum a_i^2-(\sum a_ib_i)^2/(\sum b_i^2)$. Multiplicar por el denominador positivo concluye la prueba.
+
+\end{solucion}
+
+\begin{solucion}{CA01.19}
+
+(a) Falso: $(0,1)$ no tiene máximo. (b) Verdadero: $s$ pertenece al conjunto y domina todos sus elementos, definición de máximo. (c) Falso: $A=\{0,2\}$ y $B=\{0,3\}$ tienen intersección $\{0\}$; el lado izquierdo es $0$ y el derecho $2$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.20}
+
+$S$ contiene cero y está acotado por $a+1$. Sea $s=\sup S>0$. Si $s^2<a$, elige $0<h<\min(1,(a-s^2)/(2s+1))$: $(s+h)^2<a$, contradiciendo que $s$ es cota. Si $s^2>a$, elige $0<h<\min(s,(s^2-a)/(2s))$. Entonces $(s-h)^2>a$, por lo que todo elemento de $S$ es menor que $s-h$, contradiciendo minimalidad. Así $s^2=a$.
+
+Antes de usar $s>0$, comprueba que $r=\min(1,a)/2$ es positivo y satisface $r^2\le a$: si $a\le1$, $r^2=a^2/4\le a$; si $a\ge1$, $r^2=1/4\le a$. Así $r\in S$ y $s\ge r>0$. Además, si $x\ge a+1$, entonces $x^2\ge(a+1)^2>a$, de modo que $a+1$ es cota superior de $S$. Esto justifica la existencia finita del supremo antes de los dos argumentos por contradicción.
+\end{solucion}
+
+\begin{solucion}{CA01.21}
+
+$a_n$ es creciente y acotada por $b_1$. Sea $s=\sup\{a_n\}$. Para cada $n$, todos los $a_m\le b_n$ (usa anidamiento según $m\ge n$ o $m<n$), luego $a_n\le s\le b_n$. Así $s$ está en todos. Si $x,y$ pertenecen a todos, $|x-y|\le b_n-a_n\to0$, luego $x=y$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.22}
+
+Las operaciones de $\Q$ heredan de $\R$ asociatividad, conmutatividad, distributividad y compatibilidad del orden; suma, producto e inverso de un racional no nulo siguen siendo racionales. La propiedad arquimediana se hereda porque los enteros también pertenecen a $\Q$ y no están acotados en $\R$. El conjunto $S$ contiene $0$ y está acotado por $2$. En $\R$ su supremo es $\sqrt3$: todo elemento es menor que él, y la densidad racional permite aproximarlo por debajo con elementos de $S$. Si un racional $q<\sqrt3$ fuera cota superior, habría un racional de $S$ mayor que $q$. Si $q>\sqrt3$, habría una cota racional estrictamente entre $\sqrt3$ y $q$, contradiciendo minimalidad. El único candidato real restante, $\sqrt3$, no es racional. Así falla precisamente el axioma del supremo.
+\end{solucion}
+
+\begin{solucion}{CA01.23}
+
+Sean $s,t$ sus supremos. Si alguno es cero, todos los elementos de ese conjunto son cero. Si ambos son positivos, elige $a>s-\delta,b>t-\delta$; entonces $0\le st-ab=t(s-a)+a(t-b)\le(t+s)\delta$. Tomar $\delta<\eps/(s+t)$ prueba aproximación a la cota $st$. Sin no negatividad, $A=B=\{-2,-1\}$ tiene $\sup(AB)=4$ pero $(\sup A)(\sup B)=1$.
+
+\end{solucion}
+
+\begin{solucion}{CA01.24}
+
+Para $n=2$ ya es primo. Supón la afirmación para todos los enteros entre $2$ y $n-1$. Si $n$ es primo, termina. Si no, existen $a,b$ enteros con $n=ab$ y $2\le a,b<n$. Cada uno es producto de primos por hipótesis inductiva; multiplicar esas factorizaciones proporciona una para $n$.
+
+\end{solucion}
